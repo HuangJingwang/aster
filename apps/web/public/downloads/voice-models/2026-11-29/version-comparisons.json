@@ -1,0 +1,58 @@
+[
+  {
+    "metric": "Big Bench Audio",
+    "unit": "percent",
+    "old_model": "Phonic 1 (High)",
+    "new_model": "Phonic 1.1 (High)",
+    "old_value": "98.9",
+    "new_value": "99.5",
+    "absolute_delta": "0.6",
+    "direction": "up",
+    "interpretation": "higher",
+    "source_url": "https://artificialanalysis.ai/speech-to-speech",
+    "snapshot": "speech-to-speech.csv",
+    "query_date": "2026-11-29"
+  },
+  {
+    "metric": "tau_voice_2_pass_at_1",
+    "unit": "percent",
+    "old_model": "Phonic 1 (High)",
+    "new_model": "Phonic 1.1 (High)",
+    "old_value": "85.6",
+    "new_value": "87.1",
+    "absolute_delta": "1.5",
+    "direction": "up",
+    "interpretation": "higher",
+    "source_url": "https://artificialanalysis.ai/speech-to-speech",
+    "snapshot": "tau-voice-2.csv",
+    "query_date": "2026-11-29"
+  },
+  {
+    "metric": "ttfa",
+    "unit": "s",
+    "old_model": "Phonic 1 (High)",
+    "new_model": "Phonic 1.1 (High)",
+    "old_value": "0.61",
+    "new_value": "0.80",
+    "absolute_delta": "0.19",
+    "direction": "up",
+    "interpretation": "slower",
+    "source_url": "https://artificialanalysis.ai/speech-to-speech",
+    "snapshot": "speech-to-speech.csv",
+    "query_date": "2026-11-29"
+  },
+  {
+    "metric": "cost",
+    "unit": "USD/input_audio_hour",
+    "old_model": "Phonic 1 (High)",
+    "new_model": "Phonic 1.1 (High)",
+    "old_value": "4.20",
+    "new_value": "4.20",
+    "absolute_delta": "0.00",
+    "direction": "flat",
+    "interpretation": "unchanged_public_precision",
+    "source_url": "https://artificialanalysis.ai/speech-to-speech",
+    "snapshot": "speech-to-speech.csv",
+    "query_date": "2026-11-29"
+  }
+]

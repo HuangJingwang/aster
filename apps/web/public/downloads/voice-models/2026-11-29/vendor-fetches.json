@@ -1,0 +1,65 @@
+[
+  {
+    "name": "phonic",
+    "url": "https://test.phonic.ai/blog/phonic-1-1",
+    "queried_at": "2026-11-29T10:06:22.245043+00:00",
+    "sha256": "87ccc959461a43eb50aea076b7e3603e3613ef8623369b4d69f61a3af7296a4c",
+    "status": 200
+  },
+  {
+    "name": "qwen-live",
+    "url": "https://docs.qwencloud.com/models/qwen-audio-3-1-live",
+    "queried_at": "2026-11-29T10:06:22.918890+00:00",
+    "sha256": "3dd555cd35e211c5ddac500619e4183e99fc89bbfeee31f5387499bff0e26fc7",
+    "status": 200
+  },
+  {
+    "name": "openai-live",
+    "url": "https://developers.openai.com/api/docs/models/gpt-live-1.1",
+    "queried_at": "2026-11-29T10:06:20.596748+00:00",
+    "sha256": "e8b5e0d8de20950c3219b36591dcee267a4a890796463cb01bd884b48a5c61cd",
+    "status": 200
+  },
+  {
+    "name": "openai-changelog",
+    "url": "https://developers.openai.com/api/docs/changelog",
+    "queried_at": "2026-11-29T10:06:24.314839+00:00",
+    "sha256": "0defdc12ad32e2849a209dd764a52200263f59bf1823943d3fc6fc681def7320",
+    "status": 200
+  },
+  {
+    "name": "qwen-changelog",
+    "url": "https://docs.qwencloud.com/changelog/models",
+    "queried_at": "2026-11-29T10:06:22.558664+00:00",
+    "sha256": "48b5684de539f7416c9a2b6f6e9e7ae1bf06fe1041f364b5515cd5dfe864c4f1",
+    "status": 200
+  },
+  {
+    "name": "sophon",
+    "url": "https://huggingface.co/adventists-ai/Sophon-Realtime-v1",
+    "queried_at": "2026-11-29T10:06:23.587001+00:00",
+    "sha256": "6efe9c4c9283dc2ceee1fab3df1d25bdad916770adbe556741b81a7db7532c92",
+    "status": 200
+  },
+  {
+    "name": "haru",
+    "url": "https://huggingface.co/higurashi-ai/Haru-4B",
+    "queried_at": "2026-11-29T10:06:24.107694+00:00",
+    "sha256": "b6f15b4a10cda6595286a63181d049ac367968aa8d1ae2517009b877912516ba",
+    "status": 200
+  },
+  {
+    "name": "dial",
+    "url": "https://research.withdavid.ai/blog/dial",
+    "queried_at": "2026-11-29T10:06:25.094656+00:00",
+    "sha256": "fee36460db4460715863833f54efa4b740dd4d8a5ec26fce299fc0a1423bfda9",
+    "status": 200
+  },
+  {
+    "name": "ming",
+    "url": "https://huggingface.co/inclusionAI/Ming-3.0-audio-flash",
+    "queried_at": "2026-11-29T10:06:25.788888+00:00",
+    "sha256": "7ab09fd2ec9c5ad2aaf8619feefed5132c194209342da1d1fe25277a5944a8e7",
+    "status": 200
+  }
+]

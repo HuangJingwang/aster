@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-29",
+  "timezone": "Asia/Shanghai",
+  "research_start": "2026-11-16",
+  "research_end": "2026-11-29",
+  "previous_snapshot": "../2026-11-15/",
+  "summary_models": 46,
+  "arena_entries": 32,
+  "tau_voice_2_visible_selected_models": 17,
+  "limitations": [
+    "AA summary and interactive task/index surfaces are not synchronized. Both are preserved, never silently substituted.",
+    "Arena changes are published estimates with changing participant pool and sample counts, not paired model tests.",
+    "Exact backend snapshots and environment not disclosed. Hosted pipeline comparisons withheld.",
+    "Zero costs retained as source values, not free-service claims.",
+    "DIAL v1.2 selected but live score rows did not load during browser verification; no inferred rankings."
+  ]
+}

@@ -1,0 +1,1165 @@
+[
+  {
+    "name": "aa",
+    "url": "https://artificialanalysis.ai/speech-to-speech",
+    "queried_at": "2026-11-29T10:01:59.279588+00:00",
+    "sha256": "111564b97da03adda067c38efcfb624695abd8660953300df24cea13b544b055",
+    "tables": [
+      [
+        [
+          "Model",
+          "Harness",
+          "STT",
+          "LLM",
+          "TTS",
+          "Tool registration"
+        ],
+        [
+          "Cartesia Managed Agents",
+          "Cartesia Managed Agents",
+          "Not disclosed (Cartesia)",
+          "GPT-5.5",
+          "Not disclosed (Cartesia)",
+          "Pre-registered"
+        ],
+        [
+          "Deepgram Voice Agent",
+          "Deepgram Voice Agent API",
+          "Nova-3",
+          "GPT-4o Mini",
+          "Aura-2",
+          "Session-level"
+        ],
+        [
+          "ElevenLabs Agents, July 2026",
+          "ElevenLabs Agents",
+          "Scribe v2 Realtime",
+          "Gemini 2.5 Flash",
+          "Eleven Flash v2",
+          "Pre-registered"
+        ],
+        [
+          "ElevenLabs Agents, October 2026",
+          "ElevenLabs Agents",
+          "Scribe v3 Live",
+          "DeepSeek V4.1 Flash",
+          "Eleven v4 Turbo",
+          "Pre-registered"
+        ],
+        [
+          "Inworld Realtime",
+          "Inworld Realtime API",
+          "Inworld STT 1",
+          "Gemini 2.5 Flash",
+          "Inworld TTS 1.5 Mini",
+          "Session-level"
+        ]
+      ],
+      [
+        [
+          "Model",
+          "Harness",
+          "STT",
+          "LLM",
+          "TTS",
+          "Tool registration"
+        ],
+        [
+          "Cartesia Managed Agents",
+          "Cartesia Managed Agents",
+          "Not disclosed (Cartesia)",
+          "GPT-5.5",
+          "Not disclosed (Cartesia)",
+          "Pre-registered"
+        ],
+        [
+          "Deepgram Voice Agent",
+          "Deepgram Voice Agent API",
+          "Nova-3",
+          "GPT-4o Mini",
+          "Aura-2",
+          "Session-level"
+        ],
+        [
+          "ElevenLabs Agents, July 2026",
+          "ElevenLabs Agents",
+          "Scribe v2 Realtime",
+          "Gemini 2.5 Flash",
+          "Eleven Flash v2",
+          "Pre-registered"
+        ],
+        [
+          "ElevenLabs Agents, October 2026",
+          "ElevenLabs Agents",
+          "Scribe v3 Live",
+          "DeepSeek V4.1 Flash",
+          "Eleven v4 Turbo",
+          "Pre-registered"
+        ],
+        [
+          "Inworld Realtime",
+          "Inworld Realtime API",
+          "Inworld STT 1",
+          "Gemini 2.5 Flash",
+          "Inworld TTS 1.5 Mini",
+          "Session-level"
+        ]
+      ],
+      [
+        [
+          "Provider",
+          "Model",
+          "Speech to Speech Index",
+          "Speech Reasoning %",
+          "Conversational Dynamics %",
+          "Agentic Performance %",
+          "Arena Preference Elo",
+          "Task Success Rate %",
+          "Time to First Audio Seconds",
+          "Cost per Hour of Input Audio USD, Big Bench Audio subset",
+          "Price per Hour of Audio Input USD",
+          "Price per Hour of Audio Output USD"
+        ],
+        [
+          "Alibaba Cloud",
+          "Qwen Audio 3.0 Realtime Plus",
+          "69.5",
+          "99.2%",
+          "98.4%",
+          "54.6%",
+          "816",
+          "77.8%",
+          "1.54",
+          "$4.42",
+          "$0.0331",
+          "$0.18"
+        ],
+        [
+          "Alibaba Cloud",
+          "Qwen3.5 Omni Plus Realtime",
+          "-",
+          "98.7%",
+          "-",
+          "-",
+          "822",
+          "62.0%",
+          "2.64",
+          "$0.00",
+          "$0.16",
+          "$0.82"
+        ],
+        [
+          "Alibaba Cloud",
+          "Qwen Audio 3.0 Realtime Flash",
+          "67.7",
+          "96.1%",
+          "96.9%",
+          "35.9%",
+          "876",
+          "81.7%",
+          "1.55",
+          "$4.77",
+          "-",
+          "-"
+        ],
+        [
+          "Alibaba Cloud",
+          "Qwen3.5 Omni Flash Realtime",
+          "-",
+          "59.0%",
+          "-",
+          "-",
+          "823",
+          "29.1%",
+          "0.79",
+          "$0.00",
+          "$0.16",
+          "$0.82"
+        ],
+        [
+          "Alibaba Cloud",
+          "Qwen3 Omni Flash",
+          "-",
+          "58.7%",
+          "72.7%",
+          "-",
+          "-",
+          "-",
+          "4.82",
+          "$1.77",
+          "$0.61",
+          "$1.36"
+        ],
+        [
+          "Alibaba Cloud",
+          "Qwen3 Omni Realtime",
+          "-",
+          "56.8%",
+          "-",
+          "-",
+          "-",
+          "-",
+          "0.88",
+          "$2.26",
+          "$0.65",
+          "$0.99"
+        ],
+        [
+          "Amazon Bedrock",
+          "Nova 2.0 Sonic (Mar 2026)",
+          "-",
+          "88.1%",
+          "-",
+          "-",
+          "969",
+          "57.1%",
+          "1.14",
+          "$4.89",
+          "$0.27",
+          "$1.08"
+        ],
+        [
+          "Ant Group",
+          "Ming-3.0-audio-flash",
+          "-",
+          "99.8%",
+          "-",
+          "-",
+          "-",
+          "-",
+          "1.12",
+          "-",
+          "-",
+          "-"
+        ],
+        [
+          "Boson AI",
+          "Higgs Realtime",
+          "-",
+          "68.6%",
+          "92.8%",
+          "18.6%",
+          "-",
+          "-",
+          "1.47",
+          "-",
+          "-",
+          "-"
+        ],
+        [
+          "Cofe AI",
+          "FLM-Audio",
+          "-",
+          "16.0%",
+          "62.0%",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        [
+          "Deepslate",
+          "Deepslate Opal",
+          "-",
+          "85.0%",
+          "85.7%",
+          "17.5%",
+          "-",
+          "-",
+          "0.44",
+          "$6.48",
+          "-",
+          "-"
+        ],
+        [
+          "ElevenLabs",
+          "Eleven Realtime v1 Max",
+          "77.3",
+          "98.8%",
+          "94.1%",
+          "47.6%",
+          "1000",
+          "87.1%",
+          "0.57",
+          "$4.80",
+          "-",
+          "-"
+        ],
+        [
+          "ElevenLabs",
+          "Eleven Realtime v1 Mini",
+          "64.4",
+          "75.9%",
+          "95.8%",
+          "46.8%",
+          "980",
+          "60.3%",
+          "0.62",
+          "$4.80",
+          "-",
+          "-"
+        ],
+        [
+          "Google",
+          "Gemini 3.8 Live Extended Thinking (High)",
+          "82.6",
+          "97.7%",
+          "91.9%",
+          "68.6%",
+          "960",
+          "89.1%",
+          "1.35",
+          "$3.50",
+          "-",
+          "-"
+        ],
+        [
+          "Google",
+          "Gemini 3.1 Flash Live High",
+          "72.0",
+          "96.6%",
+          "74.3%",
+          "37.7%",
+          "1063",
+          "71.8%",
+          "2.99",
+          "$1.75",
+          "$0.35",
+          "$1.38"
+        ],
+        [
+          "Google",
+          "Gemini 3.8 Live",
+          "74.5",
+          "91.7%",
+          "96.1%",
+          "30.1%",
+          "1083",
+          "93.2%",
+          "1.18",
+          "$0.84",
+          "-",
+          "-"
+        ],
+        [
+          "Google",
+          "Gemini 2.5 Flash Native Audio Dialog Thinking",
+          "-",
+          "90.7%",
+          "-",
+          "-",
+          "-",
+          "-",
+          "3.87",
+          "-",
+          "$0.35",
+          "$1.38"
+        ],
+        [
+          "Google",
+          "Gemini 3.1 Flash Live Minimal",
+          "64.2",
+          "71.3%",
+          "72.3%",
+          "26.2%",
+          "1092",
+          "74.6%",
+          "0.96",
+          "$1.50",
+          "$0.35",
+          "$1.38"
+        ],
+        [
+          "Google",
+          "Gemini 2.5 Flash Native Audio Dialog",
+          "-",
+          "68.6%",
+          "-",
+          "-",
+          "-",
+          "-",
+          "0.63",
+          "$1.42",
+          "$0.35",
+          "$1.38"
+        ],
+        [
+          "Google",
+          "Gemini 2.5 Flash Native Audio Preview (Dec 2025)",
+          "-",
+          "-",
+          "44.0%",
+          "22.8%",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        [
+          "Google",
+          "Gemini 2.5 Flash Native Audio Preview (Sep 2025)",
+          "-",
+          "-",
+          "30.3%",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        [
+          "Krafton",
+          "Raon SpeechChat",
+          "-",
+          "57.5%",
+          "86.2%",
+          "-",
+          "-",
+          "-",
+          "0.04",
+          "-",
+          "-",
+          "-"
+        ],
+        [
+          "Kyutai",
+          "Moshi",
+          "-",
+          "4.4%",
+          "61.0%",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        [
+          "NVIDIA",
+          "Nemotron Voicechat",
+          "-",
+          "27.0%",
+          "52.9%",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        [
+          "NVIDIA",
+          "PersonaPlex",
+          "-",
+          "19.1%",
+          "91.0%",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-"
+        ],
+        [
+          "OpenAI",
+          "GPT-Realtime-2 (High)",
+          "73.6",
+          "96.6%",
+          "95.3%",
+          "39.8%",
+          "908",
+          "89.8%",
+          "1.14",
+          "$4.14",
+          "$1.15",
+          "$4.61"
+        ],
+        [
+          "OpenAI",
+          "GPT-Realtime-2.1 High",
+          "75.2",
+          "95.8%",
+          "95.7%",
+          "45.7%",
+          "941",
+          "91.5%",
+          "1.21",
+          "$10.75",
+          "-",
+          "-"
+        ],
+        [
+          "OpenAI",
+          "GPT-Realtime-2 (Medium)",
+          "-",
+          "93.3%",
+          "95.2%",
+          "37.4%",
+          "-",
+          "-",
+          "1.22",
+          "$3.97",
+          "$1.15",
+          "$4.61"
+        ],
+        [
+          "OpenAI",
+          "GPT-Live-1 (Astra, medium)",
+          "83.2",
+          "90.1%",
+          "94.9%",
+          "74.5%",
+          "1013",
+          "87.4%",
+          "1.34",
+          "$5.83",
+          "-",
+          "-"
+        ],
+        [
+          "OpenAI",
+          "GPT-Live-1 (Sol, low)",
+          "80.1",
+          "89.0%",
+          "97.3%",
+          "59.3%",
+          "1022",
+          "90.9%",
+          "1.24",
+          "$4.47",
+          "-",
+          "-"
+        ],
+        [
+          "OpenAI",
+          "GPT-Realtime-2.1 Minimal",
+          "70.7",
+          "86.8%",
+          "92.7%",
+          "38.0%",
+          "934",
+          "89.4%",
+          "0.97",
+          "$11.31",
+          "-",
+          "-"
+        ],
+        [
+          "OpenAI",
+          "GPT Realtime (Aug '25)",
+          "69.1",
+          "83.3%",
+          "93.9%",
+          "30.4%",
+          "962",
+          "89.4%",
+          "0.98",
+          "$11.08",
+          "$1.15",
+          "$4.61"
+        ],
+        [
+          "OpenAI",
+          "GPT-Realtime-1.5",
+          "70.3",
+          "81.4%",
+          "95.7%",
+          "38.8%",
+          "1000",
+          "85.1%",
+          "0.81",
+          "$11.44",
+          "$1.15",
+          "$4.61"
+        ],
+        [
+          "OpenAI",
+          "GPT-Realtime-2.1 Mini High",
+          "-",
+          "74.7%",
+          "91.7%",
+          "29.4%",
+          "-",
+          "-",
+          "4.28",
+          "$3.45",
+          "-",
+          "-"
+        ],
+        [
+          "OpenAI",
+          "GPT-Realtime-2 (Minimal)",
+          "63.3",
+          "71.8%",
+          "96.1%",
+          "30.8%",
+          "925",
+          "84.7%",
+          "1.12",
+          "$3.07",
+          "$1.15",
+          "$4.61"
+        ],
+        [
+          "OpenAI",
+          "GPT-4o mini Realtime (Dec 2024)",
+          "-",
+          "68.9%",
+          "-",
+          "-",
+          "-",
+          "-",
+          "1.27",
+          "$5.75",
+          "$0.36",
+          "$1.44"
+        ],
+        [
+          "OpenAI",
+          "GPT Realtime Mini (Oct '25)",
+          "56.1",
+          "63.6%",
+          "95.7%",
+          "15.1%",
+          "938",
+          "79.6%",
+          "0.81",
+          "$3.04",
+          "$0.36",
+          "$1.44"
+        ],
+        [
+          "OpenAI",
+          "GPT-Realtime-2.1 Mini Minimal",
+          "54.4",
+          "62.7%",
+          "91.8%",
+          "22.5%",
+          "839",
+          "76.7%",
+          "0.85",
+          "$4.60",
+          "-",
+          "-"
+        ],
+        [
+          "OpenAI",
+          "GPT-4o audio chatcompletions",
+          "-",
+          "54.3%",
+          "-",
+          "-",
+          "-",
+          "-",
+          "3.38",
+          "$0.00",
+          "$3.60",
+          "$14.40"
+        ],
+        [
+          "OpenAI",
+          "GPT-4o Realtime (Dec 2024)",
+          "-",
+          "-",
+          "89.8%",
+          "27.9%",
+          "-",
+          "-",
+          "1.49",
+          "$2.04",
+          "$1.44",
+          "$5.76"
+        ],
+        [
+          "Phonic",
+          "Phonic 1.1 (High)",
+          "89.1",
+          "99.5%",
+          "-",
+          "82.8%",
+          "1053",
+          "92.9%",
+          "0.80",
+          "$4.20",
+          "-",
+          "-"
+        ],
+        [
+          "Phonic",
+          "Phonic 1 (High)",
+          "87.1",
+          "98.9%",
+          "-",
+          "79.9%",
+          "1010",
+          "92.3%",
+          "0.61",
+          "$4.20",
+          "-",
+          "-"
+        ],
+        [
+          "SpaceXAI",
+          "Grok Voice 3.0",
+          "86.9",
+          "98.5%",
+          "97.0%",
+          "71.6%",
+          "1053",
+          "94.8%",
+          "0.81",
+          "$4.80",
+          "-",
+          "-"
+        ],
+        [
+          "StepFun",
+          "StepAudio 3 Realtime",
+          "-",
+          "99.7%",
+          "98.9%",
+          "-",
+          "-",
+          "-",
+          "8.83",
+          "-",
+          "-",
+          "-"
+        ],
+        [
+          "StepFun",
+          "Step-Audio R1.1 (Realtime)",
+          "-",
+          "97.6%",
+          "-",
+          "-",
+          "-",
+          "-",
+          "1.53",
+          "$0.00",
+          "$0.064",
+          "$1.69"
+        ],
+        [
+          "VITA",
+          "Freeze-Omni",
+          "-",
+          "33.4%",
+          "58.7%",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-"
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "arena",
+    "url": "https://artificialanalysis.ai/speech-to-speech/arena",
+    "queried_at": "2026-11-29T10:02:01.281124+00:00",
+    "sha256": "cfa2f7ba21b51d4e237d089c7a0ad96d0fb524194464a809d988b072021224ff",
+    "tables": [
+      [
+        [
+          "",
+          "Range",
+          "Model",
+          "Elo",
+          "Samples",
+          "Task Success Rate",
+          "TSR 95% CI"
+        ],
+        [
+          "1",
+          "1-4",
+          "Cartesia Managed Agents (Default Cascaded System)",
+          "1111 ±29 95% interval 1082 to 1140",
+          "667",
+          "91.7%",
+          "88.3%/94.3%"
+        ],
+        [
+          "2",
+          "1-5",
+          "ElevenLabs Agents, October 2026 (Default Cascaded System)",
+          "1098 ±36 95% interval 1062 to 1135",
+          "211",
+          "90.7%",
+          "82.7%/95.2%"
+        ],
+        [
+          "3",
+          "1-4",
+          "Gemini 3.1 Flash Live Minimal",
+          "1092 ±26 95% interval 1067 to 1118",
+          "946",
+          "74.6%",
+          "69.4%/79.2%"
+        ],
+        [
+          "4",
+          "2-5",
+          "Gemini 3.8 Live",
+          "1083 ±28 95% interval 1055 to 1111",
+          "570",
+          "93.2%",
+          "89.0%/95.8%"
+        ],
+        [
+          "5",
+          "4-8",
+          "Gemini 3.1 Flash Live High",
+          "1063 ±25 95% interval 1037 to 1088",
+          "893",
+          "71.8%",
+          "66.4%/76.7%"
+        ],
+        [
+          "6",
+          "5-8",
+          "Grok Voice 3.0",
+          "1053 ±28 95% interval 1026 to 1081",
+          "658",
+          "94.8%",
+          "91.6%/96.8%"
+        ],
+        [
+          "7",
+          "5-8",
+          "Phonic 1.1 (High)",
+          "1053 ±26 95% interval 1028 to 1079",
+          "806",
+          "92.9%",
+          "89.8%/95.1%"
+        ],
+        [
+          "8",
+          "5-13",
+          "Dialt Fast",
+          "1039 ±40 95% interval 999 to 1080",
+          "106",
+          "82.7%",
+          "70.3%/90.6%"
+        ],
+        [
+          "9",
+          "8-13",
+          "GPT-Live-1 (Sol, low)",
+          "1022 ±26 95% interval 996 to 1048",
+          "721",
+          "90.9%",
+          "87.2%/93.7%"
+        ],
+        [
+          "10",
+          "8-13",
+          "GPT-Live-1 (Astra, medium)",
+          "1013 ±26 95% interval 987 to 1039",
+          "675",
+          "87.4%",
+          "82.9%/90.8%"
+        ],
+        [
+          "11",
+          "9-13",
+          "Phonic 1 (High)",
+          "1010 ±27 95% interval 984 to 1037",
+          "666",
+          "92.3%",
+          "88.9%/94.7%"
+        ],
+        [
+          "12",
+          "12",
+          "GPT-Realtime-1.5",
+          "1000 Anchor Fixed at 1000 as the reference point for this board's Elo scale.",
+          "860",
+          "85.1%",
+          "80.8%/88.6%"
+        ],
+        [
+          "13",
+          "9-15",
+          "Eleven Realtime v1 Max",
+          "1000 ±27 95% interval 973 to 1026",
+          "655",
+          "87.1%",
+          "82.6%/90.6%"
+        ],
+        [
+          "14",
+          "12-18",
+          "ElevenLabs Agents, July 2026 (Default Cascaded System)",
+          "981 ±26 95% interval 955 to 1007",
+          "803",
+          "90.5%",
+          "86.7%/93.4%"
+        ],
+        [
+          "15",
+          "12-18",
+          "Eleven Realtime v1 Mini",
+          "980 ±27 95% interval 954 to 1007",
+          "655",
+          "60.3%",
+          "54.3%/66.0%"
+        ],
+        [
+          "16",
+          "14-18",
+          "Nova 2.0 Sonic (Mar 2026)",
+          "969 ±25 95% interval 944 to 994",
+          "837",
+          "57.1%",
+          "51.1%/62.9%"
+        ],
+        [
+          "17",
+          "14-20",
+          "GPT Realtime (Aug '25)",
+          "962 ±25 95% interval 937 to 987",
+          "851",
+          "89.4%",
+          "85.2%/92.6%"
+        ],
+        [
+          "18",
+          "14-20",
+          "Gemini 3.8 Live Extended Thinking (High)",
+          "960 ±25 95% interval 935 to 985",
+          "729",
+          "89.1%",
+          "84.7%/92.4%"
+        ],
+        [
+          "19",
+          "17-22",
+          "GPT-Realtime-2.1 High",
+          "941 ±25 95% interval 916 to 966",
+          "832",
+          "91.5%",
+          "87.7%/94.3%"
+        ],
+        [
+          "20",
+          "17-22",
+          "GPT Realtime Mini (Oct '25)",
+          "938 ±25 95% interval 914 to 963",
+          "885",
+          "79.6%",
+          "74.6%/83.8%"
+        ],
+        [
+          "21",
+          "19-24",
+          "GPT-Realtime-2.1 Minimal",
+          "934 ±25 95% interval 910 to 959",
+          "888",
+          "89.4%",
+          "85.2%/92.5%"
+        ],
+        [
+          "22",
+          "19-25",
+          "GPT-Realtime-2 (Minimal)",
+          "925 ±25 95% interval 900 to 949",
+          "901",
+          "84.7%",
+          "80.3%/88.3%"
+        ],
+        [
+          "23",
+          "21-26",
+          "Deepgram Voice Agent (Default Cascaded System)",
+          "912 ±25 95% interval 887 to 937",
+          "865",
+          "73.7%",
+          "68.5%/78.2%"
+        ],
+        [
+          "24",
+          "20-26",
+          "Nova Sonic",
+          "910 ±28 95% interval 882 to 939",
+          "711",
+          "57.1%",
+          "51.6%/62.5%"
+        ],
+        [
+          "25",
+          "22-26",
+          "GPT-Realtime-2 (High)",
+          "908 ±25 95% interval 883 to 933",
+          "872",
+          "89.8%",
+          "85.7%/92.9%"
+        ],
+        [
+          "26",
+          "23-27",
+          "Inworld Realtime (Default Cascaded System)",
+          "887 ±25 95% interval 862 to 913",
+          "878",
+          "69.9%",
+          "64.3%/75.0%"
+        ],
+        [
+          "27",
+          "25-28",
+          "Qwen Audio 3.0 Realtime Flash",
+          "876 ±34 95% interval 843 to 910",
+          "302",
+          "81.7%",
+          "70.1%/89.4%"
+        ],
+        [
+          "28",
+          "26-31",
+          "Dialt Smart",
+          "857 ±39 95% interval 819 to 896",
+          "141",
+          "92.2%",
+          "83.0%/96.6%"
+        ],
+        [
+          "29",
+          "28-32",
+          "GPT-Realtime-2.1 Mini Minimal",
+          "839 ±26 95% interval 813 to 865",
+          "933",
+          "76.7%",
+          "71.1%/81.4%"
+        ],
+        [
+          "30",
+          "29-32",
+          "Qwen3.5 Omni Flash Realtime",
+          "823 ±26 95% interval 796 to 849",
+          "893",
+          "29.1%",
+          "24.0%/34.8%"
+        ],
+        [
+          "31",
+          "29-32",
+          "Qwen3.5 Omni Plus Realtime",
+          "822 ±27 95% interval 796 to 849",
+          "882",
+          "62.0%",
+          "56.4%/67.2%"
+        ],
+        [
+          "32",
+          "29-32",
+          "Qwen Audio 3.0 Realtime Plus",
+          "816 ±37 95% interval 779 to 852",
+          "318",
+          "77.8%",
+          "66.9%/85.8%"
+        ]
+      ],
+      [
+        [
+          "Model",
+          "Harness",
+          "STT",
+          "LLM",
+          "TTS",
+          "Tool registration"
+        ],
+        [
+          "Cartesia Managed Agents",
+          "Cartesia Managed Agents",
+          "Not disclosed (Cartesia)",
+          "GPT-5.5",
+          "Not disclosed (Cartesia)",
+          "Pre-registered"
+        ],
+        [
+          "Deepgram Voice Agent",
+          "Deepgram Voice Agent API",
+          "Nova-3",
+          "GPT-4o Mini",
+          "Aura-2",
+          "Session-level"
+        ],
+        [
+          "ElevenLabs Agents, July 2026",
+          "ElevenLabs Agents",
+          "Scribe v2 Realtime",
+          "Gemini 2.5 Flash",
+          "Eleven Flash v2",
+          "Pre-registered"
+        ],
+        [
+          "ElevenLabs Agents, October 2026",
+          "ElevenLabs Agents",
+          "Scribe v3 Live",
+          "DeepSeek V4.1 Flash",
+          "Eleven v4 Turbo",
+          "Pre-registered"
+        ],
+        [
+          "Inworld Realtime",
+          "Inworld Realtime API",
+          "Inworld STT 1",
+          "Gemini 2.5 Flash",
+          "Inworld TTS 1.5 Mini",
+          "Session-level"
+        ]
+      ]
+    ]
+  },
+  {
+    "name": "methodology",
+    "url": "https://artificialanalysis.ai/methodology/speech-to-speech-benchmarking",
+    "queried_at": "2026-11-29T10:02:03.330810+00:00",
+    "sha256": "ab729abb910a091563ab14fe947000f35775241a01e238eca5a4658d553c6e56",
+    "tables": [
+      [
+        [
+          "Term",
+          "Calculation"
+        ],
+        [
+          "p",
+          "p = successes / n"
+        ],
+        [
+          "n",
+          "n = successes + model failures"
+        ],
+        [
+          "z",
+          "z = 1.96"
+        ],
+        [
+          "Denominator",
+          "denominator = 1 + z² / n"
+        ],
+        [
+          "Centre",
+          "centre = p + z² / (2n)"
+        ],
+        [
+          "Spread",
+          "spread = z · √((p(1 − p) + z² / (4n)) / n)"
+        ]
+      ]
+    ]
+  }
+]

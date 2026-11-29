@@ -1,0 +1,321 @@
+{
+  "normalization": {
+    "suffix": "Only strip (Default Cascaded System) for presentation; do not merge unnamed old ElevenLabs service with dated July or October revisions."
+  },
+  "aa": [
+    {
+      "provider": "Alibaba Cloud",
+      "model": "Qwen Audio 3.0 Realtime Plus"
+    },
+    {
+      "provider": "Alibaba Cloud",
+      "model": "Qwen3.5 Omni Plus Realtime"
+    },
+    {
+      "provider": "Alibaba Cloud",
+      "model": "Qwen Audio 3.0 Realtime Flash"
+    },
+    {
+      "provider": "Alibaba Cloud",
+      "model": "Qwen3.5 Omni Flash Realtime"
+    },
+    {
+      "provider": "Alibaba Cloud",
+      "model": "Qwen3 Omni Flash"
+    },
+    {
+      "provider": "Alibaba Cloud",
+      "model": "Qwen3 Omni Realtime"
+    },
+    {
+      "provider": "Amazon Bedrock",
+      "model": "Nova 2.0 Sonic (Mar 2026)"
+    },
+    {
+      "provider": "Ant Group",
+      "model": "Ming-3.0-audio-flash"
+    },
+    {
+      "provider": "Boson AI",
+      "model": "Higgs Realtime"
+    },
+    {
+      "provider": "Cofe AI",
+      "model": "FLM-Audio"
+    },
+    {
+      "provider": "Deepslate",
+      "model": "Deepslate Opal"
+    },
+    {
+      "provider": "ElevenLabs",
+      "model": "Eleven Realtime v1 Max"
+    },
+    {
+      "provider": "ElevenLabs",
+      "model": "Eleven Realtime v1 Mini"
+    },
+    {
+      "provider": "Google",
+      "model": "Gemini 3.8 Live Extended Thinking (High)"
+    },
+    {
+      "provider": "Google",
+      "model": "Gemini 3.1 Flash Live High"
+    },
+    {
+      "provider": "Google",
+      "model": "Gemini 3.8 Live"
+    },
+    {
+      "provider": "Google",
+      "model": "Gemini 2.5 Flash Native Audio Dialog Thinking"
+    },
+    {
+      "provider": "Google",
+      "model": "Gemini 3.1 Flash Live Minimal"
+    },
+    {
+      "provider": "Google",
+      "model": "Gemini 2.5 Flash Native Audio Dialog"
+    },
+    {
+      "provider": "Google",
+      "model": "Gemini 2.5 Flash Native Audio Preview (Dec 2025)"
+    },
+    {
+      "provider": "Google",
+      "model": "Gemini 2.5 Flash Native Audio Preview (Sep 2025)"
+    },
+    {
+      "provider": "Krafton",
+      "model": "Raon SpeechChat"
+    },
+    {
+      "provider": "Kyutai",
+      "model": "Moshi"
+    },
+    {
+      "provider": "NVIDIA",
+      "model": "Nemotron Voicechat"
+    },
+    {
+      "provider": "NVIDIA",
+      "model": "PersonaPlex"
+    },
+    {
+      "provider": "OpenAI",
+      "model": "GPT-Realtime-2 (High)"
+    },
+    {
+      "provider": "OpenAI",
+      "model": "GPT-Realtime-2.1 High"
+    },
+    {
+      "provider": "OpenAI",
+      "model": "GPT-Realtime-2 (Medium)"
+    },
+    {
+      "provider": "OpenAI",
+      "model": "GPT-Live-1 (Astra, medium)"
+    },
+    {
+      "provider": "OpenAI",
+      "model": "GPT-Live-1 (Sol, low)"
+    },
+    {
+      "provider": "OpenAI",
+      "model": "GPT-Realtime-2.1 Minimal"
+    },
+    {
+      "provider": "OpenAI",
+      "model": "GPT Realtime (Aug '25)"
+    },
+    {
+      "provider": "OpenAI",
+      "model": "GPT-Realtime-1.5"
+    },
+    {
+      "provider": "OpenAI",
+      "model": "GPT-Realtime-2.1 Mini High"
+    },
+    {
+      "provider": "OpenAI",
+      "model": "GPT-Realtime-2 (Minimal)"
+    },
+    {
+      "provider": "OpenAI",
+      "model": "GPT-4o mini Realtime (Dec 2024)"
+    },
+    {
+      "provider": "OpenAI",
+      "model": "GPT Realtime Mini (Oct '25)"
+    },
+    {
+      "provider": "OpenAI",
+      "model": "GPT-Realtime-2.1 Mini Minimal"
+    },
+    {
+      "provider": "OpenAI",
+      "model": "GPT-4o audio chatcompletions"
+    },
+    {
+      "provider": "OpenAI",
+      "model": "GPT-4o Realtime (Dec 2024)"
+    },
+    {
+      "provider": "Phonic",
+      "model": "Phonic 1.1 (High)"
+    },
+    {
+      "provider": "Phonic",
+      "model": "Phonic 1 (High)"
+    },
+    {
+      "provider": "SpaceXAI",
+      "model": "Grok Voice 3.0"
+    },
+    {
+      "provider": "StepFun",
+      "model": "StepAudio 3 Realtime"
+    },
+    {
+      "provider": "StepFun",
+      "model": "Step-Audio R1.1 (Realtime)"
+    },
+    {
+      "provider": "VITA",
+      "model": "Freeze-Omni"
+    }
+  ],
+  "arena": [
+    {
+      "display": "Cartesia Managed Agents (Default Cascaded System)",
+      "canonical": "Cartesia Managed Agents"
+    },
+    {
+      "display": "ElevenLabs Agents, October 2026 (Default Cascaded System)",
+      "canonical": "ElevenLabs Agents, October 2026"
+    },
+    {
+      "display": "Gemini 3.1 Flash Live Minimal",
+      "canonical": "Gemini 3.1 Flash Live Minimal"
+    },
+    {
+      "display": "Gemini 3.8 Live",
+      "canonical": "Gemini 3.8 Live"
+    },
+    {
+      "display": "Gemini 3.1 Flash Live High",
+      "canonical": "Gemini 3.1 Flash Live High"
+    },
+    {
+      "display": "Grok Voice 3.0",
+      "canonical": "Grok Voice 3.0"
+    },
+    {
+      "display": "Phonic 1.1 (High)",
+      "canonical": "Phonic 1.1 (High)"
+    },
+    {
+      "display": "Dialt Fast",
+      "canonical": "Dialt Fast"
+    },
+    {
+      "display": "GPT-Live-1 (Sol, low)",
+      "canonical": "GPT-Live-1 (Sol, low)"
+    },
+    {
+      "display": "GPT-Live-1 (Astra, medium)",
+      "canonical": "GPT-Live-1 (Astra, medium)"
+    },
+    {
+      "display": "Phonic 1 (High)",
+      "canonical": "Phonic 1 (High)"
+    },
+    {
+      "display": "GPT-Realtime-1.5",
+      "canonical": "GPT-Realtime-1.5"
+    },
+    {
+      "display": "Eleven Realtime v1 Max",
+      "canonical": "Eleven Realtime v1 Max"
+    },
+    {
+      "display": "ElevenLabs Agents, July 2026 (Default Cascaded System)",
+      "canonical": "ElevenLabs Agents, July 2026"
+    },
+    {
+      "display": "Eleven Realtime v1 Mini",
+      "canonical": "Eleven Realtime v1 Mini"
+    },
+    {
+      "display": "Nova 2.0 Sonic (Mar 2026)",
+      "canonical": "Nova 2.0 Sonic (Mar 2026)"
+    },
+    {
+      "display": "GPT Realtime (Aug '25)",
+      "canonical": "GPT Realtime (Aug '25)"
+    },
+    {
+      "display": "Gemini 3.8 Live Extended Thinking (High)",
+      "canonical": "Gemini 3.8 Live Extended Thinking (High)"
+    },
+    {
+      "display": "GPT-Realtime-2.1 High",
+      "canonical": "GPT-Realtime-2.1 High"
+    },
+    {
+      "display": "GPT Realtime Mini (Oct '25)",
+      "canonical": "GPT Realtime Mini (Oct '25)"
+    },
+    {
+      "display": "GPT-Realtime-2.1 Minimal",
+      "canonical": "GPT-Realtime-2.1 Minimal"
+    },
+    {
+      "display": "GPT-Realtime-2 (Minimal)",
+      "canonical": "GPT-Realtime-2 (Minimal)"
+    },
+    {
+      "display": "Deepgram Voice Agent (Default Cascaded System)",
+      "canonical": "Deepgram Voice Agent"
+    },
+    {
+      "display": "Nova Sonic",
+      "canonical": "Nova Sonic"
+    },
+    {
+      "display": "GPT-Realtime-2 (High)",
+      "canonical": "GPT-Realtime-2 (High)"
+    },
+    {
+      "display": "Inworld Realtime (Default Cascaded System)",
+      "canonical": "Inworld Realtime"
+    },
+    {
+      "display": "Qwen Audio 3.0 Realtime Flash",
+      "canonical": "Qwen Audio 3.0 Realtime Flash"
+    },
+    {
+      "display": "Dialt Smart",
+      "canonical": "Dialt Smart"
+    },
+    {
+      "display": "GPT-Realtime-2.1 Mini Minimal",
+      "canonical": "GPT-Realtime-2.1 Mini Minimal"
+    },
+    {
+      "display": "Qwen3.5 Omni Flash Realtime",
+      "canonical": "Qwen3.5 Omni Flash Realtime"
+    },
+    {
+      "display": "Qwen3.5 Omni Plus Realtime",
+      "canonical": "Qwen3.5 Omni Plus Realtime"
+    },
+    {
+      "display": "Qwen Audio 3.0 Realtime Plus",
+      "canonical": "Qwen Audio 3.0 Realtime Plus"
+    }
+  ]
+}

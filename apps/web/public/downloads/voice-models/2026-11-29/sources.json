@@ -1,0 +1,128 @@
+[
+  {
+    "provider": "Artificial Analysis",
+    "url": "https://artificialanalysis.ai/speech-to-speech",
+    "observed_date": "2026-11-29",
+    "finding": "46 summary rows; added Phonic 1.1 and Ming; removed three older Grok entries. Summary retains old task/index values alongside new 2.0 charts. Snapshot both surfaces separately."
+  },
+  {
+    "provider": "Speech Agent Arena",
+    "url": "https://artificialanalysis.ai/speech-to-speech/arena",
+    "observed_date": "2026-11-29",
+    "finding": "32 entries. Dated ElevenLabs services not merged with old undated service. Elo shifts with changed sample counts and pool; overlapping CIs retained."
+  },
+  {
+    "provider": "AA methods",
+    "url": "https://artificialanalysis.ai/methodology/speech-to-speech-benchmarking",
+    "observed_date": "2026-11-29",
+    "finding": "2.0: 3 domains x 50 English tasks x 3 trials; GPT-5.5 low caller; GPT-Live realtime caller and delegation instructions exception. No 1.0/2.0 delta."
+  },
+  {
+    "provider": "DIAL",
+    "url": "https://research.withdavid.ai/blog/dial",
+    "observed_date": "2026-11-29",
+    "finding": "Browser selected v1.2, header 53237 ratings/12748 conversations/19 configurations; score tables remained loading. Methodology body explicitly v1.0. No ranking or historical delta inferred."
+  },
+  {
+    "provider": "OpenAI",
+    "url": "https://developers.openai.com/api/docs/changelog",
+    "observed_date": "2026-11-29",
+    "finding": "Nov 19 GPT-Live-1.1; voice pronunciation/accent/transcription, standby. AA currently lists Live-1, not 1.1."
+  },
+  {
+    "provider": "Google",
+    "url": "https://aistudio.google.com/docs/changelog",
+    "observed_date": "2026-11-29",
+    "finding": "Nov 18 Gemini 4 Neon and Nov 19 Genie 4; these are not evidence of a new Gemini Live speech configuration. No new Live score assigned."
+  },
+  {
+    "provider": "Qwen",
+    "url": "https://docs.qwencloud.com/changelog/models",
+    "observed_date": "2026-11-29",
+    "finding": "Nov 23 Qwen-Audio-3.1-Live release; distinguish 3.0/3.1 realtime/live IDs."
+  },
+  {
+    "provider": "ByteDance/Doubao",
+    "url": "https://seed.bytedance.com/en/seedrealtime",
+    "observed_date": "2026-11-29",
+    "finding": "Retrieved navigation only; insufficient content to verify current version and measurements. No performance inference from missing data."
+  },
+  {
+    "provider": "SpaceXAI/Grok",
+    "url": "https://x.ai/news",
+    "observed_date": "2026-11-29",
+    "finding": "Visible Voice 3.0 release Oct 14. November visible posts about Grok Bot, not new voice benchmark."
+  },
+  {
+    "provider": "Amazon",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-5-sonic.html",
+    "observed_date": "2026-11-29",
+    "finding": "Nova 2.5 Sonic launch Oct 5, not new this period. AA still Nova 2.0; do not inherit scores."
+  },
+  {
+    "provider": "ElevenLabs",
+    "url": "https://elevenlabs.io/docs/changelog/2026/11/17",
+    "observed_date": "2026-11-29",
+    "finding": "STT batch $0.20/audio hour, realtime $0.22/audio hour; every Scribe, self-serve/Business; Enterprise unchanged. No previous rate snapshot, no percentage cut computed."
+  },
+  {
+    "provider": "ElevenLabs",
+    "url": "https://elevenlabs.io/docs/changelog",
+    "observed_date": "2026-11-29",
+    "finding": "Nov 23 Agents as code, Swift SDK, new agent LLMs. Service configuration changes cannot be inferred as identical model improvements."
+  },
+  {
+    "provider": "Cartesia",
+    "url": "https://www.cartesia.ai/blog",
+    "observed_date": "2026-11-29",
+    "finding": "Visible featured Managed Agents Oct 29, no verified new model this interval; backend snapshot unknown for historical service comparison."
+  },
+  {
+    "provider": "StepFun",
+    "url": "https://arxiv.org/abs/2609.14005",
+    "observed_date": "2026-11-29",
+    "finding": "StepAudio 3 Realtime v3 last revised Oct 12. Current AA BBA/TTFA retained; GitHub README fetch failed 503, no invented update."
+  },
+  {
+    "provider": "MiniCPM",
+    "url": "https://github.com/OpenBMB/MiniCPM-V/blob/main/README.md",
+    "observed_date": "2026-11-29",
+    "finding": "Visible news latest Oct 28 OCR; o4.5 remains separately named from visual V4.7. No November speech release verified here."
+  },
+  {
+    "provider": "Boson",
+    "url": "https://www.boson.ai/blog/higgs-realtime-duplex",
+    "observed_date": "2026-11-29",
+    "finding": "Nov 5 announcement revisited; still waitlist in Try it. No newer launch date or open-weight release asserted."
+  },
+  {
+    "provider": "Sophon",
+    "url": "https://huggingface.co/adventists-ai/Sophon-Realtime-v1",
+    "observed_date": "2026-11-29",
+    "finding": "Tag/Flash latency claims now .45/.22 s versus .6/.31 old snapshot; serving engine/revision differs/unknown, no comparable delta."
+  },
+  {
+    "provider": "Haru",
+    "url": "https://blog.higurashi.ai/melte/haru4b/",
+    "observed_date": "2026-11-29",
+    "finding": "Nov 13 release, backfilled observation not new this period. Research base model, not instruction-tuned assistant."
+  },
+  {
+    "provider": "Haru weights",
+    "url": "https://huggingface.co/higurashi-ai/Haru-4B",
+    "observed_date": "2026-11-29",
+    "finding": "Apache-2.0 weights; roughly 12GB NVIDIA GPU recommended; supports nine focus languages including Chinese, no unified Chinese preference score."
+  },
+  {
+    "provider": "inclusionAI/Ming",
+    "url": "https://huggingface.co/inclusionAI/Ming-3.0-audio-flash",
+    "observed_date": "2026-11-29",
+    "finding": "New AA observation, not assumed new release. MIT model, audio understanding plus optional speech. Model card does not establish full-duplex timing."
+  },
+  {
+    "provider": "DuplexAct-Bench",
+    "url": "https://arxiv.org/abs/2609.39446",
+    "observed_date": "2026-11-29",
+    "finding": "1290 bilingual trials,12 systems; submitted Sep30, no new version shown. No current Doubao/Qwen/OpenAI fully matched comparison."
+  }
+]
