@@ -28,7 +28,10 @@
     "QUIC head-of-line blocking clarification cites RFC 9000 section 13.",
     "Function-call latency note distinguishes the original 1450 ms subtotal from 1900 ms including both TTFTs.",
     "The serverless discussion is scoped to the architecture and network limitations described by the author.",
-    "Use model capability and response latency for the intelligence/latency trade-off; define Pareto frontier in an explicit translator note."
+    "Use model capability and response latency for the intelligence/latency trade-off; define Pareto frontier in an explicit translator note.",
+    "Full terminology review on 2026-12-01: retain Pareto frontier, speaker isolation, search grounding, selective refusal, warm transfer and prompt mixin in English with contextual Chinese explanations.",
+    "Distinguish Speech-to-Speech models from end-to-end voice response latency; clarify TTFT, TTFA and TTFS (Time To Final Segment, per the linked STT benchmark).",
+    "Clarify native audio turn detection, out-of-distribution inputs, composite function calling, run-to-completion, scripting, serverless WebRTC, call deflection, drain time and container packing without changing source claims, figures or code."
   ],
   "images": [
     {
