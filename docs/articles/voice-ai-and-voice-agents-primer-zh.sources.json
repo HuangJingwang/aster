@@ -1,0 +1,191 @@
+{
+  "sourceUrl": "https://voiceaiandvoiceagents.com/",
+  "repositoryUrl": "https://github.com/pipecat-ai/voice-ai-primer-web",
+  "retrievedOn": "2026-12-01",
+  "timezone": "Asia/Shanghai",
+  "sourceStatedUpdate": "June 2026",
+  "license": "CC0",
+  "licenseStatement": "This book is available under the CC0 license. The authors have waived all their copyright and related rights in their works to the fullest extent allowed by law. You may use this work however you want and no attribution is required.",
+  "leadAuthor": "Kwindla Hultman Kramer",
+  "design": "Sascha Mombartz",
+  "translator": "Aster.H",
+  "sourceHtmlSha256": "1aaafd8d1f6f5b6c50d7e20f08596a101c37e7321eba395d1b927ced4eca5d2c",
+  "translationFile": "docs/articles/voice-ai-and-voice-agents-primer-zh.md",
+  "articleSlug": "voice-ai-and-voice-agents-primer-zh",
+  "integrity": {
+    "numberedSections": 67,
+    "originalImages": 26,
+    "codeBlocks": 17,
+    "allExternalBodyLinksPreserved": true,
+    "allFootnoteNumbersPreserved": true
+  },
+  "editorialNotes": [
+    "Original first-person perspective, model versions, prices and benchmarks are retained.",
+    "All 26 original image files are unchanged; captions are translated.",
+    "All 17 code and prompt examples are retained in English; the incomplete prompt excerpt is identified.",
+    "Translator notes flag TTS vendor count, table date and ElevenLabs model-name inconsistencies.",
+    "The interruption timestamp paragraph corrects speech-to-text to text-to-speech with an explicit note.",
+    "QUIC head-of-line blocking clarification cites RFC 9000 section 13.",
+    "Function-call latency note distinguishes the original 1450 ms subtotal from 1900 ms including both TTFTs.",
+    "The serverless discussion is scoped to the architecture and network limitations described by the author."
+  ],
+  "images": [
+    {
+      "source": "https://voiceaiandvoiceagents.com/images/Figure%200100%20horizontal.svg",
+      "path": "/images/voice-ai-and-voice-agents-primer/figure-0100-horizontal.svg",
+      "sha256": "0911259edbe425cc2430bff4512b3ce4a584e3893c37c8776676ecba165aef8b",
+      "bytes": 2677
+    },
+    {
+      "source": "https://voiceaiandvoiceagents.com/images/voice-agent-xml-pattern.svg",
+      "path": "/images/voice-ai-and-voice-agents-primer/voice-agent-xml-pattern.svg",
+      "sha256": "1d25832b7d5404e25f96df97963f66dfe3255027e07726d58d8af35a5ac19747",
+      "bytes": 433369
+    },
+    {
+      "source": "https://voiceaiandvoiceagents.com/images/pipecat-distributed-agents.png",
+      "path": "/images/voice-ai-and-voice-agents-primer/pipecat-distributed-agents.png",
+      "sha256": "df970e98aeae819405fd872cb2d29becf803e221c6b68d984e89f7f17aaba0ea",
+      "bytes": 970531
+    },
+    {
+      "source": "https://voiceaiandvoiceagents.com/images/Figure%200200.svg",
+      "path": "/images/voice-ai-and-voice-agents-primer/figure-0200.svg",
+      "sha256": "83f1ddf6c0b606d97725760013293027d39fe5fa69130e5d1ff184db5e73d8a4",
+      "bytes": 103766
+    },
+    {
+      "source": "https://voiceaiandvoiceagents.com/images/Figure%200300.svg",
+      "path": "/images/voice-ai-and-voice-agents-primer/figure-0300.svg",
+      "sha256": "05c7abf6b4c57a5883d6d5347712e1320b08f4f27dd4d259e37cd5fb4c82185f",
+      "bytes": 73584
+    },
+    {
+      "source": "https://voiceaiandvoiceagents.com/images/Figure%200700%20Spreadsheet.png",
+      "path": "/images/voice-ai-and-voice-agents-primer/figure-0700-spreadsheet.png",
+      "sha256": "cdff3851a56d1848102a5cb8565488c5f37c64490d387fc84a5a5de2ff461826",
+      "bytes": 145900
+    },
+    {
+      "source": "https://voiceaiandvoiceagents.com/images/benchmark-text-table.png",
+      "path": "/images/voice-ai-and-voice-agents-primer/benchmark-text-table.png",
+      "sha256": "3b3f0145826af52c84273cc81099db76bda4cf779721a4a44886bcc6c25699ed",
+      "bytes": 448516
+    },
+    {
+      "source": "https://voiceaiandvoiceagents.com/images/benchmark-text-pareto.png",
+      "path": "/images/voice-ai-and-voice-agents-primer/benchmark-text-pareto.png",
+      "sha256": "f4bd363aee3bb9b27bdaf77c53a54c9e8306f3ff9b2a35fa1070730c21fd02c1",
+      "bytes": 196482
+    },
+    {
+      "source": "https://voiceaiandvoiceagents.com/images/stt_pareto_frontier_p95.png",
+      "path": "/images/voice-ai-and-voice-agents-primer/stt_pareto_frontier_p95.png",
+      "sha256": "5b3c06b7fd7e8647b56c90d47200e8fc12c841f5a220997190e2c6d540dbd65d",
+      "bytes": 153941
+    },
+    {
+      "source": "https://voiceaiandvoiceagents.com/images/Figure%201600.jpg",
+      "path": "/images/voice-ai-and-voice-agents-primer/figure-1600.jpg",
+      "sha256": "bde7d2543e10076136b7aee3b81d3a8fc9c5037b9da28d9489e0db0ba84f09d3",
+      "bytes": 1004350
+    },
+    {
+      "source": "https://voiceaiandvoiceagents.com/images/Figure%201900.svg",
+      "path": "/images/voice-ai-and-voice-agents-primer/figure-1900.svg",
+      "sha256": "cf925b9f654b5155ada7738e736946493a28145e75246296863eaacf18d0184b",
+      "bytes": 204412
+    },
+    {
+      "source": "https://voiceaiandvoiceagents.com/images/Figure%202200.svg",
+      "path": "/images/voice-ai-and-voice-agents-primer/figure-2200.svg",
+      "sha256": "50f533b761287f499ff24c4556c202fa775a9c2852fefed4bf78075332fec639",
+      "bytes": 68855
+    },
+    {
+      "source": "https://voiceaiandvoiceagents.com/images/Figure%202300.svg",
+      "path": "/images/voice-ai-and-voice-agents-primer/figure-2300.svg",
+      "sha256": "f9007ee8fc84dda5368fd902719dd133caf0b95c8011fbc115b217fd7ec73146",
+      "bytes": 848353
+    },
+    {
+      "source": "https://voiceaiandvoiceagents.com/images/Figure%202400.svg",
+      "path": "/images/voice-ai-and-voice-agents-primer/figure-2400.svg",
+      "sha256": "8fc7d7f8a5cb0816c4086a7e9219227c6332fe88fef4b10a6da834d86b9978ff",
+      "bytes": 842940
+    },
+    {
+      "source": "https://voiceaiandvoiceagents.com/images/Figure%202500%20Figure%204.w.svg",
+      "path": "/images/voice-ai-and-voice-agents-primer/figure-2500-figure-4.w.svg",
+      "sha256": "ec32a4976d2a161219df6d11bdca6031bbe4983a3425008797aab139938a54a2",
+      "bytes": 222329
+    },
+    {
+      "source": "https://voiceaiandvoiceagents.com/images/4x.svg",
+      "path": "/images/voice-ai-and-voice-agents-primer/4x.svg",
+      "sha256": "b2c0945d2292181c1d68fb653a8cdf9ccd41aebe2761f9c5071204f016e7acfe",
+      "bytes": 126095
+    },
+    {
+      "source": "https://voiceaiandvoiceagents.com/images/turn-detection-pipeline.png",
+      "path": "/images/voice-ai-and-voice-agents-primer/turn-detection-pipeline.png",
+      "sha256": "37230c84061e74e86602a20679734b01be8568333c1b543045dab00126190f06",
+      "bytes": 1029033
+    },
+    {
+      "source": "https://voiceaiandvoiceagents.com/images/4ad.svg",
+      "path": "/images/voice-ai-and-voice-agents-primer/4ad.svg",
+      "sha256": "7563a716ca68895476c3be67ba0ee2594438f5e1d0f4bec2e9143392eb32b760",
+      "bytes": 95117
+    },
+    {
+      "source": "https://voiceaiandvoiceagents.com/images/4ae.svg",
+      "path": "/images/voice-ai-and-voice-agents-primer/4ae.svg",
+      "sha256": "0e59145b84c9151257c0e24f7535df85d9b4686d24ee583a0bcec39e40b06e0d",
+      "bytes": 49469
+    },
+    {
+      "source": "https://voiceaiandvoiceagents.com/images/5a.svg",
+      "path": "/images/voice-ai-and-voice-agents-primer/5a.svg",
+      "sha256": "34174ce389082fad1593cb5b9114c33068eebccbd13b3fd7f1d30892ffdb78da",
+      "bytes": 93406
+    },
+    {
+      "source": "https://voiceaiandvoiceagents.com/images/5b.svg",
+      "path": "/images/voice-ai-and-voice-agents-primer/5b.svg",
+      "sha256": "8091401584d9196e9977d244291aa40d181a004eac176cac7855f69909c3f1c4",
+      "bytes": 141944
+    },
+    {
+      "source": "https://voiceaiandvoiceagents.com/images/6a.png",
+      "path": "/images/voice-ai-and-voice-agents-primer/6a.png",
+      "sha256": "2686e764b4ac7175096987ff7ced71fc4f145de5b6dea90d31dba9a3f64a7ee4",
+      "bytes": 432339
+    },
+    {
+      "source": "https://voiceaiandvoiceagents.com/images/7a.jpg",
+      "path": "/images/voice-ai-and-voice-agents-primer/7a.jpg",
+      "sha256": "361dcf686847cac85c5405873362c0a80087386784ae24602f7a364af12da2d4",
+      "bytes": 146231
+    },
+    {
+      "source": "https://voiceaiandvoiceagents.com/images/pipecat-evals.png",
+      "path": "/images/voice-ai-and-voice-agents-primer/pipecat-evals.png",
+      "sha256": "7f39e5684269dababc2d52ed794cff45581523e46d8f31d67371e1fcc0c1ddfe",
+      "bytes": 959912
+    },
+    {
+      "source": "https://voiceaiandvoiceagents.com/images/Figure%203000%20General%20Costs.png",
+      "path": "/images/voice-ai-and-voice-agents-primer/figure-3000-general-costs.png",
+      "sha256": "3d4d6f1ad86ed8ae6bf251192d6db7d1ca1a7294d214dc679c418cb83fdafa17",
+      "bytes": 242728
+    },
+    {
+      "source": "https://voiceaiandvoiceagents.com/images/reachy-mini-line-drawing.png",
+      "path": "/images/voice-ai-and-voice-agents-primer/reachy-mini-line-drawing.png",
+      "sha256": "299421d527ddfc731c2981317388303e50e996f6beae065ecc78bc19d01eca70",
+      "bytes": 4288407
+    }
+  ],
+  "displayNotes": "Article-specific CSS adds a white canvas for transparent SVGs in both themes and caps display sizes; original image bytes are unchanged."
+}
