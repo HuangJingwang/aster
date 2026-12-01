@@ -32,7 +32,8 @@
     "Full terminology review on 2026-12-01: retain Pareto frontier, speaker isolation, search grounding, selective refusal, warm transfer and prompt mixin in English with contextual Chinese explanations.",
     "Distinguish Speech-to-Speech models from end-to-end voice response latency; clarify TTFT, TTFA and TTFS (Time To Final Segment, per the linked STT benchmark).",
     "Clarify native audio turn detection, out-of-distribution inputs, composite function calling, run-to-completion, scripting, serverless WebRTC, call deflection, drain time and container packing without changing source claims, figures or code.",
-    "Developer audience terminology: use Voice AI and Voice Agent consistently in the translation, headings, captions, title, summary and SEO metadata; preserve original code, images and URLs."
+    "Developer audience terminology: use Voice AI and Voice Agent consistently in the translation, headings, captions, title, summary and SEO metadata; preserve original code, images and URLs.",
+    "Follow-up developer terminology pass: consistently use LLM, Agent, subagent, Coding Agent, STT, TTS, VAD, skills and embedding; keep concise Chinese definitions and add English lookup terms to turn detection, function calling and interruption handling headings. Natural Chinese terms such as context, fine-tuning and function calls remain in running prose."
   ],
   "images": [
     {
