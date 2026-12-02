@@ -1,0 +1,4 @@
+Use case: ads-marketing.
+Create a radically minimal editorial cover for a developer article about Voice Agent and Pipecat. Landscape 3:2, 1536x1024.
+Flat warm-white background, near-black typography, one muted teal accent. A single large, beautifully typeset sans-serif title reading exactly "Voice Agent", with a small secondary line exactly "Pipecat 图解指南". Below the typography, only one short, elegant teal audio waveform formed by seven slim rounded vertical strokes. Spacious, quiet Swiss editorial layout, balanced central composition, at least 65% negative space, all content within central 75% for safe cropping.
+Only those two text lines and the tiny waveform. No other objects, no cards, no flowcharts, no STT/LLM/TTS labels, no arrows, no robot, no 3D, no shadows, no gradients, no paper texture, no decorative border, no logo or watermark. Crisp solid colors, opaque background.
