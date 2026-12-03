@@ -7,6 +7,7 @@ import { getContentCover } from '@/lib/content-cover';
 
 export function ContentCard({ item }: { item: SiteContentItem }) {
   const cover = getContentCover(item);
+  const interactionsEnabled = Boolean(process.env.NEXT_PUBLIC_INTERACTION_BASE_URL?.trim());
 
   return (
     <article className="content-card">
@@ -35,9 +36,11 @@ export function ContentCard({ item }: { item: SiteContentItem }) {
           ))}
         </div>
       ) : null}
-      <div className="content-card__footer">
-        <span>{item.likeCount ?? 0} 次喜欢</span>
-      </div>
+      {interactionsEnabled ? (
+        <div className="content-card__footer">
+          <span>{item.likeCount ?? 0} 次喜欢</span>
+        </div>
+      ) : null}
     </article>
   );
 }

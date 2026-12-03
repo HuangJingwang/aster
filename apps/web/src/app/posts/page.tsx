@@ -19,12 +19,14 @@ export function generateMetadata() {
 }
 
 export default async function PostsPage() {
-  const [latestPosts, popularPosts] = await Promise.all([
+  const [latestPosts, popularPosts, publicNotes] = await Promise.all([
     loadSiteContent('article', 'latest'),
     loadSiteContent('article', 'popular'),
+    loadSiteContent('note', 'latest'),
   ]);
   const latestGroups = groupPostsByYear(latestPosts);
   const popularGroups = groupPostsByYear(popularPosts);
+  const hasNotes = publicNotes.length > 0;
 
   return (
     <SiteShell>
@@ -34,7 +36,10 @@ export default async function PostsPage() {
             <p className="writing-intro__edition">01 <span /> JOURNAL</p>
             <h1>文章</h1>
             <p className="writing-intro__description">技术实践、原理探索，<br />以及那些值得认真聊聊的事。</p>
-            <div className="writing-intro__links"><a href="#writing-list">浏览文章 <span aria-hidden="true">↓</span></a><a href="/notes">随手笔记 ↗</a></div>
+            <div className="writing-intro__links">
+              <a href="#writing-list">浏览文章 <span aria-hidden="true">↓</span></a>
+              {hasNotes ? <a href="/notes">随手笔记 ↗</a> : <a href="/series">按专题浏览 ↗</a>}
+            </div>
           </div>
           <WritingCollectionFeature item={latestPosts[0]} kind="posts" />
         </header>

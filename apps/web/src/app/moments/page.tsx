@@ -1,3 +1,4 @@
+import '../styles/share.css';
 import { RecommendedShareGrid } from '@/components/RecommendedShareGrid';
 import { SiteShell } from '@/components/SiteShell';
 import { ReaderReveal } from '@/components/ReaderMotion';
@@ -17,6 +18,7 @@ export default function MomentsPage() {
     <SiteShell>
       <main className="page-main share-page">
         <ReaderReveal className="share-page__heading">
+          <p className="eyebrow">资源收藏</p>
           <h1>推荐分享</h1>
           <p>收藏一些真的会反复打开的工具、灵感网站、组件库和学习资料。</p>
         </ReaderReveal>

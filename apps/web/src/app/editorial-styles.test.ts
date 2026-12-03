@@ -42,16 +42,32 @@ test('the shortcut navigation is hidden on desktop and sticks below the mobile h
   expect(css).toMatch(/@media \(max-width: 767px\)\s*\{[\s\S]*?\.journal-chrome\s*\{\s*height:\s*64px;/);
 });
 
-test('art lettering stays self-hosted, lightweight and limited to display headings', () => {
+test('art lettering stays self-hosted, lightweight and inner page headings share the upright editorial display system', () => {
   const face = css.match(/@font-face\s*\{[^}]*Aster Display[^}]*\}/)?.[0];
   expect(face).toContain("url('/fonts/aster-display.woff2')");
   expect(face).toContain('font-display: swap');
   expect(css).toContain('.editorial-section__heading h2 {');
-  expect(css).toContain('.projects-page .page-title h1,');
-  expect(css).toContain('.share-page__heading h1 { font-family: var(--journal-art)');
-  expect(css).not.toMatch(/(?:body|\.editorial-lead h3|\.editorial-reading__list h3)\s*\{[^}]*var\(--journal-art\)/);
+  expect(css).toContain('.page-title h1');
+  expect(css).toContain('font-family: var(--journal-editorial); font-style: normal;');
+  expect(css).not.toMatch(/(?:body|\.editorial-lead h3|\.editorial-reading__list h3|\.projects-page \.page-title h1|\.share-page__heading h1)\s*\{[^}]*var\(--journal-art\)/);
   const font = new URL('../../public/fonts/aster-display.woff2', import.meta.url);
   expect(readFileSync(font).subarray(0, 4).toString()).toBe('wOF2');
   expect(statSync(font).size).toBeLessThan(30_000);
   expect(readFileSync(new URL('../../public/fonts/SmileySans-OFL.txt', import.meta.url), 'utf8')).toContain('SIL OPEN FONT LICENSE');
+});
+
+test('navigation layering, reading progress, and homepage column balance regressions stay fixed', () => {
+  const layoutCss = readFileSync(new URL('./styles/editorial-layout.css', import.meta.url), 'utf8');
+  const journalCss = readFileSync(new URL('./styles/journal.css', import.meta.url), 'utf8');
+  const readerCss = readFileSync(new URL('./styles/reader.css', import.meta.url), 'utf8');
+  const homeFeaturesCss = readFileSync(new URL('./styles/home-features.css', import.meta.url), 'utf8');
+
+  const chromeZ = Number(layoutCss.match(/\.journal-chrome\s*\{[^}]*z-index:\s*(\d+)/)?.[1] ?? 0);
+  const dockZ = Number(css.match(/\.editorial-dock\s*\{[^}]*z-index:\s*(\d+)/)?.[1] ?? 0);
+  expect(chromeZ).toBeGreaterThan(dockZ);
+  expect(layoutCss).toMatch(/\.editorial-brand\s*\{[^}]*min-height:\s*44px;/);
+  expect(journalCss).not.toContain('#00e676');
+  expect(journalCss).toContain('--journal-reading-color: var(--journal-accent);');
+  expect(readerCss).toContain(":root[data-theme='summer-night'] img[src*=\"/images/voice-ai-and-voice-agents-primer/\"][src$=\".svg\"]");
+  expect(homeFeaturesCss).toContain('align-items: stretch;');
 });

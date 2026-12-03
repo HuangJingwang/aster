@@ -275,18 +275,17 @@
 :root[data-theme] .journal-shell .detail-toc a[aria-current='location'] { color: var(--journal-accent); }
 :root[data-theme] .journal-shell .detail-toc__item--depth-3 { margin-left: 0; padding-left: 12px; }
 .journal-reading-label { display: flex; justify-content: space-between; font: 9px var(--journal-mono); color: var(--journal-muted); margin: 0 0 18px; }
-/* Portaled above page entrance animations; the reading color stays consistent in both themes.
+/* Portaled above page entrance animations; uses the active editorial accent in both themes.
    Direct scroll feedback has no trailing transition or looping glow animation. */
 .journal-chrome.journal-reading-progress {
-  --journal-reading-color: #00e676;
+  --journal-reading-color: var(--journal-accent);
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   height: 3px;
   background: var(--journal-reading-color);
-  box-shadow: 0 0 5px color-mix(in srgb, var(--journal-reading-color) 45%, transparent),
-    0 0 12px color-mix(in srgb, var(--journal-reading-color) 20%, transparent);
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--journal-reading-color) 28%, transparent);
   border-radius: 0 2px 2px 0;
   transform-origin: left;
   z-index: 120;
@@ -366,11 +365,12 @@
 :root[data-theme] .journal-shell .comment-login-modal__close { background: var(--journal-raised); color: var(--journal-ink); border: 1px solid var(--journal-line); }
 :root[data-theme] .journal-shell .study-archive-page {
   --study-ink: var(--journal-ink); --study-muted: var(--journal-muted); --study-accent: var(--journal-accent);
-  --study-accent-rgb: 143, 198, 166; --study-line: var(--journal-line); --study-chip-bg: var(--journal-wash);
+  --study-accent-rgb: 124, 162, 255; --study-line: var(--journal-line); --study-chip-bg: var(--journal-wash);
   --study-panel: var(--journal-surface); --study-panel-soft: var(--journal-surface); --study-panel-strong: var(--journal-raised);
   --study-shadow: none; --study-soft-shadow: none;
   background: none; color: var(--journal-ink); padding: 65px 0 100px; min-height: 65svh; display: block;
 }
+:root[data-theme='summer-day'] .journal-shell .study-archive-page { --study-accent-rgb: 29, 78, 216; }
 :root[data-theme] .journal-shell .study-archive-page::before, :root[data-theme] .journal-shell .study-archive-page::after { content: none; }
 :root[data-theme] .journal-shell .study-archive-page :is(.study-snapshot-hero,.content-section,.study-daily-card,.study-contribution-panel) { background: var(--journal-surface); border: 1px solid var(--journal-line); border-radius: 16px; box-shadow: none; }
 :root[data-theme] .journal-shell .study-archive-page :is(.study-snapshot-hero,.page-title,.page-title-row,.content-section) { width: 91.6%; max-width: 1320px; margin-left: auto; margin-right: auto; }

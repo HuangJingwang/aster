@@ -42,7 +42,7 @@ export default async function SearchPage({
     <SiteShell>
       <main className="page-main search-page">
         <div className="page-title">
-          <p className="eyebrow">SEARCH THE JOURNAL</p>
+          <p className="eyebrow">站内搜索</p>
           <h1>搜索</h1>
           <p>搜索已发布的文章、日常和项目。</p>
         </div>
@@ -91,16 +91,11 @@ export default async function SearchPage({
                     <SearchHighlight text={result.item.title} query={query} />
                   </Link>
                 </h2>
-                <p className="search-result-snippet">
-                  <SearchHighlight text={result.snippet} query={query} />
-                </p>
-                <div className="search-hit-fields" aria-label="命中字段">
-                  {result.matchedFields.map((field) => (
-                    <span key={field} className="search-hit-field">
-                      命中：{field}
-                    </span>
-                  ))}
-                </div>
+                {result.snippet && result.snippet !== result.item.title ? (
+                  <p className="search-result-snippet">
+                    <SearchHighlight text={result.snippet} query={query} />
+                  </p>
+                ) : null}
               </li>
             ))}
           </ol>

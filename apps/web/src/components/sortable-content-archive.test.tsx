@@ -55,6 +55,8 @@ test('scrolling appends articles without page links or duplicate rows and stops 
   });
   await renderArchive(25);
   expect(host.querySelectorAll('.posts-archive-item')).toHaveLength(12);
+  expect(host.querySelector('.posts-archive-group__heading p')?.textContent).toBe('25 篇文章');
+  expect(host.querySelector('.archive-more-topics svg')).toBeNull();
   expect(host.querySelector('[aria-label="文章分页"]')).toBeNull();
   await act(async () => intersect!([{ isIntersecting: true } as IntersectionObserverEntry], {} as IntersectionObserver));
   expect(host.querySelectorAll('.posts-archive-item')).toHaveLength(24);

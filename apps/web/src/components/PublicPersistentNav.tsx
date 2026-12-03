@@ -22,7 +22,7 @@ export function PublicPersistentNav({ title, navItems }: { title: string; navIte
   // Keep the same primary destinations as the mobile dock.
   void navItems;
   const primary = [{ href: '/', label: '首页' }, { href: '/posts', label: '文章' }, { href: '/projects', label: '项目' }, { href: '/moments', label: '推荐分享' }, { href: '/search', label: '搜索' }];
-  const secondary = [{ href: '/notes', label: '笔记' }, { href: '/series', label: '专题' }, { href: '/categories', label: '分类' }, { href: '/tags', label: '标签' }, { href: '/archives', label: '归档' }, { href: '/guestbook', label: '留言' }, { href: '/leetcode', label: '刷题日记' }];
+  const secondary = [{ href: '/notes', label: '笔记' }, { href: '/series', label: '专题' }, { href: '/categories', label: '分类' }, { href: '/tags', label: '标签' }, { href: '/archives', label: '归档' }, { href: '/leetcode', label: '刷题日记' }];
   const isActive = (href: string) => pathname === href || (href !== '/' && pathname.startsWith(`${href}/`));
   if (pathname.startsWith('/admin') || pathname === '/fleet-flagship' || pathname === '/creative-preview') return null;
   return <>
@@ -33,7 +33,7 @@ export function PublicPersistentNav({ title, navItems }: { title: string; navIte
         <nav className="editorial-primary-nav" aria-label="主导航">{primary.map(item => <Link key={item.href} href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</Link>)}</nav>
         <div className="editorial-header__tools">
           <details className="editorial-directory" ref={directory} onKeyDown={event => { if (event.key === 'Escape' && directory.current) { directory.current.open = false; directory.current.querySelector('summary')?.focus(); } }}>
-            <summary>栏目 <span aria-hidden="true">＋</span></summary>
+            <summary>栏目 <span className="editorial-directory__icon" aria-hidden="true">＋</span></summary>
             <nav aria-label="更多栏目">{secondary.map(item => <Link key={item.href} href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} onClick={() => { if (directory.current) directory.current.open = false; }}>{item.label}</Link>)}</nav>
           </details>
           <Link href="/about">关于 Aster.H</Link><ThemeToggle />

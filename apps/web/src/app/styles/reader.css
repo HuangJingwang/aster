@@ -60,7 +60,7 @@
   :root[data-theme] .journal-shell .reader-page.detail-shell--with-toc .detail-sidebar { position: sticky; top: 120px; align-self: start; display: flex; flex-direction: column; width: 220px; max-height: calc(100svh - 152px); overflow: hidden; }
   :root[data-theme] .journal-shell .reader-page .journal-mobile-toc { display: none; }
   :root[data-theme] .journal-shell .reader-page .journal-reading-label { flex-shrink: 0; margin-bottom: 18px; font: 12px/1.5 var(--reader-font); color: var(--reader-muted); }
-  :root[data-theme] .journal-shell .reader-page .detail-sidebar .detail-toc { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--reader-line) transparent; padding: 0 8px 0 0; border: 0; }
+  :root[data-theme] .journal-shell .reader-page .detail-sidebar .detail-toc { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--reader-line) transparent; padding: 0 8px 28px 0; border: 0; -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 28px), transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 28px), transparent 100%); }
   :root[data-theme] .journal-shell .reader-page .detail-toc .eyebrow { font: 600 13px/1.6 var(--reader-font); letter-spacing: 0; color: var(--reader-heading); margin-bottom: 12px; }
   :root[data-theme] .journal-shell .reader-page .detail-toc ol { border-left: 1px solid var(--reader-line); }
   :root[data-theme] .journal-shell .reader-page .detail-toc li { padding: 0; }
@@ -100,16 +100,19 @@
 :root[data-theme] .journal-shell .reader-page .detail .detail__body img { display: block; width: 100%; height: auto; margin: 28px auto 12px; border: 0; border-radius: 5px; }
 /* The fish article uses 120 px sticker previews; keep their original display size. */
 :root[data-theme] .journal-shell .reader-page .detail .detail__body img[src^="/images/projects/qq-fish/"][src$=".gif"] { width: 120px; max-width: 100%; }
-/* Preserve the CC0 primer's dark SVG ink on a white canvas in both themes,
-   including full-size previews; only this article's original artwork is affected. */
-img[src*="/images/voice-ai-and-voice-agents-primer/"][src$=".svg"] { background: #fff; }
-:root[data-theme] .journal-shell .reader-page .detail .detail__body img[src^="/images/voice-ai-and-voice-agents-primer/"][src$=".svg"] { max-height: 640px; object-fit: contain; }
+/* Adapt the CC0 primer's dark-ink SVGs cleanly to both light paper and dark mode
+   without stark white glare, including cards, reader figures, and full-size previews. */
+img[src*="/images/voice-ai-and-voice-agents-primer/"][src$=".svg"] { background: #ffffff; }
+:root[data-theme='summer-night'] img[src*="/images/voice-ai-and-voice-agents-primer/"][src$=".svg"] { background: #ffffff; filter: invert(.91) hue-rotate(180deg) saturate(.92) contrast(.96); }
+:root[data-theme] .journal-shell .reader-page .detail .detail__body img[src^="/images/voice-ai-and-voice-agents-primer/"][src$=".svg"] { max-height: 640px; object-fit: contain; padding: 10px; border: 1px solid var(--reader-line); }
 :root[data-theme] .journal-shell .reader-page .detail .detail__body img[src="/images/voice-ai-and-voice-agents-primer/figure-0100-horizontal.svg"] { max-width: 180px; }
 :root[data-theme] .journal-shell .reader-page .detail .detail__body img[src="/images/voice-ai-and-voice-agents-primer/reachy-mini-line-drawing.png"] { max-width: 320px; }
 :root[data-theme] .journal-shell .reader-page .detail .detail__body p:has(> img) + p:has(> em:only-child) { font-size: 13px; line-height: 1.75; color: var(--reader-muted); text-align: center; margin: 12px 0 28px; }
-:root[data-theme] .journal-shell .reader-page .reader-article-details { margin-top: 38px; padding: 15px 0; border-top: 1px solid var(--reader-line); }
+:root[data-theme] .journal-shell .reader-page .reader-article-details { margin-top: 32px; padding: 12px 0; border-top: 1px solid var(--reader-line); }
 :root[data-theme] .journal-shell .reader-page .reader-article-details summary { cursor: pointer; color: var(--reader-muted); font-size: 13px; min-height: 44px; padding: 10px 0; }
 :root[data-theme] .journal-shell .reader-page .journal-article-taxonomy { margin-top: 8px; padding: 0; border: 0; }
+:root[data-theme] .journal-shell .reader-page .adjacent-content { margin-top: 28px; padding-top: 24px; }
+:root[data-theme] .journal-shell .reader-page .adjacent-content__empty { background: transparent; border-style: dashed; opacity: .72; display: flex; align-items: center; }
 :root[data-theme] .journal-shell .reader-page .reader-cover { width: min(100%, 420px); margin: 24px 0 0; }
 :root[data-theme] .journal-shell .reader-page .reader-cover img { display: block; width: 100%; height: auto; max-height: 280px; object-fit: contain; object-position: left center; border-radius: 5px; }
 :root[data-theme] .journal-shell:has(.reader-page) .journal-footer { max-width: 920px; margin-inline: auto; padding-inline: 24px; }

@@ -59,9 +59,12 @@ describe('leetcode archive page', () => {
     expect(dailyCardsSource).toContain('target="_blank"');
     expect(dailyCardsSource).toContain('rel="noreferrer"');
     expect(dailyCardsSource).toContain('study-daily-card-grid');
-    expect(contributionSource).toContain('submissions in the last year');
+    expect(contributionSource).toContain('过去一年共');
+    expect(contributionSource).toContain('study-contribution-scroll');
     expect(contributionSource).toContain('study-contribution-grid');
     expect(contributionSource).toContain('study-contribution-months');
+    expect(contributionSource.indexOf('study-contribution-scroll')).toBeLessThan(contributionSource.indexOf('study-contribution-months'));
+    expect(contributionSource.indexOf('study-contribution-scroll')).toBeLessThan(contributionSource.indexOf('study-contribution-grid'));
     expect(snapshotSource).toContain('href="#review-rhythm"');
     expect(snapshotSource).toContain('href="#categories"');
     expect(snapshotSource).toContain('className="study-snapshot-detail-row"');

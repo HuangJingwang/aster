@@ -56,9 +56,8 @@
 .writing-collection .archive-topics a[aria-current='page'] { color: var(--journal-accent); background: color-mix(in srgb, var(--journal-accent) 10%, transparent); }
 .writing-collection .archive-topics a:focus-visible { outline-offset: 0; }
 .writing-collection .archive-more-topics { position: relative; flex-shrink: 0; }
-.writing-collection .archive-more-topics select { appearance: none; width: 180px; min-height: 44px; padding: 8px 22px 8px 6px; border: 0; border-radius: 3px; font: inherit; font-size: 12px; color: var(--journal-muted); background: transparent; cursor: pointer; text-overflow: ellipsis; }
+.writing-collection .archive-more-topics select { min-width: 180px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--journal-line); border-radius: 6px; font: inherit; font-size: 13px; color: var(--journal-ink); background: var(--writing-paper); cursor: pointer; text-overflow: ellipsis; }
 .writing-collection .archive-more-topics option { color: var(--journal-ink); background: var(--writing-paper); }
-.writing-collection .archive-more-topics > svg { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--journal-muted); }
 .writing-collection .archive-toolbar__results { display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 36px; margin-top: 7px; color: var(--journal-muted); font-size: 12px; }
 .writing-collection .archive-toolbar__results p { margin: 0; overflow-wrap: anywhere; }
 .writing-collection .archive-toolbar__results a { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; min-height: 36px; color: var(--journal-muted); }
@@ -112,12 +111,12 @@
   .writing-index__heading { margin-bottom: 18px; }
   .writing-index__heading > p > span { display: none; }
   .writing-collection .archive-toolbar__top { flex-wrap: wrap; gap: 14px; padding-bottom: 16px; }
-  :root[data-theme] .journal-shell .writing-collection .archive-toolbar .posts-page-actions { flex-basis: 100%; justify-content: space-between; }
+  :root[data-theme] .journal-shell .writing-collection .archive-toolbar .posts-page-actions { flex-basis: 100%; justify-content: flex-start; gap: 22px; }
   .writing-collection .archive-search { width: 100%; }
   .writing-collection .archive-search button { width: 44px; height: 44px; }
-  .writing-collection .archive-toolbar__topics { gap: 10px; padding-top: 10px; }
+  .writing-collection .archive-toolbar__topics { gap: 12px; padding-top: 12px; }
   .writing-collection .archive-topics a { min-height: 44px; }
-  .writing-collection .archive-more-topics select { min-height: 44px; width: 180px; }
+  .writing-collection .archive-more-topics select { min-height: 44px; min-width: 180px; }
   .writing-collection .archive-toolbar__results a { min-height: 44px; }
   :root[data-theme] .journal-shell .writing-collection .posts-archive-item { grid-template-columns: minmax(0, 1fr) 88px; grid-template-areas: 'date date' 'title title' 'excerpt image' 'tags image'; gap: 10px 16px; padding: 20px 0; }
   :root[data-theme] .journal-shell .writing-collection .posts-archive-item__date { padding: 0; }

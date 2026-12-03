@@ -6,6 +6,7 @@ export function selectEditorialHome(content: SiteContentItem[]) {
   return {
     articles: visible.filter(item => item.type === 'post' || item.type === 'note').slice(0, 3),
     projects: visible.filter(item => item.type === 'project').slice(0, 2),
+    hasNotes: visible.some(item => item.type === 'note'),
   };
 }
 

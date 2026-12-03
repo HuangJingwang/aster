@@ -13,7 +13,8 @@ describe('search page source', () => {
     expect(source).toContain('aria-label="搜索范围"');
     expect(source).toContain('className="search-result-list"');
     expect(source).toContain('className="search-result-snippet"');
-    expect(source).toContain('className="search-hit-field"');
+    expect(source).not.toContain('className="search-hit-field"');
+    expect(source).not.toContain('命中：');
     expect(source).toContain('name="q" type="search"');
     expect(source).toContain('enterKeyHint="search"');
     expect(source).toContain('<SearchHighlight');

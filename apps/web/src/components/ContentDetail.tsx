@@ -32,13 +32,14 @@ export async function ContentDetail({ item, adjacent }: { item: SiteContentItem;
   const updatedAt = item.updatedAt && item.updatedAt !== item.publishedAt ? item.updatedAt : undefined;
   const taxonomyGroups = getContentTaxonomyLinkGroups(item);
   const cover = getContentCover(item);
+  const showHeroCover = Boolean(cover && !markdown.includes(cover.imageUrl));
   const cookieHeader = (await cookies()).toString();
   const readerSession = await loadReaderSession({ cookieHeader });
   const approvedComments = interactionsEnabled && isCommentTargetType(item.type) && canShowComments(item)
     ? await loadApprovedComments(item.type, item.id)
     : [];
   const { anchored: anchoredComments, regular: regularComments } = splitAnchoredComments(approvedComments);
-  const collection = item.type === 'project' ? { href: '/projects', label: '项目记录' } : item.type === 'note' ? { href: '/notes', label: '笔记' } : item.type === 'moment' ? { href: '/moments', label: '片刻' } : { href: '/posts', label: '文章' };
+  const collection = item.type === 'project' ? { href: '/projects', label: '项目记录' } : item.type === 'note' ? { href: '/notes', label: '笔记' } : item.type === 'moment' ? { href: '/moments', label: '日常' } : { href: '/posts', label: '文章' };
   const commentSection = interactionsEnabled && isCommentTargetType(item.type) && canShowComments(item) ? (
     <section className="detail-comments" aria-label="评论" id="comments">
       <h2>评论</h2>
@@ -56,7 +57,7 @@ export async function ContentDetail({ item, adjacent }: { item: SiteContentItem;
     <div className={`detail-shell reader-page ${tableOfContents.length ? 'detail-shell--with-toc' : 'detail-shell--no-toc'}`}>
       <ViewTracker targetType={item.type} targetId={item.id} />
       <article className="detail">
-        <header className={`journal-article-hero${cover ? '' : ' journal-article-hero--text'}`}>
+        <header className={`journal-article-hero${showHeroCover ? '' : ' journal-article-hero--text'}`}>
         <div className="journal-article-intro">
         <nav className="journal-breadcrumb" aria-label="阅读路径"><Link href="/">首页</Link><span>/</span><Link href={collection.href}>{collection.label}</Link><span>/</span><span>THE JOURNAL</span></nav>
         <h1>{item.title}</h1>
@@ -75,7 +76,7 @@ export async function ContentDetail({ item, adjacent }: { item: SiteContentItem;
         </div>
         {item.summary && <p className="journal-article-standfirst">{item.summary}</p>}
         </div>
-        {cover && <figure className="reader-cover"><EditorialImage src={cover.imageUrl} alt={cover.altText} /></figure>}
+        {showHeroCover && cover ? <figure className="reader-cover"><EditorialImage src={cover.imageUrl} alt={cover.altText} /></figure> : null}
         </header>
         <div className="journal-article-grid">
         <ArticleReadingGuide headings={tableOfContents} />

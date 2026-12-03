@@ -33,7 +33,7 @@ export default async function TagDetailPage({ params }: { params: Promise<{ slug
     <SiteShell>
       <main className="page-main">
         <div className="page-title">
-          <p className="eyebrow">Tag</p>
+          <p className="eyebrow">标签</p>
           <h1>{group.label}</h1>
           <p>{group.items.length} 篇内容带有这个标签。</p>
         </div>

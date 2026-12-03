@@ -19,6 +19,7 @@ export interface SortableArchiveItem {
 export interface SortableArchiveGroup {
   year: string;
   items: SortableArchiveItem[];
+  totalCount?: number;
 }
 
 interface ContentArchiveActionsProps {
@@ -68,7 +69,7 @@ export function ContentArchiveMarkup({ groups, contentLabel }: { groups: Sortabl
             <div>
               <h2>{group.year}年</h2>
               <span aria-hidden="true" />
-              <p>{group.items.length} 篇{contentLabel}</p>
+              <p>{group.totalCount ?? group.items.length} 篇{contentLabel}</p>
             </div>
           </header>
           <div className="posts-archive-group__list">

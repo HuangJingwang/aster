@@ -65,20 +65,46 @@ export function normalizeSearchTerms(query: string): string[] {
 
 function buildSearchResultPreview(item: SiteContentItem, terms: string[]): SearchResultPreview | null {
   const fields = getSearchableFields(item);
-  const matchedFields = fields
-    .filter((field) => terms.every((term) => field.text.toLowerCase().includes(term)))
-    .map((field) => field.label);
-  const primaryField = fields.find((field) => terms.every((term) => field.text.toLowerCase().includes(term)));
+  const combined = fields.map((field) => field.text.toLowerCase()).join(' ');
 
-  if (!primaryField) {
+  if (!terms.every((term) => combined.includes(term))) {
+    return null;
+  }
+
+  const matchedFields = fields
+    .filter((field) => terms.some((term) => field.text.toLowerCase().includes(term)))
+    .map((field) => field.label);
+  const summaryField = fields.find((field) => field.label === '摘要');
+  const bodyField = fields.find((field) => field.label === '正文');
+  const taxonomyField = fields.find((field) => field.label === '分类');
+  const snippetField =
+    pickBestSnippetField([summaryField, bodyField], terms) ??
+    summaryField ??
+    bodyField ??
+    pickBestSnippetField([taxonomyField], terms) ??
+    fields.find((field) => field.label !== 'SEO') ??
+    fields[0];
+
+  if (!snippetField) {
     return null;
   }
 
   return {
     item,
-    snippet: createSnippet(primaryField.text, terms),
+    snippet: createSnippet(snippetField.text, terms),
     matchedFields,
   };
+}
+
+function pickBestSnippetField(
+  candidates: Array<{ label: string; text: string } | undefined>,
+  terms: string[],
+): { label: string; text: string } | undefined {
+  const present = candidates.filter((field): field is { label: string; text: string } => Boolean(field));
+  return (
+    present.find((field) => terms.every((term) => field.text.toLowerCase().includes(term))) ??
+    present.find((field) => terms.some((term) => field.text.toLowerCase().includes(term)))
+  );
 }
 
 function getSearchableFields(item: SiteContentItem): Array<{ label: string; text: string }> {

@@ -23,7 +23,7 @@ export default async function ProjectsPage() {
   return (
     <SiteShell>
       <main className="page-main projects-page">
-        <ReaderReveal className="page-title-row"><div className="page-title"><h1>个人项目</h1><p>把想法做出来，再把过程留下来。</p></div></ReaderReveal>
+        <ReaderReveal className="page-title-row"><div className="page-title"><p className="eyebrow">项目记录</p><h1>个人项目</h1><p>把想法做出来，再把过程留下来。</p></div></ReaderReveal>
         <div className="projects-page__grid">
           {projects.map((item, index) => (
             <ReaderReveal key={item.id} index={index}><ProjectShowcaseCard item={item} /></ReaderReveal>
@@ -63,23 +63,23 @@ function ProjectShowcaseCard({ item }: { item: SiteContentItem }) {
               ))}
             </div>
           )}
+
+          {item.summary && <p className="project-showcase-card__description">{item.summary}</p>}
+
+          <div className="project-showcase-card__links">
+            <Link href={href}>项目详情</Link>
+            {projectLinks.map((link) => (
+              <Link
+                key={`${link.label}-${link.href}`}
+                href={link.href}
+                rel={link.external ? 'noopener noreferrer' : undefined}
+                target={link.external ? '_blank' : undefined}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
         </div>
-      </div>
-
-      {item.summary && <p className="project-showcase-card__description">{item.summary}</p>}
-
-      <div className="project-showcase-card__links">
-        <Link href={href}>项目详情</Link>
-        {projectLinks.map((link) => (
-          <Link
-            key={`${link.label}-${link.href}`}
-            href={link.href}
-            rel={link.external ? 'noopener noreferrer' : undefined}
-            target={link.external ? '_blank' : undefined}
-          >
-            {link.label}
-          </Link>
-        ))}
       </div>
     </article>
   );

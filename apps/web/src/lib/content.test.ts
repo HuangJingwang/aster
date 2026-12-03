@@ -427,7 +427,7 @@ describe('web content helpers', () => {
     expect(normalizeSearchContentKind(undefined)).toBe('all');
   });
 
-  test('builds search result previews with snippets and matched fields', () => {
+  test('builds search result previews preferring real excerpts over repeating the title and preserving cross-field matches', () => {
     const previews = buildSearchResultPreviews(
       [
         {
@@ -456,11 +456,33 @@ describe('web content helpers', () => {
 
     expect(previews).toEqual([
       {
+        item: expect.objectContaining({ id: 'title' }),
+        snippet: expect.stringContaining('restore drills'),
+        matchedFields: ['标题', '正文'],
+      },
+      {
         item: expect.objectContaining({ id: 'body' }),
         snippet: expect.stringContaining('PostgreSQL restore practice'),
         matchedFields: ['正文'],
       },
     ]);
+
+    const titleMatch = buildSearchResultPreviews(
+      [
+        {
+          id: 'voice',
+          title: 'Voice Agent 实践',
+          type: 'post',
+          status: 'published',
+          visibility: 'public',
+          publishedAt: '2026-11-24',
+          summary: '总结语音 Agent 的打断处理与流式状态机。',
+        },
+      ],
+      'Voice',
+    );
+    expect(titleMatch[0]?.snippet).toBe('总结语音 Agent 的打断处理与流式状态机。');
+    expect(titleMatch[0]?.snippet).not.toBe('Voice Agent 实践');
   });
 
   test('splits highlighted search text without losing surrounding copy', () => {

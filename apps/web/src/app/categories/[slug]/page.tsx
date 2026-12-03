@@ -33,7 +33,7 @@ export default async function CategoryDetailPage({ params }: { params: Promise<{
     <SiteShell>
       <main className="page-main">
         <div className="page-title">
-          <p className="eyebrow">Category</p>
+          <p className="eyebrow">分类</p>
           <h1>{group.label}</h1>
           <p>{group.items.length} 篇内容归在这个分类下。</p>
         </div>

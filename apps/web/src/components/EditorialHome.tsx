@@ -8,14 +8,19 @@ import type { SiteSocialLink } from '@/lib/settings';
 import { getContentHref } from '@/lib/content-routing';
 import { HeroCharacter } from './EditorialMotion';
 
-const homeEntries = [
-  { href: '/moments', label: '值得收藏', description: 'React Bits、Pipecat 与更多发现' },
-  { href: '/notes', label: '笔记', description: '零散的想法与技术片段' },
-  { href: '/leetcode', label: '刷题日记', description: '练习、复盘与学习记录' },
-  { href: '/archives', label: '归档', description: '沿着时间回看所有内容' },
-];
+function buildHomeEntries(hasNotes: boolean) {
+  return [
+    { href: '/moments', label: '推荐分享', description: 'React Bits、Pipecat 与更多发现' },
+    hasNotes
+      ? { href: '/notes', label: '笔记', description: '零散的想法与技术片段' }
+      : { href: '/series', label: '专题', description: '沿着线索回看连续写作与主题' },
+    { href: '/leetcode', label: '刷题日记', description: '练习、复盘与学习记录' },
+    { href: '/archives', label: '归档', description: '沿着时间回看所有内容' },
+  ];
+}
 
-export function EditorialHome({ articles, projects, socialLinks = [] }: { articles: SiteContentItem[]; projects: SiteContentItem[]; socialLinks?: SiteSocialLink[] }) {
+export function EditorialHome({ articles, projects, socialLinks = [], hasNotes = false }: { articles: SiteContentItem[]; projects: SiteContentItem[]; socialLinks?: SiteSocialLink[]; hasNotes?: boolean }) {
+  const homeEntries = buildHomeEntries(hasNotes);
   return <main id="main-content" tabIndex={-1} className="editorial-home editorial-home--compact">
     <section className="editorial-hero" aria-labelledby="home-title">
       <h1 id="home-title" aria-label="Aster，Aster.H 的个人博客"><span aria-hidden="true">ASTER<span className="editorial-period">.</span></span></h1>

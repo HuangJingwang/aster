@@ -14,12 +14,13 @@ describe('editorial home preserves content boundaries', () => {
     expect(items).toHaveLength(12);
     expect(model.articles.some(item => ['draft', 'private'].includes(item.id))).toBe(false);
   });
-  test('empty collections remain empty', () => expect(selectEditorialHome([])).toEqual({ articles: [], projects: [] }));
+  test('empty collections remain empty', () => expect(selectEditorialHome([])).toEqual({ articles: [], projects: [], hasNotes: false }));
   test('treats video articles as ordinary articles, with no separate feature', () => {
     const video: SiteContentItem = { id: 'moment-mina-meeting-video', slug: 'mina-meeting-video', title: 'Mina 会议视频', type: 'post', status: 'published', visibility: 'public', publishedAt: '2026-11-12' };
-    expect(selectEditorialHome([video])).toEqual({ articles: [video], projects: [] });
+    expect(selectEditorialHome([video])).toEqual({ articles: [video], projects: [], hasNotes: false });
     expect(selectEditorialHome([{ ...video, status: 'draft' }]).articles).toEqual([]);
     expect(selectEditorialHome([{ ...video, visibility: 'private' }]).articles).toEqual([]);
+    expect(selectEditorialHome([{ ...video, id: 'note-1', type: 'note' }]).hasNotes).toBe(true);
   });
   test('separates a declared series and episode from its display heading without rewriting the article', () => {
     const item = { title: 'Voice Agent 实践与落地（三）：前后台分离与记忆管理', series: ['Voice Agent 实践与落地'], type: 'post' } as SiteContentItem;

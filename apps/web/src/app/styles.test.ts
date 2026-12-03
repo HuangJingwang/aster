@@ -34,37 +34,50 @@ function readCssDeclaration(block: string, property: string) {
 }
 
 function readMediaRule(source: string, mediaQuery: string, selector: string) {
-  const mediaStart = source.indexOf(`@media ${mediaQuery} {`);
+  const needle = `@media ${mediaQuery} {`;
+  let searchFrom = 0;
+  let matchedBody = '';
 
-  if (mediaStart === -1) {
-    return '';
-  }
+  while (searchFrom < source.length) {
+    const mediaStart = source.indexOf(needle, searchFrom);
 
-  let depth = 0;
-  let mediaEnd = source.length;
-  let started = false;
-
-  for (let index = mediaStart; index < source.length; index += 1) {
-    const char = source[index];
-
-    if (char === '{') {
-      depth += 1;
-      started = true;
-    }
-
-    if (char === '}') {
-      depth -= 1;
-    }
-
-    if (started && depth === 0) {
-      mediaEnd = index + 1;
+    if (mediaStart === -1) {
       break;
     }
+
+    let depth = 0;
+    let mediaEnd = source.length;
+    let started = false;
+
+    for (let index = mediaStart; index < source.length; index += 1) {
+      const char = source[index];
+
+      if (char === '{') {
+        depth += 1;
+        started = true;
+      }
+
+      if (char === '}') {
+        depth -= 1;
+      }
+
+      if (started && depth === 0) {
+        mediaEnd = index + 1;
+        break;
+      }
+    }
+
+    const mediaBlock = source.slice(mediaStart, mediaEnd).replace(/^[ \t]+/gm, '');
+    const candidate = readStyleBlock(mediaBlock, selector);
+
+    if (candidate) {
+      matchedBody = candidate;
+    }
+
+    searchFrom = mediaEnd;
   }
 
-  const mediaBlock = source.slice(mediaStart, mediaEnd).replace(/^[ \t]+/gm, '');
-
-  return readStyleBlock(mediaBlock, selector);
+  return matchedBody;
 }
 
 function parsePxTrackList(value: string) {
@@ -72,8 +85,11 @@ function parsePxTrackList(value: string) {
 }
 
 describe('global styles', () => {
-  test('keeps global CSS split by base, public, page-family, admin, and responsive concerns', () => {
+  test('keeps global CSS split by base, public, route-scoped page families, admin, and responsive concerns', () => {
     const rootLayout = readFileSync(join(process.cwd(), 'src/app/layout.tsx'), 'utf8');
+    const adminLayout = readFileSync(join(process.cwd(), 'src/app/admin/layout.tsx'), 'utf8');
+    const leetcodeLayout = readFileSync(join(process.cwd(), 'src/app/leetcode/layout.tsx'), 'utf8');
+    const momentsPage = readFileSync(join(process.cwd(), 'src/app/moments/page.tsx'), 'utf8');
     const baseCss = readStylesheet('src/app/styles/base.css');
     const publicCss = readStylesheet('src/app/styles/public.css');
     const homeCss = readStylesheet('src/app/styles/home.css');
@@ -86,12 +102,15 @@ describe('global styles', () => {
     expect(baseCss.charCodeAt(0)).not.toBe(0xfeff);
     expect(rootLayout).toContain("import './styles/base.css';");
     expect(rootLayout).toContain("import './styles/public.css';");
-    expect(rootLayout).toContain("import './styles/home.css';");
     expect(rootLayout).toContain("import './styles/content.css';");
-    expect(rootLayout).toContain("import './styles/leetcode.css';");
-    expect(rootLayout).toContain("import './styles/share.css';");
-    expect(rootLayout).toContain("import './styles/admin.css';");
     expect(rootLayout).toContain("import './styles/responsive.css';");
+    expect(rootLayout).not.toContain("import './styles/home.css';");
+    expect(rootLayout).not.toContain("import './styles/admin.css';");
+    expect(rootLayout).not.toContain("import './styles/leetcode.css';");
+    expect(rootLayout).not.toContain("import './styles/share.css';");
+    expect(adminLayout).toContain("import '../styles/admin.css';");
+    expect(leetcodeLayout).toContain("import '../styles/leetcode.css';");
+    expect(momentsPage).toContain("import '../styles/share.css';");
     expect(rootLayout).not.toContain("import './styles.css';");
     expect(baseCss).not.toContain('.admin-layout {');
     expect(baseCss).not.toContain('.site-header {');

@@ -2614,3 +2614,87 @@
   border-color: rgba(34, 211, 238, 0.28);
   color: #cffafe;
 }
+
+@media (max-width: 820px) {
+  .admin-layout,
+  .admin-grid,
+  .admin-panel--hero,
+  .admin-dashboard-grid,
+  .admin-ops-grid,
+  .admin-ops-grid--two,
+  .admin-workbench-hero,
+  .admin-workbench-grid,
+  .admin-quick-create,
+  .admin-study-grid,
+  .admin-study-settings,
+  .admin-study-task-grid,
+  .admin-workflow-grid,
+  .admin-filter,
+  .admin-filter-search,
+  .admin-filter-more__form,
+  .admin-status-grid,
+  .admin-study-problem,
+  .admin-table-bulkbar,
+  .admin-content-summary,
+  .admin-content-summary li,
+  .admin-table__row,
+  .admin-transfer,
+  .settings-page-header,
+  .settings-group,
+  .settings-navigation-grid,
+  .settings-maintenance-grid,
+  .settings-section--primary,
+  .publish-quality-list,
+  .form-grid,
+  .local-draft-banner,
+  .login-panel__brand,
+  .login-panel__actions,
+  .moderation-toolbar-shell,
+  .moderation-toolbar,
+  .editor-grid,
+  .editor-toolbar,
+  .cover-picker,
+  .asset-insert-controls,
+  .asset-dropzone,
+  .asset-upload-grid,
+  .split-panels,
+  .asset-item {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-sidebar {
+    border-bottom: 1px solid rgba(34, 211, 238, 0.14);
+    border-right: 0;
+    gap: 10px;
+    height: auto;
+    min-height: auto;
+    overflow-y: visible;
+    padding: 14px 16px;
+    position: static;
+  }
+
+  .admin-layout,
+  .admin-sidebar,
+  .admin-content,
+  .admin-command-bar,
+  .admin-command-bar__actions,
+  .admin-panel,
+  .admin-panel.wide,
+  .content-form,
+  .form-grid {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .admin-content {
+    overflow-x: hidden;
+  }
+
+  .admin-primary-nav {
+    display: flex;
+    gap: 6px;
+    max-width: 100%;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+}

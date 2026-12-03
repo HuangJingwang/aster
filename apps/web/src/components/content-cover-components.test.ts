@@ -53,4 +53,12 @@ describe('content cover components', () => {
     expect(source).toContain('<div className="detail-reader__main">');
     expect(source).not.toContain('detail-sidebar__cover');
   });
+
+  test('avoids duplicating a cover image that already appears in markdown and hides disabled like counts on cards', () => {
+    const detailSource = readFileSync(join(process.cwd(), 'src/components/ContentDetail.tsx'), 'utf8');
+    const cardSource = readFileSync(join(process.cwd(), 'src/components/ContentCard.tsx'), 'utf8');
+
+    expect(detailSource).toContain('!markdown.includes(cover.imageUrl)');
+    expect(cardSource).toContain('interactionsEnabled');
+  });
 });

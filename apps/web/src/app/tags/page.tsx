@@ -21,7 +21,7 @@ export default async function TagsPage() {
     <SiteShell>
       <main className="page-main">
         <div className="page-title">
-          <p className="eyebrow">THE INDEX / KEYWORDS</p>
+          <p className="eyebrow">关键词索引</p>
           <h1>标签</h1>
           <p>用更细的关键词串起文章、日常和项目，快速回到相同技术、主题或状态的内容。</p>
         </div>

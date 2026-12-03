@@ -1,7 +1,6 @@
 import type { StudyHeatmapDay } from '@starry-summer/shared';
 
-const monthFormatter = new Intl.DateTimeFormat('en', { month: 'short', timeZone: 'UTC' });
-const weekdayLabels = ['Mon', 'Wed', 'Fri'];
+const weekdayLabels = ['周一', '周三', '周五'];
 
 export function StudyContributionGraph({ heatmapDays }: { heatmapDays: StudyHeatmapDay[] }) {
   const totalSubmissions = heatmapDays.reduce((total, day) => total + day.count, 0);
@@ -10,16 +9,8 @@ export function StudyContributionGraph({ heatmapDays }: { heatmapDays: StudyHeat
   return (
     <section className="study-contribution-panel" aria-label="LeetCode 提交热力图">
       <div className="study-contribution-panel__header">
-        <strong>{totalSubmissions} submissions in the last year</strong>
-        <span>LeetCode activity</span>
-      </div>
-
-      <div className="study-contribution-months" aria-hidden="true">
-        {monthLabels.map((label) => (
-          <span key={`${label.month}-${label.column}`} style={{ gridColumn: `${label.column + 1}` }}>
-            {label.month}
-          </span>
-        ))}
+        <strong>过去一年共 {totalSubmissions} 次提交</strong>
+        <span>LeetCode 活跃记录</span>
       </div>
 
       <div className="study-contribution-body">
@@ -28,23 +19,35 @@ export function StudyContributionGraph({ heatmapDays }: { heatmapDays: StudyHeat
             <span key={label}>{label}</span>
           ))}
         </div>
-        <div className="study-contribution-grid">
-          {heatmapDays.map((day) => (
-            <span
-              key={day.date}
-              data-level={getContributionLevel(day.count)}
-              title={`${day.date}: ${day.count} submissions`}
-            />
-          ))}
+        <div className="study-contribution-scroll" tabIndex={0} aria-label="按周查看过去一年提交热力图">
+          <div className="study-contribution-months" aria-hidden="true">
+            {monthLabels.map((label) => (
+              <span key={`${label.month}-${label.column}`} style={{ gridColumn: `${label.column + 1}` }}>
+                {label.month}
+              </span>
+            ))}
+          </div>
+          <div className="study-contribution-grid">
+            {heatmapDays.map((day) => (
+              <span
+                key={day.date}
+                data-level={getContributionLevel(day.count)}
+                title={`${day.date}：${day.count} 次提交`}
+              />
+            ))}
+          </div>
         </div>
       </div>
 
       <div className="study-contribution-legend" aria-hidden="true">
-        <span>Less</span>
-        {[0, 1, 2, 3, 4].map((level) => (
-          <i data-level={level} key={level} />
-        ))}
-        <span>More</span>
+        <span className="study-contribution-hint">左右滑动查看全年</span>
+        <span className="study-contribution-scale">
+          <span>少</span>
+          {[0, 1, 2, 3, 4].map((level) => (
+            <i data-level={level} key={level} />
+          ))}
+          <span>多</span>
+        </span>
       </div>
     </section>
   );
@@ -61,7 +64,7 @@ function buildMonthLabels(days: StudyHeatmapDay[]) {
       return [];
     }
 
-    const month = monthFormatter.format(date);
+    const month = `${date.getUTCMonth() + 1}月`;
     const column = Math.floor(index / 7);
 
     if (month === previousMonth || column - previousColumn < 4) {

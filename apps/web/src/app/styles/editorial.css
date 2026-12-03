@@ -66,9 +66,9 @@
 .editorial-section { padding: 55px 0; }
 .editorial-section__heading { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 35px; }
 .editorial-section__heading h2 { margin: 0; font: oblique 400 clamp(30px, 3.4vw, 46px)/1.3 var(--journal-art); letter-spacing: .015em; font-synthesis: none; padding-right: .12em; }
-/* Art lettering is reserved for fixed section titles, never article titles or controls. */
-:root[data-theme] .journal-shell .projects-page .page-title h1,
-:root[data-theme] .journal-shell .share-page__heading h1 { font-family: var(--journal-art); font-style: oblique; font-weight: 400; font-synthesis: none; letter-spacing: .015em; line-height: 1.25; padding-right: .12em; }
+/* Inner collection and directory headings share one upright editorial display system. */
+:root[data-theme] .journal-shell .page-title h1,
+:root[data-theme] .journal-shell .share-page__heading h1 { font-family: var(--journal-editorial); font-style: normal; font-weight: 400; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.3; letter-spacing: .04em; }
 .editorial-section__heading > a { display: inline-flex; align-items: center; gap: 15px; color: var(--journal-muted); font-size: 12px; min-height: 44px; white-space: nowrap; }
 .editorial-section__heading > a:hover { color: var(--journal-accent); }
 .editorial-section__description { color: var(--journal-muted); font-size: 14px; margin: -14px 0 30px; }
@@ -179,7 +179,7 @@
 .editorial-about-hero .editorial-character { width: 330px; right: 0; }
 .editorial-about-hero .page-title { max-width: 60%; }
 :root[data-theme] .journal-shell .page-main { padding-top: 60px; width: min(1160px, calc(100% - 96px)); }
-:root[data-theme] .journal-shell .page-title h1, :root[data-theme] .journal-shell .share-page__heading h1 { font-size: clamp(36px, 4.6vw, 64px); font-weight: 650; }
+:root[data-theme] .journal-shell .page-title h1, :root[data-theme] .journal-shell .share-page__heading h1 { font-family: var(--journal-editorial); font-style: normal; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.3; letter-spacing: .04em; font-weight: 400; }
 :root[data-theme] .journal-shell .detail__body pre { background: var(--journal-surface); color: var(--journal-ink); }
 .journal-article-grid { grid-template-columns: minmax(0, 740px) 220px; justify-content: center; gap: 64px; }
 .journal-article-cover { aspect-ratio: 1.5; }

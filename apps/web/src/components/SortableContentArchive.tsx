@@ -3,7 +3,7 @@
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, ChevronDown, Search, X } from 'lucide-react';
+import { ArrowRight, Search, X } from 'lucide-react';
 import { buildArchiveSortHref, filterArchive } from '@/lib/archive-filter';
 
 import {
@@ -83,13 +83,12 @@ export function SortableContentArchive({
               {tag && !tagCounts.has(tag) && <option value={tag}>{tag}</option>}
               {tags.map(value => <option key={value} value={value}>{value}</option>)}
             </select>
-            <ChevronDown size={13} aria-hidden="true" />
           </div>
         </div>}
-        <div className="archive-toolbar__results">
-          <p role="status">{query || tag ? '找到 ' : ''}{result.total} 篇{contentLabel}{query && <span> · “{query}”</span>}</p>
-          {(query || tag) && <Link href={filterHref('', '')} scroll={false} aria-label="清除搜索和主题筛选"><X size={12} aria-hidden="true" />重置</Link>}
-        </div>
+        {(query || tag) && <div className="archive-toolbar__results">
+          <p role="status">找到 {result.total} 篇{contentLabel}{query && <span> · “{query}”</span>}</p>
+          <Link href={filterHref('', '')} scroll={false} aria-label="清除搜索和主题筛选"><X size={12} aria-hidden="true" />重置</Link>
+        </div>}
       </div>
       {result.total ? (
         <ContinuousArchive key={`${baseHref}:${sort}:${query}:${tag}`} groups={result.groups} total={result.total} contentLabel={contentLabel} />
@@ -107,7 +106,7 @@ function ContinuousArchive({ groups, total, contentLabel }: { groups: SortableAr
   const visibleGroups = groups.flatMap(group => {
     const items = group.items.slice(0, Math.max(0, remaining));
     remaining -= items.length;
-    return items.length ? [{ ...group, items }] : [];
+    return items.length ? [{ ...group, totalCount: group.totalCount ?? group.items.length, items }] : [];
   });
 
   useEffect(() => {
