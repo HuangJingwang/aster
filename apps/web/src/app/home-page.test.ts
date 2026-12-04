@@ -23,9 +23,9 @@ describe('unified journal homepage', () => {
     expect(html).toContain('href="/posts/latest-story"');
     expect(html).toContain('aria-label="Aster，Aster.H 的个人博客"');
     expect(html).toContain('id="recommendations"');
-    expect(html).toContain('React Bits');
+    expect(html).toContain('推荐分享');
     expect(html).not.toContain('不可公开的草稿');
-    for (const destination of ['/posts', '/notes', '/moments', '/projects', '/about', '/archives', '/search']) expect(html).toContain('href="' + destination + '"');
+    for (const destination of ['/posts', '/moments', '/projects', '/series', '/categories', '/tags', '/archives', '/search', '/about']) expect(html).toContain('href="' + destination + '"');
   });
   test('the real homepage stays indexable and /home resolves to that same route', () => {
     expect(metadata.title).toBe('Aster · Aster.H 的个人博客');

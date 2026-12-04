@@ -10,12 +10,12 @@ import { HeroCharacter } from './EditorialMotion';
 
 function buildHomeEntries(hasNotes: boolean) {
   return [
-    { href: '/moments', label: '推荐分享', description: 'React Bits、Pipecat 与更多发现' },
+    { href: '/moments', label: '推荐分享', description: '工具、网站与开源项目' },
     hasNotes
-      ? { href: '/notes', label: '笔记', description: '零散的想法与技术片段' }
-      : { href: '/series', label: '专题', description: '沿着线索回看连续写作与主题' },
-    { href: '/leetcode', label: '刷题日记', description: '练习、复盘与学习记录' },
-    { href: '/archives', label: '归档', description: '沿着时间回看所有内容' },
+      ? { href: '/notes', label: '笔记', description: '零散想法与技术片段' }
+      : { href: '/series', label: '专题', description: '按系列连贯读长期主题' },
+    { href: '/leetcode', label: '刷题日记', description: 'LeetCode 进度与复习' },
+    { href: '/archives', label: '归档', description: '按时间回看全部内容' },
   ];
 }
 

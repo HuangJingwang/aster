@@ -1,10 +1,60 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 
+const footerGroups = [
+  {
+    heading: '内容',
+    links: [
+      { href: '/posts', label: '文章' },
+      { href: '/projects', label: '项目' },
+      { href: '/moments', label: '推荐分享' },
+      { href: '/leetcode', label: '刷题日记' },
+    ],
+  },
+  {
+    heading: '索引',
+    links: [
+      { href: '/series', label: '专题' },
+      { href: '/categories', label: '分类' },
+      { href: '/tags', label: '标签' },
+      { href: '/archives', label: '归档' },
+    ],
+  },
+  {
+    heading: '更多',
+    links: [
+      { href: '/search', label: '搜索' },
+      { href: '/notes', label: '笔记' },
+      { href: '/about', label: '关于' },
+    ],
+  },
+];
+
 export function JournalFooter() {
   return <footer className="journal-footer">
-    <div className="journal-footer__top"><p>Aster<span>Aster.H 的文章、项目与日常记录。</span></p><Link href="/about">认识一下 <ArrowUpRight size={19} /></Link></div>
-    <nav className="editorial-footer-browse" aria-label="浏览内容"><Link href="/posts">文章</Link><Link href="/projects">个人项目</Link><Link href="/moments">推荐分享</Link><Link href="/archives">归档</Link><Link href="/categories">分类</Link><Link href="/tags">标签</Link><Link href="/series">专题</Link><Link href="/notes">笔记</Link><Link href="/leetcode">刷题日记</Link><Link href="/search">搜索</Link></nav>
-    <div className="journal-footer__bottom"><span>© Aster.H</span><nav aria-label="页脚导航"><a href="https://github.com/HuangJingwang" target="_blank" rel="noopener noreferrer">GitHub</a><Link href="/about">关于</Link><a href="/rss.xml">RSS ↗</a></nav></div>
+    <div className="journal-footer__main">
+      <div className="journal-footer__brand">
+        <p className="journal-footer__title">Aster</p>
+        <p className="journal-footer__tagline">Aster.H 的文章、项目与日常记录。</p>
+        <Link className="journal-footer__cta" href="/about">认识一下 <ArrowUpRight size={15} aria-hidden="true" /></Link>
+      </div>
+      <nav className="journal-footer__columns" aria-label="浏览内容">
+        {footerGroups.map(group => <div key={group.heading} className="journal-footer__group">
+          <p>{group.heading}</p>
+          <ul>{group.links.map(link => <li key={link.href}><Link href={link.href}>{link.label}</Link></li>)}</ul>
+        </div>)}
+      </nav>
+    </div>
+    <div className="journal-footer__bottom">
+      <span>© Aster.H</span>
+      <nav aria-label="页脚导航">
+        <Link className="journal-footer__home-only" href="/categories">分类</Link>
+        <Link className="journal-footer__home-only" href="/tags">标签</Link>
+        <Link className="journal-footer__home-only" href="/search">搜索</Link>
+        <Link href="/about">关于</Link>
+        <a href="https://github.com/HuangJingwang" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="/rss.xml">RSS ↗</a>
+      </nav>
+    </div>
   </footer>;
 }
