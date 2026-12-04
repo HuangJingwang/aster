@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="comp-title comp-desc">
+  <title id="comp-title">多 Pod 集群 WebSocket 补偿路由与空缓冲自愈闭环</title>
+  <desc id="comp-desc">展示路径 A WS 原生补偿直达、路径 B HTTP 跨节点 Pulsar 转发与路径 C 空缓冲 STATE_SYNC 自动兜底。</desc>
+  <defs>
+    <linearGradient id="bg-comp" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#0b1320"/>
+      <stop offset="1" stop-color="#142336"/>
+    </linearGradient>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="620" rx="24" fill="url(#bg-comp)"/>
+  <text x="48" y="52" fill="#f1f5f9" font-family="PingFang SC, Hiragino Sans GB, Inter, sans-serif" font-size="24" font-weight="700">多 Pod 集群 WebSocket 补偿闭环（零新增外部中间件）</text>
+  <text x="48" y="80" fill="#94a3b8" font-family="PingFang SC, Hiragino Sans GB, Inter, sans-serif" font-size="14">消除 3-Pod 场景下 66.7% HTTP 补偿盲区与跨 Pod 重连空缓冲死等</text>
+
+  <!-- Participant headers -->
+  <g font-family="PingFang SC, Inter, sans-serif" font-size="14" font-weight="700">
+    <rect x="44" y="106" width="176" height="50" rx="12" fill="#172a45" stroke="#60a5fa" stroke-opacity="0.6"/>
+    <text x="132" y="136" text-anchor="middle" fill="#e0f2fe">客户端 (WS 已连 P1)</text>
+
+    <rect x="266" y="106" width="176" height="50" rx="12" fill="#172a45" stroke="#94a3b8" stroke-opacity="0.5"/>
+    <text x="354" y="136" text-anchor="middle" fill="#e2e8f0">HTTP 负载均衡器</text>
+
+    <rect x="488" y="106" width="188" height="50" rx="12" fill="#231c2e" stroke="#f59e0b" stroke-opacity="0.55"/>
+    <text x="582" y="136" text-anchor="middle" fill="#fef3c7">app-server-0 (非持连接)</text>
+
+    <rect x="722" y="106" width="176" height="50" rx="12" fill="#132b3c" stroke="#38bdf8" stroke-opacity="0.6"/>
+    <text x="810" y="136" text-anchor="middle" fill="#bae6fd">Pulsar 集群通道</text>
+
+    <rect x="944" y="106" width="212" height="50" rx="12" fill="#0e2f2a" stroke="#34d399" stroke-opacity="0.7"/>
+    <text x="1050" y="136" text-anchor="middle" fill="#d1fae5">app-server-1 (持连接 Pod)</text>
+  </g>
+
+  <!-- Lifelines -->
+  <g stroke="#334155" stroke-width="1.5" stroke-dasharray="6 6">
+    <line x1="132" y1="156" x2="132" y2="590"/>
+    <line x1="354" y1="156" x2="354" y2="590"/>
+    <line x1="582" y1="156" x2="582" y2="590"/>
+    <line x1="810" y1="156" x2="810" y2="590"/>
+    <line x1="1050" y1="156" x2="1050" y2="590"/>
+  </g>
+
+  <!-- PATH A -->
+  <rect x="44" y="176" width="1112" height="100" rx="14" fill="#0d2925" fill-opacity="0.68" stroke="#34d399" stroke-opacity="0.4"/>
+  <rect x="60" y="188" width="330" height="24" rx="12" fill="#065f46" fill-opacity="0.8"/>
+  <text x="225" y="205" text-anchor="middle" fill="#a7f3d0" font-family="PingFang SC, Inter, sans-serif" font-size="12" font-weight="600">路径 A（首选）：WS 原生上行补偿帧，100% 命中持连接 Pod</text>
+
+  <line x1="136" y1="234" x2="1044" y2="234" stroke="#34d399" stroke-width="2.4" marker-end="url(#arr-emerald)"/>
+  <text x="590" y="227" text-anchor="middle" fill="#d1fae5" font-family="PingFang SC, Inter, sans-serif" font-size="13">WS 帧 ActionName.Compensation { fromSeq, toSeq }（requiresSubscriptionHeader = false）</text>
+
+  <line x1="1044" y1="262" x2="138" y2="262" stroke="#34d399" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr-emerald)"/>
+  <text x="590" y="256" text-anchor="middle" fill="#6ee7b7" font-family="PingFang SC, Inter, sans-serif" font-size="12">直接命中本地 MemoryMessageBuffer，零跨节点跳数补发遗漏帧</text>
+
+  <!-- PATH B -->
+  <rect x="44" y="294" width="1112" height="154" rx="14" fill="#0f2136" fill-opacity="0.72" stroke="#38bdf8" stroke-opacity="0.4"/>
+  <rect x="60" y="306" width="382" height="24" rx="12" fill="#075985" fill-opacity="0.85"/>
+  <text x="251" y="323" text-anchor="middle" fill="#bae6fd" font-family="PingFang SC, Inter, sans-serif" font-size="12" font-weight="600">路径 B（兼容存量 HTTP）：查 PG findByCookie + Pulsar 精准转发</text>
+
+  <line x1="136" y1="354" x2="348" y2="354" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arr-sky)"/>
+  <text x="242" y="347" text-anchor="middle" fill="#e0f2fe" font-family="PingFang SC, Inter, sans-serif" font-size="12">POST /uploadMissedFragment</text>
+
+  <line x1="358" y1="354" x2="576" y2="354" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arr-sky)"/>
+  <text x="467" y="347" text-anchor="middle" fill="#fde68a" font-family="PingFang SC, Inter, sans-serif" font-size="12">66.7% 落到非持连接 Pod</text>
+
+  <rect x="492" y="368" width="180" height="36" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="582" y="384" text-anchor="middle" fill="#bae6fd" font-family="PingFang SC, Inter, sans-serif" font-size="11">本地未命中 → PG findByCookie</text>
+  <text x="582" y="399" text-anchor="middle" fill="#7dd3fc" font-family="PingFang SC, Inter, sans-serif" font-size="11">定位目标 serverName = P1</text>
+
+  <line x1="586" y1="426" x2="804" y2="426" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arr-sky)"/>
+  <text x="695" y="419" text-anchor="middle" fill="#e0f2fe" font-family="PingFang SC, Inter, sans-serif" font-size="12">sendAsync(CompensationCommand)</text>
+
+  <line x1="814" y1="426" x2="1044" y2="426" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arr-sky)"/>
+  <text x="929" y="419" text-anchor="middle" fill="#7dd3fc" font-family="PingFang SC, Inter, sans-serif" font-size="12">handleForwardedCompensation</text>
+
+  <!-- PATH C: Decision & Empty Buffer Fallback -->
+  <rect x="44" y="466" width="1112" height="126" rx="14" fill="#231c15" fill-opacity="0.72" stroke="#fbbf24" stroke-opacity="0.45"/>
+  <rect x="60" y="478" width="410" height="24" rx="12" fill="#92400e" fill-opacity="0.8"/>
+  <text x="265" y="495" text-anchor="middle" fill="#fef3c7" font-family="PingFang SC, Inter, sans-serif" font-size="12" font-weight="600">路径 C（自愈兜底）：命中缓存按策略补发；空缓冲自动下发 STATE_SYNC</text>
+
+  <line x1="1044" y1="528" x2="138" y2="528" stroke="#34d399" stroke-width="2" marker-end="url(#arr-emerald)"/>
+  <text x="590" y="521" text-anchor="middle" fill="#a7f3d0" font-family="PingFang SC, Inter, sans-serif" font-size="12">分支 1（缓冲命中）：MessageCompensator 按 SEQUENTIAL / COLLAPSIBLE / STATE_SYNC 补发</text>
+
+  <line x1="1044" y1="566" x2="138" y2="566" stroke="#fbbf24" stroke-width="2.4" marker-end="url(#arr-amber)"/>
+  <text x="590" y="559" text-anchor="middle" fill="#fde68a" font-family="PingFang SC, Inter, sans-serif" font-size="13">分支 2（跨 Pod 重连或 60s 缓冲过期）：下发 action="stateSync"（reason="buffer_expired_or_migrated"）→ 触发全量快照恢复</text>
+</svg>

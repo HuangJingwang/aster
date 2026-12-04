@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="580" viewBox="0 0 1200 580" role="img" aria-labelledby="spi-title spi-desc">
+  <title id="spi-title">paas-websocket 通用组件 SPI 与设计模式分层图</title>
+  <desc id="spi-desc">展示上行表驱动路由与拦截器、通用发送门面与集群传输 SPI、下行可靠性策略矩阵，以及热路径直通原则。</desc>
+  <defs>
+    <linearGradient id="bg-spi" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#0b1320"/>
+      <stop offset="1" stop-color="#142336"/>
+    </linearGradient>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#7dd3fc"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="580" rx="24" fill="url(#bg-spi)"/>
+  <text x="48" y="52" fill="#f1f5f9" font-family="PingFang SC, Hiragino Sans GB, Inter, sans-serif" font-size="24" font-weight="700">paas-websocket 通用组件分层与 SPI 扩展点</text>
+  <text x="48" y="80" fill="#94a3b8" font-family="PingFang SC, Hiragino Sans GB, Inter, sans-serif" font-size="14">控制面按高变化轴解耦（策略 / 路由表 / 拦截器 / 协作者），500 人扇出热路径保持过程式零冗余分配</text>
+
+  <!-- Column 1: Inbound Control Plane -->
+  <rect x="40" y="108" width="352" height="360" rx="16" fill="#102235" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="56" y="124" width="204" height="26" rx="13" fill="#075985" fill-opacity="0.8"/>
+  <text x="158" y="142" text-anchor="middle" fill="#bae6fd" font-family="PingFang SC, Inter, sans-serif" font-size="12" font-weight="600">上行控制面 · 路由与拦截</text>
+
+  <g font-family="PingFang SC, Inter, sans-serif">
+    <rect x="58" y="168" width="316" height="82" rx="12" fill="#172e47" stroke="#38bdf8" stroke-opacity="0.4"/>
+    <text x="74" y="194" fill="#e0f2fe" font-size="14" font-weight="700">InboundFrameRouter</text>
+    <text x="74" y="216" fill="#93c5fd" font-size="12">启动构建不可变 Map · O(1) 表驱动分发</text>
+    <text x="74" y="236" fill="#cbd5e1" font-size="12">传入 InboundFrameContext，消除 if/else 膨胀</text>
+
+    <rect x="58" y="268" width="316" height="82" rx="12" fill="#172e47" stroke="#38bdf8" stroke-opacity="0.4"/>
+    <text x="74" y="294" fill="#e0f2fe" font-size="14" font-weight="700">InboundFrameHandler SPI</text>
+    <text x="74" y="316" fill="#93c5fd" font-size="12">如 CompensationFrameHandler</text>
+    <text x="74" y="336" fill="#cbd5e1" font-size="12">独立声明 requiresSubscriptionHeader()</text>
+
+    <rect x="58" y="368" width="316" height="82" rx="12" fill="#172e47" stroke="#38bdf8" stroke-opacity="0.4"/>
+    <text x="74" y="394" fill="#e0f2fe" font-size="14" font-weight="700">SubscriptionInterceptor</text>
+    <text x="74" y="416" fill="#93c5fd" font-size="12">业务侧轻量化订阅前后切面钩子</text>
+    <text x="74" y="436" fill="#cbd5e1" font-size="12">避免下游为少量定制整类 fork RouterHandler</text>
+  </g>
+  <line x1="216" y1="250" x2="216" y2="265" stroke="#7dd3fc" stroke-width="2" marker-end="url(#arr-s)"/>
+
+  <!-- Column 2: Facade & Cluster Transport -->
+  <rect x="424" y="108" width="352" height="360" rx="16" fill="#102530" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="440" y="124" width="212" height="26" rx="13" fill="#065f46" fill-opacity="0.8"/>
+  <text x="546" y="142" text-anchor="middle" fill="#a7f3d0" font-family="PingFang SC, Inter, sans-serif" font-size="12" font-weight="600">通用门面与集群传输解耦</text>
+
+  <g font-family="PingFang SC, Inter, sans-serif">
+    <rect x="442" y="168" width="316" height="82" rx="12" fill="#14323b" stroke="#34d399" stroke-opacity="0.45"/>
+    <text x="458" y="194" fill="#ecfdf5" font-size="14" font-weight="700">SendMessageHandler (兼容门面)</text>
+    <text x="458" y="216" fill="#6ee7b7" font-size="12">保持下游 API 与构造函数向后兼容</text>
+    <text x="458" y="236" fill="#cbd5e1" font-size="12">调度本机短路 vs 远端集群传输</text>
+
+    <rect x="442" y="268" width="316" height="82" rx="12" fill="#14323b" stroke="#34d399" stroke-opacity="0.45"/>
+    <text x="458" y="294" fill="#ecfdf5" font-size="14" font-weight="700">ClusterMessageTransport SPI</text>
+    <text x="458" y="316" fill="#6ee7b7" font-size="12">默认实现：PulsarClusterTransport</text>
+    <text x="458" y="336" fill="#cbd5e1" font-size="12">封装节点广播 + 跨 Pod 补偿转发</text>
+
+    <rect x="442" y="368" width="316" height="82" rx="12" fill="#14323b" stroke="#34d399" stroke-opacity="0.45"/>
+    <text x="458" y="394" fill="#ecfdf5" font-size="14" font-weight="700">Telemetry 公共协作者抽取</text>
+    <text x="458" y="416" fill="#6ee7b7" font-size="12">WebSocketTelemetrySupport / InboundTracingBridge</text>
+    <text x="458" y="436" fill="#cbd5e1" font-size="12">SessionCloseTelemetryStamper 消除重复埋点</text>
+  </g>
+  <line x1="600" y1="250" x2="600" y2="265" stroke="#34d399" stroke-width="2" marker-end="url(#arr-g)"/>
+
+  <!-- Column 3: Outbound Reliability Matrix -->
+  <rect x="808" y="108" width="352" height="360" rx="16" fill="#1c1d30" stroke="#a78bfa" stroke-opacity="0.5" stroke-width="1.5"/>
+  <rect x="824" y="124" width="212" height="26" rx="13" fill="#4c1d95" fill-opacity="0.8"/>
+  <text x="930" y="142" text-anchor="middle" fill="#ddd6fe" font-family="PingFang SC, Inter, sans-serif" font-size="12" font-weight="600">下行可靠性与生命周期矩阵</text>
+
+  <g font-family="PingFang SC, Inter, sans-serif">
+    <rect x="826" y="168" width="316" height="82" rx="12" fill="#25243d" stroke="#a78bfa" stroke-opacity="0.45"/>
+    <text x="842" y="194" fill="#f5f3ff" font-size="14" font-weight="700">背压策略 + 慢连接熔断</text>
+    <text x="842" y="216" fill="#c4b5fd" font-size="12">BackpressurePolicy (DROP / EVICT)</text>
+    <text x="842" y="236" fill="#cbd5e1" font-size="12">SlowConsumerDisconnectPolicy (1013) + 拦截器</text>
+
+    <rect x="826" y="268" width="316" height="82" rx="12" fill="#25243d" stroke="#a78bfa" stroke-opacity="0.45"/>
+    <text x="842" y="294" fill="#f5f3ff" font-size="14" font-weight="700">补偿策略链 + SPI 扩展</text>
+    <text x="842" y="316" fill="#c4b5fd" font-size="12">CompensationPolicyHandler (10 / 20 / 30)</text>
+    <text x="842" y="336" fill="#cbd5e1" font-size="12">EmptyBufferFallback · MessageBuffer · StateSync</text>
+
+    <rect x="826" y="368" width="316" height="82" rx="12" fill="#25243d" stroke="#a78bfa" stroke-opacity="0.45"/>
+    <text x="842" y="394" fill="#f5f3ff" font-size="14" font-weight="700">单向 DAG 生命周期协调</text>
+    <text x="842" y="416" fill="#c4b5fd" font-size="12">WebSocketSessionCleanupScheduler</text>
+    <text x="842" y="436" fill="#cbd5e1" font-size="12">DeliverySessionCoordinator → Participant</text>
+  </g>
+
+  <!-- Bottom Restraint Principle Banner -->
+  <rect x="40" y="490" width="1120" height="66" rx="14" fill="#17212f" stroke="#64748b" stroke-opacity="0.45"/>
+  <text x="64" y="518" fill="#f8fafc" font-family="PingFang SC, Inter, sans-serif" font-size="14" font-weight="700">设计克制边界（Where NOT to Over-Abstract）</text>
+  <text x="64" y="541" fill="#cbd5e1" font-family="PingFang SC, Inter, sans-serif" font-size="13">① 500 人扇出热路径保持过程式直通，零多余 Wrapper 分配与深拷贝　② 保留 SendMessageHandler 门面兼容　③ 一期不盲目引入分布式缓冲中间件</text>
+</svg>

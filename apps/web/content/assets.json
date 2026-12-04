@@ -498,5 +498,35 @@
     "usage": "content",
     "altText": "用户在后台执行期间修改要求并查询进度；协调层更新版本、替换执行，结果核验后播报，完整播放后更新交付状态与历史引用",
     "createdAt": "2026-11-15T20:31:52+08:00"
+  },
+  {
+    "id": "ws-overhaul-broadcast-architecture",
+    "storageKey": "images/websocket-gateway-overhaul/broadcast-architecture-before-after.svg",
+    "publicUrl": "/images/websocket-gateway-overhaul/broadcast-architecture-before-after.svg",
+    "mimeType": "image/svg+xml",
+    "byteSize": 10628,
+    "usage": "cover",
+    "altText": "WebSocket 实时广播链路改造前后架构对比图",
+    "createdAt": "2026-12-04T23:47:00+08:00"
+  },
+  {
+    "id": "ws-overhaul-multipod-compensation",
+    "storageKey": "images/websocket-gateway-overhaul/multipod-compensation-flow.svg",
+    "publicUrl": "/images/websocket-gateway-overhaul/multipod-compensation-flow.svg",
+    "mimeType": "image/svg+xml",
+    "byteSize": 7438,
+    "usage": "content",
+    "altText": "多 Pod 集群 WebSocket 补偿闭环流程图",
+    "createdAt": "2026-12-04T23:47:00+08:00"
+  },
+  {
+    "id": "ws-overhaul-spi-architecture",
+    "storageKey": "images/websocket-gateway-overhaul/spi-architecture-matrix.svg",
+    "publicUrl": "/images/websocket-gateway-overhaul/spi-architecture-matrix.svg",
+    "mimeType": "image/svg+xml",
+    "byteSize": 7740,
+    "usage": "content",
+    "altText": "paas-websocket 通用组件分层与 SPI 扩展点架构图",
+    "createdAt": "2026-12-04T23:47:00+08:00"
   }
 ]
