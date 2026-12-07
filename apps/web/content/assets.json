@@ -504,7 +504,7 @@
     "storageKey": "images/websocket-gateway-overhaul/broadcast-architecture-before-after.svg",
     "publicUrl": "/images/websocket-gateway-overhaul/broadcast-architecture-before-after.svg",
     "mimeType": "image/svg+xml",
-    "byteSize": 10628,
+    "byteSize": 11329,
     "usage": "cover",
     "altText": "WebSocket 实时广播链路改造前后架构对比图",
     "createdAt": "2026-12-04T23:47:00+08:00"
@@ -514,9 +514,9 @@
     "storageKey": "images/websocket-gateway-overhaul/multipod-compensation-flow.svg",
     "publicUrl": "/images/websocket-gateway-overhaul/multipod-compensation-flow.svg",
     "mimeType": "image/svg+xml",
-    "byteSize": 7438,
+    "byteSize": 8773,
     "usage": "content",
-    "altText": "多 Pod 集群 WebSocket 补偿闭环流程图",
+    "altText": "Topic 级单调版本号与客户端权威 HTTP 快照自愈时序图",
     "createdAt": "2026-12-04T23:47:00+08:00"
   },
   {
@@ -524,9 +524,19 @@
     "storageKey": "images/websocket-gateway-overhaul/spi-architecture-matrix.svg",
     "publicUrl": "/images/websocket-gateway-overhaul/spi-architecture-matrix.svg",
     "mimeType": "image/svg+xml",
-    "byteSize": 7740,
+    "byteSize": 8316,
     "usage": "content",
-    "altText": "paas-websocket 通用组件分层与 SPI 扩展点架构图",
+    "altText": "二次审计瘦身后的 paas-websocket 扁平四模块架构图",
     "createdAt": "2026-12-04T23:47:00+08:00"
+  },
+  {
+    "id": "ws-overhaul-threadless-send-queue",
+    "storageKey": "images/websocket-gateway-overhaul/threadless-serial-send-queue.svg",
+    "publicUrl": "/images/websocket-gateway-overhaul/threadless-serial-send-queue.svg",
+    "mimeType": "image/svg+xml",
+    "byteSize": 7273,
+    "usage": "content",
+    "altText": "无线程异步串行发送队列状态机流程图",
+    "createdAt": "2026-12-07T13:58:00+08:00"
   }
 ]

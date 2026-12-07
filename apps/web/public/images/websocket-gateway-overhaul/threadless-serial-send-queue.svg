@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="460" viewBox="0 0 1200 460" role="img" aria-labelledby="queue-title queue-desc">
+  <title id="queue-title">无线程异步串行发送队列状态机</title>
+  <desc id="queue-desc">展示 ConnectionSendQueue 通过 synchronized ArrayDeque、draining 令牌、Netty sendAsync + orTimeout、whenComplete 回调接力与迭代 trampoline 实现零常驻线程的严格 FIFO 串行发送。</desc>
+  <defs>
+    <linearGradient id="bg-q" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#0b1320"/>
+      <stop offset="1" stop-color="#132234"/>
+    </linearGradient>
+    <marker id="arr-q-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="arr-q-sky" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-q-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="460" rx="24" fill="url(#bg-q)"/>
+  <text x="48" y="52" fill="#f1f5f9" font-family="PingFang SC, Hiragino Sans GB, Inter, system-ui, sans-serif" font-size="24" font-weight="700">无线程异步串行发送队列：draining 令牌 + whenComplete + 迭代 Trampoline</text>
+  <text x="48" y="80" fill="#94a3b8" font-family="PingFang SC, Hiragino Sans GB, Inter, system-ui, sans-serif" font-size="14">废除每连接常驻虚拟线程；任意时刻单连接至多 1 帧在途，严格 FIFO 且空闲期占用 0 个线程</text>
+
+  <g font-family="PingFang SC, Inter, sans-serif">
+    <!-- Producers -->
+    <rect x="44" y="120" width="170" height="68" rx="12" fill="#172a45" stroke="#38bdf8" stroke-opacity="0.6"/>
+    <text x="129" y="149" text-anchor="middle" fill="#e0f2fe" font-size="14" font-weight="700">并发线程 A</text>
+    <text x="129" y="172" text-anchor="middle" fill="#93c5fd" font-size="12">enqueue(帧 1)</text>
+
+    <rect x="44" y="210" width="170" height="68" rx="12" fill="#172a45" stroke="#38bdf8" stroke-opacity="0.6"/>
+    <text x="129" y="239" text-anchor="middle" fill="#e0f2fe" font-size="14" font-weight="700">并发线程 B</text>
+    <text x="129" y="262" text-anchor="middle" fill="#93c5fd" font-size="12">enqueue(帧 2)</text>
+
+    <!-- ArrayDeque Lock -->
+    <rect x="252" y="142" width="194" height="114" rx="14" fill="#102b36" stroke="#34d399" stroke-opacity="0.65" stroke-width="1.5"/>
+    <text x="349" y="172" text-anchor="middle" fill="#ecfdf5" font-size="15" font-weight="700">synchronized (lock)</text>
+    <text x="349" y="196" text-anchor="middle" fill="#6ee7b7" font-size="12">入队 ArrayDeque（O(1)）</text>
+    <text x="349" y="218" text-anchor="middle" fill="#cbd5e1" font-size="12">容量超 1000 → 1013 熔断</text>
+    <text x="349" y="240" text-anchor="middle" fill="#94a3b8" font-size="11">按物理 channelId 独立索引</text>
+
+    <!-- Decision: draining -->
+    <rect x="484" y="142" width="174" height="114" rx="14" fill="#1b2438" stroke="#fbbf24" stroke-opacity="0.65" stroke-width="1.5"/>
+    <text x="571" y="176" text-anchor="middle" fill="#fef3c7" font-size="14" font-weight="700">draining == false ?</text>
+    <text x="571" y="202" text-anchor="middle" fill="#34d399" font-size="12">是：置 true，提交排空</text>
+    <text x="571" y="226" text-anchor="middle" fill="#94a3b8" font-size="12">否：O(1) 直接返回</text>
+    <text x="571" y="244" text-anchor="middle" fill="#94a3b8" font-size="11">等待在途帧回调接力</text>
+
+    <!-- Netty Async Send -->
+    <rect x="696" y="128" width="214" height="142" rx="14" fill="#0f2f2b" stroke="#34d399" stroke-opacity="0.7" stroke-width="1.5"/>
+    <text x="803" y="158" text-anchor="middle" fill="#d1fae5" font-size="15" font-weight="700">共享守护池排空发送</text>
+    <text x="803" y="182" text-anchor="middle" fill="#6ee7b7" font-size="12">poll() 取出队首 1 帧</text>
+    <text x="803" y="204" text-anchor="middle" fill="#ecfdf5" font-size="12">Netty sendAsync(frame)</text>
+    <text x="803" y="226" text-anchor="middle" fill="#cbd5e1" font-size="12">.copy().orTimeout(8s)</text>
+    <text x="803" y="250" text-anchor="middle" fill="#34d399" font-size="11">全程零阻塞 · 绝不调用 .get()</text>
+
+    <!-- whenComplete + Trampoline -->
+    <rect x="948" y="128" width="208" height="142" rx="14" fill="#172a45" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1.5"/>
+    <text x="1052" y="158" text-anchor="middle" fill="#e0f2fe" font-size="15" font-weight="700">whenComplete 接力</text>
+    <text x="1052" y="182" text-anchor="middle" fill="#7dd3fc" font-size="12">成功 / 失败 / 超时回调</text>
+    <text x="1052" y="204" text-anchor="middle" fill="#e0f2fe" font-size="12">迭代 Trampoline 检查队列</text>
+    <text x="1052" y="226" text-anchor="middle" fill="#cbd5e1" font-size="12">同步完成 → while 循环续发</text>
+    <text x="1052" y="250" text-anchor="middle" fill="#fbbf24" font-size="11">防递归爆栈 StackOverflow</text>
+
+    <!-- Idle / Disconnect Bar -->
+    <rect x="44" y="328" width="528" height="92" rx="14" fill="#162030" stroke="#64748b" stroke-opacity="0.5"/>
+    <text x="68" y="358" fill="#f8fafc" font-size="14" font-weight="700">连接休眠态与断连即刻销毁</text>
+    <text x="68" y="382" fill="#cbd5e1" font-size="12">· 队列排空后置 draining = false 退出，空闲长连接占用 0 个线程</text>
+    <text x="68" y="404" fill="#6ee7b7" font-size="12">· dispatchClose 按物理 channelId 调用 removeQueue()，O(1) 即刻销毁，零泄漏</text>
+
+    <rect x="604" y="328" width="552" height="92" rx="14" fill="#102530" stroke="#34d399" stroke-opacity="0.45"/>
+    <text x="628" y="358" fill="#a7f3d0" font-size="14" font-weight="700">为什么无需“每连接虚拟线程”？</text>
+    <text x="628" y="382" fill="#cbd5e1" font-size="12">· 避免万级连接常驻上万个阻塞虚拟线程栈与退出打断竞态</text>
+    <text x="628" y="404" fill="#cbd5e1" font-size="12">· 仅靠 draining 互斥令牌 + 一帧完结接力下一帧，天然保证单连接严格 FIFO</text>
+  </g>
+
+  <!-- Arrows -->
+  <path d="M 214 154 L 249 182" fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-q-sky)"/>
+  <path d="M 214 244 L 249 216" fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-q-sky)"/>
+  <line x1="446" y1="199" x2="481" y2="199" stroke="#34d399" stroke-width="2.2" marker-end="url(#arr-q-teal)"/>
+  <line x1="658" y1="199" x2="693" y2="199" stroke="#34d399" stroke-width="2.2" marker-end="url(#arr-q-teal)"/>
+  <line x1="910" y1="199" x2="945" y2="199" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arr-q-sky)"/>
+
+  <!-- Loop back from Trampoline to Send -->
+  <path d="M 1052 270 L 1052 300 L 803 300 L 803 274" fill="none" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#arr-q-amber)"/>
+  <text x="928" y="294" text-anchor="middle" fill="#fde68a" font-family="PingFang SC, Inter, sans-serif" font-size="12">队列非空 → 接力下一帧</text>
+</svg>
