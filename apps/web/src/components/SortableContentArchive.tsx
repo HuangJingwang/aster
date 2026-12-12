@@ -63,28 +63,30 @@ export function SortableContentArchive({
             browseLabel={browseLabel}
             baseHref={baseHref}
           />
-          <form className="archive-search" role="search" aria-label={`搜索${contentLabel}`} action={baseHref} key={`${query}:${tag}:${sort}`} onSubmit={event => {
-            event.preventDefault();
-            const value = String(new FormData(event.currentTarget).get('q') ?? '').trim();
-            router.push(filterHref(value, tag), { scroll: false });
-          }}>
-            <Search size={16} aria-hidden="true" />
-            <input type="hidden" name="sort" value={sort} />
-            <input type="hidden" name="tag" value={tag} />
-            <input type="search" name="q" aria-label={`搜索${contentLabel}`} defaultValue={query} placeholder={`搜索${contentLabel}…`} />
-            <button type="submit" aria-label="提交搜索"><ArrowRight size={16} aria-hidden="true" /></button>
-          </form>
-        </div>
-        {tags.length > 0 && <div className="archive-toolbar__topics">
-          <span className="archive-topic-label">按主题阅读</span>
-          <div className="archive-more-topics">
-            <select aria-label="选择主题" value={tag} onChange={event => router.push(filterHref(query, event.target.value), { scroll: false })}>
-              <option value="">全部主题</option>
-              {tag && !tagCounts.has(tag) && <option value={tag}>{tag}</option>}
-              {tags.map(value => <option key={value} value={value}>{value}</option>)}
-            </select>
+          <div className="archive-toolbar__controls">
+            {tags.length > 0 && <div className="archive-toolbar__topics">
+              <span className="archive-topic-label">按主题阅读</span>
+              <div className="archive-more-topics">
+                <select aria-label="选择主题" value={tag} onChange={event => router.push(filterHref(query, event.target.value), { scroll: false })}>
+                  <option value="">全部主题</option>
+                  {tag && !tagCounts.has(tag) && <option value={tag}>{tag}</option>}
+                  {tags.map(value => <option key={value} value={value}>{value}</option>)}
+                </select>
+              </div>
+            </div>}
+            <form className="archive-search" role="search" aria-label={`搜索${contentLabel}`} action={baseHref} key={`${query}:${tag}:${sort}`} onSubmit={event => {
+              event.preventDefault();
+              const value = String(new FormData(event.currentTarget).get('q') ?? '').trim();
+              router.push(filterHref(value, tag), { scroll: false });
+            }}>
+              <Search size={16} aria-hidden="true" />
+              <input type="hidden" name="sort" value={sort} />
+              <input type="hidden" name="tag" value={tag} />
+              <input type="search" name="q" aria-label={`搜索${contentLabel}`} defaultValue={query} placeholder={`搜索${contentLabel}…`} />
+              <button type="submit" aria-label="提交搜索"><ArrowRight size={16} aria-hidden="true" /></button>
+            </form>
           </div>
-        </div>}
+        </div>
         {(query || tag) && <div className="archive-toolbar__results">
           <p role="status">找到 {result.total} 篇{contentLabel}{query && <span> · “{query}”</span>}</p>
           <Link href={filterHref('', '')} scroll={false} aria-label="清除搜索和主题筛选"><X size={12} aria-hidden="true" />重置</Link>

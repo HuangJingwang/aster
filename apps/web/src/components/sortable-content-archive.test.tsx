@@ -37,6 +37,8 @@ test('topics switch directly while keeping search and sort, and reset keeps the 
   const more = host.querySelector<HTMLSelectElement>('select[aria-label="选择主题"]')!;
   expect(more.value).toBe('Java');
   expect(host.querySelectorAll('select[aria-label="选择主题"]')).toHaveLength(1);
+  expect(host.querySelector('.archive-toolbar__top .archive-toolbar__controls select[aria-label="选择主题"]')).not.toBeNull();
+  expect(host.querySelector('.archive-toolbar__top .archive-toolbar__controls form.archive-search')).not.toBeNull();
   expect(host.querySelector('.archive-topics')).toBeNull();
   more.value = 'Python';
   await act(async () => more.dispatchEvent(new Event('change', { bubbles: true })));

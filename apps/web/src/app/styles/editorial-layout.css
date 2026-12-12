@@ -66,8 +66,8 @@
 .resource-topic-select { display: flex; align-items: center; gap: 24px; font-size: 14px; }
 .resource-topic-select select { min-width: 180px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--journal-line); border-radius: 4px; color: var(--journal-ink); background: var(--journal-surface); font: inherit; }
 .resource-topic-select select:focus-visible { outline: 2px solid var(--journal-accent); outline-offset: 3px; }
-.archive-topic-label { font-size: 13px; color: var(--journal-muted); }
-.writing-collection .archive-toolbar__topics { justify-content: flex-start; gap: 16px; }
+.archive-topic-label { font-size: 13px; color: var(--journal-muted); white-space: nowrap; }
+.writing-collection .archive-toolbar__topics { justify-content: flex-start; gap: 10px; }
 
 .journal-taxonomy-index--directory { gap: 12px; margin-bottom: 32px; }
 .journal-taxonomy-index--directory a { min-height: 48px; padding: 12px 18px; font-size: 15px; }
