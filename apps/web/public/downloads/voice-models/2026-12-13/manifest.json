@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-13",
+  "timezone": "Asia/Shanghai",
+  "research_start": "2026-11-30",
+  "research_end": "2026-12-13",
+  "previous_snapshot": "../2026-11-29/",
+  "summary_models": 49,
+  "arena_entries": 31,
+  "changes_records": 556,
+  "limitations": [
+    "Index v2.1 and Arena refit: no index/Elo/TSR period deltas.",
+    "Summary Agentic Performance and embedded tau3Voice components differ; neither silently substituted.",
+    "Embedded components retained separately; not claimed as visible chart values.",
+    "No unified independently verified Chinese dialogue ranking covering all vendors.",
+    "MOSS measurements are vendor self-evaluation; interruption response is not stop latency.",
+    "DIAL score tables empty in fetched HTML; no fresh numerical ranking obtained.",
+    "Zero published costs are not free-service claims.",
+    "Source query timestamps are real retrieval times; announcement dates are distinct."
+  ]
+}

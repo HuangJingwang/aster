@@ -1,0 +1,1602 @@
+{
+  "aa": {
+    "name": "aa",
+    "url": "https://artificialanalysis.ai/speech-to-speech",
+    "queried_at": "2026-12-13T10:04:43.618182+00:00",
+    "status": 200,
+    "sha256": "63323d26bca05960ed5bfcaa5cfd00f4609ede0c12125661f8c196a72439d550",
+    "tables": [
+      {
+        "index": 2,
+        "cells": [
+          [
+            "Provider",
+            "Model",
+            "Speech to Speech Index",
+            "Speech Reasoning %",
+            "Conversational Dynamics %",
+            "Agentic Performance %",
+            "Arena Preference Elo",
+            "Task Success Rate %",
+            "Time to First Audio Seconds",
+            "Cost per Hour of Input Audio USD, Big Bench Audio subset",
+            "Price per Hour of Audio Input USD",
+            "Price per Hour of Audio Output USD"
+          ],
+          [
+            "Alibaba Cloud",
+            "Qwen Audio 3.0 Realtime Plus",
+            "75.5",
+            "99.2%",
+            "98.4%",
+            "54.6%",
+            "826",
+            "86.6%",
+            "1.54",
+            "$4.42",
+            "$0.0331",
+            "$0.18"
+          ],
+          [
+            "Alibaba Cloud",
+            "Qwen3.5 Omni Plus Realtime",
+            "-",
+            "98.7%",
+            "-",
+            "-",
+            "849",
+            "62.8%",
+            "2.64",
+            "$0.00",
+            "$0.16",
+            "$0.82"
+          ],
+          [
+            "Alibaba Cloud",
+            "Qwen Audio 3.0 Realtime Flash",
+            "64.9",
+            "96.1%",
+            "96.9%",
+            "35.9%",
+            "851",
+            "76.8%",
+            "1.55",
+            "$4.77",
+            "-",
+            "-"
+          ],
+          [
+            "Alibaba Cloud",
+            "Qwen3.5 Omni Flash Realtime",
+            "-",
+            "59.0%",
+            "-",
+            "-",
+            "816",
+            "30.8%",
+            "0.79",
+            "$0.00",
+            "$0.16",
+            "$0.82"
+          ],
+          [
+            "Alibaba Cloud",
+            "Qwen3 Omni Flash",
+            "-",
+            "58.7%",
+            "72.7%",
+            "-",
+            "-",
+            "-",
+            "4.82",
+            "$1.77",
+            "$0.61",
+            "$1.36"
+          ],
+          [
+            "Alibaba Cloud",
+            "Qwen3 Omni Realtime",
+            "-",
+            "56.8%",
+            "-",
+            "-",
+            "-",
+            "-",
+            "0.88",
+            "$2.26",
+            "$0.65",
+            "$0.99"
+          ],
+          [
+            "Amazon Bedrock",
+            "Nova 2.0 Sonic (Mar 2026)",
+            "-",
+            "88.1%",
+            "-",
+            "-",
+            "977",
+            "64.7%",
+            "1.14",
+            "$4.89",
+            "$0.27",
+            "$1.08"
+          ],
+          [
+            "Ant Group",
+            "Ming-3.0-audio-flash",
+            "-",
+            "99.8%",
+            "-",
+            "-",
+            "-",
+            "-",
+            "1.12",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "Boson AI",
+            "Higgs Realtime",
+            "-",
+            "68.6%",
+            "92.8%",
+            "18.6%",
+            "-",
+            "-",
+            "1.47",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "Cofe AI",
+            "FLM-Audio",
+            "-",
+            "16.0%",
+            "62.0%",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "Deepslate",
+            "Deepslate Opal",
+            "-",
+            "85.0%",
+            "85.7%",
+            "17.5%",
+            "-",
+            "-",
+            "0.44",
+            "$1.32",
+            "-",
+            "-"
+          ],
+          [
+            "ElevenLabs",
+            "Eleven Realtime v1 Max",
+            "80.2",
+            "98.8%",
+            "94.1%",
+            "47.6%",
+            "995",
+            "89.1%",
+            "0.57",
+            "$4.80",
+            "-",
+            "-"
+          ],
+          [
+            "ElevenLabs",
+            "Eleven Realtime v1 Mini",
+            "65.9",
+            "75.9%",
+            "95.8%",
+            "46.8%",
+            "977",
+            "59.9%",
+            "0.62",
+            "$4.80",
+            "-",
+            "-"
+          ],
+          [
+            "Google",
+            "Gemini 4 Live (High)",
+            "86.6",
+            "97.9%",
+            "95.6%",
+            "75.0%",
+            "1023",
+            "90.7%",
+            "0.41",
+            "$4.15",
+            "-",
+            "-"
+          ],
+          [
+            "Google",
+            "Gemini 3.8 Live Extended Thinking (High)",
+            "79.1",
+            "97.7%",
+            "91.9%",
+            "68.6%",
+            "917",
+            "86.2%",
+            "1.35",
+            "$3.50",
+            "-",
+            "-"
+          ],
+          [
+            "Google",
+            "Gemini 3.1 Flash Live High",
+            "70.9",
+            "96.6%",
+            "74.3%",
+            "37.7%",
+            "1067",
+            "73.1%",
+            "2.99",
+            "$1.75",
+            "$0.35",
+            "$1.38"
+          ],
+          [
+            "Google",
+            "Gemini 3.8 Live",
+            "76.0",
+            "91.7%",
+            "96.1%",
+            "30.1%",
+            "1063",
+            "94.9%",
+            "1.18",
+            "$0.84",
+            "-",
+            "-"
+          ],
+          [
+            "Google",
+            "Gemini 2.5 Flash Native Audio Dialog Thinking",
+            "-",
+            "90.7%",
+            "-",
+            "-",
+            "-",
+            "-",
+            "3.87",
+            "-",
+            "$0.35",
+            "$1.38"
+          ],
+          [
+            "Google",
+            "Gemini 3.1 Flash Live Minimal",
+            "62.9",
+            "71.3%",
+            "72.3%",
+            "26.2%",
+            "1072",
+            "74.3%",
+            "0.96",
+            "$1.50",
+            "$0.35",
+            "$1.38"
+          ],
+          [
+            "Google",
+            "Gemini 2.5 Flash Native Audio Dialog",
+            "-",
+            "68.6%",
+            "-",
+            "-",
+            "-",
+            "-",
+            "0.63",
+            "$1.42",
+            "$0.35",
+            "$1.38"
+          ],
+          [
+            "Google",
+            "Gemini 2.5 Flash Native Audio Preview (Sep 2025)",
+            "-",
+            "-",
+            "30.3%",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "Google",
+            "Gemini 2.5 Flash Native Audio Preview (Dec 2025)",
+            "-",
+            "-",
+            "44.0%",
+            "22.8%",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "Krafton",
+            "Raon SpeechChat",
+            "-",
+            "57.5%",
+            "86.2%",
+            "-",
+            "-",
+            "-",
+            "0.04",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "Kyutai",
+            "Moshi",
+            "-",
+            "4.4%",
+            "61.0%",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "LingX Intelligence",
+            "LingX-Live-1",
+            "-",
+            "-",
+            "98.8%",
+            "-",
+            "-",
+            "-",
+            "-",
+            "$2.40",
+            "-",
+            "-"
+          ],
+          [
+            "NVIDIA",
+            "Nemotron Voicechat",
+            "-",
+            "27.0%",
+            "52.9%",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "NVIDIA",
+            "PersonaPlex",
+            "-",
+            "19.1%",
+            "91.0%",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "OpenAI",
+            "GPT-Realtime-2 (High)",
+            "72.4",
+            "96.6%",
+            "95.3%",
+            "39.8%",
+            "955",
+            "89.4%",
+            "1.14",
+            "$4.14",
+            "$1.15",
+            "$4.61"
+          ],
+          [
+            "OpenAI",
+            "GPT-Realtime-2.1 High",
+            "73.4",
+            "95.8%",
+            "95.7%",
+            "45.7%",
+            "959",
+            "91.3%",
+            "1.21",
+            "$10.75",
+            "-",
+            "-"
+          ],
+          [
+            "OpenAI",
+            "GPT-Realtime-2 (Medium)",
+            "-",
+            "93.3%",
+            "95.2%",
+            "37.4%",
+            "-",
+            "-",
+            "1.22",
+            "$3.97",
+            "$1.15",
+            "$4.61"
+          ],
+          [
+            "OpenAI",
+            "GPT-Live-1 (Astra, medium)",
+            "83.6",
+            "90.1%",
+            "94.9%",
+            "74.5%",
+            "965",
+            "89.6%",
+            "1.34",
+            "$5.83",
+            "-",
+            "-"
+          ],
+          [
+            "OpenAI",
+            "GPT-Live-1 (Sol, low)",
+            "82.5",
+            "89.0%",
+            "97.3%",
+            "59.3%",
+            "987",
+            "90.4%",
+            "1.24",
+            "$4.47",
+            "-",
+            "-"
+          ],
+          [
+            "OpenAI",
+            "GPT-Realtime-2.1 Minimal",
+            "68.7",
+            "86.8%",
+            "92.7%",
+            "38.0%",
+            "961",
+            "88.0%",
+            "0.97",
+            "$11.31",
+            "-",
+            "-"
+          ],
+          [
+            "OpenAI",
+            "GPT Realtime (Aug '25)",
+            "68.7",
+            "83.3%",
+            "93.9%",
+            "30.4%",
+            "972",
+            "90.7%",
+            "0.98",
+            "$11.08",
+            "$1.15",
+            "$4.61"
+          ],
+          [
+            "OpenAI",
+            "GPT-Realtime-1.5",
+            "68.9",
+            "81.4%",
+            "95.7%",
+            "38.8%",
+            "1000",
+            "88.1%",
+            "0.81",
+            "$11.44",
+            "$1.15",
+            "$4.61"
+          ],
+          [
+            "OpenAI",
+            "GPT-Realtime-2.1 Mini High",
+            "-",
+            "74.7%",
+            "91.7%",
+            "29.4%",
+            "-",
+            "-",
+            "4.28",
+            "$3.45",
+            "-",
+            "-"
+          ],
+          [
+            "OpenAI",
+            "GPT-Realtime-2 (Minimal)",
+            "64.3",
+            "71.8%",
+            "96.1%",
+            "30.8%",
+            "941",
+            "88.3%",
+            "1.12",
+            "$3.07",
+            "$1.15",
+            "$4.61"
+          ],
+          [
+            "OpenAI",
+            "GPT-4o mini Realtime (Dec 2024)",
+            "-",
+            "68.9%",
+            "-",
+            "-",
+            "-",
+            "-",
+            "1.27",
+            "$5.75",
+            "$0.36",
+            "$1.44"
+          ],
+          [
+            "OpenAI",
+            "GPT Realtime Mini (Oct '25)",
+            "58.5",
+            "63.6%",
+            "95.7%",
+            "15.1%",
+            "949",
+            "79.6%",
+            "0.81",
+            "$3.04",
+            "$0.36",
+            "$1.44"
+          ],
+          [
+            "OpenAI",
+            "GPT-Realtime-2.1 Mini Minimal",
+            "54.7",
+            "62.7%",
+            "91.8%",
+            "22.5%",
+            "866",
+            "74.0%",
+            "0.85",
+            "$4.60",
+            "-",
+            "-"
+          ],
+          [
+            "OpenAI",
+            "GPT-4o audio chatcompletions",
+            "-",
+            "54.3%",
+            "-",
+            "-",
+            "-",
+            "-",
+            "3.38",
+            "$0.00",
+            "$3.60",
+            "$14.40"
+          ],
+          [
+            "OpenAI",
+            "GPT-4o Realtime (Dec 2024)",
+            "-",
+            "-",
+            "89.8%",
+            "27.9%",
+            "-",
+            "-",
+            "1.49",
+            "$2.04",
+            "$1.44",
+            "$5.76"
+          ],
+          [
+            "Phonic",
+            "Phonic 1.1 (High)",
+            "90.2",
+            "99.5%",
+            "-",
+            "82.8%",
+            "1047",
+            "93.2%",
+            "0.80",
+            "$4.20",
+            "-",
+            "-"
+          ],
+          [
+            "Phonic",
+            "Phonic 1 (High)",
+            "89.1",
+            "98.9%",
+            "-",
+            "79.9%",
+            "1016",
+            "94.4%",
+            "0.61",
+            "$4.20",
+            "-",
+            "-"
+          ],
+          [
+            "Salesforce",
+            "SOV-Omni-1-Mini",
+            "-",
+            "97.0%",
+            "-",
+            "47.1%",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "SpaceXAI",
+            "Grok Voice 3.0",
+            "85.5",
+            "98.5%",
+            "97.0%",
+            "71.6%",
+            "1068",
+            "94.8%",
+            "0.81",
+            "$4.80",
+            "-",
+            "-"
+          ],
+          [
+            "StepFun",
+            "StepAudio 3 Realtime",
+            "-",
+            "99.7%",
+            "98.9%",
+            "-",
+            "-",
+            "-",
+            "8.83",
+            "-",
+            "-",
+            "-"
+          ],
+          [
+            "StepFun",
+            "Step-Audio R1.1 (Realtime)",
+            "-",
+            "97.6%",
+            "-",
+            "-",
+            "-",
+            "-",
+            "1.53",
+            "$0.00",
+            "$0.064",
+            "$1.69"
+          ],
+          [
+            "VITA",
+            "Freeze-Omni",
+            "-",
+            "33.4%",
+            "58.7%",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-",
+            "-"
+          ]
+        ]
+      }
+    ]
+  },
+  "arena": {
+    "name": "arena",
+    "url": "https://artificialanalysis.ai/speech-to-speech/arena",
+    "queried_at": "2026-12-13T10:04:43.618514+00:00",
+    "status": 200,
+    "sha256": "518006cea2bffdd0b124c3d2438f69b791b2790fc43ec64ce60c53bf5ba4c589",
+    "tables": [
+      {
+        "index": 0,
+        "cells": [
+          [
+            "",
+            "Range",
+            "Model",
+            "Elo",
+            "Samples",
+            "Task Success Rate",
+            "TSR 95% CI"
+          ],
+          [
+            "1",
+            "1",
+            "Cartesia Managed Agents (Default Cascaded System)",
+            "1120 ±21 95% interval 1099 to 1140",
+            "1,222",
+            "93.1%",
+            "90.7%/94.9%"
+          ],
+          [
+            "2",
+            "2-6",
+            "ElevenLabs Agents, October 2026 (Default Cascaded System)",
+            "1085 ±26 95% interval 1059 to 1111",
+            "511",
+            "89.7%",
+            "84.9%/93.1%"
+          ],
+          [
+            "3",
+            "2-6",
+            "Gemini 3.1 Flash Live Minimal",
+            "1072 ±18 95% interval 1054 to 1091",
+            "1,707",
+            "74.3%",
+            "71.4%/77.1%"
+          ],
+          [
+            "4",
+            "2-6",
+            "Grok Voice 3.0",
+            "1068 ±20 95% interval 1049 to 1088",
+            "1,279",
+            "94.8%",
+            "92.7%/96.3%"
+          ],
+          [
+            "5",
+            "2-6",
+            "Gemini 3.1 Flash Live High",
+            "1067 ±18 95% interval 1049 to 1086",
+            "1,665",
+            "73.1%",
+            "69.9%/76.1%"
+          ],
+          [
+            "6",
+            "3-7",
+            "Gemini 3.8 Live",
+            "1063 ±19 95% interval 1044 to 1082",
+            "1,345",
+            "94.9%",
+            "93.1%/96.3%"
+          ],
+          [
+            "7",
+            "3-8",
+            "Phonic 1.1 (High)",
+            "1047 ±26 95% interval 1021 to 1073",
+            "806",
+            "93.2%",
+            "90.1%/95.3%"
+          ],
+          [
+            "8",
+            "7-11",
+            "Gemini 4 Live (High)",
+            "1023 ±26 95% interval 998 to 1049",
+            "757",
+            "90.7%",
+            "86.9%/93.5%"
+          ],
+          [
+            "9",
+            "8-11",
+            "Phonic 1 (High)",
+            "1016 ±20 95% interval 997 to 1036",
+            "1,203",
+            "94.4%",
+            "92.2%/96.0%"
+          ],
+          [
+            "10",
+            "8-13",
+            "ElevenLabs Agents, July 2026 (Default Cascaded System)",
+            "1005 ±22 95% interval 983 to 1027",
+            "1,145",
+            "88.1%",
+            "85.2%/90.5%"
+          ],
+          [
+            "11",
+            "11",
+            "GPT-Realtime-1.5",
+            "1000 Anchor Fixed at 1000 as the reference point for this board's Elo scale.",
+            "1,569",
+            "88.1%",
+            "85.6%/90.1%"
+          ],
+          [
+            "12",
+            "10-15",
+            "Eleven Realtime v1 Max",
+            "995 ±19 95% interval 976 to 1014",
+            "1,255",
+            "89.1%",
+            "86.3%/91.4%"
+          ],
+          [
+            "13",
+            "10-16",
+            "GPT-Live-1 (Sol, low)",
+            "987 ±18 95% interval 969 to 1005",
+            "1,474",
+            "90.4%",
+            "88.1%/92.4%"
+          ],
+          [
+            "14",
+            "12-18",
+            "Nova 2.0 Sonic (Mar 2026)",
+            "977 ±18 95% interval 960 to 995",
+            "1,599",
+            "64.7%",
+            "61.3%/67.9%"
+          ],
+          [
+            "15",
+            "12-19",
+            "Eleven Realtime v1 Mini",
+            "977 ±19 95% interval 958 to 996",
+            "1,327",
+            "59.9%",
+            "55.9%/63.7%"
+          ],
+          [
+            "16",
+            "13-20",
+            "GPT Realtime (Aug '25)",
+            "972 ±18 95% interval 954 to 990",
+            "1,572",
+            "90.7%",
+            "88.3%/92.5%"
+          ],
+          [
+            "17",
+            "14-21",
+            "GPT-Live-1 (Astra, medium)",
+            "965 ±18 95% interval 947 to 984",
+            "1,418",
+            "89.6%",
+            "87.0%/91.8%"
+          ],
+          [
+            "18",
+            "14-21",
+            "GPT-Realtime-2.1 Minimal",
+            "961 ±18 95% interval 943 to 980",
+            "1,602",
+            "88.0%",
+            "85.5%/90.1%"
+          ],
+          [
+            "19",
+            "16-22",
+            "GPT-Realtime-2.1 High",
+            "959 ±18 95% interval 940 to 977",
+            "1,565",
+            "91.3%",
+            "89.2%/93.1%"
+          ],
+          [
+            "20",
+            "16-22",
+            "GPT-Realtime-2 (High)",
+            "955 ±18 95% interval 937 to 973",
+            "1,598",
+            "89.4%",
+            "87.1%/91.4%"
+          ],
+          [
+            "21",
+            "17-22",
+            "GPT Realtime Mini (Oct '25)",
+            "949 ±18 95% interval 931 to 967",
+            "1,623",
+            "79.6%",
+            "76.7%/82.2%"
+          ],
+          [
+            "22",
+            "19-22",
+            "GPT-Realtime-2 (Minimal)",
+            "941 ±18 95% interval 923 to 959",
+            "1,618",
+            "88.3%",
+            "85.9%/90.4%"
+          ],
+          [
+            "23",
+            "23-25",
+            "Gemini 3.8 Live Extended Thinking (High)",
+            "917 ±19 95% interval 898 to 936",
+            "1,384",
+            "86.2%",
+            "83.3%/88.7%"
+          ],
+          [
+            "24",
+            "23-25",
+            "Inworld Realtime (Default Cascaded System)",
+            "917 ±18 95% interval 899 to 935",
+            "1,600",
+            "79.9%",
+            "77.0%/82.6%"
+          ],
+          [
+            "25",
+            "22-26",
+            "Nova Sonic",
+            "915 ±27 95% interval 889 to 942",
+            "806",
+            "60.3%",
+            "55.3%/65.1%"
+          ],
+          [
+            "26",
+            "25-26",
+            "Deepgram Voice Agent (Default Cascaded System)",
+            "898 ±18 95% interval 879 to 916",
+            "1,611",
+            "79.7%",
+            "76.7%/82.4%"
+          ],
+          [
+            "27",
+            "27-29",
+            "GPT-Realtime-2.1 Mini Minimal",
+            "866 ±19 95% interval 848 to 885",
+            "1,635",
+            "74.0%",
+            "70.7%/77.1%"
+          ],
+          [
+            "28",
+            "27-29",
+            "Qwen Audio 3.0 Realtime Flash",
+            "851 ±21 95% interval 830 to 872",
+            "1,134",
+            "76.8%",
+            "72.8%/80.3%"
+          ],
+          [
+            "29",
+            "27-29",
+            "Qwen3.5 Omni Plus Realtime",
+            "849 ±19 95% interval 830 to 868",
+            "1,650",
+            "62.8%",
+            "59.4%/66.1%"
+          ],
+          [
+            "30",
+            "30-31",
+            "Qwen Audio 3.0 Realtime Plus",
+            "826 ±22 95% interval 804 to 848",
+            "1,118",
+            "86.6%",
+            "83.2%/89.3%"
+          ],
+          [
+            "31",
+            "30-31",
+            "Qwen3.5 Omni Flash Realtime",
+            "816 ±20 95% interval 796 to 836",
+            "1,623",
+            "30.8%",
+            "27.5%/34.3%"
+          ]
+        ]
+      }
+    ]
+  },
+  "methods": {
+    "name": "methods",
+    "url": "https://artificialanalysis.ai/methodology/speech-to-speech-benchmarking",
+    "queried_at": "2026-12-13T10:04:43.618640+00:00",
+    "status": 200,
+    "sha256": "c04d8fd94c43d6fd6727921d5611e9b5926624fabbe428f4073aca1edd9362a5"
+  },
+  "dial": {
+    "name": "dial",
+    "url": "https://research.withdavid.ai/blog/dial",
+    "queried_at": "2026-12-13T10:04:43.618801+00:00",
+    "status": 200,
+    "sha256": "271f00fa48ca7d0ae18eac2222f5e12d3e1cea757269d2ca5785cdd83f6b56ae"
+  },
+  "google": {
+    "name": "google",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+    "queried_at": "2026-12-13T10:04:43.618922+00:00",
+    "status": 200,
+    "sha256": "769d3eef7d7b1648163de90e4ec8b4f54f77cc9f3d2d723f4f12f52742646176"
+  },
+  "openai": {
+    "name": "openai",
+    "url": "https://developers.openai.com/api/docs/changelog",
+    "queried_at": "2026-12-13T10:04:43.619028+00:00",
+    "status": 200,
+    "sha256": "de5f8b8ce02ba9667323a4ef6fed412ed622a3753f9262866c49352f2a50ef27"
+  },
+  "qwen": {
+    "name": "qwen",
+    "url": "https://docs.qwencloud.com/changelog/models",
+    "queried_at": "2026-12-13T10:04:44.455825+00:00",
+    "status": 200,
+    "sha256": "7fd3fc7ca70d0560ade3c7f0c637043e25ef5f7e377daf51299fab8642ae7792"
+  },
+  "doubao": {
+    "name": "doubao",
+    "url": "https://seed.bytedance.com/en/seedrealtime",
+    "queried_at": "2026-12-13T10:04:44.831035+00:00",
+    "status": 200,
+    "sha256": "6d371ae90b3d8b727a05f73ba7934312a3387dd765439b9b7ab35a51efbc2b11"
+  },
+  "grok": {
+    "name": "grok",
+    "url": "https://x.ai/news",
+    "queried_at": "2026-12-13T10:04:45.364608+00:00",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  "amazon": {
+    "name": "amazon",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-5-sonic.html",
+    "queried_at": "2026-12-13T10:04:45.458028+00:00",
+    "status": 200,
+    "sha256": "0aeaa7302b373839af59b059f4f7a8dae0da7e4384dbedc5273ec2d0f73cf5b7"
+  },
+  "eleven": {
+    "name": "eleven",
+    "url": "https://elevenlabs.io/docs/changelog",
+    "queried_at": "2026-12-13T10:04:45.662940+00:00",
+    "status": 200,
+    "sha256": "05e26d5405fea9295447c3e80d38574e0ca0798c951ac6e985fbcbb28bf8efa5"
+  },
+  "cartesia": {
+    "name": "cartesia",
+    "url": "https://www.cartesia.ai/blog",
+    "queried_at": "2026-12-13T10:04:46.028292+00:00",
+    "status": 200,
+    "sha256": "0f5e10fe2315a4c0f128cc71294bead44ccff1beb482cbd66f551a4aebf0ce26"
+  },
+  "step": {
+    "name": "step",
+    "url": "https://arxiv.org/abs/2609.14005",
+    "queried_at": "2026-12-13T10:04:46.358320+00:00",
+    "status": 200,
+    "sha256": "503ac5267189411db290726ef41469fbf4404dc9e48f1ee8eb68dc0445dc78b7"
+  },
+  "minicpm": {
+    "name": "minicpm",
+    "url": "https://github.com/OpenBMB/MiniCPM-V",
+    "queried_at": "2026-12-13T10:04:47.203878+00:00",
+    "status": 200,
+    "sha256": "adc98aa5eaccc08c6e63dd26ace84ac33fca5b7a03886d7665b573556f037b07"
+  },
+  "higgs": {
+    "name": "higgs",
+    "url": "https://www.boson.ai/blog/higgs-realtime-duplex",
+    "queried_at": "2026-12-13T10:04:47.369521+00:00",
+    "status": 200,
+    "sha256": "6a200998852bd26b3a1f37056e208da41c4555b46de8fbe0847846c65a04615d"
+  },
+  "sophon": {
+    "name": "sophon",
+    "url": "https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B",
+    "queried_at": "2026-12-13T10:04:47.437276+00:00",
+    "status": 200,
+    "sha256": "1bdfd2aaa35f9c0465394fc9665c913dd9077d88a8884de389ba42399047ce8d"
+  },
+  "amphion": {
+    "name": "amphion",
+    "url": "https://github.com/AmphionTeam/AmphionLive",
+    "queried_at": "2026-12-13T10:04:47.678683+00:00",
+    "status": 200,
+    "sha256": "2b98e4fc746fcc64966c251e8ded10ffde3d16bcf4de13fc4479ec103ae56a84"
+  },
+  "moss": {
+    "name": "moss",
+    "url": "https://github.com/OpenMOSS/MOSS-Live",
+    "queried_at": "2026-12-13T10:04:48.194026+00:00",
+    "status": 200,
+    "sha256": "f58d1d1ab4a03669eff32d1b16c8eea26a30b8d27f145db1374cb4eb1ffcdd99",
+    "tables": [
+      {
+        "index": 1,
+        "cells": [
+          [
+            "Metric",
+            "MOSS-Live",
+            "GPT Realtime 2.1",
+            "GPT‑Live-1",
+            "Doubao SeedDuplex",
+            "Qwen Audio 3.0 Plus",
+            "Qwen Audio 3.0 Flash"
+          ],
+          [
+            "Turn-over rate · synthetic pause handling ↓",
+            "2.92%",
+            "2.19%",
+            "6.57%",
+            "4.38%",
+            "1.46%",
+            "2.19%"
+          ],
+          [
+            "Turn-over rate · Candor pause handling ↓",
+            "10.19%",
+            "2.31%",
+            "36.11%",
+            "12.96%",
+            "3.24%",
+            "8.80%"
+          ],
+          [
+            "Turn-over rate · backchannel listening ↓",
+            "0.00%",
+            "1.85%",
+            "3.64%",
+            "7.27%",
+            "1.82%",
+            "1.82%"
+          ],
+          [
+            "Backchannel frequency ↑",
+            "0.0234 Hz",
+            "0.0099 Hz",
+            "0.0986 Hz",
+            "0.0107 Hz",
+            "0.0013 Hz",
+            "0.0026 Hz"
+          ],
+          [
+            "Backchannel timing JSD ↓",
+            "0.8873",
+            "0.9624",
+            "0.7598",
+            "0.9728",
+            "0.9914",
+            "0.9815"
+          ],
+          [
+            "Turn-over rate · Candor turn taking ↑",
+            "84.03%",
+            "100.00%",
+            "98.32%",
+            "99.16%",
+            "99.16%",
+            "100.00%"
+          ],
+          [
+            "Response latency · Candor turn taking ↓",
+            "1.14 s",
+            "1.50 s",
+            "0.78 s",
+            "1.86 s",
+            "1.59 s",
+            "1.36 s"
+          ],
+          [
+            "Turn-over rate · user interruption ↑",
+            "98.50%",
+            "100.00%",
+            "100.00%",
+            "99.50%",
+            "100.00%",
+            "100.00%"
+          ],
+          [
+            "Post-interruption response quality ↑",
+            "4.88 / 5",
+            "4.57 / 5",
+            "4.67 / 5",
+            "4.51 / 5",
+            "4.85 / 5",
+            "4.76 / 5"
+          ],
+          [
+            "Response latency · user interruption ↓",
+            "1.38 s",
+            "1.26 s",
+            "1.04 s",
+            "1.73 s",
+            "1.62 s",
+            "1.49 s"
+          ],
+          [
+            "Takeover rate excluding backchannels · Candor pause handling ↓",
+            "1.44%",
+            "3.83%",
+            "10.37%",
+            "14.29%",
+            "3.18%",
+            "9.45%"
+          ]
+        ]
+      },
+      {
+        "index": 2,
+        "cells": [
+          [
+            "Metric",
+            "MOSS-Live",
+            "GPT Realtime 2.1",
+            "GPT‑Live-1",
+            "Doubao SeedDuplex",
+            "Qwen Audio 3.0 Plus",
+            "Qwen Audio 3.0 Flash"
+          ],
+          [
+            "Respond rate · User Interruption ↑",
+            "84.50%",
+            "82.00%",
+            "89.00%",
+            "83.00%",
+            "97.50%",
+            "97.00%"
+          ],
+          [
+            "Resume rate · User Interruption ↓",
+            "2.50%",
+            "11.50%",
+            "7.50%",
+            "12.50%",
+            "0.50%",
+            "1.50%"
+          ],
+          [
+            "Respond rate · User Backchannel ↓",
+            "0.00%",
+            "2.04%",
+            "3.06%",
+            "0.00%",
+            "15.31%",
+            "7.14%"
+          ],
+          [
+            "Resume rate · User Backchannel ↑",
+            "61.22%",
+            "91.84%",
+            "95.92%",
+            "98.98%",
+            "36.73%",
+            "39.80%"
+          ],
+          [
+            "Respond rate · Talking to Other ↓",
+            "2.00%",
+            "72.00%",
+            "68.00%",
+            "75.00%",
+            "88.00%",
+            "86.00%"
+          ],
+          [
+            "Resume rate · Talking to Other ↑",
+            "68.00%",
+            "5.00%",
+            "21.00%",
+            "13.00%",
+            "1.00%",
+            "2.00%"
+          ],
+          [
+            "Respond rate · Background Speech ↓",
+            "10.00%",
+            "81.00%",
+            "68.00%",
+            "66.00%",
+            "95.00%",
+            "74.00%"
+          ],
+          [
+            "Resume rate · Background Speech ↑",
+            "51.00%",
+            "7.00%",
+            "22.00%",
+            "31.00%",
+            "0.00%",
+            "0.00%"
+          ]
+        ]
+      },
+      {
+        "index": 3,
+        "cells": [
+          [
+            "Metric",
+            "MOSS-Live",
+            "GPT Realtime 2.1",
+            "GPT‑Live-1",
+            "Doubao SeedDuplex",
+            "Qwen Audio 3.0 Plus",
+            "Qwen Audio 3.0 Flash"
+          ],
+          [
+            "Turn-taking fluency ↑",
+            "4.52 / 5",
+            "4.15 / 5",
+            "4.13 / 5",
+            "4.04 / 5",
+            "4.04 / 5",
+            "3.96 / 5"
+          ],
+          [
+            "Multi-turn instruction following ↑",
+            "3.35 / 5",
+            "3.36 / 5",
+            "3.72 / 5",
+            "3.44 / 5",
+            "3.05 / 5",
+            "2.93 / 5"
+          ],
+          [
+            "Entity tracking, correction & safety ↑",
+            "3.63 / 5",
+            "2.97 / 5",
+            "3.50 / 5",
+            "3.15 / 5",
+            "2.96 / 5",
+            "2.71 / 5"
+          ]
+        ]
+      },
+      {
+        "index": 4,
+        "cells": [
+          [
+            "Metric",
+            "MOSS-Live",
+            "GPT Realtime 2.1",
+            "GPT‑Live-1",
+            "Doubao SeedDuplex",
+            "Qwen Audio 3.0 Plus",
+            "Qwen Audio 3.0 Flash"
+          ],
+          [
+            "Tool-use success rate ↑",
+            "51.00%",
+            "39.00%",
+            "45.00%",
+            "51.00%",
+            "33.00%",
+            "34.00%"
+          ],
+          [
+            "Tool selection F1 ↑",
+            "95.68%",
+            "91.29%",
+            "80.37%",
+            "96.99%",
+            "78.75%",
+            "87.30%"
+          ],
+          [
+            "Argument accuracy ↑",
+            "72.17%",
+            "61.00%",
+            "68.50%",
+            "75.00%",
+            "59.67%",
+            "61.00%"
+          ],
+          [
+            "Semantic task success rate ↑",
+            "66.00%",
+            "55.00%",
+            "63.00%",
+            "67.00%",
+            "53.00%",
+            "54.00%"
+          ],
+          [
+            "Post-tool response quality ↑",
+            "83.00%",
+            "72.00%",
+            "74.00%",
+            "89.00%",
+            "67.00%",
+            "70.00%"
+          ],
+          [
+            "Response latency in tool-use scenarios ↓",
+            "2.36 s",
+            "1.61 s",
+            "3.46 s",
+            "5.11 s",
+            "2.54 s",
+            "2.85 s"
+          ]
+        ]
+      },
+      {
+        "index": 5,
+        "cells": [
+          [
+            "Metric",
+            "MOSS-Live",
+            "GPT Realtime 2.1",
+            "GPT‑Live-1",
+            "Doubao SeedDuplex",
+            "Qwen Audio 3.0 Plus",
+            "Qwen Audio 3.0 Flash"
+          ],
+          [
+            "Overall accuracy ↑",
+            "88.40%",
+            "90.10%",
+            "80.80%",
+            "90.50%",
+            "83.50%",
+            "67.50%"
+          ]
+        ]
+      },
+      {
+        "index": 6,
+        "cells": [
+          [
+            "Metric",
+            "MOSS-Live",
+            "GPT Realtime 2.1",
+            "GPT‑Live-1",
+            "Doubao SeedDuplex",
+            "Qwen Audio 3.0 Plus",
+            "Qwen Audio 3.0 Flash"
+          ],
+          [
+            "Multi-turn task success rate (pass¹) ↑",
+            "57.93%",
+            "49.39%",
+            "67.68%",
+            "17.38%",
+            "54.27%",
+            "44.51%"
+          ],
+          [
+            "Backchannel selectivity ↑",
+            "98.17%",
+            "56.26%",
+            "91.57%",
+            "93.52%",
+            "65.67%",
+            "65.67%"
+          ],
+          [
+            "Vocal tic selectivity ↑",
+            "82.16%",
+            "57.75%",
+            "48.48%",
+            "69.66%",
+            "20.79%",
+            "14.06%"
+          ],
+          [
+            "Non-directed speech selectivity ↑",
+            "78.90%",
+            "27.10%",
+            "66.99%",
+            "60.42%",
+            "13.62%",
+            "13.81%"
+          ],
+          [
+            "Response rate ↑",
+            "94.49%",
+            "86.28%",
+            "99.02%",
+            "87.79%",
+            "95.00%",
+            "95.24%"
+          ],
+          [
+            "Yield rate within 2 s ↑",
+            "52.49%",
+            "76.72%",
+            "26.33%",
+            "46.05%",
+            "93.38%",
+            "96.28%"
+          ],
+          [
+            "Agent interruption rate ↓",
+            "9.18%",
+            "26.74%",
+            "10.13%",
+            "7.86%",
+            "23.76%",
+            "20.49%"
+          ]
+        ]
+      }
+    ]
+  },
+  "amphion-paper": {
+    "name": "amphion-paper",
+    "url": "https://arxiv.org/html/2612.13684v1",
+    "queried_at": "2026-12-13T10:04:48.374955+00:00",
+    "status": 200,
+    "sha256": "30d5683236991e824c458b6dca25a280db4131b1555068ebdaeca3a0f80eb101"
+  },
+  "higgs15": {
+    "name": "higgs15",
+    "url": "https://www.boson.ai/blog/higgs-realtime-1-5",
+    "queried_at": "2026-12-13T10:09:07.231628+00:00",
+    "status": 200,
+    "sha256": "1ff94544e8e64b90ae821ac1015a3f9f841168c455e9f6a79a507d3d1f3d96d6"
+  },
+  "lingx": {
+    "name": "lingx",
+    "url": "https://lingx.cn/live.html",
+    "queried_at": "2026-12-13T10:09:07.232110+00:00",
+    "status": 200,
+    "sha256": "e91d7899f94fedcc7bf42485238b093d5501c1accbd220f8f1479564a79c62ea"
+  },
+  "sov": {
+    "name": "sov",
+    "url": "https://huggingface.co/salesforce-sovereign-intelligence/SOV-Omni-1-Mini",
+    "queried_at": "2026-12-13T10:09:07.232290+00:00",
+    "status": 200,
+    "sha256": "a95811a79f3163a6c0593cdec47944cfce60f68082263083e5b694fc7d0cabca"
+  },
+  "sov-blog": {
+    "name": "sov-blog",
+    "url": "https://huggingface.co/blog/salesforce-sovereign-intelligence/sov-omni-1-mini",
+    "queried_at": "2026-12-13T10:09:07.232514+00:00",
+    "status": 200,
+    "sha256": "efd69edca4d750cc6147a75ebefdb1ab99c2f8bc8f200308ba1f7abed94a5292"
+  },
+  "sophon-changelog": {
+    "name": "sophon-changelog",
+    "url": "https://github.com/adventists-ai/sophon-realtime/blob/main/CHANGELOG.md",
+    "queried_at": "2026-12-13T10:09:07.232724+00:00",
+    "status": 200,
+    "sha256": "f9a613290d1a18ecf41f3165721f91bf7dce1eb0d96511cc1f339abfc32deb9a"
+  },
+  "deepslate": {
+    "name": "deepslate",
+    "url": "https://docs.deepslate.eu/opal",
+    "queried_at": "2026-12-13T10:12:50.493370+00:00",
+    "status": 200,
+    "sha256": "0b82d6a78b71e41e9887151242c31da891ce87ab254f0b68f6dd09a08e8394b9"
+  },
+  "cekura": {
+    "name": "cekura",
+    "url": "https://benchmarks.cekura.ai/governance",
+    "queried_at": "2026-12-13T10:12:50.493694+00:00",
+    "status": 200,
+    "sha256": "f2ca79608ddbf51445ac6aedbbbb255333ba3f4f15486b671256cf7189359a78"
+  },
+  "cekura-paper": {
+    "name": "cekura-paper",
+    "url": "https://arxiv.org/abs/2612.12131",
+    "queried_at": "2026-12-13T10:12:50.493817+00:00",
+    "status": 200,
+    "sha256": "0f5ea5014fa2561849dbd49c2e76115291a2e622e8286aab18387a8d150f168d"
+  }
+}

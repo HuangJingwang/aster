@@ -1,0 +1,28 @@
+source,url,queried_at,status,scope_note
+aa,https://artificialanalysis.ai/speech-to-speech,2026-12-13T10:04:43.618182+00:00,200,"49 model rows; summary Agentic Performance differs from public tau3Voice components. BBA, TTFA and cost used as displayed."
+arena,https://artificialanalysis.ai/speech-to-speech/arena,2026-12-13T10:04:43.618514+00:00,200,31 entries. Full refit; Elo and TSR period comparisons withheld. CI and samples retained.
+methods,https://artificialanalysis.ai/methodology/speech-to-speech-benchmarking,2026-12-13T10:04:43.618640+00:00,200,December v2.1 changes task benchmark and refits Arena components; BBA unchanged.
+dial,https://research.withdavid.ai/blog/dial,2026-12-13T10:04:43.618801+00:00,200,Fetched HTML contains empty score rows; no new numeric ranking established.
+google,https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/,2026-12-13T10:04:43.618922+00:00,200,Gemini 4 Live and Live Translate announced 2026-12-02. AA version comparison uses current common BBA surface.
+openai,https://developers.openai.com/api/docs/changelog,2026-12-13T10:04:43.619028+00:00,200,2026-12-11 GPT-6.3 Astra audio input in Responses is not a new realtime speech-output model.
+qwen,https://docs.qwencloud.com/changelog/models,2026-12-13T10:04:44.455825+00:00,200,2026-12-08 Audio 3.1 Understanding and 12-09 regional TTS release kept separate from realtime dialogue rankings.
+doubao,https://seed.bytedance.com/en/seedrealtime,2026-12-13T10:04:44.831035+00:00,200,Official Seed Realtime page fetched; no new independently pinned benchmark snapshot extracted. MOSS vendor test includes SeedDuplex without API snapshot.
+grok,https://x.ai/news,2026-12-13T10:04:45.364608+00:00,error,Direct fetch blocked (403). Grok Voice 3.0 included from AA; no official release-date claim made.
+amazon,https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-5-sonic.html,2026-12-13T10:04:45.458028+00:00,200,"Nova 2.5 Sonic official model card reviewed; AA row remains Nova 2.0 Sonic (Mar 2026), not relabeled."
+eleven,https://elevenlabs.io/docs/changelog,2026-12-13T10:04:45.662940+00:00,200,2026-11-30 default ASR changes to Scribe v3 Live. Hosted Agent row and native Eleven Realtime rows remain separate.
+cartesia,https://www.cartesia.ai/blog,2026-12-13T10:04:46.028292+00:00,200,"Official blog checked; Managed Agents is a pipeline, not a native voice model. No new native-model version asserted."
+step,https://arxiv.org/abs/2609.14005,2026-12-13T10:04:46.358320+00:00,200,"StepAudio 3 technical report and AA row checked. AA 99.7% BBA, 8.83s TTFA."
+minicpm,https://github.com/OpenBMB/MiniCPM-V,2026-12-13T10:04:47.203878+00:00,200,Official repository differentiates MiniCPM-V 4.7 and MiniCPM-o 4.5; no fresh voice leaderboard row inferred from vision releases.
+higgs,https://www.boson.ai/blog/higgs-realtime-duplex,2026-12-13T10:04:47.369521+00:00,200,"Duplex is a separate technology preview, not equated with the production Realtime model."
+sophon,https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B,2026-12-13T10:04:47.437276+00:00,200,"v2 29B deployment claims: 80GB full precision,32GB 4-bit,~23GB Apple Silicon. Self-tests not mixed into AA."
+amphion,https://github.com/AmphionTeam/AmphionLive,2026-12-13T10:04:47.678683+00:00,200,"Four open model sizes,0.6B/1.7B/4B/9B; technical report release linked."
+moss,https://github.com/OpenMOSS/MOSS-Live,2026-12-13T10:04:48.194026+00:00,200,Six model configurations in team self-evaluation. Exact competitor snapshots and reasoning levels missing; no uniform Chinese subgroup ranking.
+amphion-paper,https://arxiv.org/html/2612.13684v1,2026-12-13T10:04:48.374955+00:00,200,"9B self-test FDB v1.5:0.99s stop latency,1.22s next-reply gap; side-talk88%,background80%."
+higgs15,https://www.boson.ai/blog/higgs-realtime-1-5,2026-12-13T10:09:07.231628+00:00,200,"2026-12-03 release; $0.40/hour input audio on BBA is Boson self-reported, not AA verified."
+lingx,https://lingx.cn/live.html,2026-12-13T10:09:07.232110+00:00,200,Official release material and AA 98.8% full-duplex score. BBA and TTFA absent in AA summary; vendor claims not substituted.
+sov,https://huggingface.co/salesforce-sovereign-intelligence/SOV-Omni-1-Mini,2026-12-13T10:09:07.232290+00:00,200,"31.4B,English,audio/text in,text/tool calls out,Apache-2.0 weights; external TTS required."
+sov-blog,https://huggingface.co/blog/salesforce-sovereign-intelligence/sov-omni-1-mini,2026-12-13T10:09:07.232514+00:00,200,Announcement 2026-12-03. Inclusion in speech benchmarking does not imply native speech output.
+sophon-changelog,https://github.com/adventists-ai/sophon-realtime/blob/main/CHANGELOG.md,2026-12-13T10:09:07.232724+00:00,200,Release notes consulted; different self-test surfaces not merged.
+deepslate,https://docs.deepslate.eu/opal,2026-12-13T10:12:50.493370+00:00,200,v2.1 default and v3.0-preview coexist. AA price change cannot be assigned to a pinned configuration.
+cekura,https://benchmarks.cekura.ai/governance,2026-12-13T10:12:50.493694+00:00,200,December 7 interruption-score refit reuses recordings; Fish Audio4.71→4.83 is not a new model run.
+cekura-paper,https://arxiv.org/abs/2612.12131,2026-12-13T10:12:50.493817+00:00,200,"Submitted2026-12-07;82scenarios,2952calls,11realtime configurations+1cascade;16/36 wrong phone arguments after3s pause."

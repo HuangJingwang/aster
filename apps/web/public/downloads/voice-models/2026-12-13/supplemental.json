@@ -1,0 +1,51 @@
+[
+  {
+    "source": "higgs15",
+    "queried_at": "2026-12-13T10:09:07.231628+00:00",
+    "url": "https://www.boson.ai/blog/higgs-realtime-1-5",
+    "fact": "2026-12-03 release; $0.40/hour input audio on BBA is Boson self-reported, not AA verified.",
+    "source_type": "provider announcement/model card/self-evaluation"
+  },
+  {
+    "source": "sophon",
+    "queried_at": "2026-12-13T10:04:47.437276+00:00",
+    "url": "https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B",
+    "fact": "v2 29B deployment claims: 80GB full precision,32GB 4-bit,~23GB Apple Silicon. Self-tests not mixed into AA.",
+    "source_type": "provider announcement/model card/self-evaluation"
+  },
+  {
+    "source": "amphion-paper",
+    "queried_at": "2026-12-13T10:04:48.374955+00:00",
+    "url": "https://arxiv.org/html/2612.13684v1",
+    "fact": "9B self-test FDB v1.5:0.99s stop latency,1.22s next-reply gap; side-talk88%,background80%.",
+    "source_type": "provider announcement/model card/self-evaluation"
+  },
+  {
+    "source": "lingx",
+    "queried_at": "2026-12-13T10:09:07.232110+00:00",
+    "url": "https://lingx.cn/live.html",
+    "fact": "Official release material and AA 98.8% full-duplex score. BBA and TTFA absent in AA summary; vendor claims not substituted.",
+    "source_type": "provider announcement/model card/self-evaluation"
+  },
+  {
+    "source": "sov",
+    "queried_at": "2026-12-13T10:09:07.232290+00:00",
+    "url": "https://huggingface.co/salesforce-sovereign-intelligence/SOV-Omni-1-Mini",
+    "fact": "31.4B,English,audio/text in,text/tool calls out,Apache-2.0 weights; external TTS required.",
+    "source_type": "provider announcement/model card/self-evaluation"
+  },
+  {
+    "source": "cekura",
+    "queried_at": "2026-12-13T10:12:50.493694+00:00",
+    "url": "https://benchmarks.cekura.ai/governance",
+    "fact": "December 7 interruption-score refit reuses recordings; Fish Audio4.71→4.83 is not a new model run.",
+    "source_type": "third-party benchmark"
+  },
+  {
+    "source": "cekura-paper",
+    "queried_at": "2026-12-13T10:12:50.493817+00:00",
+    "url": "https://arxiv.org/abs/2612.12131",
+    "fact": "Submitted2026-12-07;82scenarios,2952calls,11realtime configurations+1cascade;16/36 wrong phone arguments after3s pause.",
+    "source_type": "third-party benchmark"
+  }
+]
