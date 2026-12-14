@@ -1,0 +1,105 @@
+<svg data-map="taskflow" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="taskflow-title taskflow-desc" xml:lang="zh-CN"><title id="taskflow-title">任务提案  ·  从待办到正式任务</title><desc id="taskflow-desc">成员确认当前提案后，任务服务校验身份与版本，返回任务编号和实际期限。驳回不改正式任务。</desc><style>text{font-family:"Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;text-rendering:geometricPrecision}.node,.edge{transition:opacity .14s ease-out}.faded{opacity:.09}</style><defs><symbol viewBox="0 0 24 24" id="taskflow-sym-ctrl" overflow="visible"><path d="M9 3h6v5H9z M12 8v4 M5 16v-4h14v4 M12 12v4 M2 16h6v5H2z M16 16h6v5h-6z M12 16v5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol viewBox="0 0 24 24" id="taskflow-sym-brain" overflow="visible"><path d="M12 5q-1-5-6-2-2 1-2 5-4 3-1 7-1 5 4 5 3 3 5-1 2 4 5 1 5 0 4-5 3-4-1-7 0-4-2-5-5-3-6 2z M12 5v14 M4 8q4 0 4 4 M20 8q-4 0-4 4 M12 15q-4-1-5 2 M12 10q3 0 4-3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol viewBox="0 0 24 24" id="taskflow-sym-task" overflow="visible"><path d="M20 12v6q0 3-3 3H6q-3 0-3-3V7q0-3 3-3h8 M8 11l4 4L22 4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol viewBox="0 0 24 24" id="taskflow-sym-db" overflow="visible"><path d="M3 6a9 3.5 0 1 0 18 0 9 3.5 0 1 0-18 0 M3 6v12c0 5 18 5 18 0V6 M3 12c0 5 18 5 18 0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol viewBox="0 0 24 24" id="taskflow-sym-bus" overflow="visible"><path d="M2 12h20 M6 12V7 M18 12V7 M12 12v5 M4 3h4v4H4z M16 3h4v4h-4z M10 17h4v4h-4z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol viewBox="0 0 24 24" id="taskflow-sym-clockwork" overflow="visible"><path d="M4 6a10 10 0 1 1-1 10 M4 2v5h5 M12 6v6l4 2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><marker id="taskflow-head-data" markerWidth="18" markerHeight="18" viewBox="0 0 18 18" refX="15" refY="9" orient="auto" markerUnits="userSpaceOnUse"><path d="M4 3 L15 9 4 15" fill="none" stroke="#006b60" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="taskflow-head-cmd" markerWidth="18" markerHeight="18" viewBox="0 0 18 18" refX="15" refY="9" orient="auto" markerUnits="userSpaceOnUse"><path d="M4 3 L15 9 4 15" fill="none" stroke="#bd510d" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="taskflow-head-event" markerWidth="18" markerHeight="18" viewBox="0 0 18 18" refX="15" refY="9" orient="auto" markerUnits="userSpaceOnUse"><path d="M4 3 L15 9 4 15" fill="none" stroke="#245bc1" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect x="0" y="0" width="1920" height="1080" rx="0" fill="#fff" stroke="none" stroke-width="2"/>
+<text x="16" y="45" fill="#102e46" font-size="32" text-anchor="start" font-weight="720">任务提案  ·  从待办到正式任务</text>
+<path d="M946 35 h72" fill="none" stroke="#006b60" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#taskflow-head-data)"/>
+<text x="1036" y="43" fill="#006b60" font-size="22" text-anchor="start" font-weight="630">上下文与结果</text>
+<path d="M1270 35 h72" fill="none" stroke="#bd510d" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#taskflow-head-cmd)"/>
+<text x="1360" y="43" fill="#bd510d" font-size="22" text-anchor="start" font-weight="630">请求与命令</text>
+<path d="M1578 35 h72" fill="none" stroke="#245bc1" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 7" marker-end="url(#taskflow-head-event)"/>
+<text x="1668" y="43" fill="#245bc1" font-size="22" text-anchor="start" font-weight="630">事件与恢复通知</text>
+<path d="M18 73 L1902 73" stroke="#cadbe7" stroke-width="1.7"/>
+<text x="30" y="143" fill="#006b60" font-size="26" text-anchor="start" font-weight="710">01</text>
+<text x="88" y="143" fill="#102e46" font-size="30" text-anchor="start" font-weight="700">触发来源</text>
+<text x="740" y="143" fill="#006b60" font-size="26" text-anchor="start" font-weight="710">02</text>
+<text x="798" y="143" fill="#102e46" font-size="30" text-anchor="start" font-weight="700">直接调用工具</text>
+<text x="1440" y="143" fill="#006b60" font-size="26" text-anchor="start" font-weight="710">03</text>
+<text x="1498" y="143" fill="#102e46" font-size="30" text-anchor="start" font-weight="700">成员确认</text>
+<g id="taskflow-lead" class="node" aria-label="主控 Agent"><title>主控 Agent</title>
+<rect x="30" y="194" width="443" height="177" rx="15" fill="#fff4e4" stroke="#de8d45" stroke-width="2.8"/>
+<use href="#taskflow-sym-ctrl" xlink:href="#taskflow-sym-ctrl" x="56" y="220.06" width="29" height="29" color="#a64a0d" stroke-width="1.9"/>
+<text x="95" y="245" fill="#a64a0d" font-size="29" text-anchor="start" font-weight="690">主控 Agent</text>
+<text x="56" y="299" fill="#314f65" font-size="25" text-anchor="start" font-weight="525">语音、@AI 或界面指令</text>
+<text x="56" y="340" fill="#314f65" font-size="25" text-anchor="start" font-weight="525">明确任务、负责人和日期</text>
+</g>
+<g id="taskflow-work" class="node" aria-label="后台工作流"><title>后台工作流</title>
+<rect x="30" y="467" width="443" height="186" rx="15" fill="#eff6fe" stroke="#9fbfdf" stroke-width="2"/>
+<use href="#taskflow-sym-brain" xlink:href="#taskflow-sym-brain" x="56" y="493.06" width="29" height="29" color="#1a4e7a" stroke-width="1.9"/>
+<text x="95" y="518" fill="#1a4e7a" font-size="29" text-anchor="start" font-weight="690">后台工作流</text>
+<text x="56" y="572" fill="#314f65" font-size="25" text-anchor="start" font-weight="525">订阅持续会议理解的事件</text>
+<text x="56" y="613" fill="#314f65" font-size="25" text-anchor="start" font-weight="525">识别认领、改期与承诺</text>
+</g>
+<g id="taskflow-tool" class="node" aria-label="任务 Tool，可经 MCP 调用"><title>任务 Tool，可经 MCP 调用</title>
+<rect x="740" y="194" width="432" height="459" rx="20" fill="#eff6fe" stroke="#86acd0" stroke-width="2"/>
+<use href="#taskflow-sym-task" xlink:href="#taskflow-sym-task" x="771" y="226.76" width="34" height="34" color="#133f6b" stroke-width="1.9"/>
+<text x="815" y="256" fill="#133f6b" font-size="34" text-anchor="start" font-weight="690">任务 Tool</text>
+<text x="1140" y="253" fill="#133f6b" font-size="22" text-anchor="end" font-weight="580">可经 MCP</text>
+<path d="M768 286 L1144 286" stroke="#b3cfe7" stroke-width="1.7"/>
+<text x="770" y="338" fill="#102e46" font-size="27" text-anchor="start" font-weight="675">生成或更新任务提案</text>
+<text x="770" y="386" fill="#314f65" font-size="24" text-anchor="start" font-weight="540">commitment_id 关联会议事项</text>
+<text x="770" y="426" fill="#314f65" font-size="24" text-anchor="start" font-weight="540">proposal_id 标识待审提案</text>
+<path d="M768 467 L1144 467" stroke="#b3cfe7" stroke-width="1.7"/>
+<text x="770" y="517" fill="#102e46" font-size="27" text-anchor="start" font-weight="675">提交已确认的版本</text>
+<text x="770" y="565" fill="#314f65" font-size="24" text-anchor="start" font-weight="540">operation_id 关联本次提交</text>
+<text x="770" y="607" fill="#314f65" font-size="24" text-anchor="start" font-weight="540">绑定确认人、提案版本和字段</text>
+</g>
+<g id="taskflow-review" class="node" aria-label="任务提案卡，确认或驳回"><title>任务提案卡，确认或驳回</title>
+<rect x="1440" y="194" width="450" height="459" rx="20" fill="#eff9f5" stroke="#8dc8b9" stroke-width="2"/>
+<use href="#taskflow-sym-task" xlink:href="#taskflow-sym-task" x="1471" y="228.48" width="32" height="32" color="#006b60" stroke-width="1.9"/>
+<text x="1513" y="256" fill="#006b60" font-size="32" text-anchor="start" font-weight="690">任务提案卡</text>
+<path d="M1470 286 L1860 286" stroke="#aadac9" stroke-width="1.7"/>
+<text x="1470" y="337" fill="#102e46" font-size="26" text-anchor="start" font-weight="680">核对任务内容</text>
+<text x="1470" y="385" fill="#314f65" font-size="24" text-anchor="start" font-weight="540">可改负责人和截止日期</text>
+<text x="1470" y="429" fill="#314f65" font-size="24" text-anchor="start" font-weight="540">修改字段后更新提案版本</text>
+<rect x="1469" y="474" width="391" height="66" rx="12" fill="#d8f0e7" stroke="none" stroke-width="2"/>
+<text x="1664" y="517" fill="#006b60" font-size="26" text-anchor="middle" font-weight="690">确认创建或改期</text>
+<text x="1470" y="597" fill="#314f65" font-size="23" text-anchor="start" font-weight="540">驳回后保留原任务状态</text>
+</g>
+<g id="taskflow-service" class="node" aria-label="任务系统按操作身份和版本执行"><title>任务系统按操作身份和版本执行</title>
+<rect x="740" y="780" width="432" height="251" rx="17" fill="#fffaef" stroke="#ddb17b" stroke-width="2"/>
+<use href="#taskflow-sym-db" xlink:href="#taskflow-sym-db" x="770" y="812.2" width="30" height="30" color="#a64a0d" stroke-width="1.9"/>
+<text x="810" y="838" fill="#a64a0d" font-size="30" text-anchor="start" font-weight="690">任务系统</text>
+<text x="770" y="894" fill="#102e46" font-size="24" text-anchor="start" font-weight="540">核对确认记录、权限与版本</text>
+<text x="770" y="941" fill="#102e46" font-size="24" text-anchor="start" font-weight="540">创建任务，改期沿用原编号</text>
+<text x="770" y="989" fill="#102e46" font-size="24" text-anchor="start" font-weight="540">返回任务编号和生效日期</text>
+</g>
+<g id="taskflow-bus" class="node" aria-label="事件总线投递工具收到的业务回执"><title>事件总线投递工具收到的业务回执</title>
+<rect x="30" y="780" width="443" height="251" rx="17" fill="#133f6b" stroke="none" stroke-width="2"/>
+<use href="#taskflow-sym-bus" xlink:href="#taskflow-sym-bus" x="61" y="812.2" width="30" height="30" color="#fff" stroke-width="1.9"/>
+<text x="101" y="838" fill="#fff" font-size="30" text-anchor="start" font-weight="690">事件总线</text>
+<text x="61" y="894" fill="#eff8ff" font-size="24" text-anchor="start" font-weight="540">分发已核验的业务回执</text>
+<text x="61" y="941" fill="#eff8ff" font-size="24" text-anchor="start" font-weight="540">通知订阅方更新记录与状态</text>
+<text x="61" y="989" fill="#eff8ff" font-size="24" text-anchor="start" font-weight="540">任务卡显示实际生效的字段</text>
+</g>
+<use href="#taskflow-sym-clockwork" xlink:href="#taskflow-sym-clockwork" x="1447" y="812.92" width="28" height="28" color="#102e46" stroke-width="1.9"/>
+<text x="1485" y="837" fill="#102e46" font-size="28" text-anchor="start" font-weight="690">提交异常</text>
+<path d="M1448 861 L1886 861" stroke="#c4d5e5" stroke-width="1.7"/>
+<text x="1447" y="911" fill="#314f65" font-size="23" text-anchor="start" font-weight="540">任务已变更，刷新后重新确认。</text>
+<text x="1447" y="956" fill="#314f65" font-size="23" text-anchor="start" font-weight="540">超时先按原操作 ID 查询，</text>
+<text x="1447" y="997" fill="#314f65" font-size="23" text-anchor="start" font-weight="540">结果不明时标注“待核实”。</text>
+<g id="taskflow-explicit" class="edge cmd" aria-label="明确请求调用工具，先生成提案"><title>明确请求调用工具，先生成提案</title>
+<path d="M473 289 H740" fill="none" stroke="#bd510d" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#taskflow-head-cmd)"/>
+<text x="607" y="267" fill="#bd510d" font-size="24" text-anchor="middle" font-weight="635">明确请求</text>
+</g>
+<g id="taskflow-implicit" class="edge cmd" aria-label="工作流收到事件后直接调用工具"><title>工作流收到事件后直接调用工具</title>
+<path d="M473 551 H620 V409 H740" fill="none" stroke="#bd510d" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#taskflow-head-cmd)"/>
+<text x="548" y="529" fill="#bd510d" font-size="24" text-anchor="middle" font-weight="635">无需点名</text>
+</g>
+<g id="taskflow-offer" class="edge data" aria-label="工具返回版本与提案"><title>工具返回版本与提案</title>
+<path d="M1172 319 H1440" fill="none" stroke="#006b60" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#taskflow-head-data)"/>
+<text x="1307" y="298" fill="#006b60" font-size="24" text-anchor="middle" font-weight="635">提案与状态</text>
+</g>
+<g id="taskflow-choice" class="edge cmd" aria-label="用户确认或驳回，驳回仅更新提案"><title>用户确认或驳回，驳回仅更新提案</title>
+<path d="M1440 534 H1172" fill="none" stroke="#bd510d" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#taskflow-head-cmd)"/>
+<text x="1307" y="513" fill="#bd510d" font-size="24" text-anchor="middle" font-weight="635">确认或驳回</text>
+</g>
+<g id="taskflow-submit" class="edge cmd" aria-label="仅提交已确认的改动"><title>仅提交已确认的改动</title>
+<path d="M851 653 V780" fill="none" stroke="#bd510d" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#taskflow-head-cmd)"/>
+<text x="831" y="724" fill="#bd510d" font-size="22" text-anchor="end" font-weight="635">确认后提交</text>
+</g>
+<g id="taskflow-response" class="edge data" aria-label="返回权威结果或冲突状态"><title>返回权威结果或冲突状态</title>
+<path d="M1058 780 V653" fill="none" stroke="#006b60" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#taskflow-head-data)"/>
+<text x="1080" y="724" fill="#006b60" font-size="22" text-anchor="start" font-weight="635">业务回执</text>
+</g>
+<g id="taskflow-receipt" class="edge event" aria-label="工具按操作 ID 发布回执事件"><title>工具按操作 ID 发布回执事件</title>
+<path d="M740 609 H545 V721 H291 V780" fill="none" stroke="#245bc1" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 7" marker-end="url(#taskflow-head-event)"/>
+<text x="427" y="705" fill="#245bc1" font-size="22" text-anchor="middle" font-weight="635">发布回执</text>
+</g></svg>

@@ -1,0 +1,183 @@
+<svg data-map="decision" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="decision-title decision-desc" xml:lang="zh-CN"><title id="decision-title">主控 Agent  ·  一次请求的决策循环</title><desc id="decision-desc">主控组装上下文，直接调用工具、委派内部资料检索或经 A2A 委派外部绘图，结果经核验后回到原请求。</desc><style>text{font-family:"Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;text-rendering:geometricPrecision}.node,.edge{transition:opacity .14s ease-out}.faded{opacity:.09}</style><defs><symbol viewBox="0 0 24 24" id="decision-sym-layers" overflow="visible"><path d="M12 2l10 5-10 5L2 7z M2 12l10 5 10-5 M2 17l10 5 10-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol viewBox="0 0 24 24" id="decision-sym-ctrl" overflow="visible"><path d="M9 3h6v5H9z M12 8v4 M5 16v-4h14v4 M12 12v4 M2 16h6v5H2z M16 16h6v5h-6z M12 16v5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol viewBox="0 0 24 24" id="decision-sym-message" overflow="visible"><path d="M6 4h12q4 0 4 4v6q0 4-4 4H9l-6 4v-5q-1-1-1-3V8q0-4 4-4z M7 9h10 M7 13h6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol viewBox="0 0 24 24" id="decision-sym-speak" overflow="visible"><path d="M2 9h4l6-5v16l-6-5H2z M16 8q4 4 0 8 M19 5q7 7 0 14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol viewBox="0 0 24 24" id="decision-sym-task" overflow="visible"><path d="M20 12v6q0 3-3 3H6q-3 0-3-3V7q0-3 3-3h8 M8 11l4 4L22 4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol viewBox="0 0 24 24" id="decision-sym-check" overflow="visible"><path d="M21 12a9 9 0 1 1-9-9q2 0 3.5.7 M8 11l4 4L22 4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol viewBox="0 0 24 24" id="decision-sym-tools" overflow="visible"><path d="M10 9q-2-8 7-7l-4 4 5 5 4-4q1 8-7 7l-8 8-5-5z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol viewBox="0 0 24 24" id="decision-sym-search" overflow="visible"><path d="M17.5 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0 M16 16l6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol viewBox="0 0 24 24" id="decision-sym-globe" overflow="visible"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 2c-6 4-6 16 0 20 6-4 6-16 0-20 M2 12h20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol viewBox="0 0 24 24" id="decision-sym-map" overflow="visible"><path d="M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2z M7 15l4-4 4 4 2-2 4 4 M16 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol viewBox="0 0 24 24" id="decision-sym-bus" overflow="visible"><path d="M2 12h20 M6 12V7 M18 12V7 M12 12v5 M4 3h4v4H4z M16 3h4v4h-4z M10 17h4v4h-4z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><marker id="decision-head-data" markerWidth="18" markerHeight="18" viewBox="0 0 18 18" refX="15" refY="9" orient="auto" markerUnits="userSpaceOnUse"><path d="M4 3 L15 9 4 15" fill="none" stroke="#006b60" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="decision-head-cmd" markerWidth="18" markerHeight="18" viewBox="0 0 18 18" refX="15" refY="9" orient="auto" markerUnits="userSpaceOnUse"><path d="M4 3 L15 9 4 15" fill="none" stroke="#bd510d" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="decision-head-event" markerWidth="18" markerHeight="18" viewBox="0 0 18 18" refX="15" refY="9" orient="auto" markerUnits="userSpaceOnUse"><path d="M4 3 L15 9 4 15" fill="none" stroke="#245bc1" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect x="0" y="0" width="1920" height="1080" rx="0" fill="#fff" stroke="none" stroke-width="2"/>
+<text x="16" y="45" fill="#102e46" font-size="32" text-anchor="start" font-weight="720">主控 Agent  ·  一次请求的决策循环</text>
+<path d="M946 35 h72" fill="none" stroke="#006b60" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#decision-head-data)"/>
+<text x="1036" y="43" fill="#006b60" font-size="22" text-anchor="start" font-weight="630">上下文与结果</text>
+<path d="M1270 35 h72" fill="none" stroke="#bd510d" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#decision-head-cmd)"/>
+<text x="1360" y="43" fill="#bd510d" font-size="22" text-anchor="start" font-weight="630">请求与命令</text>
+<path d="M1578 35 h72" fill="none" stroke="#245bc1" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 7" marker-end="url(#decision-head-event)"/>
+<text x="1668" y="43" fill="#245bc1" font-size="22" text-anchor="start" font-weight="630">事件与恢复通知</text>
+<path d="M16 71 L1903 71" stroke="#cadbe7" stroke-width="1.7"/>
+<g id="decision-context" class="node" aria-label="组装本轮上下文"><title>组装本轮上下文</title>
+<rect x="20" y="109" width="530" height="385" rx="19" fill="#eff6fe" stroke="#aac6e1" stroke-width="2"/>
+<use href="#decision-sym-layers" xlink:href="#decision-sym-layers" x="45" y="133.2" width="30" height="30" color="#133f6b" stroke-width="1.9"/>
+<text x="85" y="159" fill="#133f6b" font-size="30" text-anchor="start" font-weight="690">组装本轮上下文</text>
+<text x="521" y="158" fill="#133f6b" font-size="22" text-anchor="end" font-weight="640">Voice / IM</text>
+<path d="M45 187 L522 187" stroke="#c3d7e6" stroke-width="1.3"/>
+<text x="48" y="223" fill="#133f6b" font-size="23" text-anchor="start" font-weight="680">请求</text>
+<text x="151" y="223" fill="#102e46" font-size="23" text-anchor="start" font-weight="540">新请求、追问或异步恢复</text>
+<path d="M45 245 L522 245" stroke="#c3d7e6" stroke-width="1.3"/>
+<text x="48" y="281" fill="#133f6b" font-size="23" text-anchor="start" font-weight="680">受众</text>
+<text x="151" y="281" fill="#102e46" font-size="23" text-anchor="start" font-weight="540">身份、权限上限与当前听众</text>
+<path d="M45 303 L522 303" stroke="#c3d7e6" stroke-width="1.3"/>
+<text x="48" y="339" fill="#133f6b" font-size="23" text-anchor="start" font-weight="680">状态</text>
+<text x="151" y="339" fill="#102e46" font-size="23" text-anchor="start" font-weight="540">相关议题、决议、对象与版本</text>
+<path d="M45 361 L522 361" stroke="#c3d7e6" stroke-width="1.3"/>
+<text x="48" y="397" fill="#133f6b" font-size="23" text-anchor="start" font-weight="680">变化</text>
+<text x="151" y="397" fill="#102e46" font-size="23" text-anchor="start" font-weight="540">补齐议题快照后的获准变化</text>
+<path d="M45 419 L522 419" stroke="#c3d7e6" stroke-width="1.3"/>
+<text x="48" y="455" fill="#133f6b" font-size="23" text-anchor="start" font-weight="680">依据</text>
+<text x="151" y="455" fill="#102e46" font-size="23" text-anchor="start" font-weight="540">原话、图像、业务值和来源</text>
+</g>
+<g id="decision-lead" class="node" aria-label="判断本轮下一步"><title>判断本轮下一步</title>
+<rect x="753" y="109" width="445" height="385" rx="19" fill="#fff4e3" stroke="#da8239" stroke-width="3"/>
+<use href="#decision-sym-ctrl" xlink:href="#decision-sym-ctrl" x="782" y="131.62" width="33" height="33" color="#a64a0d" stroke-width="1.9"/>
+<text x="825" y="160" fill="#a64a0d" font-size="33" text-anchor="start" font-weight="690">主控 Agent</text>
+<text x="1168" y="158" fill="#a64a0d" font-size="22" text-anchor="end" font-weight="620">单次请求</text>
+<path d="M781 185 L1170 185" stroke="#e7c7a4" stroke-width="1.7"/>
+<text x="782" y="230" fill="#a64a0d" font-size="25" text-anchor="start" font-weight="680">理解请求</text>
+<text x="782" y="269" fill="#102e46" font-size="22" text-anchor="start" font-weight="530">目标、对象和交付方式是否明确？</text>
+<text x="782" y="325" fill="#a64a0d" font-size="25" text-anchor="start" font-weight="680">检查证据</text>
+<text x="782" y="364" fill="#102e46" font-size="22" text-anchor="start" font-weight="530">相关性、时效和权限是否满足？</text>
+<text x="782" y="420" fill="#a64a0d" font-size="25" text-anchor="start" font-weight="680">选择执行方式</text>
+<text x="782" y="459" fill="#102e46" font-size="22" text-anchor="start" font-weight="530">回查、直调工具还是委派？</text>
+</g>
+<g id="decision-clarify" class="node" aria-label="澄清与等待"><title>澄清与等待</title>
+<rect x="1410" y="109" width="490" height="110" rx="15" fill="#eff6fe" stroke="#9fbfdf" stroke-width="2"/>
+<use href="#decision-sym-message" xlink:href="#decision-sym-message" x="1429" y="126.78" width="27" height="27" color="#1a4e7a" stroke-width="1.9"/>
+<text x="1466" y="150" fill="#1a4e7a" font-size="27" text-anchor="start" font-weight="690">澄清与等待</text>
+<text x="1429" y="189" fill="#314f65" font-size="23" text-anchor="start" font-weight="525">保存原请求，补充信息后恢复</text>
+</g>
+<g id="decision-answer" class="node" aria-label="答复与交付"><title>答复与交付</title>
+<rect x="1410" y="246" width="490" height="110" rx="15" fill="#ebf8f3" stroke="#90cbb8" stroke-width="2"/>
+<use href="#decision-sym-speak" xlink:href="#decision-sym-speak" x="1429" y="263.78" width="27" height="27" color="#006b60" stroke-width="1.9"/>
+<text x="1466" y="287" fill="#006b60" font-size="27" text-anchor="start" font-weight="690">答复与交付</text>
+<text x="1429" y="326" fill="#314f65" font-size="23" text-anchor="start" font-weight="525">核对最新受众，给出依据和已知限制</text>
+</g>
+<g id="decision-actions" class="node" aria-label="任务 Tool / 文档 Tool"><title>任务 Tool / 文档 Tool</title>
+<rect x="1410" y="384" width="490" height="110" rx="15" fill="#fff4e4" stroke="#de8d45" stroke-width="2.8"/>
+<use href="#decision-sym-task" xlink:href="#decision-sym-task" x="1429" y="401.78" width="27" height="27" color="#a64a0d" stroke-width="1.9"/>
+<text x="1466" y="425" fill="#a64a0d" font-size="27" text-anchor="start" font-weight="690">任务 Tool / 文档 Tool</text>
+<text x="1429" y="464" fill="#314f65" font-size="23" text-anchor="start" font-weight="525">生成提案，确认后创建任务或合并修改</text>
+</g>
+<g id="decision-verify" class="node" aria-label="校验返回内容"><title>校验返回内容</title>
+<rect x="20" y="640" width="440" height="206" rx="15" fill="#ebf8f3" stroke="#90cbb8" stroke-width="2"/>
+<use href="#decision-sym-check" xlink:href="#decision-sym-check" x="39" y="661.92" width="28" height="28" color="#006b60" stroke-width="1.9"/>
+<text x="77" y="686" fill="#006b60" font-size="28" text-anchor="start" font-weight="690">校验返回内容</text>
+<path d="M39 703 L441 703" stroke="#90cbb8" stroke-width="1.3"/>
+<text x="39" y="740" fill="#314f65" font-size="22" text-anchor="start" font-weight="525">复核当前受众、来源和目标版本</text>
+<text x="39" y="779" fill="#314f65" font-size="22" text-anchor="start" font-weight="525">取消或过期的请求停止交付</text>
+<text x="39" y="818" fill="#314f65" font-size="22" text-anchor="start" font-weight="525">到达预算上限时说明证据缺口</text>
+</g>
+<g id="decision-tool" class="node" aria-label="回查与直接查询"><title>回查与直接查询</title>
+<rect x="537" y="640" width="342" height="206" rx="15" fill="#eff6fe" stroke="#9fbfdf" stroke-width="2"/>
+<use href="#decision-sym-tools" xlink:href="#decision-sym-tools" x="556" y="662.78" width="27" height="27" color="#1a4e7a" stroke-width="1.9"/>
+<text x="593" y="686" fill="#1a4e7a" font-size="27" text-anchor="start" font-weight="690">回查与直接查询</text>
+<path d="M556 703 L860 703" stroke="#9fbfdf" stroke-width="1.3"/>
+<text x="556" y="740" fill="#314f65" font-size="22" text-anchor="start" font-weight="525">按引用读原话、关键帧</text>
+<text x="556" y="779" fill="#314f65" font-size="22" text-anchor="start" font-weight="525">按对象查业务 API 或 MCP</text>
+<text x="556" y="818" fill="#314f65" font-size="22" text-anchor="start" font-weight="525">返回依据、版本和出处</text>
+</g>
+<g id="decision-research" class="node" aria-label="内部资料检索"><title>内部资料检索</title>
+<rect x="925" y="640" width="408" height="206" rx="15" fill="#f7f3fc" stroke="#bfaad9" stroke-width="2"/>
+<use href="#decision-sym-search" xlink:href="#decision-sym-search" x="944" y="663.64" width="26" height="26" color="#674092" stroke-width="1.9"/>
+<text x="980" y="686" fill="#674092" font-size="26" text-anchor="start" font-weight="690">内部资料检索</text>
+<path d="M944 703 L1314 703" stroke="#bfaad9" stroke-width="1.3"/>
+<text x="944" y="740" fill="#314f65" font-size="22" text-anchor="start" font-weight="525">检索子 Agent 按线索跨库查证</text>
+<text x="944" y="779" fill="#314f65" font-size="22" text-anchor="start" font-weight="525">限定资料范围、时限和预算</text>
+<text x="944" y="818" fill="#314f65" font-size="22" text-anchor="start" font-weight="525">交回结论、反例与引用</text>
+</g>
+<g id="decision-adapter" class="node" aria-label="A2A 适配器"><title>A2A 适配器</title>
+<rect x="1381" y="640" width="275" height="206" rx="15" fill="#fff8ed" stroke="#d4a66d" stroke-width="2"/>
+<use href="#decision-sym-globe" xlink:href="#decision-sym-globe" x="1398" y="662.5" width="25" height="25" color="#a64a0d" stroke-width="1.9"/>
+<text x="1433" y="684" fill="#a64a0d" font-size="25" text-anchor="start" font-weight="690">A2A 适配器</text>
+<path d="M1398 707 L1633 707" stroke="#ddbf95" stroke-width="1.7"/>
+<text x="1402" y="746" fill="#102e46" font-size="22" text-anchor="start" font-weight="540">核对外发范围</text>
+<text x="1402" y="783" fill="#102e46" font-size="22" text-anchor="start" font-weight="540">关联请求与任务</text>
+<text x="1402" y="820" fill="#102e46" font-size="22" text-anchor="start" font-weight="540">校验预览增量</text>
+</g>
+<g id="decision-vectra" class="node" aria-label="拟接入的外部 Agent"><title>拟接入的外部 Agent</title>
+<rect x="1731" y="640" width="169" height="206" rx="15" fill="#fffbf3" stroke="#bd8b4c" stroke-width="2.5" stroke-dasharray="10 7"/>
+<use href="#decision-sym-map" xlink:href="#decision-sym-map" x="1795" y="657" width="40" height="40" color="#a64a0d" stroke-width="1.9"/>
+<text x="1816" y="732" fill="#a64a0d" font-size="29" text-anchor="middle" font-weight="710">Vectra</text>
+<text x="1816" y="773" fill="#102e46" font-size="23" text-anchor="middle" font-weight="570">外部绘图</text>
+<text x="1816" y="814" fill="#314f65" font-size="20" text-anchor="middle" font-weight="560">拟接入</text>
+</g>
+<g id="decision-returns" class="node" aria-label="内部事件总线按请求 ID 通知主控恢复，证据仍需按权取回"><title>内部事件总线按请求 ID 通知主控恢复，证据仍需按权取回</title>
+<rect x="20" y="955" width="1880" height="108" rx="15" fill="#133f6b" stroke="none" stroke-width="2"/>
+<use href="#decision-sym-bus" xlink:href="#decision-sym-bus" x="48" y="996.92" width="28" height="28" color="#fff" stroke-width="1.9"/>
+<text x="86" y="1021" fill="#fff" font-size="28" text-anchor="start" font-weight="690">内部事件总线</text>
+<path d="M327 976 L327 1042" stroke="#6888a5" stroke-width="1.7"/>
+<text x="362" y="999" fill="#fff" font-size="23" text-anchor="start" font-weight="690">结果就绪</text>
+<text x="362" y="1036" fill="#e2f3ff" font-size="21" text-anchor="start" font-weight="520">只投递状态和获准引用</text>
+<path d="M740 976 L740 1042" stroke="#6888a5" stroke-width="1.7"/>
+<text x="776" y="999" fill="#fff" font-size="23" text-anchor="start" font-weight="690">按请求 ID 恢复</text>
+<text x="776" y="1036" fill="#e2f3ff" font-size="21" text-anchor="start" font-weight="520">关联原问题和当前执行状态</text>
+<path d="M1262 976 L1262 1042" stroke="#6888a5" stroke-width="1.7"/>
+<text x="1293" y="999" fill="#fff" font-size="23" text-anchor="start" font-weight="690">重新核验权限</text>
+<text x="1293" y="1036" fill="#e2f3ff" font-size="21" text-anchor="start" font-weight="520">主控按引用取回证据，必要时补读新变化</text>
+</g>
+<g id="decision-request" class="edge data" aria-label="本轮上下文"><title>本轮上下文</title>
+<path d="M550 292 H753" fill="none" stroke="#006b60" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#decision-head-data)"/>
+<text x="652" y="274" fill="#006b60" font-size="23" text-anchor="middle" font-weight="635">本轮上下文</text>
+</g>
+<g id="decision-ask" class="edge cmd" aria-label="需要用户选择"><title>需要用户选择</title>
+<path d="M1198 168 H1410" fill="none" stroke="#bd510d" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#decision-head-cmd)"/>
+<text x="1303" y="151" fill="#bd510d" font-size="22" text-anchor="middle" font-weight="635">目标不清</text>
+</g>
+<g id="decision-continue" class="edge event" aria-label="收到澄清后恢复原请求并更新上下文"><title>收到澄清后恢复原请求并更新上下文</title>
+<path d="M1410 208 H1198" fill="none" stroke="#245bc1" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 7" marker-end="url(#decision-head-event)"/>
+<text x="1303" y="239" fill="#245bc1" font-size="21" text-anchor="middle" font-weight="635">澄清后恢复</text>
+</g>
+<g id="decision-direct" class="edge data" aria-label="证据充分，直接答复"><title>证据充分，直接答复</title>
+<path d="M1198 301 H1410" fill="none" stroke="#006b60" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#decision-head-data)"/>
+<text x="1303" y="284" fill="#006b60" font-size="20" text-anchor="middle" font-weight="635">可答复或说明限制</text>
+</g>
+<g id="decision-submit" class="edge cmd" aria-label="需要修改时调用对应工具生成提案"><title>需要修改时调用对应工具生成提案</title>
+<path d="M1198 423 H1410" fill="none" stroke="#bd510d" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#decision-head-cmd)"/>
+<text x="1303" y="404" fill="#bd510d" font-size="22" text-anchor="middle" font-weight="635">提交修改意图</text>
+</g>
+<g id="decision-receipt" class="edge event" aria-label="仅在需要继续处理时，按操作回执恢复原请求"><title>仅在需要继续处理时，按操作回执恢复原请求</title>
+<path d="M1410 468 H1198" fill="none" stroke="#245bc1" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 7" marker-end="url(#decision-head-event)"/>
+<text x="1303" y="501" fill="#245bc1" font-size="21" text-anchor="middle" font-weight="635">执行回执</text>
+</g>
+<g id="decision-lookup" class="edge cmd" aria-label="查询步骤确定"><title>查询步骤确定</title>
+<path d="M840 494 V555 H698 V640" fill="none" stroke="#bd510d" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#decision-head-cmd)"/>
+<text x="719" y="606" fill="#bd510d" font-size="22" text-anchor="start" font-weight="635">路径已知</text>
+</g>
+<g id="decision-delegate" class="edge cmd" aria-label="需要独立规划和查证"><title>需要独立规划和查证</title>
+<path d="M976 494 V563 H1098 V640" fill="none" stroke="#bd510d" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#decision-head-cmd)"/>
+<text x="1119" y="606" fill="#bd510d" font-size="22" text-anchor="start" font-weight="635">跨库查证</text>
+</g>
+<g id="decision-send" class="edge cmd" aria-label="外部服务独立生成产物"><title>外部服务独立生成产物</title>
+<path d="M1110 494 V540 H1514 V640" fill="none" stroke="#bd510d" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#decision-head-cmd)"/>
+<text x="1536" y="606" fill="#bd510d" font-size="22" text-anchor="start" font-weight="635">需外部交付</text>
+</g>
+<g id="decision-external" class="edge cmd" aria-label="A2A 委派，外发最少必要上下文"><title>A2A 委派，外发最少必要上下文</title>
+<path d="M1656 718 H1731" fill="none" stroke="#bd510d" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#decision-head-cmd)"/>
+<text x="1694" y="697" fill="#bd510d" font-size="19" text-anchor="middle" font-weight="635">委派</text>
+</g>
+<g id="decision-received" class="edge data" aria-label="回传进度、图稿与完成状态"><title>回传进度、图稿与完成状态</title>
+<path d="M1731 787 H1656" fill="none" stroke="#006b60" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#decision-head-data)"/>
+<text x="1694" y="771" fill="#006b60" font-size="19" text-anchor="middle" font-weight="635">回传</text>
+</g>
+<g id="decision-fields" class="edge data" aria-label="原始证据或只读查询结果直接交回主控核验，无需等待事件"><title>原始证据或只读查询结果直接交回主控核验，无需等待事件</title>
+<path d="M537 753 H460" fill="none" stroke="#006b60" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#decision-head-data)"/>
+<text x="498" y="734" fill="#006b60" font-size="20" text-anchor="middle" font-weight="635">结果</text>
+</g>
+<g id="decision-result" class="edge event" aria-label="内部资料检索完成，发布结果引用"><title>内部资料检索完成，发布结果引用</title>
+<path d="M1121 846 V955" fill="none" stroke="#245bc1" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 7" marker-end="url(#decision-head-event)"/>
+<text x="1101" y="910" fill="#245bc1" font-size="21" text-anchor="end" font-weight="635">检索完成</text>
+</g>
+<g id="decision-artifact" class="edge event" aria-label="外部状态转换为内部事件，按请求 ID 恢复"><title>外部状态转换为内部事件，按请求 ID 恢复</title>
+<path d="M1519 846 V955" fill="none" stroke="#245bc1" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 7" marker-end="url(#decision-head-event)"/>
+<text x="1499" y="910" fill="#245bc1" font-size="21" text-anchor="end" font-weight="635">待澄清或终态</text>
+</g>
+<g id="decision-get" class="edge event" aria-label="按原请求恢复主控，重新验权后按引用取回证据"><title>按原请求恢复主控，重新验权后按引用取回证据</title>
+<path d="M240 955 V846" fill="none" stroke="#245bc1" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 7" marker-end="url(#decision-head-event)"/>
+<text x="259" y="910" fill="#245bc1" font-size="21" text-anchor="start" font-weight="635">恢复请求，按引用取证</text>
+</g>
+<g id="decision-enrich" class="edge data" aria-label="补充当前请求的证据并进入下一次决策"><title>补充当前请求的证据并进入下一次决策</title>
+<path d="M240 640 V494" fill="none" stroke="#006b60" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#decision-head-data)"/>
+<text x="261" y="550" fill="#006b60" font-size="22" text-anchor="start" font-weight="635">补入证据与版本</text>
+<text x="261" y="588" fill="#006b60" font-size="22" text-anchor="start" font-weight="635">进入下一轮判断</text>
+</g></svg>

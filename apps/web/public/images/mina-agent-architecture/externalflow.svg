@@ -1,0 +1,87 @@
+<svg data-map="externalflow" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="externalflow-title externalflow-desc" xml:lang="zh-CN"><title id="externalflow-title">外部委派  ·  Vectra 实时画图</title><desc id="externalflow-desc">主控经 A2A 适配器委派获准内容。适配器核验图稿和受众后展示预览，完成通知按原请求恢复主控。</desc><style>text{font-family:"Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;text-rendering:geometricPrecision}.node,.edge{transition:opacity .14s ease-out}.faded{opacity:.09}</style><defs><symbol viewBox="0 0 24 24" id="externalflow-sym-ctrl" overflow="visible"><path d="M9 3h6v5H9z M12 8v4 M5 16v-4h14v4 M12 12v4 M2 16h6v5H2z M16 16h6v5h-6z M12 16v5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol viewBox="0 0 24 24" id="externalflow-sym-globe" overflow="visible"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 2c-6 4-6 16 0 20 6-4 6-16 0-20 M2 12h20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol viewBox="0 0 24 24" id="externalflow-sym-map" overflow="visible"><path d="M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2z M7 15l4-4 4 4 2-2 4 4 M16 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol viewBox="0 0 24 24" id="externalflow-sym-bus" overflow="visible"><path d="M2 12h20 M6 12V7 M18 12V7 M12 12v5 M4 3h4v4H4z M16 3h4v4h-4z M10 17h4v4h-4z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol viewBox="0 0 24 24" id="externalflow-sym-screen" overflow="visible"><path d="M4 3h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V5q0-2 2-2z M12 17v4 M7 21h10 M10 7l5 3-5 3z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol viewBox="0 0 24 24" id="externalflow-sym-check" overflow="visible"><path d="M21 12a9 9 0 1 1-9-9q2 0 3.5.7 M8 11l4 4L22 4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></symbol><marker id="externalflow-head-data" markerWidth="18" markerHeight="18" viewBox="0 0 18 18" refX="15" refY="9" orient="auto" markerUnits="userSpaceOnUse"><path d="M4 3 L15 9 4 15" fill="none" stroke="#006b60" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="externalflow-head-cmd" markerWidth="18" markerHeight="18" viewBox="0 0 18 18" refX="15" refY="9" orient="auto" markerUnits="userSpaceOnUse"><path d="M4 3 L15 9 4 15" fill="none" stroke="#bd510d" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="externalflow-head-event" markerWidth="18" markerHeight="18" viewBox="0 0 18 18" refX="15" refY="9" orient="auto" markerUnits="userSpaceOnUse"><path d="M4 3 L15 9 4 15" fill="none" stroke="#245bc1" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect x="0" y="0" width="1920" height="1080" rx="0" fill="#fff" stroke="none" stroke-width="2"/>
+<text x="16" y="45" fill="#102e46" font-size="32" text-anchor="start" font-weight="720">外部委派  ·  Vectra 实时画图</text>
+<path d="M946 35 h72" fill="none" stroke="#006b60" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#externalflow-head-data)"/>
+<text x="1036" y="43" fill="#006b60" font-size="22" text-anchor="start" font-weight="630">上下文与结果</text>
+<path d="M1270 35 h72" fill="none" stroke="#bd510d" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#externalflow-head-cmd)"/>
+<text x="1360" y="43" fill="#bd510d" font-size="22" text-anchor="start" font-weight="630">请求与命令</text>
+<path d="M1578 35 h72" fill="none" stroke="#245bc1" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 7" marker-end="url(#externalflow-head-event)"/>
+<text x="1668" y="43" fill="#245bc1" font-size="22" text-anchor="start" font-weight="630">事件与恢复通知</text>
+<path d="M18 73 L1902 73" stroke="#cadbe7" stroke-width="1.7"/>
+<rect x="19" y="115" width="1275" height="845" rx="19" fill="#f5f9fd" stroke="#c7d9e4" stroke-width="2"/>
+<text x="60" y="186" fill="#102e46" font-size="36" text-anchor="start" font-weight="715">AI Core</text>
+<text x="1458" y="186" fill="#a64a0d" font-size="31" text-anchor="start" font-weight="690">外部服务  ·  拟接入</text>
+<g id="externalflow-lead" class="node" aria-label="主控 Agent"><title>主控 Agent</title>
+<rect x="62" y="248" width="462" height="287" rx="15" fill="#fff4e4" stroke="#de8d45" stroke-width="2.8"/>
+<use href="#externalflow-sym-ctrl" xlink:href="#externalflow-sym-ctrl" x="91" y="278.48" width="32" height="32" color="#a64a0d" stroke-width="1.9"/>
+<text x="133" y="306" fill="#a64a0d" font-size="32" text-anchor="start" font-weight="690">主控 Agent</text>
+<path d="M91 323 L495 323" stroke="#de8d45" stroke-width="1.3"/>
+<text x="91" y="376" fill="#314f65" font-size="26" text-anchor="start" font-weight="525">确定绘图目标与画布版本</text>
+<text x="91" y="428" fill="#314f65" font-size="26" text-anchor="start" font-weight="525">选取可外发的会议片段</text>
+<text x="91" y="480" fill="#314f65" font-size="26" text-anchor="start" font-weight="525">保留原请求与当前受众</text>
+</g>
+<g id="externalflow-adapter" class="node" aria-label="A2A 适配器"><title>A2A 适配器</title>
+<rect x="781" y="248" width="461" height="287" rx="15" fill="#eff6fe" stroke="#9fbfdf" stroke-width="2"/>
+<use href="#externalflow-sym-globe" xlink:href="#externalflow-sym-globe" x="810" y="278.48" width="32" height="32" color="#1a4e7a" stroke-width="1.9"/>
+<text x="852" y="306" fill="#1a4e7a" font-size="32" text-anchor="start" font-weight="690">A2A 适配器</text>
+<path d="M810 323 L1213 323" stroke="#9fbfdf" stroke-width="1.3"/>
+<text x="810" y="376" fill="#314f65" font-size="26" text-anchor="start" font-weight="525">核验外发范围与服务能力</text>
+<text x="810" y="428" fill="#314f65" font-size="26" text-anchor="start" font-weight="525">关联原请求与外部任务 ID</text>
+<text x="810" y="480" fill="#314f65" font-size="26" text-anchor="start" font-weight="525">按约定校验画布版本与序号</text>
+</g>
+<g id="externalflow-vectra" class="node" aria-label="Vectra 绘图 Agent"><title>Vectra 绘图 Agent</title>
+<rect x="1458" y="248" width="439" height="287" rx="15" fill="#fcf7ef" stroke="#cd9b54" stroke-width="2" stroke-dasharray="10 7"/>
+<use href="#externalflow-sym-map" xlink:href="#externalflow-sym-map" x="1487" y="278.48" width="32" height="32" color="#89500d" stroke-width="1.9"/>
+<text x="1529" y="306" fill="#89500d" font-size="32" text-anchor="start" font-weight="690">Vectra 绘图 Agent</text>
+<path d="M1487 323 L1868 323" stroke="#cd9b54" stroke-width="1.3"/>
+<text x="1487" y="376" fill="#314f65" font-size="26" text-anchor="start" font-weight="525">独立规划并生成图稿</text>
+<text x="1487" y="428" fill="#314f65" font-size="26" text-anchor="start" font-weight="525">回传进度、预览和成品</text>
+<text x="1487" y="480" fill="#314f65" font-size="26" text-anchor="start" font-weight="525">无权直接发布到公屏</text>
+</g>
+<g id="externalflow-bus" class="node" aria-label="事件总线"><title>事件总线</title>
+<rect x="62" y="702" width="462" height="185" rx="15" fill="#f0f5ff" stroke="#a6bde2" stroke-width="2"/>
+<use href="#externalflow-sym-bus" xlink:href="#externalflow-sym-bus" x="91" y="732.48" width="32" height="32" color="#214f9f" stroke-width="1.9"/>
+<text x="133" y="760" fill="#214f9f" font-size="32" text-anchor="start" font-weight="690">事件总线</text>
+<path d="M91 777 L495 777" stroke="#a6bde2" stroke-width="1.3"/>
+<text x="91" y="830" fill="#314f65" font-size="26" text-anchor="start" font-weight="525">按原请求 ID 恢复主控</text>
+</g>
+<g id="externalflow-view" class="node" aria-label="画布预览"><title>画布预览</title>
+<rect x="781" y="702" width="461" height="185" rx="15" fill="#ebf8f3" stroke="#90cbb8" stroke-width="2"/>
+<use href="#externalflow-sym-screen" xlink:href="#externalflow-sym-screen" x="810" y="732.48" width="32" height="32" color="#006b60" stroke-width="1.9"/>
+<text x="852" y="760" fill="#006b60" font-size="32" text-anchor="start" font-weight="690">画布预览</text>
+<path d="M810 777 L1213 777" stroke="#90cbb8" stroke-width="1.3"/>
+<text x="810" y="830" fill="#314f65" font-size="26" text-anchor="start" font-weight="525">按当前受众和版本刷新画布</text>
+</g>
+<g id="externalflow-request" class="edge cmd" aria-label="主控提出绘图请求"><title>主控提出绘图请求</title>
+<path d="M524 334 H781" fill="none" stroke="#bd510d" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#externalflow-head-cmd)"/>
+<text x="653" y="309" fill="#bd510d" font-size="25" text-anchor="middle" font-weight="635">委派绘图</text>
+</g>
+<g id="externalflow-send" class="edge cmd" aria-label="只外发获准的绘图要求和材料"><title>只外发获准的绘图要求和材料</title>
+<path d="M1242 334 H1458" fill="none" stroke="#bd510d" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#externalflow-head-cmd)"/>
+<text x="1350" y="309" fill="#bd510d" font-size="25" text-anchor="middle" font-weight="635">获准材料</text>
+</g>
+<g id="externalflow-reply" class="edge data" aria-label="外部任务状态与图稿回传"><title>外部任务状态与图稿回传</title>
+<path d="M1458 461 H1242" fill="none" stroke="#006b60" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#externalflow-head-data)"/>
+<text x="1350" y="437" fill="#006b60" font-size="25" text-anchor="middle" font-weight="635">状态与图稿</text>
+</g>
+<g id="externalflow-artifact" class="edge data" aria-label="主控按引用取回并核验产物"><title>主控按引用取回并核验产物</title>
+<path d="M781 461 H524" fill="none" stroke="#006b60" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#externalflow-head-data)"/>
+<text x="653" y="437" fill="#006b60" font-size="25" text-anchor="middle" font-weight="635">按需取回图稿</text>
+</g>
+<g id="externalflow-receive" class="edge event" aria-label="需要澄清、失败或结束时投递事件"><title>需要澄清、失败或结束时投递事件</title>
+<path d="M836 535 V625 H448 V702" fill="none" stroke="#245bc1" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 7" marker-end="url(#externalflow-head-event)"/>
+<text x="652" y="607" fill="#245bc1" font-size="24" text-anchor="middle" font-weight="635">待澄清、失败或完成</text>
+</g>
+<g id="externalflow-resume" class="edge event" aria-label="恢复原请求"><title>恢复原请求</title>
+<path d="M146 702 V535" fill="none" stroke="#245bc1" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 7" marker-end="url(#externalflow-head-event)"/>
+<text x="170" y="624" fill="#245bc1" font-size="24" text-anchor="start" font-weight="635">继续判断</text>
+</g>
+<g id="externalflow-preview" class="edge data" aria-label="持续刷新校验后的图稿"><title>持续刷新校验后的图稿</title>
+<path d="M1108 535 V702" fill="none" stroke="#006b60" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#externalflow-head-data)"/>
+<text x="1085" y="624" fill="#006b60" font-size="24" text-anchor="end" font-weight="635">校验后预览</text>
+</g>
+<use href="#externalflow-sym-check" xlink:href="#externalflow-sym-check" x="1458" y="689.92" width="28" height="28" color="#102e46" stroke-width="1.9"/>
+<text x="1496" y="714" fill="#102e46" font-size="28" text-anchor="start" font-weight="690">交付条件</text>
+<text x="1458" y="780" fill="#314f65" font-size="25" text-anchor="start" font-weight="540">画布预览可随绘制进度刷新。</text>
+<text x="1458" y="829" fill="#314f65" font-size="25" text-anchor="start" font-weight="540">保存到正式画布需另行确认，</text>
+<text x="1458" y="878" fill="#314f65" font-size="25" text-anchor="start" font-weight="540">以画布服务的回执为准。</text>
+<text x="62" y="1033" fill="#133f6b" font-size="25" text-anchor="start" font-weight="585">如果 Vectra 只提供绘图 API，主控直接调用工具。支持独立任务与进度管理后再采用 A2A。</text></svg>
