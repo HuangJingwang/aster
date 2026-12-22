@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="840" viewBox="0 0 1080 840" role="img" aria-labelledby="dedup-title dedup-desc" xml:lang="zh-CN">
+  <title id="dedup-title">改一个数字和画三个圈，谁要重新识别？</title>
+  <desc id="dedup-desc">在两组合成画面中，数字从 99.95% 改成 99.96% 有 6 个点的亮度差超过 24，三个红圈加鼠标移动有 420 个。两例都触发局部变化。画面稳定以后与历史原页匹配，改数字需重新识别，圈划可复用原来的摘要。</desc>
+  <style>
+    text { font-family:"Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill:#182f49; font-size:26px; font-weight:500; font-variant-numeric:tabular-nums; }
+    .title { font-size:38px; font-weight:750; }
+    .label { font-size:29px; font-weight:700; }
+    .sub { font-size:23px; }
+    .meta { font-size:21px; font-weight:650; letter-spacing:1.2px; }
+    .mono { font-family:"SFMono-Regular",Menlo,Consolas,monospace; font-size:23px; font-weight:600; }
+    .mute { fill:#496175; }
+    .red { fill:#a83e23; }
+    .green { fill:#106863; }
+    .paper { fill:#fffdfa; }
+    .ink { stroke:#203c54; fill:none; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+  </style>
+  <defs>
+    <g id="marked-node">
+      <rect x="-44" y="-19" width="88" height="38" rx="5" fill="#dce9ef" stroke="#698b9e" stroke-width="2"/>
+      <path d="M-25 0H25" stroke="#213f59" stroke-linecap="round" stroke-width="6"/>
+      <path d="M27 -25C-2 -30 -57 -21 -52 5S36 31 51 2C61 -19 31 -33 -12 -24" stroke="#bd4a28" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="1080" height="840" fill="#fcfaf5"/>
+  <path d="M44 99H1036" stroke="#c9d1cf" stroke-width="2"/>
+  <text x="44" y="66" class="title red">02</text>
+  <path d="M110 35V70" stroke="#c8d0ce" stroke-width="2"/>
+  <text x="137" y="66" class="title">改一个数字和画三个圈，谁要重新识别？</text>
+  <text x="1036" y="62" text-anchor="end" class="meta mute">MINA  /  去重</text>
+  <!-- 两组样本都使用裁掉字幕带后的缩略图，点数表示绝对亮度差超过 24 的位置。 -->
+  <path d="M540 128V311" stroke="#c9d1cf" stroke-width="2"/>
+  <g text-anchor="middle">
+    <text x="282" y="154" class="label">表格里改一个数字</text>
+    <text x="798" y="154" class="label">流程图上画三个红圈</text>
+    <rect x="75" y="181" width="414" height="72" rx="7" fill="#fff" stroke="#b6c6ca" stroke-width="2"/>
+    <path d="M100 197H464 M100 237H464" stroke="#d6dfdf" stroke-width="2"/>
+    <text x="179" y="228" class="label mute">99.95%</text>
+    <path class="ink" d="M261 217H303 M293 208L303 217L293 226"/>
+    <text x="386" y="228" class="label">99.9<tspan class="red">6</tspan>%</text>
+    <path d="M660 213H936 M798 214V248 M660 228V248 M936 228V248" stroke="#628092" stroke-width="3" fill="none"/>
+    <use xlink:href="#marked-node" x="660" y="213"/>
+    <use xlink:href="#marked-node" x="798" y="213" transform="rotate(6 798 213)"/>
+    <use xlink:href="#marked-node" x="936" y="213" transform="rotate(-3 936 213)"/>
+    <path d="M852 233l6 25 6 -9 12 -1Z" fill="#213f59" stroke="#fcfaf5" stroke-width="2"/>
+    <text x="282" y="302" class="label red">6 个点</text>
+    <text x="798" y="302" class="label red">420 个点</text>
+  </g>
+  <path d="M282 320V352 M798 320V352" stroke="#213f59" stroke-width="3"/>
+  <path d="M272 344L282 354L292 344 M788 344L798 354L808 344" class="ink"/>
+  <rect x="44" y="365" width="992" height="94" rx="12" fill="#213f59"/>
+  <text x="76" y="406" class="paper label">第一关　实时判变</text>
+  <text x="76" y="439" class="paper mono">_Page.difference()</text>
+  <path d="M442 382V442" stroke="#8ca3b6" stroke-width="2"/>
+  <text x="480" y="405" class="paper">跟当前页比，两个样本都变了</text>
+  <text x="480" y="439" class="paper sub">没变的画面继续累计稳定时间</text>
+  <path class="ink" d="M540 460V521 M530 512L540 522L550 512"/>
+  <text x="569" y="501" class="mute sub">等画面停稳</text>
+  <rect x="44" y="534" width="992" height="94" rx="12" fill="#e7eff3" stroke="#a8bdc8" stroke-width="2"/>
+  <text x="76" y="575" class="label">第二关　历史匹配</text>
+  <text x="76" y="608" class="mono">_Page.match()</text>
+  <path d="M442 551V611" stroke="#adc2cd" stroke-width="2"/>
+  <text x="480" y="575">跟最初分析过的原页比</text>
+  <text x="480" y="609" class="sub mute">变化点挤在一个字里，还是沿弧线分散？</text>
+  <path d="M282 629V675 M272 666L282 676L292 666" stroke="#ab482b" stroke-width="3" fill="none"/>
+  <path d="M798 629V675 M788 666L798 676L808 666" stroke="#106863" stroke-width="3" fill="none"/>
+  <rect x="44" y="688" width="476" height="118" rx="12" fill="#f9e7dc" stroke="#d79377" stroke-width="2"/>
+  <rect x="560" y="688" width="476" height="118" rx="12" fill="#e1efeb" stroke="#83b8ad" stroke-width="2"/>
+  <g text-anchor="middle">
+    <text x="282" y="734" class="red">检出数字笔画修改</text>
+    <text x="282" y="781" class="title red">重新识别</text>
+    <text x="798" y="734" class="green">认作同页标注</text>
+    <text x="798" y="781" class="title green">复用摘要</text>
+  </g>
+</svg>

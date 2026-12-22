@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1180" viewBox="0 0 1080 1180" role="img" aria-labelledby="pipeline-title pipeline-desc" xml:lang="zh-CN">
+  <title id="pipeline-title">Mina 的独立视频采集器</title>
+  <desc id="pipeline-desc">服务端只订阅唯一活跃的共享轨。回调与事件循环各保留最新一帧。去重后新页调用一次视觉模型，旧页复用缓存。摘要按可见区间写入会议时间线。只有同一共享仍获授权、画面连续稳定三秒、属于五类且建议保存的图片才可上传，单场最多一百二十张，有权限的人用五分钟临时链接查看。</desc>
+  <style>
+    text { font-family:"Helvetica Neue","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill:#182f49; font-size:26px; font-weight:500; font-variant-numeric:tabular-nums; }
+    .title { font-size:38px; font-weight:750; }
+    .label { font-size:29px; font-weight:700; }
+    .sub { font-size:23px; }
+    .meta { font-size:21px; font-weight:650; letter-spacing:1.2px; }
+    .mono { font-family:"SFMono-Regular",Menlo,Consolas,monospace; font-size:21px; font-weight:600; }
+    .mute { fill:#496175; }
+    .red { fill:#a83e23; }
+    .green { fill:#106863; }
+    .paper { fill:#fffdfa; }
+    .ink { stroke:#203c54; fill:none; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+  </style>
+  <rect width="1080" height="1180" fill="#fcfaf5"/>
+  <path d="M44 99H1036" stroke="#c9d1cf" stroke-width="2"/>
+  <text x="44" y="66" class="title red">03</text>
+  <path d="M110 35V70" stroke="#c8d0ce" stroke-width="2"/>
+  <text x="137" y="66" class="title">Mina 的独立视频采集器</text>
+  <text x="1036" y="62" text-anchor="end" class="meta mute">MINA  /  工作流</text>
+  <g stroke="#b6c7ce" stroke-width="2" fill="#fff">
+    <rect x="44" y="128" width="992" height="108" rx="12"/>
+    <rect x="44" y="282" width="992" height="108" rx="12"/>
+    <rect x="44" y="436" width="992" height="170" rx="12"/>
+  </g>
+  <g fill="#e7eff3">
+    <circle cx="106" cy="182" r="38"/>
+    <circle cx="106" cy="336" r="38"/>
+    <circle cx="106" cy="494" r="38"/>
+  </g>
+  <g class="ink">
+    <rect x="82" y="162" width="48" height="32" rx="4"/>
+    <path d="M106 194V203 M94 203H118 M97 182L106 173L115 182 M106 174V187"/>
+    <path d="M91 326V316H129V343H119 M83 329H119V356H83Z M92 342H110 M104 336L110 342L104 348"/>
+    <path d="M85 472H119V506H85Z M96 472V506 M108 472V506 M85 483H119 M85 495H119"/>
+    <circle cx="118" cy="504" r="10" fill="#fffdfa" stroke="#ac4224"/>
+    <path d="M126 512L134 520" stroke="#ac4224"/>
+    <path d="M540 236V271 M531 263L540 272L549 263 M540 390V425 M531 417L540 426L549 417"/>
+  </g>
+  <path d="M452 148V216 M452 302V370 M452 456V528" stroke="#d3dddf" stroke-width="2"/>
+  <text x="164" y="176" class="label">独立入会</text>
+  <text x="164" y="211" class="mono mute">VisualObserverSession</text>
+  <text x="483" y="176">只订阅唯一活跃的共享屏幕轨</text>
+  <text x="483" y="212" class="sub mute">不收音频和摄像头，不依赖语音助手</text>
+  <text x="164" y="330" class="label">只留最新帧</text>
+  <text x="164" y="365" class="mono mute">BoundedVideoIngress</text>
+  <text x="483" y="330">回调和事件循环各留一个位置</text>
+  <text x="483" y="366" class="sub mute">断流或换源时清空缓冲，旧代次回调失效</text>
+  <text x="164" y="485" class="label">抗噪与去重</text>
+  <text x="164" y="520" class="mono mute">_Page</text>
+  <text x="483" y="484">画面停稳后，再查历史页</text>
+  <text x="483" y="520" class="sub mute">新页默认稳定 0.5 秒即可确认</text>
+  <path d="M68 545H1012" stroke="#d3dddf" stroke-width="2"/>
+  <g text-anchor="middle">
+    <text x="165" y="585" class="sub">忽略底部字幕带</text>
+    <text x="425" y="585" class="sub">算指纹和缩略图</text>
+    <text x="673" y="585" class="sub">校正亮度漂移</text>
+    <text x="903" y="585" class="sub">整页和局部判变</text>
+  </g>
+  <path d="M278 576H306 M298 569L306 576L298 583 M538 576H566 M558 569L566 576L558 583 M775 576H803 M795 569L803 576L795 583" class="ink"/>
+  <!-- 未命中和命中缓存两条路径都得到同一份结构化结果。 -->
+  <path class="ink" d="M282 606V650 M273 642L282 651L291 642 M798 606V650 M789 642L798 651L807 642"/>
+  <rect x="44" y="663" width="476" height="76" rx="11" fill="#213f59"/>
+  <rect x="560" y="663" width="476" height="76" rx="11" fill="#e7eff3" stroke="#afc4ce" stroke-width="2"/>
+  <g text-anchor="middle">
+    <text x="282" y="711" class="paper label">新页 · 调用一次视觉模型</text>
+    <text x="798" y="711" class="label">旧页 · 复用缓存</text>
+  </g>
+  <path d="M282 739V762H798V739 M540 762V779 M531 771L540 780L549 771" class="ink"/>
+  <text x="540" y="818" text-anchor="middle" class="label">摘要、画面类型、保存建议</text>
+  <path d="M540 833V850H282V885 M273 877L282 886L291 877" fill="none" stroke="#106863" stroke-width="3"/>
+  <path d="M540 850H798V885 M789 877L798 886L807 877" fill="none" stroke="#a83e23" stroke-width="3"/>
+  <g transform="translate(0,60)">
+  <rect x="44" y="838" width="476" height="244" rx="13" fill="#e1efeb" stroke="#83b8ad" stroke-width="2"/>
+  <rect x="560" y="838" width="476" height="244" rx="13" fill="#f9e7dc" stroke="#d79377" stroke-width="2"/>
+  <g fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="96" cy="884" r="17" stroke="#106863"/>
+    <path d="M96 874V885L104 890" stroke="#106863"/>
+    <path d="M602 881V874A10 10 0 0 1 622 874V881 M596 881H628V903H596Z M612 890V895" stroke="#a83e23"/>
+  </g>
+  <text x="134" y="895" class="label green">会议时间线</text>
+  <text x="650" y="895" class="label red">私有截图库</text>
+  <path d="M78 921H486" stroke="#a6c7bf" stroke-width="2"/>
+  <path d="M594 921H1002" stroke="#e4b79f" stroke-width="2"/>
+  <text x="78" y="964">记录每次展示的起止时间</text>
+  <text x="78" y="1008">同页持续收帧，按心跳更新</text>
+  <text x="78" y="1052">按发言时间查回当时的摘要</text>
+  <text x="594" y="964">已授权的共享画面连续稳定 3 秒</text>
+  <text x="594" y="1008">限 5 类内容，且模型建议保存</text>
+  <text x="594" y="1052">单场限 120 张 · 5 分钟临时链接</text>
+  </g>
+</svg>
