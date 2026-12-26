@@ -21,8 +21,25 @@ export function PublicPersistentNav({ title, navItems }: { title: string; navIte
   }, []);
   // Keep the same primary destinations as the mobile dock.
   void navItems;
-  const primary = [{ href: '/', label: '首页' }, { href: '/posts', label: '文章' }, { href: '/projects', label: '项目' }, { href: '/moments', label: '推荐分享' }, { href: '/search', label: '搜索' }];
-  const secondary = [{ href: '/notes', label: '笔记' }, { href: '/series', label: '专题' }, { href: '/categories', label: '分类' }, { href: '/tags', label: '标签' }, { href: '/archives', label: '归档' }, { href: '/leetcode', label: '刷题日记' }];
+  const primary = [
+    { href: '/', label: '首页' },
+    { href: '/posts', label: '文章' },
+    { href: '/projects', label: '项目' },
+    { href: '/voice-benchmark', label: '语音基准' },
+    { href: '/voice-lab', label: '架构沙箱' },
+    { href: '/moments', label: '推荐分享' },
+    { href: '/search', label: '搜索' },
+  ];
+  const secondary = [
+    { href: '/voice-benchmark', label: '语音基准' },
+    { href: '/voice-lab', label: '架构沙箱' },
+    { href: '/notes', label: '笔记' },
+    { href: '/series', label: '专题' },
+    { href: '/categories', label: '分类' },
+    { href: '/tags', label: '标签' },
+    { href: '/archives', label: '归档' },
+    { href: '/leetcode', label: '刷题日记' },
+  ];
   const isActive = (href: string) => pathname === href || (href !== '/' && pathname.startsWith(`${href}/`));
   if (pathname.startsWith('/admin') || pathname === '/fleet-flagship' || pathname === '/creative-preview') return null;
   return <>

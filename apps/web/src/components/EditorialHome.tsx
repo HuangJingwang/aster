@@ -39,6 +39,32 @@ export function EditorialHome({ articles, projects, socialLinks = [], hasNotes =
         {!projects.length && <p className="editorial-empty">还没有公开项目。</p>}
       </section>
     </div>
+    <section className="home-voice-showcase" aria-labelledby="voice-showcase-title">
+      <div className="home-feature-heading">
+        <h2 id="voice-showcase-title">Voice AI 交互实验室</h2>
+        <span className="home-voice-showcase__note">基于已公开发表的语音模型双周对比与 Mina 架构系列</span>
+      </div>
+      <div className="home-voice-showcase__grid">
+        <Link className="home-voice-card" href="/voice-benchmark">
+          <div className="home-voice-card__top">
+            <span className="home-voice-card__kicker">VOICE BENCHMARK · 活榜单</span>
+            <span className="home-voice-card__pill">4 期快照 · 帕累托前沿</span>
+          </div>
+          <h3>中文 Voice AI 评测基准站</h3>
+          <p>按期切换 10–12 月实测快照，查看延迟 × 成本帕累托包络、双期 Diff 变化与多模型并排对比。</p>
+          <span className="home-voice-card__cta">进入评测活榜单 <ArrowUpRight size={15} aria-hidden="true" /></span>
+        </Link>
+        <Link className="home-voice-card home-voice-card--lab" href="/voice-lab">
+          <div className="home-voice-card__top">
+            <span className="home-voice-card__kicker">VOICE LAB · 架构沙箱</span>
+            <span className="home-voice-card__pill">6 节点状态机 · 5 大剧本</span>
+          </div>
+          <h3>Mina / Voice Agent 推演沙箱</h3>
+          <p>交互式推演前后台解耦、50ms 抢话停播、Write-Once 幂等重试与 L1/L2 共享屏幕去重漏斗。</p>
+          <span className="home-voice-card__cta">启动交互式沙箱 <ArrowUpRight size={15} aria-hidden="true" /></span>
+        </Link>
+      </div>
+    </section>
     <nav className="home-feature-entries" aria-label="更多栏目">{homeEntries.map(entry => <Link key={entry.href} id={entry.href === '/moments' ? 'recommendations' : undefined} href={entry.href}><span>{entry.label}</span><ArrowUpRight aria-hidden="true" /><p>{entry.description}</p></Link>)}</nav>
   </main>;
 }

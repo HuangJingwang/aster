@@ -50,9 +50,18 @@ test('admin routes never receive the public redesign controls', async () => {
 });
 
 test('all public routes retain the mobile-only shortcut navigation', async () => {
-  for (const pathname of ['/', '/posts', '/posts/story', '/notes/note', '/projects', '/projects/project', '/moments', '/moments/moment', '/about', '/tags/example']) {
+  for (const pathname of ['/', '/posts', '/posts/story', '/notes/note', '/projects', '/projects/project', '/voice-benchmark', '/voice-lab', '/moments', '/moments/moment', '/about', '/tags/example']) {
     location.pathname = pathname;
     await render();
     expect(host.querySelectorAll('.editorial-dock a')).toHaveLength(5);
   }
+});
+
+test('primary navigation and directory menu expose voice-benchmark and voice-lab with active state', async () => {
+  location.pathname = '/voice-benchmark';
+  await render();
+  expect(host.querySelector('.editorial-primary-nav a[href="/voice-benchmark"]')?.getAttribute('aria-current')).toBe('page');
+  expect(host.querySelector('.editorial-primary-nav a[href="/voice-lab"]')).not.toBeNull();
+  expect(host.querySelector('.editorial-directory nav a[href="/voice-benchmark"]')).not.toBeNull();
+  expect(host.querySelector('.editorial-directory nav a[href="/voice-lab"]')).not.toBeNull();
 });

@@ -8,6 +8,8 @@ const navigationByKey: Record<string, NavigationItem> = {
   posts: { href: '/posts', label: '文章' },
   moments: { href: '/moments', label: '推荐分享' },
   projects: { href: '/projects', label: '项目' },
+  'voice-benchmark': { href: '/voice-benchmark', label: '语音基准' },
+  'voice-lab': { href: '/voice-lab', label: '架构沙箱' },
   series: { href: '/series', label: '专题' },
   categories: { href: '/categories', label: '分类' },
   tags: { href: '/tags', label: '标签' },

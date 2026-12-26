@@ -189,7 +189,20 @@ function getLatestContentTimestamp(content: SiteContentItem[]): string {
 
 export function buildSitemapXml(siteUrl: string, content: SiteContentItem[]): string {
   const url = normalizePublicSiteUrl(siteUrl);
-  const staticRoutes = ['', 'posts', 'moments', 'projects', 'series', 'categories', 'tags', 'archives', 'about', 'search'];
+  const staticRoutes = [
+    '',
+    'posts',
+    'moments',
+    'projects',
+    'voice-benchmark',
+    'voice-lab',
+    'series',
+    'categories',
+    'tags',
+    'archives',
+    'about',
+    'search',
+  ];
   const contentRouteMetadata = new Map(content.map((item) => [getContentHref(item).slice(1), item.updatedAt || item.publishedAt]));
   const contentRoutes = [...contentRouteMetadata.keys()];
   const categoryRoutes = groupContentByCategory(content).map((group) => `categories/${group.key}`);

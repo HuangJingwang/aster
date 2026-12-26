@@ -23,6 +23,8 @@ const footerGroups = [
   {
     heading: '更多',
     links: [
+      { href: '/voice-benchmark', label: '语音基准' },
+      { href: '/voice-lab', label: '架构沙箱' },
       { href: '/search', label: '搜索' },
       { href: '/notes', label: '笔记' },
       { href: '/about', label: '关于' },
