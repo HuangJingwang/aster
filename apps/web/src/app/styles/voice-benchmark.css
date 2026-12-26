@@ -544,6 +544,21 @@
   fill: var(--journal-ink);
   font: 500 11px var(--journal-display);
   pointer-events: none;
+  paint-order: stroke;
+  stroke: var(--journal-bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.vb-app .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 .vb-pareto-legend {
   display: flex;
