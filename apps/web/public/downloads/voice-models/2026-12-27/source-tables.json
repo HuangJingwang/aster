@@ -1,0 +1,28 @@
+{
+  "sources": {
+    "aa": {
+      "url": "https://artificialanalysis.ai/speech-to-speech",
+      "queried_at": "2026-12-27T02:01:28.890676+00:00",
+      "status": 200,
+      "sha256": "d612e32d39c8ab7a29ec57c2fa320a59bce95e74c64508668f80d937ebcbc2b8",
+      "bytes": 1004857
+    },
+    "arena": {
+      "url": "https://artificialanalysis.ai/speech-to-speech/arena",
+      "queried_at": "2026-12-27T02:01:29.531977+00:00",
+      "status": 200,
+      "sha256": "966a1d6aaa7aa2b7ba272bb39aa77c0d880c7a602f2b19d770b8638f7fbc6f67",
+      "bytes": 345084
+    },
+    "methods": {
+      "url": "https://artificialanalysis.ai/methodology/speech-to-speech-benchmarking",
+      "queried_at": "2026-12-27T02:01:30.159061+00:00",
+      "status": 200,
+      "sha256": "ec0b707a3c33cc0aa46a2e7a1c95f4a88461fdbbd8627139f1675daef99f8ed5",
+      "bytes": 216146
+    }
+  },
+  "aa_summary_count": 57,
+  "arena_count": 41,
+  "cekura_extracted_count": 49
+}

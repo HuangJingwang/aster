@@ -1,0 +1,42 @@
+rank,rank_range,model,elo,elo_ci_low,elo_ci_high,samples,success,success_ci_low,success_ci_high,observed_date,queried_at,source_url
+1,1-2,Gemini Live Duplex 1 (Medium),1107,1079,1134,791,94.7,91.8,96.6,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+2,1-2,Cartesia Managed Agents (Default Cascaded System),1106,1087,1125,1432,93.1,90.7,94.9,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+3,3-8,"ElevenLabs Agents, October 2026 (Default Cascaded System)",1070,1048,1093,726,89.7,84.9,93.1,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+4,3-8,Gemini 3.1 Flash Live Minimal,1065,1047,1082,1908,74.3,71.4,77.1,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+5,3-8,Grok Voice 3.0,1062,1044,1081,1503,94.8,92.7,96.3,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+6,3-11,Gemini 3.8 Live,1053,1036,1071,1558,94.9,93.1,96.3,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+7,3-11,Muse Realtime Voice,1053,1026,1081,672,82.7,77.8,86.7,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+8,4-11,Gemini 3.1 Flash Live High,1048,1031,1065,1876,73.1,69.9,76.1,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+9,5-11,Nova 2.5 Sonic,1044,1025,1063,1265,89.1,86.1,91.5,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+10,4-14,Inkling Interaction,1039,1012,1066,680,90.4,86.7,93.2,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+11,4-14,Phonic 1.1 (High),1039,1012,1065,806,93.2,90.1,95.3,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+12,8-17,Gemini Live 1 (High),1023,996,1049,685,95.8,93.0,97.6,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+13,10-14,Phonic 1 (High),1021,1003,1039,1421,94.4,92.2,96.0,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+14,10-18,Gemini 4 Live (High),1015,989,1040,757,90.7,86.9,93.5,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+15,15,GPT-Realtime-1.5,1000,1000,1000,1798,88.1,85.6,90.1,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+16,12-21,Realtime1-Mini,1000,974,1025,762,82.6,78.0,86.3,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+17,14-20,"ElevenLabs Agents, July 2026 (Default Cascaded System)",997,976,1019,1145,88.1,85.2,90.5,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+18,13-22,"GPT-Live-1.2 (Astra, high)",995,969,1022,742,91.3,87.5,94.0,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+19,15-26,Qwen Audio 3.1 Realtime Flash,982,956,1008,733,90.2,86.5,93.0,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+20,17-24,Eleven Realtime v1 Max,981,963,999,1461,89.1,86.3,91.4,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+21,19-26,Eleven Realtime v1 Mini,975,957,992,1530,59.9,55.9,63.7,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+22,19-27,Nova 2.0 Sonic (Mar 2026),970,954,987,1831,64.7,61.3,67.9,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+23,19-28,GPT Realtime (Aug '25),968,951,985,1782,90.7,88.3,92.5,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+24,19-30,Inkling Interaction (Inkling 2),967,941,993,718,88.8,84.9,91.8,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+25,21-30,"GPT-Live-1 (Sol, low)",962,945,979,1687,90.4,88.1,92.4,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+26,21-30,GPT-Realtime-2.1 Minimal,959,942,976,1806,88.0,85.5,90.1,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+27,22-31,GPT-Realtime-2.1 High,955,938,972,1788,91.3,89.2,93.1,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+28,22-31,GPT-Realtime-2 (High),954,937,970,1839,89.4,87.1,91.4,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+29,24-31,"GPT-Live-1 (Astra, medium)",951,934,968,1660,89.6,87.0,91.8,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+30,25-31,GPT Realtime Mini (Oct '25),948,931,964,1865,79.6,76.7,82.2,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+31,27-31,GPT-Realtime-2 (Minimal),941,924,958,1826,88.3,85.9,90.4,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+32,32-33,Inworld Realtime (Default Cascaded System),918,901,935,1830,79.9,77.0,82.6,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+33,32-35,Nova Sonic,908,881,934,806,60.3,55.3,65.1,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+34,32-35,Gemini 3.8 Live Extended Thinking (High),901,884,919,1611,86.2,83.3,88.7,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+35,34-35,Deepgram Voice Agent (Default Cascaded System),886,868,903,1846,79.7,76.7,82.4,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+36,36,GPT-Realtime-2.1 Mini Minimal,866,849,884,1843,74.0,70.7,77.1,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+37,37-38,Qwen3.5 Omni Plus Realtime,845,827,863,1863,62.8,59.4,66.1,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+38,36-41,Retell AI Default Agent,829,775,884,167,,,,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+39,38-41,Qwen Audio 3.0 Realtime Flash,821,801,841,1359,76.8,72.8,80.3,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+40,39-41,Qwen3.5 Omni Flash Realtime,805,786,823,1854,30.8,27.5,34.3,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena
+41,39-41,Qwen Audio 3.0 Realtime Plus,802,782,822,1357,86.6,83.2,89.3,2026-12-27,2026-12-27T02:01:29.531977+00:00,https://artificialanalysis.ai/speech-to-speech/arena

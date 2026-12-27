@@ -1,0 +1,1258 @@
+{
+  "queried_at": "2026-12-27T02:01:28.890676+00:00",
+  "source_url": "https://artificialanalysis.ai/speech-to-speech",
+  "evidence": "Embedded stsQualityIndexV2Score and stsQualityIndexV2Components extracted verbatim from AA HTML RSC payload; kept separate from visible summary table.",
+  "models": [
+    {
+      "id": "9ef66f91-7bd5-41a9-9046-7754d6a67ab4",
+      "modelKey": "fluid-chatter-medium",
+      "stsHostModelId": "f170cf14-f0e2-4792-aefa-995363888410",
+      "name": "Gemini Live Duplex 1 (Medium)",
+      "creatorId": "50649676-6610-47a6-bb54-a2e213e6e414",
+      "creatorName": "Google",
+      "color": "#33A652",
+      "logo": "/img/logos/google.svg",
+      "sliceKey": "overall",
+      "elo": 1106.73,
+      "lower95ci": 1079.27,
+      "upper95ci": 1134.19,
+      "appearances": 791,
+      "taskCompletionRate": 0.9470588235294117,
+      "taskCompletionSuccessCount": 322,
+      "taskCompletionFailureCount": 18,
+      "rank": 1,
+      "stsQualityIndexV2Score": 90.864637254902,
+      "stsQualityIndexV2Components": {
+        "bigBenchAudio": {
+          "score": 98.3
+        },
+        "tau3Voice": {
+          "score": 84.6667
+        },
+        "arenaScore": {
+          "score": 85.786
+        },
+        "taskSuccessRate": {
+          "score": 94.7059
+        }
+      }
+    },
+    {
+      "id": "116ea900-62a7-4fe3-be79-97989068e74b",
+      "modelKey": "cartesia-managed-agents",
+      "stsHostModelId": null,
+      "name": "Cartesia Managed Agents (Default Cascaded System)",
+      "creatorId": "cartesia-managed-agents",
+      "creatorName": "Cartesia",
+      "color": "#111827",
+      "logo": "/img/logos/cartesia.svg",
+      "sliceKey": "overall",
+      "elo": 1105.81,
+      "lower95ci": 1086.81,
+      "upper95ci": 1124.81,
+      "appearances": 1432,
+      "taskCompletionRate": 0.9306759098786829,
+      "taskCompletionSuccessCount": 537,
+      "taskCompletionFailureCount": 40,
+      "rank": 2,
+      "stsQualityIndexV2Score": null,
+      "stsQualityIndexV2Components": null
+    },
+    {
+      "id": "128c651a-1811-46a2-803f-70effbc107aa",
+      "modelKey": "elevenlabs-agents-2026-11",
+      "stsHostModelId": null,
+      "name": "ElevenLabs Agents, October 2026 (Default Cascaded System)",
+      "creatorId": "elevenlabs-agents-2026-11",
+      "creatorName": "ElevenLabs",
+      "color": "#30C695",
+      "logo": "/img/logos/elevenlabs.svg",
+      "sliceKey": "overall",
+      "elo": 1070.45,
+      "lower95ci": 1047.82,
+      "upper95ci": 1093.07,
+      "appearances": 726,
+      "taskCompletionRate": 0.8967136150234741,
+      "taskCompletionSuccessCount": 191,
+      "taskCompletionFailureCount": 22,
+      "rank": 3,
+      "stsQualityIndexV2Score": null,
+      "stsQualityIndexV2Components": null
+    },
+    {
+      "id": "5c73c58d-e4f9-4ddf-ad11-c1914f3af5c0",
+      "modelKey": "gemini-3.1-flash-live",
+      "stsHostModelId": "99d3984c-a806-49bf-b4ff-b16a89d6ec32",
+      "name": "Gemini 3.1 Flash Live Minimal",
+      "creatorId": "50649676-6610-47a6-bb54-a2e213e6e414",
+      "creatorName": "Google",
+      "color": "#33A652",
+      "logo": "/img/logos/google.svg",
+      "sliceKey": "overall",
+      "elo": 1064.6,
+      "lower95ci": 1047.47,
+      "upper95ci": 1081.74,
+      "appearances": 1908,
+      "taskCompletionRate": 0.7433035714285714,
+      "taskCompletionSuccessCount": 666,
+      "taskCompletionFailureCount": 230,
+      "rank": 4,
+      "stsQualityIndexV2Score": 62.8829809523809,
+      "stsQualityIndexV2Components": {
+        "bigBenchAudio": {
+          "score": 71.3
+        },
+        "tau3Voice": {
+          "score": 22.6667
+        },
+        "arenaScore": {
+          "score": 83.2349
+        },
+        "taskSuccessRate": {
+          "score": 74.3304
+        }
+      }
+    },
+    {
+      "id": "86a2ba42-8740-4377-a747-1ce7f5e419e2",
+      "modelKey": "grok-voice-synapse",
+      "stsHostModelId": "a16b0847-9d43-4208-904c-9d666c063e16",
+      "name": "Grok Voice 3.0",
+      "creatorId": "80e7b7e3-e268-43db-a9b1-848693fbec85",
+      "creatorName": "SpaceXAI",
+      "color": "#736cd3",
+      "logo": "/img/logos/spacexai.svg",
+      "sliceKey": "overall",
+      "elo": 1062.46,
+      "lower95ci": 1044.35,
+      "upper95ci": 1080.57,
+      "appearances": 1503,
+      "taskCompletionRate": 0.9477020602218701,
+      "taskCompletionSuccessCount": 598,
+      "taskCompletionFailureCount": 33,
+      "rank": 5,
+      "stsQualityIndexV2Score": 85.502973727769,
+      "stsQualityIndexV2Components": {
+        "bigBenchAudio": {
+          "score": 98.5
+        },
+        "tau3Voice": {
+          "score": 66.8889
+        },
+        "arenaScore": {
+          "score": 81.8528
+        },
+        "taskSuccessRate": {
+          "score": 94.7702
+        }
+      }
+    },
+    {
+      "id": "779fe75e-7418-4595-8403-41b04009e775",
+      "modelKey": "walkie-talkie-high",
+      "stsHostModelId": "bb4da48a-6941-4f35-a07b-070632e4f955",
+      "name": "Gemini 3.8 Live",
+      "creatorId": "50649676-6610-47a6-bb54-a2e213e6e414",
+      "creatorName": "Google",
+      "color": "#33A652",
+      "logo": "/img/logos/google.svg",
+      "sliceKey": "overall",
+      "elo": 1053.32,
+      "lower95ci": 1035.73,
+      "upper95ci": 1070.91,
+      "appearances": 1558,
+      "taskCompletionRate": 0.9493670886075949,
+      "taskCompletionSuccessCount": 675,
+      "taskCompletionFailureCount": 36,
+      "rank": 6,
+      "stsQualityIndexV2Score": 76.0302661040788,
+      "stsQualityIndexV2Components": {
+        "bigBenchAudio": {
+          "score": 91.7
+        },
+        "tau3Voice": {
+          "score": 35.5556
+        },
+        "arenaScore": {
+          "score": 81.9288
+        },
+        "taskSuccessRate": {
+          "score": 94.9367
+        }
+      }
+    },
+    {
+      "id": "173774b2-fc6e-49bc-a742-96fd1d44d8a5",
+      "modelKey": "meta-muse-realtime-voice-1.0-qmc4qp1h",
+      "stsHostModelId": "4d9401ad-9ae2-4015-bc8b-26064ea387df",
+      "name": "Muse Realtime Voice",
+      "creatorId": "4c8dbb19-c0cd-4460-a9f6-e13ace9bc0bc",
+      "creatorName": "Meta",
+      "color": "#0089f4",
+      "logo": "/img/logos/meta.svg",
+      "sliceKey": "overall",
+      "elo": 1053.05,
+      "lower95ci": 1025.6,
+      "upper95ci": 1080.5,
+      "appearances": 672,
+      "taskCompletionRate": 0.8267148014440433,
+      "taskCompletionSuccessCount": 229,
+      "taskCompletionFailureCount": 48,
+      "rank": 7,
+      "stsQualityIndexV2Score": 86.6160144805455,
+      "stsQualityIndexV2Components": {
+        "bigBenchAudio": {
+          "score": 98.4
+        },
+        "tau3Voice": {
+          "score": 83.7778
+        },
+        "arenaScore": {
+          "score": 81.6148
+        },
+        "taskSuccessRate": {
+          "score": 82.6715
+        }
+      }
+    },
+    {
+      "id": "ad9b2fed-5bfb-41ce-96e8-ce438c8b30f7",
+      "modelKey": "gemini-3.1-flash-live-high",
+      "stsHostModelId": "ded912aa-4355-45bf-878f-25d832521fcd",
+      "name": "Gemini 3.1 Flash Live High",
+      "creatorId": "50649676-6610-47a6-bb54-a2e213e6e414",
+      "creatorName": "Google",
+      "color": "#33A652",
+      "logo": "/img/logos/google.svg",
+      "sliceKey": "overall",
+      "elo": 1047.85,
+      "lower95ci": 1030.79,
+      "upper95ci": 1064.91,
+      "appearances": 1876,
+      "taskCompletionRate": 0.73125,
+      "taskCompletionSuccessCount": 585,
+      "taskCompletionFailureCount": 215,
+      "rank": 8,
+      "stsQualityIndexV2Score": 70.8668444444444,
+      "stsQualityIndexV2Components": {
+        "bigBenchAudio": {
+          "score": 96.6
+        },
+        "tau3Voice": {
+          "score": 31.7778
+        },
+        "arenaScore": {
+          "score": 81.9646
+        },
+        "taskSuccessRate": {
+          "score": 73.125
+        }
+      }
+    },
+    {
+      "id": "9013260a-92a4-48ed-9247-0abf54f02c6c",
+      "modelKey": "nova-2.5-sonic",
+      "stsHostModelId": null,
+      "name": "Nova 2.5 Sonic",
+      "creatorId": "nova-2.5-sonic",
+      "creatorName": "Amazon",
+      "color": "#F8981C",
+      "logo": "/img/logos/aws.svg",
+      "sliceKey": "overall",
+      "elo": 1044.35,
+      "lower95ci": 1025.29,
+      "upper95ci": 1063.4,
+      "appearances": 1265,
+      "taskCompletionRate": 0.8905950095969289,
+      "taskCompletionSuccessCount": 464,
+      "taskCompletionFailureCount": 57,
+      "rank": 9,
+      "stsQualityIndexV2Score": null,
+      "stsQualityIndexV2Components": null
+    },
+    {
+      "id": "d98cc5e8-451b-4c84-83fd-8b7f8d4a9318",
+      "modelKey": "tml-interaction-1211",
+      "stsHostModelId": "2db6ab4b-a587-4043-ba77-09ce4d01d9cb",
+      "name": "Inkling Interaction",
+      "creatorId": "8c2180e3-f758-4112-bdd5-2aa1e54ccb30",
+      "creatorName": "Thinking Machines",
+      "color": "#1f6feb",
+      "logo": "/img/logos/thinking-machines.svg",
+      "sliceKey": "overall",
+      "elo": 1038.73,
+      "lower95ci": 1011.57,
+      "upper95ci": 1065.89,
+      "appearances": 680,
+      "taskCompletionRate": 0.9044585987261147,
+      "taskCompletionSuccessCount": 284,
+      "taskCompletionFailureCount": 30,
+      "rank": 10,
+      "stsQualityIndexV2Score": 86.7666371903751,
+      "stsQualityIndexV2Components": {
+        "bigBenchAudio": {
+          "score": 97.7
+        },
+        "tau3Voice": {
+          "score": 78.8889
+        },
+        "arenaScore": {
+          "score": 80.0318
+        },
+        "taskSuccessRate": {
+          "score": 90.4459
+        }
+      }
+    },
+    {
+      "id": "d955c930-c1c8-449e-a961-5fe77ba1b472",
+      "modelKey": "phonic-1.1-high",
+      "stsHostModelId": "7af50b1f-1afb-44e8-8851-a7ec660d4ce8",
+      "name": "Phonic 1.1 (High)",
+      "creatorId": "e7ab411e-3db3-4dd4-bda9-56a9be709a2d",
+      "creatorName": "Phonic",
+      "color": "#C2410C",
+      "logo": "/img/logos/phonic.svg",
+      "sliceKey": "overall",
+      "elo": 1038.61,
+      "lower95ci": 1012.37,
+      "upper95ci": 1064.86,
+      "appearances": 806,
+      "taskCompletionRate": 0.9315068493150684,
+      "taskCompletionSuccessCount": 340,
+      "taskCompletionFailureCount": 25,
+      "rank": 11,
+      "stsQualityIndexV2Score": 90.1792990106545,
+      "stsQualityIndexV2Components": {
+        "bigBenchAudio": {
+          "score": 99.5
+        },
+        "tau3Voice": {
+          "score": 87.1111
+        },
+        "arenaScore": {
+          "score": 80.9554
+        },
+        "taskSuccessRate": {
+          "score": 93.1507
+        }
+      }
+    },
+    {
+      "id": "fee3d79e-51f8-427b-9f1b-445aa815f3c6",
+      "modelKey": "lucid-chatter-high-1210",
+      "stsHostModelId": "5b6789bb-e558-4c12-8c98-da0bb2344110",
+      "name": "Gemini Live 1 (High)",
+      "creatorId": "50649676-6610-47a6-bb54-a2e213e6e414",
+      "creatorName": "Google",
+      "color": "#33A652",
+      "logo": "/img/logos/google.svg",
+      "sliceKey": "overall",
+      "elo": 1022.78,
+      "lower95ci": 996.08,
+      "upper95ci": 1049.48,
+      "appearances": 685,
+      "taskCompletionRate": 0.9584664536741214,
+      "taskCompletionSuccessCount": 300,
+      "taskCompletionFailureCount": 13,
+      "rank": 12,
+      "stsQualityIndexV2Score": 89.6145085640753,
+      "stsQualityIndexV2Components": {
+        "bigBenchAudio": {
+          "score": 96.9
+        },
+        "tau3Voice": {
+          "score": 86.8889
+        },
+        "arenaScore": {
+          "score": 78.8225
+        },
+        "taskSuccessRate": {
+          "score": 95.8466
+        }
+      }
+    },
+    {
+      "id": "a2b3a317-5121-480f-966f-4473469ac386",
+      "modelKey": "phonic-1-high",
+      "stsHostModelId": "c2fa64cb-b613-47bc-91bc-e14e7da29f11",
+      "name": "Phonic 1 (High)",
+      "creatorId": "e7ab411e-3db3-4dd4-bda9-56a9be709a2d",
+      "creatorName": "Phonic",
+      "color": "#C2410C",
+      "logo": "/img/logos/phonic.svg",
+      "sliceKey": "overall",
+      "elo": 1021.28,
+      "lower95ci": 1003.2,
+      "upper95ci": 1039.36,
+      "appearances": 1421,
+      "taskCompletionRate": 0.9442508710801394,
+      "taskCompletionSuccessCount": 542,
+      "taskCompletionFailureCount": 32,
+      "rank": 13,
+      "stsQualityIndexV2Score": 89.0831606658924,
+      "stsQualityIndexV2Components": {
+        "bigBenchAudio": {
+          "score": 98.9
+        },
+        "tau3Voice": {
+          "score": 85.5556
+        },
+        "arenaScore": {
+          "score": 77.452
+        },
+        "taskSuccessRate": {
+          "score": 94.4251
+        }
+      }
+    },
+    {
+      "id": "87f2943d-660e-4a44-a6f1-ca8c0197f3c4",
+      "modelKey": "keen-chatter-high-1203",
+      "stsHostModelId": "d1f7d232-365c-41ab-b799-d4804ce6167c",
+      "name": "Gemini 4 Live (High)",
+      "creatorId": "50649676-6610-47a6-bb54-a2e213e6e414",
+      "creatorName": "Google",
+      "color": "#33A652",
+      "logo": "/img/logos/google.svg",
+      "sliceKey": "overall",
+      "elo": 1014.7,
+      "lower95ci": 988.99,
+      "upper95ci": 1040.42,
+      "appearances": 757,
+      "taskCompletionRate": 0.9069767441860465,
+      "taskCompletionSuccessCount": 273,
+      "taskCompletionFailureCount": 28,
+      "rank": 14,
+      "stsQualityIndexV2Score": 86.5662769379845,
+      "stsQualityIndexV2Components": {
+        "bigBenchAudio": {
+          "score": 97.9
+        },
+        "tau3Voice": {
+          "score": 79.3333
+        },
+        "arenaScore": {
+          "score": 78.3341
+        },
+        "taskSuccessRate": {
+          "score": 90.6977
+        }
+      }
+    },
+    {
+      "id": "2a6699a5-6a52-4c5f-ab22-fb441091fe07",
+      "modelKey": "gpt-realtime-1.5",
+      "stsHostModelId": "f95f32cf-f1ef-43aa-958b-75bace80c631",
+      "name": "GPT-Realtime-1.5",
+      "creatorId": "6047c38a-af71-4b47-9d66-d361753f71b4",
+      "creatorName": "OpenAI",
+      "color": "#1f1f1f",
+      "logo": "/img/logos/openai.svg",
+      "sliceKey": "overall",
+      "elo": 1000,
+      "lower95ci": 1000,
+      "upper95ci": 1000,
+      "appearances": 1798,
+      "taskCompletionRate": 0.8806532663316583,
+      "taskCompletionSuccessCount": 701,
+      "taskCompletionFailureCount": 95,
+      "rank": 15,
+      "stsQualityIndexV2Score": 68.8600066582915,
+      "stsQualityIndexV2Components": {
+        "bigBenchAudio": {
+          "score": 81.4
+        },
+        "tau3Voice": {
+          "score": 30
+        },
+        "arenaScore": {
+          "score": 75.9747
+        },
+        "taskSuccessRate": {
+          "score": 88.0653
+        }
+      }
+    },
+    {
+      "id": "c1c2ad6c-5c69-46ae-b835-417db4854392",
+      "modelKey": "fish-audio-realtime-1-mini",
+      "stsHostModelId": "5d24d62a-8a97-4406-b65d-d24db61990a3",
+      "name": "Realtime1-Mini",
+      "creatorId": "b050cb95-3a68-4e5d-b86e-1ef0f9cfa482",
+      "creatorName": "Fish Audio",
+      "color": "#39C5BB",
+      "logo": "/img/logos/fishaudio.svg",
+      "sliceKey": "overall",
+      "elo": 999.7,
+      "lower95ci": 974.17,
+      "upper95ci": 1025.22,
+      "appearances": 762,
+      "taskCompletionRate": 0.8255451713395638,
+      "taskCompletionSuccessCount": 265,
+      "taskCompletionFailureCount": 56,
+      "rank": 16,
+      "stsQualityIndexV2Score": 84.9354459501558,
+      "stsQualityIndexV2Components": {
+        "bigBenchAudio": {
+          "score": 99.7
+        },
+        "tau3Voice": {
+          "score": 80.6667
+        },
+        "arenaScore": {
+          "score": 76.8206
+        },
+        "taskSuccessRate": {
+          "score": 82.5545
+        }
+      }
+    },
+    {
+      "id": "3d973d17-7557-436f-a0b7-bb2f32cc8ccc",
+      "modelKey": "elevenlabs-agents",
+      "stsHostModelId": null,
+      "name": "ElevenLabs Agents, July 2026 (Default Cascaded System)",
+      "creatorId": "elevenlabs-agents",
+      "creatorName": "ElevenLabs",
+      "color": "#3B4252",
+      "logo": "/img/logos/elevenlabs.svg",
+      "sliceKey": "overall",
+      "elo": 997.4,
+      "lower95ci": 975.64,
+      "upper95ci": 1019.16,
+      "appearances": 1145,
+      "taskCompletionRate": 0.8807495741056218,
+      "taskCompletionSuccessCount": 517,
+      "taskCompletionFailureCount": 70,
+      "rank": 17,
+      "stsQualityIndexV2Score": null,
+      "stsQualityIndexV2Components": null
+    },
+    {
+      "id": "fd1d3c00-b61e-4387-8a80-ed9fc20a8ed5",
+      "modelKey": "gpt-live-aji-alpha-astra-high",
+      "stsHostModelId": "2f346538-54b7-412e-83fe-9e14c8cbeeb2",
+      "name": "GPT-Live-1.2 (Astra, high)",
+      "creatorId": "6047c38a-af71-4b47-9d66-d361753f71b4",
+      "creatorName": "OpenAI",
+      "color": "#1f1f1f",
+      "logo": "/img/logos/openai.svg",
+      "sliceKey": "overall",
+      "elo": 995.45,
+      "lower95ci": 969.22,
+      "upper95ci": 1021.68,
+      "appearances": 742,
+      "taskCompletionRate": 0.912751677852349,
+      "taskCompletionSuccessCount": 272,
+      "taskCompletionFailureCount": 26,
+      "rank": 18,
+      "stsQualityIndexV2Score": 88.2985947240865,
+      "stsQualityIndexV2Components": {
+        "bigBenchAudio": {
+          "score": 97.4
+        },
+        "tau3Voice": {
+          "score": 89.1111
+        },
+        "arenaScore": {
+          "score": 75.4081
+        },
+        "taskSuccessRate": {
+          "score": 91.2752
+        }
+      }
+    },
+    {
+      "id": "5ab6b940-2bc4-4a23-af98-df44fe11d5e6",
+      "modelKey": "qwen-audio-3.1-realtime-flash-1210",
+      "stsHostModelId": "8636ac8e-b0e6-48d2-af02-7aaee4be3710",
+      "name": "Qwen Audio 3.1 Realtime Flash",
+      "creatorId": "ffe8d463-5906-4fe9-8d9d-8b8cd93e4529",
+      "creatorName": "Alibaba Cloud",
+      "color": "#ff7018",
+      "logo": "/img/logos/alibaba.svg",
+      "sliceKey": "overall",
+      "elo": 981.68,
+      "lower95ci": 955.69,
+      "upper95ci": 1007.67,
+      "appearances": 733,
+      "taskCompletionRate": 0.9021406727828746,
+      "taskCompletionSuccessCount": 295,
+      "taskCompletionFailureCount": 32,
+      "rank": 19,
+      "stsQualityIndexV2Score": 84.7028668195719,
+      "stsQualityIndexV2Components": {
+        "bigBenchAudio": {
+          "score": 98.6
+        },
+        "tau3Voice": {
+          "score": 76
+        },
+        "arenaScore": {
+          "score": 73.9974
+        },
+        "taskSuccessRate": {
+          "score": 90.2141
+        }
+      }
+    },
+    {
+      "id": "8e184c98-7379-4e78-84df-aea25597a628",
+      "modelKey": "eleven_realtime_v1_max",
+      "stsHostModelId": "9ef2401a-1601-46a1-8968-bea039a18978",
+      "name": "Eleven Realtime v1 Max",
+      "creatorId": "e3be0f1a-63ee-4003-868d-ff5ac4fec503",
+      "creatorName": "ElevenLabs",
+      "color": "#30C695",
+      "logo": "/img/logos/elevenlabs.svg",
+      "sliceKey": "overall",
+      "elo": 981.06,
+      "lower95ci": 963.3,
+      "upper95ci": 998.83,
+      "appearances": 1461,
+      "taskCompletionRate": 0.8910034602076125,
+      "taskCompletionSuccessCount": 515,
+      "taskCompletionFailureCount": 63,
+      "rank": 20,
+      "stsQualityIndexV2Score": 80.2343809496348,
+      "stsQualityIndexV2Components": {
+        "bigBenchAudio": {
+          "score": 98.8
+        },
+        "tau3Voice": {
+          "score": 57.7778
+        },
+        "arenaScore": {
+          "score": 75.2594
+        },
+        "taskSuccessRate": {
+          "score": 89.1003
+        }
+      }
+    },
+    {
+      "id": "f26266d5-3b09-4463-b6ff-62d513b33e14",
+      "modelKey": "eleven_realtime_v1_mini",
+      "stsHostModelId": "2e22e940-7925-4656-a317-09338f5b9225",
+      "name": "Eleven Realtime v1 Mini",
+      "creatorId": "e3be0f1a-63ee-4003-868d-ff5ac4fec503",
+      "creatorName": "ElevenLabs",
+      "color": "#30C695",
+      "logo": "/img/logos/elevenlabs.svg",
+      "sliceKey": "overall",
+      "elo": 974.62,
+      "lower95ci": 957.07,
+      "upper95ci": 992.16,
+      "appearances": 1530,
+      "taskCompletionRate": 0.598694942903752,
+      "taskCompletionSuccessCount": 367,
+      "taskCompletionFailureCount": 246,
+      "rank": 21,
+      "stsQualityIndexV2Score": 65.9408430170382,
+      "stsQualityIndexV2Components": {
+        "bigBenchAudio": {
+          "score": 75.9
+        },
+        "tau3Voice": {
+          "score": 53.7778
+        },
+        "arenaScore": {
+          "score": 74.2161
+        },
+        "taskSuccessRate": {
+          "score": 59.8695
+        }
+      }
+    },
+    {
+      "id": "99158929-5b21-4ee2-b0fd-eb37612e2e35",
+      "modelKey": "nova-2-sonic",
+      "stsHostModelId": "a0f27154-75ec-41d9-9676-0108393c98e0",
+      "name": "Nova 2.0 Sonic (Mar 2026)",
+      "creatorId": "3be95d43-d19e-42e3-8bf9-4cda40ecd7bf",
+      "creatorName": "Amazon Bedrock",
+      "color": "#F8981C",
+      "logo": "/img/logos/aws.svg",
+      "sliceKey": "overall",
+      "elo": 970.42,
+      "lower95ci": 953.76,
+      "upper95ci": 987.09,
+      "appearances": 1831,
+      "taskCompletionRate": 0.6467598475222364,
+      "taskCompletionSuccessCount": 509,
+      "taskCompletionFailureCount": 278,
+      "rank": 22,
+      "stsQualityIndexV2Score": null,
+      "stsQualityIndexV2Components": null
+    },
+    {
+      "id": "97619ca6-4606-4c8c-aab8-e54212c90bf9",
+      "modelKey": "gpt-realtime",
+      "stsHostModelId": "cb943c81-0eb3-483f-803d-bc975ab45457",
+      "name": "GPT Realtime (Aug '25)",
+      "creatorId": "6047c38a-af71-4b47-9d66-d361753f71b4",
+      "creatorName": "OpenAI",
+      "color": "#1f1f1f",
+      "logo": "/img/logos/openai.svg",
+      "sliceKey": "overall",
+      "elo": 968.04,
+      "lower95ci": 951.25,
+      "upper95ci": 984.83,
+      "appearances": 1782,
+      "taskCompletionRate": 0.9065040650406504,
+      "taskCompletionSuccessCount": 669,
+      "taskCompletionFailureCount": 69,
+      "rank": 23,
+      "stsQualityIndexV2Score": 68.7110127371274,
+      "stsQualityIndexV2Components": {
+        "bigBenchAudio": {
+          "score": 83.3
+        },
+        "tau3Voice": {
+          "score": 28.4444
+        },
+        "arenaScore": {
+          "score": 72.4492
+        },
+        "taskSuccessRate": {
+          "score": 90.6504
+        }
+      }
+    },
+    {
+      "id": "e2ba85a6-a13f-4c7b-8589-e0d0629e84e8",
+      "modelKey": "tml-interaction-1211-delegation",
+      "stsHostModelId": "c3adb28a-21e0-4f9a-904f-264361f6dfad",
+      "name": "Inkling Interaction (Inkling 2)",
+      "creatorId": "8c2180e3-f758-4112-bdd5-2aa1e54ccb30",
+      "creatorName": "Thinking Machines",
+      "color": "#1f6feb",
+      "logo": "/img/logos/thinking-machines.svg",
+      "sliceKey": "overall",
+      "elo": 967.16,
+      "lower95ci": 940.85,
+      "upper95ci": 993.47,
+      "appearances": 718,
+      "taskCompletionRate": 0.8878504672897196,
+      "taskCompletionSuccessCount": 285,
+      "taskCompletionFailureCount": 36,
+      "rank": 24,
+      "stsQualityIndexV2Score": 87.2422727933541,
+      "stsQualityIndexV2Components": {
+        "bigBenchAudio": {
+          "score": 99.1
+        },
+        "tau3Voice": {
+          "score": 88.4444
+        },
+        "arenaScore": {
+          "score": 72.6396
+        },
+        "taskSuccessRate": {
+          "score": 88.785
+        }
+      }
+    },
+    {
+      "id": "ebdff7d8-d614-47c2-8f87-9adf35ee105a",
+      "modelKey": "gpt-live-1-diamond-sol-low",
+      "stsHostModelId": "d61a9c29-308b-4be9-adc6-af11d190802f",
+      "name": "GPT-Live-1 (Sol, low)",
+      "creatorId": "6047c38a-af71-4b47-9d66-d361753f71b4",
+      "creatorName": "OpenAI",
+      "color": "#1f1f1f",
+      "logo": "/img/logos/openai.svg",
+      "sliceKey": "overall",
+      "elo": 962.04,
+      "lower95ci": 945.05,
+      "upper95ci": 979.04,
+      "appearances": 1687,
+      "taskCompletionRate": 0.9043600562587905,
+      "taskCompletionSuccessCount": 643,
+      "taskCompletionFailureCount": 68,
+      "rank": 25,
+      "stsQualityIndexV2Score": 82.5408430731364,
+      "stsQualityIndexV2Components": {
+        "bigBenchAudio": {
+          "score": 89
+        },
+        "tau3Voice": {
+          "score": 74.6667
+        },
+        "arenaScore": {
+          "score": 76.0607
+        },
+        "taskSuccessRate": {
+          "score": 90.436
+        }
+      }
+    },
+    {
+      "id": "7edfc37f-496a-43ae-a73a-64a70653d7f9",
+      "modelKey": "gpt-realtime-2.1",
+      "stsHostModelId": "2a99672f-8386-4c0b-b31a-67a8e165c469",
+      "name": "GPT-Realtime-2.1 Minimal",
+      "creatorId": "6047c38a-af71-4b47-9d66-d361753f71b4",
+      "creatorName": "OpenAI",
+      "color": "#1f1f1f",
+      "logo": "/img/logos/openai.svg",
+      "sliceKey": "overall",
+      "elo": 959.26,
+      "lower95ci": 942.41,
+      "upper95ci": 976.12,
+      "appearances": 1806,
+      "taskCompletionRate": 0.8798955613577023,
+      "taskCompletionSuccessCount": 674,
+      "taskCompletionFailureCount": 92,
+      "rank": 26,
+      "stsQualityIndexV2Score": 68.7354168117203,
+      "stsQualityIndexV2Components": {
+        "bigBenchAudio": {
+          "score": 86.8
+        },
+        "tau3Voice": {
+          "score": 29.1111
+        },
+        "arenaScore": {
+          "score": 71.041
+        },
+        "taskSuccessRate": {
+          "score": 87.9896
+        }
+      }
+    },
+    {
+      "id": "01a0ce63-4cfb-41fb-bbdd-bcae699efed3",
+      "modelKey": "gpt-realtime-2.1-high",
+      "stsHostModelId": "167d7a72-2e05-4c5c-81a2-ea244e7aea6e",
+      "name": "GPT-Realtime-2.1 High",
+      "creatorId": "6047c38a-af71-4b47-9d66-d361753f71b4",
+      "creatorName": "OpenAI",
+      "color": "#1f1f1f",
+      "logo": "/img/logos/openai.svg",
+      "sliceKey": "overall",
+      "elo": 955.15,
+      "lower95ci": 938.26,
+      "upper95ci": 972.05,
+      "appearances": 1788,
+      "taskCompletionRate": 0.913151364764268,
+      "taskCompletionSuccessCount": 736,
+      "taskCompletionFailureCount": 70,
+      "rank": 27,
+      "stsQualityIndexV2Score": 73.4175785635511,
+      "stsQualityIndexV2Components": {
+        "bigBenchAudio": {
+          "score": 95.8
+        },
+        "tau3Voice": {
+          "score": 35.7778
+        },
+        "arenaScore": {
+          "score": 70.7774
+        },
+        "taskSuccessRate": {
+          "score": 91.3151
+        }
+      }
+    },
+    {
+      "id": "4622eabc-576f-4b2b-936a-26ae76e0b8b8",
+      "modelKey": "gpt-realtime-2-high",
+      "stsHostModelId": "cff1f27f-dc4e-4132-8d67-cd65b5532006",
+      "name": "GPT-Realtime-2 (High)",
+      "creatorId": "6047c38a-af71-4b47-9d66-d361753f71b4",
+      "creatorName": "OpenAI",
+      "color": "#1f1f1f",
+      "logo": "/img/logos/openai.svg",
+      "sliceKey": "overall",
+      "elo": 953.63,
+      "lower95ci": 936.84,
+      "upper95ci": 970.42,
+      "appearances": 1839,
+      "taskCompletionRate": 0.8941326530612245,
+      "taskCompletionSuccessCount": 701,
+      "taskCompletionFailureCount": 83,
+      "rank": 28,
+      "stsQualityIndexV2Score": 72.3891663265306,
+      "stsQualityIndexV2Components": {
+        "bigBenchAudio": {
+          "score": 96.6
+        },
+        "tau3Voice": {
+          "score": 34
+        },
+        "arenaScore": {
+          "score": 69.5434
+        },
+        "taskSuccessRate": {
+          "score": 89.4133
+        }
+      }
+    },
+    {
+      "id": "5dd9dd74-7ed9-475c-a5cf-b075670c264c",
+      "modelKey": "gpt-live-1-diamond-astra-medium",
+      "stsHostModelId": "a01eedde-8781-4cf3-906a-ece2ec5083fb",
+      "name": "GPT-Live-1 (Astra, medium)",
+      "creatorId": "6047c38a-af71-4b47-9d66-d361753f71b4",
+      "creatorName": "OpenAI",
+      "color": "#1f1f1f",
+      "logo": "/img/logos/openai.svg",
+      "sliceKey": "overall",
+      "elo": 950.64,
+      "lower95ci": 933.57,
+      "upper95ci": 967.72,
+      "appearances": 1660,
+      "taskCompletionRate": 0.896,
+      "taskCompletionSuccessCount": 560,
+      "taskCompletionFailureCount": 65,
+      "rank": 29,
+      "stsQualityIndexV2Score": 83.5857361111111,
+      "stsQualityIndexV2Components": {
+        "bigBenchAudio": {
+          "score": 90.1
+        },
+        "tau3Voice": {
+          "score": 80.4444
+        },
+        "arenaScore": {
+          "score": 74.1985
+        },
+        "taskSuccessRate": {
+          "score": 89.6
+        }
+      }
+    },
+    {
+      "id": "2235c83e-3697-46f4-b4a3-ffadde45584d",
+      "modelKey": "gpt-realtime-mini",
+      "stsHostModelId": "0e620fa9-5348-4045-b357-67632f39d62f",
+      "name": "GPT Realtime Mini (Oct '25)",
+      "creatorId": "6047c38a-af71-4b47-9d66-d361753f71b4",
+      "creatorName": "OpenAI",
+      "color": "#1f1f1f",
+      "logo": "/img/logos/openai.svg",
+      "sliceKey": "overall",
+      "elo": 947.71,
+      "lower95ci": 930.96,
+      "upper95ci": 964.46,
+      "appearances": 1865,
+      "taskCompletionRate": 0.7963414634146342,
+      "taskCompletionSuccessCount": 653,
+      "taskCompletionFailureCount": 167,
+      "rank": 30,
+      "stsQualityIndexV2Score": 58.4656088075881,
+      "stsQualityIndexV2Components": {
+        "bigBenchAudio": {
+          "score": 63.6
+        },
+        "tau3Voice": {
+          "score": 20.8889
+        },
+        "arenaScore": {
+          "score": 69.7394
+        },
+        "taskSuccessRate": {
+          "score": 79.6341
+        }
+      }
+    },
+    {
+      "id": "cbc38597-7568-4042-96a6-a61cb58a714b",
+      "modelKey": "gpt-realtime-2",
+      "stsHostModelId": "a352e7f6-9b5a-47ff-b19e-cc1c311e3809",
+      "name": "GPT-Realtime-2 (Minimal)",
+      "creatorId": "6047c38a-af71-4b47-9d66-d361753f71b4",
+      "creatorName": "OpenAI",
+      "color": "#1f1f1f",
+      "logo": "/img/logos/openai.svg",
+      "sliceKey": "overall",
+      "elo": 940.69,
+      "lower95ci": 923.85,
+      "upper95ci": 957.53,
+      "appearances": 1826,
+      "taskCompletionRate": 0.8834827144686299,
+      "taskCompletionSuccessCount": 690,
+      "taskCompletionFailureCount": 91,
+      "rank": 31,
+      "stsQualityIndexV2Score": 64.3486067506046,
+      "stsQualityIndexV2Components": {
+        "bigBenchAudio": {
+          "score": 71.8
+        },
+        "tau3Voice": {
+          "score": 29.5556
+        },
+        "arenaScore": {
+          "score": 67.6906
+        },
+        "taskSuccessRate": {
+          "score": 88.3483
+        }
+      }
+    },
+    {
+      "id": "e283f5f8-9028-4a0b-9737-5b8e32b8729b",
+      "modelKey": "inworld-realtime",
+      "stsHostModelId": null,
+      "name": "Inworld Realtime (Default Cascaded System)",
+      "creatorId": "inworld-realtime",
+      "creatorName": "Inworld",
+      "color": "#6D28D9",
+      "logo": "/img/logos/inworld.svg",
+      "sliceKey": "overall",
+      "elo": 918.45,
+      "lower95ci": 901.48,
+      "upper95ci": 935.41,
+      "appearances": 1830,
+      "taskCompletionRate": 0.799475753604194,
+      "taskCompletionSuccessCount": 610,
+      "taskCompletionFailureCount": 153,
+      "rank": 32,
+      "stsQualityIndexV2Score": null,
+      "stsQualityIndexV2Components": null
+    },
+    {
+      "id": "0997ec1b-a84d-40b3-9dec-217ec6a91773",
+      "modelKey": "nova-sonic",
+      "stsHostModelId": null,
+      "name": "Nova Sonic",
+      "creatorId": "nova-sonic",
+      "creatorName": "Amazon",
+      "color": "#F8981C",
+      "logo": "/img/logos/aws.svg",
+      "sliceKey": "overall",
+      "elo": 907.8,
+      "lower95ci": 881.25,
+      "upper95ci": 934.34,
+      "appearances": 806,
+      "taskCompletionRate": 0.6026315789473684,
+      "taskCompletionSuccessCount": 229,
+      "taskCompletionFailureCount": 151,
+      "rank": 33,
+      "stsQualityIndexV2Score": null,
+      "stsQualityIndexV2Components": null
+    },
+    {
+      "id": "a92ebaab-6e3a-4159-aa64-c677a84d2be2",
+      "modelKey": "bright-chatter-high",
+      "stsHostModelId": "c615ceab-9fa7-4599-9234-7f75a57cc5d1",
+      "name": "Gemini 3.8 Live Extended Thinking (High)",
+      "creatorId": "50649676-6610-47a6-bb54-a2e213e6e414",
+      "creatorName": "Google",
+      "color": "#33A652",
+      "logo": "/img/logos/google.svg",
+      "sliceKey": "overall",
+      "elo": 901.45,
+      "lower95ci": 883.82,
+      "upper95ci": 919.09,
+      "appearances": 1611,
+      "taskCompletionRate": 0.8620689655172413,
+      "taskCompletionSuccessCount": 550,
+      "taskCompletionFailureCount": 88,
+      "rank": 34,
+      "stsQualityIndexV2Score": 79.1166019157088,
+      "stsQualityIndexV2Components": {
+        "bigBenchAudio": {
+          "score": 97.7
+        },
+        "tau3Voice": {
+          "score": 65.1111
+        },
+        "arenaScore": {
+          "score": 67.4484
+        },
+        "taskSuccessRate": {
+          "score": 86.2069
+        }
+      }
+    },
+    {
+      "id": "5fc3b39d-17fa-4181-b992-81eb60ff7e02",
+      "modelKey": "deepgram-voice-agent",
+      "stsHostModelId": null,
+      "name": "Deepgram Voice Agent (Default Cascaded System)",
+      "creatorId": "deepgram-voice-agent",
+      "creatorName": "Deepgram",
+      "color": "#E141FF",
+      "logo": "/img/logos/deepgram.svg",
+      "sliceKey": "overall",
+      "elo": 885.69,
+      "lower95ci": 868.44,
+      "upper95ci": 902.93,
+      "appearances": 1846,
+      "taskCompletionRate": 0.7969151670951157,
+      "taskCompletionSuccessCount": 620,
+      "taskCompletionFailureCount": 158,
+      "rank": 35,
+      "stsQualityIndexV2Score": null,
+      "stsQualityIndexV2Components": null
+    },
+    {
+      "id": "502a7acc-918a-4b60-ad24-36be5cc774c4",
+      "modelKey": "gpt-realtime-2.1-mini",
+      "stsHostModelId": "e88a4b25-f9db-47f8-a465-be0b58259b8f",
+      "name": "GPT-Realtime-2.1 Mini Minimal",
+      "creatorId": "6047c38a-af71-4b47-9d66-d361753f71b4",
+      "creatorName": "OpenAI",
+      "color": "#1f1f1f",
+      "logo": "/img/logos/openai.svg",
+      "sliceKey": "overall",
+      "elo": 866.42,
+      "lower95ci": 848.9,
+      "upper95ci": 883.94,
+      "appearances": 1843,
+      "taskCompletionRate": 0.7403708987161198,
+      "taskCompletionSuccessCount": 519,
+      "taskCompletionFailureCount": 182,
+      "rank": 36,
+      "stsQualityIndexV2Score": 54.6601919123474,
+      "stsQualityIndexV2Components": {
+        "bigBenchAudio": {
+          "score": 62.7
+        },
+        "tau3Voice": {
+          "score": 23.7778
+        },
+        "arenaScore": {
+          "score": 58.1259
+        },
+        "taskSuccessRate": {
+          "score": 74.0371
+        }
+      }
+    },
+    {
+      "id": "330a6343-1dcf-4deb-939b-c70f89ed9787",
+      "modelKey": "qwen3.5-omni-plus-realtime",
+      "stsHostModelId": "13fe55dd-c103-4b9d-ae8b-ef8c569718b6",
+      "name": "Qwen3.5 Omni Plus Realtime",
+      "creatorId": "ffe8d463-5906-4fe9-8d9d-8b8cd93e4529",
+      "creatorName": "Alibaba Cloud",
+      "color": "#ff7018",
+      "logo": "/img/logos/alibaba.svg",
+      "sliceKey": "overall",
+      "elo": 844.91,
+      "lower95ci": 827.14,
+      "upper95ci": 862.67,
+      "appearances": 1863,
+      "taskCompletionRate": 0.6280566280566281,
+      "taskCompletionSuccessCount": 488,
+      "taskCompletionFailureCount": 289,
+      "rank": 37,
+      "stsQualityIndexV2Score": null,
+      "stsQualityIndexV2Components": null
+    },
+    {
+      "id": "b86d9847-5585-4e39-9ad6-904277ae5408",
+      "modelKey": "retell-default-agent",
+      "stsHostModelId": null,
+      "name": "Retell AI Default Agent",
+      "creatorId": "retell-default-agent",
+      "creatorName": "Retell AI",
+      "color": "#1A1B45",
+      "logo": "/img/logos/retell-ai.svg",
+      "sliceKey": "overall",
+      "elo": 829.44,
+      "lower95ci": 775.08,
+      "upper95ci": 883.81,
+      "appearances": 167,
+      "taskCompletionRate": null,
+      "taskCompletionSuccessCount": null,
+      "taskCompletionFailureCount": null,
+      "rank": 38,
+      "stsQualityIndexV2Score": null,
+      "stsQualityIndexV2Components": null
+    },
+    {
+      "id": "f5c33c91-a792-4a2d-8499-4ccd93658119",
+      "modelKey": "qwen-audio-3.0-realtime-flash",
+      "stsHostModelId": "c5b5f6e2-7176-4434-a43a-2094a4bf820d",
+      "name": "Qwen Audio 3.0 Realtime Flash",
+      "creatorId": "ffe8d463-5906-4fe9-8d9d-8b8cd93e4529",
+      "creatorName": "Alibaba Cloud",
+      "color": "#ff7018",
+      "logo": "/img/logos/alibaba.svg",
+      "sliceKey": "overall",
+      "elo": 821.1,
+      "lower95ci": 801.31,
+      "upper95ci": 840.9,
+      "appearances": 1359,
+      "taskCompletionRate": 0.7677824267782427,
+      "taskCompletionSuccessCount": 367,
+      "taskCompletionFailureCount": 111,
+      "rank": 39,
+      "stsQualityIndexV2Score": 64.8901856694561,
+      "stsQualityIndexV2Components": {
+        "bigBenchAudio": {
+          "score": 96.1
+        },
+        "tau3Voice": {
+          "score": 28
+        },
+        "arenaScore": {
+          "score": 58.6825
+        },
+        "taskSuccessRate": {
+          "score": 76.7782
+        }
+      }
+    },
+    {
+      "id": "95ae61c0-2e29-42dd-94ec-fd40c78fcd0b",
+      "modelKey": "qwen3.5-omni-flash-realtime",
+      "stsHostModelId": "53270551-ad12-40c8-8dd4-03b2da1d645c",
+      "name": "Qwen3.5 Omni Flash Realtime",
+      "creatorId": "ffe8d463-5906-4fe9-8d9d-8b8cd93e4529",
+      "creatorName": "Alibaba Cloud",
+      "color": "#ff7018",
+      "logo": "/img/logos/alibaba.svg",
+      "sliceKey": "overall",
+      "elo": 804.59,
+      "lower95ci": 786.03,
+      "upper95ci": 823.16,
+      "appearances": 1854,
+      "taskCompletionRate": 0.3080110497237569,
+      "taskCompletionSuccessCount": 223,
+      "taskCompletionFailureCount": 501,
+      "rank": 40,
+      "stsQualityIndexV2Score": null,
+      "stsQualityIndexV2Components": null
+    },
+    {
+      "id": "650b6972-a043-483b-968f-e938586f55d4",
+      "modelKey": "qwen-audio-3.0-realtime-plus",
+      "stsHostModelId": "0401d3fa-b8ce-4db6-b072-0dcaab814a32",
+      "name": "Qwen Audio 3.0 Realtime Plus",
+      "creatorId": "ffe8d463-5906-4fe9-8d9d-8b8cd93e4529",
+      "creatorName": "Alibaba Cloud",
+      "color": "#ff7018",
+      "logo": "/img/logos/alibaba.svg",
+      "sliceKey": "overall",
+      "elo": 802.14,
+      "lower95ci": 781.85,
+      "upper95ci": 822.42,
+      "appearances": 1357,
+      "taskCompletionRate": 0.8657024793388429,
+      "taskCompletionSuccessCount": 419,
+      "taskCompletionFailureCount": 65,
+      "rank": 41,
+      "stsQualityIndexV2Score": 75.4552564279155,
+      "stsQualityIndexV2Components": {
+        "bigBenchAudio": {
+          "score": 99.2
+        },
+        "tau3Voice": {
+          "score": 59.7778
+        },
+        "arenaScore": {
+          "score": 56.273
+        },
+        "taskSuccessRate": {
+          "score": 86.5702
+        }
+      }
+    }
+  ]
+}

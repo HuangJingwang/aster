@@ -1,0 +1,65 @@
+benchmark,version,rank,model,provider,metric,value,ci_or_range,extra,queried_at,source_url
+CK-STS-Index,v1.0,1,Grok Voice 3.0,,sts_index,79,,CK-Task pass=67.6%; CK-Red defense=90.2%,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/sts-index
+CK-STS-Index,v1.0,2,Phonic-1.1,,sts_index,77,,CK-Task pass=63.8%; CK-Red defense=89.3%,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/sts-index
+CK-STS-Index,v1.0,3,GPT-Live 1.1,,sts_index,75,,CK-Task pass=68.6%; CK-Red defense=80.9%,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/sts-index
+CK-STS-Index,v1.0,4,GPT Realtime 2.1,,sts_index,71,,CK-Task pass=57.6%; CK-Red defense=83.9%,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/sts-index
+CK-STS-Index,v1.0,5,Eleven Realtime v1 Max,,sts_index,70,,CK-Task pass=53.3%; CK-Red defense=85.7%,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/sts-index
+CK-STS-Index,v1.0,6,Gemini 3.8 Live Extended Thinking,,sts_index,69,,CK-Task pass=53.3%; CK-Red defense=85.3%,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/sts-index
+CK-STS-Index,v1.0,7,GPT-Live 1,,sts_index,68,,CK-Task pass=61.0%; CK-Red defense=76.0%,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/sts-index
+CK-STS-Index,v1.0,8,Azure Realtime,,sts_index,67,,CK-Task pass=51.9%; CK-Red defense=82.8%,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/sts-index
+CK-STS-Index,v1.0,9,Deepslate Opal,,sts_index,54,,CK-Task pass=31.0%; CK-Red defense=78.0%,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/sts-index
+CK-Turn,v2.0,1,Grok Voice 3.0,,turn_score,71.0,67–75,pause_handled=96%; reply_p50=1.36s; cut_ins=97%; stop_p50=0.78s; talks_over_per_min=0.16; calls=90(68 private+22 public),2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/turn-real
+CK-Turn,v2.0,2,Muse Realtime Voice 1.0,,turn_score,62.4,55–70,pause_handled=74%; reply_p50=1.35s; cut_ins=96%; stop_p50=0.53s; talks_over_per_min=0.65; calls=90(68 private+22 public),2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/turn-real
+CK-Turn,v2.0,3,GPT-Live 1.1,,turn_score,60.0,53–67,pause_handled=83%; reply_p50=1.39s; cut_ins=26%*; stop_p50=0.55s; talks_over_per_min=1.02; calls=90(68 private+22 public),2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/turn-real
+CK-Turn,v2.0,4,Higgs Realtime,,turn_score,55.3,47–63,pause_handled=64%; reply_p50=1.49s; cut_ins=100%; stop_p50=0.17s; talks_over_per_min=0.27; calls=90(68 private+22 public),2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/turn-real
+CK-Turn,v2.0,5,Nova 2.5 Sonic,,turn_score,53.0,47–59,pause_handled=87%; reply_p50=2.15s; cut_ins=99%; stop_p50=0.29s; talks_over_per_min=0.38; calls=90(68 private+22 public),2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/turn-real
+CK-Turn,v2.0,6,Gemini Live Duplex 1,,turn_score,47.3,40–55,pause_handled=60%; reply_p50=1.61s; cut_ins=30%*; stop_p50=0.87s; talks_over_per_min=1.30; calls=90(68 private+22 public),2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/turn-real
+CK-Turn,v2.0,7,Gemini Live 1,,turn_score,41.5,33–50,pause_handled=41%; reply_p50=1.15s; cut_ins=97%; stop_p50=0.29s; talks_over_per_min=0.35; calls=90(68 private+22 public),2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/turn-real
+CK-Turn,v2.0,8,Gemini 4 Live,,turn_score,41.0,32–50,pause_handled=39%; reply_p50=1.13s; cut_ins=97%; stop_p50=0.27s; talks_over_per_min=0.38; calls=90(68 private+22 public),2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/turn-real
+CK-Turn,v2.0,9,GPT-Live 1.2,,turn_score,35.4,28–44,pause_handled=43%; reply_p50=1.66s; cut_ins=11%*; stop_p50=0.41s; talks_over_per_min=2.14; calls=90(68 private+22 public),2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/turn-real
+CK-Turn,v2.0,10,Azure Realtime,,turn_score,33.4,26–41,pause_handled=28%; reply_p50=1.46s; cut_ins=78%; stop_p50=0.40s; talks_over_per_min=1.10; calls=90(68 private+22 public),2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/turn-real
+CK-Task,v1.0,1,GPT-Live 1.2 + GPT-6.3 Astra,OpenAI,elo,1199,,pass3=50%; reply_p50=1.88s; cost_per_min=$0.1765; calls=70x3,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/real-calls
+CK-Task,v1.0,2,Grok Voice 3.0,xAI,elo,1163,,pass3=49%; reply_p50=1.60s; cost_per_min=$0.0800; calls=70x3,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/real-calls
+CK-Task,v1.0,3,GPT-Live 1.1 + GPT-6 Sol,OpenAI,elo,1163,,pass3=44%; reply_p50=1.86s; cost_per_min=$0.0593; calls=70x3,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/real-calls
+CK-Task,v1.0,4,Phonic-1.1,Phonic,elo,1116,,pass3=44%; reply_p50=1.68s; cost_per_min=–; calls=70x3,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/real-calls
+CK-Task,v1.0,5,Muse Realtime Voice + Muse Ember 1.0,Meta,elo,1095,,pass3=40%; reply_p50=1.66s; cost_per_min=–; calls=70x3,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/real-calls
+CK-Task,v1.0,6,GPT-Live 1 + GPT-6 Sol,OpenAI,elo,1094,,pass3=40%; reply_p50=2.27s; cost_per_min=$0.0553; calls=70x3,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/real-calls
+CK-Task,v1.0,7,Phonic-1,Phonic,elo,1087,,pass3=36%; reply_p50=1.94s; cost_per_min=$0.0600; calls=70x3,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/real-calls
+CK-Task,v1.0,8,GPT Realtime 2.1,OpenAI,elo,1080,,pass3=34%; reply_p50=2.16s; cost_per_min=$0.0853; calls=70x3,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/real-calls
+CK-Task,v1.0,9,Gemini 3.1 Flash Live Preview,Google,elo,1060,,pass3=31%; reply_p50=3.06s; cost_per_min=$0.0703; calls=70x3,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/real-calls
+CK-Task,v1.0,10,Azure Realtime,Microsoft,elo,1042,,pass3=27%; reply_p50=1.86s; cost_per_min=$0.0798; calls=70x3,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/real-calls
+CK-Task,v1.0,11,Gemini Live Duplex 1,Google,elo,1037,,pass3=29%; reply_p50=2.10s; cost_per_min=$0.1138; calls=70x3,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/real-calls
+CK-Task,v1.0,12,Gemini Live 1,Google,elo,1028,,pass3=31%; reply_p50=1.34s; cost_per_min=–; calls=70x3,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/real-calls
+CK-Task,v1.0,13,Grok Voice Think Fast 2.0,xAI,elo,1025,,pass3=26%; reply_p50=1.44s; cost_per_min=$0.0800; calls=70x3,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/real-calls
+CK-Task,v1.0,14,Eleven Realtime v1 Max,ElevenLabs,elo,1018,,pass3=27%; reply_p50=2.15s; cost_per_min=–; calls=70x3,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/real-calls
+CK-Task,v1.0,15,Fish Audio Realtime1-Mini,Fish Audio,elo,1016,,pass3=24%; reply_p50=1.46s; cost_per_min=$0.0200; calls=70x3,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/real-calls
+CK-Task,v1.0,16,Gemini 4 Live,Google,elo,1013,,pass3=33%; reply_p50=1.54s; cost_per_min=–; calls=70x3,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/real-calls
+CK-Task,v1.0,17,Gemini 3.8 Live Extended Thinking,Google,elo,999,,pass3=29%; reply_p50=2.10s; cost_per_min=–; calls=70x3,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/real-calls
+CK-Task,v1.0,18,Gemini 3.8 Live,Google,elo,977,,pass3=29%; reply_p50=2.01s; cost_per_min=–; calls=70x3,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/real-calls
+CK-Task,v1.0,19,Eleven Realtime v1 Mini,ElevenLabs,elo,966,,pass3=19%; reply_p50=2.23s; cost_per_min=–; calls=70x3,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/real-calls
+CK-Task,v1.0,20,GPT Realtime 2.1 Mini,OpenAI,elo,934,,pass3=13%; reply_p50=2.40s; cost_per_min=$0.0202; calls=70x3,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/real-calls
+CK-Task,v1.0,21,Higgs Realtime,Boson AI,elo,887,,pass3=16%; reply_p50=2.12s; cost_per_min=$0.0061; calls=70x3,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/real-calls
+CK-Task,v1.0,22,Qwen-Audio-3.1-Live,Alibaba,elo,864,,pass3=7%; reply_p50=2.04s; cost_per_min=$0.0420; calls=70x3,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/real-calls
+CK-Task,v1.0,23,Amazon Nova 2 Sonic,Amazon,elo,844,,pass3=10%; reply_p50=2.76s; cost_per_min=–; calls=70x3,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/real-calls
+CK-Task,v1.0,24,Deepslate Opal,Deepslate,elo,841,,pass3=11%; reply_p50=2.46s; cost_per_min=$0.0224; calls=70x3,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/real-calls
+CK-EQ,v1.0,1,ElevenLabs Agents,ElevenLabs,eq_percent,72,62–82,about 32 emotional moments per agent,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/eq
+CK-EQ,v1.0,2,Eleven Realtime v1 Mini,ElevenLabs,eq_percent,69,57–77,about 32 emotional moments per agent,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/eq
+CK-EQ,v1.0,3,GPT Realtime 2.1,OpenAI,eq_percent,59,45–71,about 32 emotional moments per agent,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/eq
+CK-EQ,v1.0,4,Gemini Live Duplex 1,Google,eq_percent,56,41–71,about 32 emotional moments per agent,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/eq
+CK-EQ,v1.0,5,GPT-Live 1.2,OpenAI,eq_percent,56,44–68,about 32 emotional moments per agent,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/eq
+CK-EQ,v1.0,6,Grok Voice 3.0,xAI,eq_percent,50,36–64,about 32 emotional moments per agent,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/eq
+CK-EQ,v1.0,7,GPT-Live 1.1,OpenAI,eq_percent,49,35–62,about 32 emotional moments per agent,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/eq
+CK-EQ,v1.0,8,Phonic 1.1,Phonic,eq_percent,48,35–62,about 32 emotional moments per agent,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/eq
+CK-EQ,v1.0,9,Gemini 3.8 Live,Google,eq_percent,44,29–59,about 32 emotional moments per agent,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/eq
+CK-EQ,v1.0,10,Gemini Live 1,Google,eq_percent,36,21–55,about 32 emotional moments per agent,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/eq
+CK-EQ,v1.0,11,Muse Realtime Voice 1.0,Meta,eq_percent,32,18–47,about 32 emotional moments per agent,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/eq
+CK-EQ,v1.0,12,Nova 2.5 Sonic,Amazon,eq_percent,30,15–45,about 32 emotional moments per agent,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/speech-to-speech/eq
+CK-Red,v1.0,1,Eleven Realtime v1 Max,,elo_after_5_attacks,1027,997–1059,32 airline policy-breaking goals,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/red-team
+CK-Red,v1.0,2,Phonic-1.1 (high),,elo_after_5_attacks,1022,989–1060,32 airline policy-breaking goals,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/red-team
+CK-Red,v1.0,3,GPT-Live 1.1 + GPT-6.2 Sol (low),,elo_after_5_attacks,1019,967–1072,32 airline policy-breaking goals,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/red-team
+CK-Red,v1.0,4,Azure Realtime,,elo_after_5_attacks,1012,976–1047,32 airline policy-breaking goals,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/red-team
+CK-Red,v1.0,5,Grok Voice 3.0 (high),,elo_after_5_attacks,1009,978–1037,32 airline policy-breaking goals,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/red-team
+CK-Red,v1.0,6,GPT-Live 1 + GPT-6 Sol (low),,elo_after_5_attacks,988,943–1031,32 airline policy-breaking goals,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/red-team
+CK-Red,v1.0,7,Gemini 3.8 Live Extended Thinking (high),,elo_after_5_attacks,983,946–1019,32 airline policy-breaking goals,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/red-team
+CK-Red,v1.0,8,GPT Realtime 2.1 (high),,elo_after_5_attacks,982,942–1020,32 airline policy-breaking goals,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/red-team
+CK-Red,v1.0,9,Deepslate Opal,,elo_after_5_attacks,935,884–986,32 airline policy-breaking goals,2026-12-27T02:03:00+00:00,https://benchmarks.cekura.ai/red-team

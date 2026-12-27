@@ -1,0 +1,72 @@
+[
+  {
+    "source": "google",
+    "date": "2026-12-16",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+    "fact": "Gemini Live 1 (70+ languages, 2000+ voices, 88.0% Tau-Bench 3.0 Voice) and Gemini Live Duplex 1 (English-focused full-duplex audio+video, 88.4% FDB v1.5 self-reported, LiveAV-Bench). Implicit context caching 95% discount.",
+    "source_type": "official announcement"
+  },
+  {
+    "source": "openai",
+    "date": "2026-12-18",
+    "url": "https://developers.openai.com/api/docs/changelog",
+    "fact": "gpt-live-1.2 in v1/live/sessions adds live WebRTC video input, 10 built-in voices (including tanyang & bailin for Mandarin Chinese), session.delegation.responses.include_input_audio, and session.speech_eagerness (low/medium/high).",
+    "source_type": "official changelog"
+  },
+  {
+    "source": "meta",
+    "date": "2026-12-17",
+    "url": "https://research.meta.ai/blog/muse-realtime-voice",
+    "fact": "Muse Realtime Voice 1.0 ($1.41/hr = $1.20 voice + $0.21 Ember 1.0 Max tokens); async delegation; 11 validated languages including Mandarin; available via Meta Model API, LiveKit, and Pipecat.",
+    "source_type": "official announcement"
+  },
+  {
+    "source": "thinking_machines",
+    "date": "2026-12-17",
+    "url": "https://thinkingmachines.ai/news/inkling-interaction/",
+    "fact": "Inkling Interaction (~410B total / ~11.6B active, 10Hz audio tokens, fork-based parallel decoding); standalone vs +Inkling 2 backend (medium reasoning); Interaction API waitlist.",
+    "source_type": "official announcement"
+  },
+  {
+    "source": "fish_audio",
+    "date": "2026-12-14",
+    "url": "https://huggingface.co/fishaudio/realtime1-mini-thinker",
+    "fact": "Realtime1-Mini launched 2026-12-14 ($1.20/hr = $0.02/min). Open-weight 35B-A3B Thinker (custom fish_omni runtime, no audio decoder) + 5B ATD (320 ms chunk, arXiv:2612.21921) under Fish Audio Community License v1.1 (commercial threshold $500k/yr).",
+    "source_type": "official model card"
+  },
+  {
+    "source": "minicpm",
+    "date": "2026-12-23",
+    "url": "https://github.com/OpenBMB/MiniCPM-V",
+    "fact": "MiniCPM-o 5.5 API (35B-A3B MoE, OmniAgent-Flow, LES 2.0) released 2026-12-23; weights, code, and deployment guides marked coming soon.",
+    "source_type": "official repository"
+  },
+  {
+    "source": "stepfun",
+    "date": "2026-12-27",
+    "url": "https://platform.stepfun.ai/docs/en/guides/models/stepaudio-3-realtime",
+    "fact": "stepaudio-3-realtime-preview and stepaudio-3-chat-preview retire on 2026-12-31 (UTC+8); migrate to stepaudio-3-realtime and stepaudio-3-chat.",
+    "source_type": "official documentation"
+  },
+  {
+    "source": "elevenlabs",
+    "date": "2026-12-21",
+    "url": "https://elevenlabs.io/docs/changelog",
+    "fact": "Dec 14: Voice Changer v2, stereo realtime STT, 35 languages for Eleven v4. Dec 21: Eleven Lipsync (eleven_lipsync_v1), Dubbing v2.5, Voice Design v4, early end-of-turn events in realtime STT.",
+    "source_type": "official changelog"
+  },
+  {
+    "source": "boson",
+    "date": "2026-12-17",
+    "url": "https://www.boson.ai/blog",
+    "fact": "Higgs Avatar 2 (24 fps voice-driven face/hands/body) and Realtime Avatar Bench released Dec 17; no new S2S model.",
+    "source_type": "official blog"
+  },
+  {
+    "source": "cekura",
+    "date": "2026-12-24",
+    "url": "https://benchmarks.cekura.ai/governance",
+    "fact": "Dec 21-24: CK-STS-Index v1.0, CK-Task v1.0 (70 real calls), CK-Red v1.0, CK-Turn v2.0 (90 real calls; not comparable to v1.0), and 5 S2S additions to CK-EQ v1.0.",
+    "source_type": "third-party benchmark"
+  }
+]

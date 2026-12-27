@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-27",
+  "timezone": "Asia/Shanghai",
+  "research_start": "2026-12-14",
+  "research_end": "2026-12-27",
+  "previous_snapshot": "../2026-12-13/",
+  "summary_models": 57,
+  "arena_entries": 41,
+  "changes_records": 652,
+  "cekura_records": 64,
+  "limitations": [
+    "AA visible Index changed from 1 decimal to integer while embedded stsQualityIndexV2Score is unchanged for existing rows; no period deltas computed for Index.",
+    "Speech Agent Arena expanded from 31 to 41 entries; Bradley-Terry Elo refit shifted even zero-new-sample entries, so Elo period deltas are withheld.",
+    "Summary Agentic Performance and embedded tau3Voice remain distinct surfaces; neither silently substituted.",
+    "Cekura CK-Turn v2.0 uses 90 real customer calls and is explicitly incompatible with CK-Turn v1.0.",
+    "No unified independently verified Chinese multi-turn dialogue ranking covering all domestic and overseas vendors.",
+    "MiniCPM-o 5.5 weights/code remain coming soon (API-only as of Dec 23).",
+    "Fish Audio Realtime1-Mini open weights require custom fish_omni runtime and external TTS under FACL v1.1 ($500k commercial threshold).",
+    "Zero published costs ($0.00) are not free-service claims."
+  ]
+}
