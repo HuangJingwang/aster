@@ -96,9 +96,18 @@ test('project-agentic-self-heal-harness ships a local SVG cover and concise 4-ta
   expect(existsSync(join(process.cwd(), 'public', voiceLab!.coverImageUrl!.replace(/^\//, '')))).toBe(true);
 });
 
-test('homepage uses a quiet writer-first single column without dashboard cards or flex-collapse rules', () => {
+test('homepage renders a visual magazine writing spread and framed project gallery previews', () => {
   const css = readFileSync(join(process.cwd(), 'src/app/styles/home-features.css'), 'utf8');
+  expect(css).toContain('.home-writing-spread');
   expect(css).toContain('.home-writing-index');
   expect(css).toContain('.home-works-grid');
   expect(css).not.toMatch(/flex:\s*1\s+1\s+0/);
+  for (const preview of [
+    'images/projects/voice-benchmark-preview.png',
+    'images/projects/voice-lab-notebook.png',
+    'images/projects/agentic-self-heal-harness-studio.png',
+    'images/projects/personal-llm-wiki-workbench.png',
+  ]) {
+    expect(existsSync(join(process.cwd(), 'public', preview))).toBe(true);
+  }
 });
