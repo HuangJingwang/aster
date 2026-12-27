@@ -107,7 +107,7 @@
     "publishedAt": "2026-12-27",
     "updatedAt": "2026-12-27",
     "summary": "面向工程选型的实时语音与多模态模型评测活榜单：收录 67 款语音模型、5 期跨月演变快照、对数/线性速度 × 成本散点图、月度通话成本估算与 CSV 导出。",
-    "bodyMarkdown": "给实时语音产品与 Voice Agent 选型做的长期更新活榜单——把分散在不同基准与论文里的延迟、推理、任务完成率、打断停声 P50 与真实通话成本收敛到同一张可交互的工程年鉴里。\n\n## 核心能力\n\n1. **多期演进与增量 Diff**：追踪 2026-11 至 2026-12 共 5 期快照，一键展开跨期新入榜模型、指标变化与成本波动。\n2. **多目标权衡散点图**：支持在延迟 vs 成本、综合指数 vs 成本、推理 vs 延迟间切换，提供「展开密集区（对数 X 轴）」观察头部低延迟集群，并支持散点锁定与并排对比。\n3. **5 大落地场景推荐与 TCO 估算器**：按客服/会议实时对话、复杂任务执行、低成本规模化等场景动态打分，在并排对比矩阵中按日均通话时长（1–200h）与上下文缓存命中率实时估算月度成本。\n4. **URL 状态分享与 CSV 导出**：筛选、期次与对比模型自动同步至链接，一键导出当前筛选视图 CSV。\n\n## 立即体验\n\n- 在线评测活榜单：[打开中文 Voice AI 评测基准站](/voice-benchmark)\n- 最新月报解读：[2026 年 12 月末 Voice AI 模型横向评测](/posts/voice-model-comparison-20261227)\n",
+    "bodyMarkdown": "给实时语音产品与 Voice Agent 选型做的长期更新活榜单——把分散在不同基准与论文里的延迟、推理、任务完成率、打断停声 P50 与真实通话成本收敛到同一张可交互的工程年鉴里。\n\n![中文 Voice AI 评测基准站速度与成本权衡散点图](/images/projects/voice-benchmark-preview.png)\n\n## 核心能力\n\n1. **多期演进与增量 Diff**：追踪 2026-11 至 2026-12 共 5 期快照，一键展开跨期新入榜模型、指标变化与成本波动。\n2. **多目标权衡散点图**：支持在延迟 vs 成本、综合指数 vs 成本、推理 vs 延迟间切换，提供「展开密集区（对数 X 轴）」观察头部低延迟集群，并支持散点锁定与并排对比。\n3. **5 大落地场景推荐与 TCO 估算器**：按客服/会议实时对话、复杂任务执行、低成本规模化等场景动态打分，在并排对比矩阵中按日均通话时长（1–200h）与上下文缓存命中率实时估算月度成本。\n4. **URL 状态分享与 CSV 导出**：筛选、期次与对比模型自动同步至链接，一键导出当前筛选视图 CSV。\n\n## 立即体验\n\n- 在线评测活榜单：[打开中文 Voice AI 评测基准站](/voice-benchmark)\n- 最新月报解读：[2026 年 12 月末 Voice AI 模型横向评测](/posts/voice-model-comparison-20261227)\n",
     "sourceType": "original",
     "slug": "voice-ai-benchmark",
     "featured": true,
@@ -126,8 +126,8 @@
     "series": [
       "Project Archive"
     ],
-    "coverImageUrl": "/images/projects/voice-benchmark-avatar.svg",
-    "coverAltText": "中文 Voice AI 评测基准站示意图：延迟与成本最优折中对比曲线",
+    "coverImageUrl": "/images/projects/voice-benchmark-cover.jpg",
+    "coverAltText": "VOICE BENCHMARK · SPEED × COST：暖白洞石面上暗钛抛物线轨道托起四颗哑光陶瓷前沿球体与三颗磨砂玻璃对照点",
     "project": {
       "status": "active",
       "links": {
@@ -174,8 +174,8 @@
     "series": [
       "Project Archive"
     ],
-    "coverImageUrl": "/images/projects/voice-lab-avatar.svg",
-    "coverAltText": "Mina Voice Agent 架构推演实验室示意图：前后台双循环解耦与 Write-Once 幂等防线",
+    "coverImageUrl": "/images/projects/voice-lab-cover.jpg",
+    "coverAltText": "VOICE AGENT LAB · DUAL-LOOP SANDBOX：双平行哑光象牙白精密轨道、陶土声波旋钮、深岩状态块与青灰陶瓷核验环",
     "project": {
       "status": "active",
       "links": {
@@ -222,8 +222,8 @@
     "series": [
       "Project Archive"
     ],
-    "coverImageUrl": "/images/projects/agentic-self-heal-harness-avatar.svg",
-    "coverAltText": "Agentic Self-Heal Harness 项目头像：隔离 Git Worktree 自愈闭环与三层熔断护盾示意图",
+    "coverImageUrl": "/images/projects/agentic-self-heal-harness-cover.jpg",
+    "coverAltText": "SELF-HEAL HARNESS · ISOLATED GUARDRAIL：深灰页岩底座上的拉丝铝主干轨与钴蓝隔离卡槽、陶土熔断拨片及黄铜青灰核验珠",
     "project": {
       "status": "active",
       "links": {
@@ -266,8 +266,8 @@
       "Graph Retrieval",
       "llms.txt"
     ],
-    "coverImageUrl": "/images/projects/personal-llm-wiki-avatar.svg",
-    "coverAltText": "Personal OKF / LLM Wiki 双向链接知识图谱与编译中枢示意图",
+    "coverImageUrl": "/images/projects/personal-llm-wiki-cover.jpg",
+    "coverAltText": "PERSONAL LLM WIKI · OFFLINE KNOWLEDGE：洞石拼白蜡木索引盒盛装彩色标签棉纸卡片，旁置黄铜串联五球陶瓷知识星图镇纸",
     "project": {
       "status": "active",
       "links": {

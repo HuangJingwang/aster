@@ -68,7 +68,7 @@ test('homepage gives GitHub and Juejin local brand icons without changing config
   expect(anchors[2]?.querySelector('img')).toBeNull();
 });
 
-test('project-agentic-self-heal-harness ships a local SVG cover and concise 4-tag stack', () => {
+test('flagship projects ship local studio photography covers and concise 4-tag stack', () => {
   const items = JSON.parse(readFileSync(join(process.cwd(), 'content/public-content.json'), 'utf8')) as Array<{
     id: string;
     coverImageUrl?: string;
@@ -77,22 +77,22 @@ test('project-agentic-self-heal-harness ships a local SVG cover and concise 4-ta
   }>;
   const harness = items.find((item) => item.id === 'project-agentic-self-heal-harness');
   expect(harness).toBeDefined();
-  expect(harness?.coverImageUrl).toBe('/images/projects/agentic-self-heal-harness-avatar.svg');
+  expect(harness?.coverImageUrl).toBe('/images/projects/agentic-self-heal-harness-cover.jpg');
   expect(harness?.coverAltText?.length).toBeGreaterThan(5);
   expect(existsSync(join(process.cwd(), 'public', harness!.coverImageUrl!.replace(/^\//, '')))).toBe(true);
   expect(harness?.project?.stack).toEqual(['Python 3', 'Git Worktree', 'Circuit Breaker', 'Web Studio']);
 
   const wiki = items.find((item) => item.id === 'project-personal-llm-wiki');
   expect(wiki).toBeDefined();
-  expect(wiki?.coverImageUrl).toBe('/images/projects/personal-llm-wiki-avatar.svg');
+  expect(wiki?.coverImageUrl).toBe('/images/projects/personal-llm-wiki-cover.jpg');
   expect(existsSync(join(process.cwd(), 'public', wiki!.coverImageUrl!.replace(/^\//, '')))).toBe(true);
 
   const voiceBench = items.find((item) => item.id === 'project-voice-benchmark');
-  expect(voiceBench?.coverImageUrl).toBe('/images/projects/voice-benchmark-avatar.svg');
+  expect(voiceBench?.coverImageUrl).toBe('/images/projects/voice-benchmark-cover.jpg');
   expect(existsSync(join(process.cwd(), 'public', voiceBench!.coverImageUrl!.replace(/^\//, '')))).toBe(true);
 
   const voiceLab = items.find((item) => item.id === 'project-voice-lab');
-  expect(voiceLab?.coverImageUrl).toBe('/images/projects/voice-lab-avatar.svg');
+  expect(voiceLab?.coverImageUrl).toBe('/images/projects/voice-lab-cover.jpg');
   expect(existsSync(join(process.cwd(), 'public', voiceLab!.coverImageUrl!.replace(/^\//, '')))).toBe(true);
 });
 
@@ -103,10 +103,10 @@ test('homepage renders a visual magazine writing spread and framed project galle
   expect(css).toContain('.home-works-grid');
   expect(css).not.toMatch(/flex:\s*1\s+1\s+0/);
   for (const preview of [
-    'images/projects/voice-benchmark-preview.png',
-    'images/projects/voice-lab-notebook.png',
-    'images/projects/agentic-self-heal-harness-studio.png',
-    'images/projects/personal-llm-wiki-workbench.png',
+    'images/projects/voice-benchmark-cover.jpg',
+    'images/projects/voice-lab-cover.jpg',
+    'images/projects/agentic-self-heal-harness-cover.jpg',
+    'images/projects/personal-llm-wiki-cover.jpg',
     'images/personal-llm-wiki-design/cover.jpg',
     'images/agentic-self-heal-harness-design/cover.jpg',
     'images/mina-agent-architecture/cover.jpg',
