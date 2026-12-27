@@ -68,6 +68,15 @@
       "publishedAt": "2026-11-01",
       "articleSlug": "voice-model-comparison-202610",
       "articleTitle": "2026 年 10 月 Voice 模型对比",
+      "comparability": {
+        "compositeIndex": true,
+        "reasoningBba": true,
+        "agenticTask": true,
+        "arenaElo": true,
+        "ttfaSec": true,
+        "costUsdPerHour": true,
+        "reasons": {}
+      },
       "comparabilityNotice": "首期基准快照（2026-11-01 核对）：保留 AA 47 项配置、Arena 30 项真人盲测及 Qwen/DuplexAct 补充数据。独立 ASR/TTS 单品尚未单列。",
       "summaryHighlights": [
         "Phonic 1 High（τ-Voice 79.9% / 首音 0.61s）与 Grok Voice 3.0（71.6% / 0.81s / Arena 成功率 94.8%）构成商业 API 第一梯队",
@@ -110,7 +119,7 @@
             "sideTalkResponseRate": null
           },
           "highlights": [],
-          "notes": null,
+          "notes": "打断停声时间取自早期 Qwen 技术报告 / 旧版打断评测口径，与后续 Cekura CK-Turn v2.0 不可直接混比",
           "sourceLabel": "Artificial Analysis",
           "sourceUrl": "https://artificialanalysis.ai/speech-to-speech",
           "observedDate": "2026-11-01"
@@ -1214,7 +1223,7 @@
             "sideTalkResponseRate": null
           },
           "highlights": [],
-          "notes": null,
+          "notes": "打断停声时间取自早期 Qwen 技术报告 / 旧版打断评测口径，与后续 Cekura CK-Turn v2.0 不可直接混比",
           "sourceLabel": "Artificial Analysis",
           "sourceUrl": "https://artificialanalysis.ai/speech-to-speech",
           "observedDate": "2026-11-01"
@@ -2167,6 +2176,17 @@
       "publishedAt": "2026-11-15",
       "articleSlug": "voice-model-comparison-20261115",
       "articleTitle": "2026 年 11 月 Voice 模型对比（11.01—11.15）",
+      "comparability": {
+        "compositeIndex": true,
+        "reasoningBba": false,
+        "agenticTask": true,
+        "arenaElo": true,
+        "ttfaSec": true,
+        "costUsdPerHour": true,
+        "reasons": {
+          "reasoningBba": "BBA 语音推理列由整数精度细化为一位小数（如 99→99.2），属精度展示细化而非能力涨跌"
+        }
+      },
       "comparabilityNotice": "AA 47 项配置与 Arena 30 项核心指标持平；BBA 语音推理列由整数精度细化为一位小数（如 99→99.2），属精度展示变化而非能力涨跌。",
       "summaryHighlights": [
         "AA 主榜 47 项与 Arena 30 项分数完全持平，明确区分 BBA 小数位展示精度变化与真实涨跌",
@@ -2209,7 +2229,7 @@
             "sideTalkResponseRate": null
           },
           "highlights": [],
-          "notes": null,
+          "notes": "打断停声时间取自早期 Qwen 技术报告 / 旧版打断评测口径，与后续 Cekura CK-Turn v2.0 不可直接混比",
           "sourceLabel": "Artificial Analysis",
           "sourceUrl": "https://artificialanalysis.ai/speech-to-speech",
           "observedDate": "2026-11-15"
@@ -3086,7 +3106,7 @@
             "sideTalkResponseRate": null
           },
           "highlights": [],
-          "notes": null,
+          "notes": "打断停声时间取自早期 Qwen 技术报告 / 旧版打断评测口径，与后续 Cekura CK-Turn v2.0 不可直接混比",
           "sourceLabel": "Artificial Analysis",
           "sourceUrl": "https://artificialanalysis.ai/speech-to-speech",
           "observedDate": "2026-11-15"
@@ -4297,6 +4317,18 @@
       "publishedAt": "2026-11-29",
       "articleSlug": "voice-model-comparison-20261129",
       "articleTitle": "2026 年 11 月 Voice 模型对比（11.16—11.29）",
+      "comparability": {
+        "compositeIndex": true,
+        "reasoningBba": true,
+        "agenticTask": false,
+        "arenaElo": false,
+        "ttfaSec": true,
+        "costUsdPerHour": true,
+        "reasons": {
+          "agenticTask": "AA 将 τ-Voice 1.0 与 2.0 分开统计，两代任务口径暂不计算环比",
+          "arenaElo": "Arena 样本与对手集合变化且 95% 置信区间重叠，Elo 浮动暂不计算跨期涨跌"
+        }
+      },
       "comparabilityNotice": "AA 将 τ-Voice 1.0 与 2.0 分开统计（两代暂不计算环比）；Arena 样本与对手集合变化且 95% 置信区间重叠，Elo 浮动不宜直接断定能力涨跌。",
       "summaryHighlights": [
         "Phonic 1.1 High（11.23 发布）入榜：BBA 99.5%、τ-Voice 2.0 达 87.1%（+1.5pp），但首音由 0.61s 放慢至 0.80s（+190ms）",
@@ -4341,7 +4373,7 @@
           "highlights": [
             "τ-Voice 2.0（三域×50题×3次）pass@1：59.8%"
           ],
-          "notes": null,
+          "notes": "打断停声时间取自早期 Qwen 技术报告 / 旧版打断评测口径，与后续 Cekura CK-Turn v2.0 不可直接混比",
           "sourceLabel": "Artificial Analysis",
           "sourceUrl": "https://artificialanalysis.ai/speech-to-speech",
           "observedDate": "2026-11-29"
@@ -5269,7 +5301,7 @@
           "highlights": [
             "τ-Voice 2.0（三域×50题×3次）pass@1：34%"
           ],
-          "notes": null,
+          "notes": "打断停声时间取自早期 Qwen 技术报告 / 旧版打断评测口径，与后续 Cekura CK-Turn v2.0 不可直接混比",
           "sourceLabel": "Artificial Analysis",
           "sourceUrl": "https://artificialanalysis.ai/speech-to-speech",
           "observedDate": "2026-11-29"
@@ -6618,6 +6650,18 @@
       "publishedAt": "2026-12-13",
       "articleSlug": "voice-model-comparison-20261213",
       "articleTitle": "2026 年 12 月 Voice 模型对比（11.30—12.13）",
+      "comparability": {
+        "compositeIndex": false,
+        "reasoningBba": true,
+        "agenticTask": true,
+        "arenaElo": false,
+        "ttfaSec": true,
+        "costUsdPerHour": true,
+        "reasons": {
+          "compositeIndex": "AA 将综合分升级为 v2.1（任务换用 τ-Voice 2.0），综合指数暂不做跨期涨跌判断",
+          "arenaElo": "Speech Agent Arena 全量重拟合，Elo 暂不做跨期涨跌判断"
+        }
+      },
       "comparabilityNotice": "AA 于 12 月将综合分升级为 v2.1（任务换用 τ-Voice 2.0，Arena 分数和成功率全量重拟合）：BBA 与首音可跨期对比，但综合指数、Elo 与成功率暂停跨期涨跌判断。",
       "summaryHighlights": [
         "Gemini 4 Live High（12.02 发布）成为本期最大亮点：首音仅 0.41s，比 3.8 Extended Thinking（1.35s）缩短 940ms，综合分 86.6",
@@ -6660,7 +6704,7 @@
             "sideTalkResponseRate": null
           },
           "highlights": [],
-          "notes": null,
+          "notes": "打断停声时间取自早期 Qwen 技术报告 / 旧版打断评测口径，与后续 Cekura CK-Turn v2.0 不可直接混比",
           "sourceLabel": "Artificial Analysis",
           "sourceUrl": "https://artificialanalysis.ai/speech-to-speech",
           "observedDate": "2026-12-13"
@@ -7652,7 +7696,7 @@
             "sideTalkResponseRate": null
           },
           "highlights": [],
-          "notes": null,
+          "notes": "打断停声时间取自早期 Qwen 技术报告 / 旧版打断评测口径，与后续 Cekura CK-Turn v2.0 不可直接混比",
           "sourceLabel": "Artificial Analysis",
           "sourceUrl": "https://artificialanalysis.ai/speech-to-speech",
           "observedDate": "2026-12-13"
@@ -8254,7 +8298,7 @@
           "id": "sov-omni-1-mini",
           "name": "SOV-Omni-1-Mini",
           "provider": "Salesforce",
-          "track": "asr",
+          "track": "realtime",
           "deployment": "open-weights",
           "openSource": true,
           "license": "Apache-2.0",
@@ -9019,7 +9063,19 @@
       "publishedAt": "2026-12-27",
       "articleSlug": "voice-model-comparison-20261227",
       "articleTitle": "2026 年 12 月 Voice 模型对比（12.14—12.27）",
-      "comparabilityNotice": "2026-12-27 查询：AA 汇总表扩至 57 个配置（+8 新入榜），Speech Agent Arena 扩至 41 条并围绕 GPT-Realtime-1.5=1000 重新拟合 Bradley-Terry Elo，Cekura 另上线 CK-Task v1.0 与 CK-Turn v2.0（与 v1.0 不可直接混比）；Qwen Audio 3.0 Realtime Flash 测试成本降至 $0.59/h。",
+      "comparability": {
+        "compositeIndex": false,
+        "reasoningBba": true,
+        "agenticTask": true,
+        "arenaElo": false,
+        "ttfaSec": true,
+        "costUsdPerHour": true,
+        "reasons": {
+          "compositeIndex": "AA 汇总表综合指数显示精度由一位小数取整为整数（如 86.6→87），底层分值未变，暂不计跨期增减",
+          "arenaElo": "Speech Agent Arena 由 31 条扩至 41 条并围绕 GPT-Realtime-1.5=1000 重新拟合 Bradley-Terry Elo，暂不计同模型跨期涨跌"
+        }
+      },
+      "comparabilityNotice": "2026-12-27 查询：AA 汇总表扩至 57 个配置（+8 新入榜），且综合指数显示精度由一位小数取整为整数（如 86.6→87，底层未变，暂不计综合分跨期涨跌）；Speech Agent Arena 扩至 41 条并围绕 GPT-Realtime-1.5=1000 重新拟合 Bradley-Terry Elo（暂不计 Elo 环比）；Cekura 另上线 CK-Task v1.0 与 CK-Turn v2.0（与 v1.0 不可直接混比）；真实可比变化为 Qwen Audio 3.0 Realtime Flash 测试成本降至 $0.59/h（-$4.18/h）。",
       "summaryHighlights": [
         "Gemini Live Duplex 1 (Medium) 以 AA 91 分 / Arena 1107 Elo 登顶英语全双工，同日发布的 Gemini Live 1 (High) 以 $3.59/h 和 95.8% 真人任务成功率主打 70+ 语言生产接入",
         "低成本区间迎来 Muse Realtime Voice（$1.41/h, 0.88s）、Fish Audio Realtime1-Mini（$1.20/h, BBA 99.7%, 开源 35B-A3B）与 Qwen Audio 3.1 Realtime Flash（$0.49/h, AA 85 分）",
@@ -9041,19 +9097,19 @@
           "chineseNote": "中文生态主力商业 API；Qwen 报告 FDB 自测接话 1.539s、打断停声 1.041s；缺少统一第三方中文偏好榜",
           "evidenceTier": "third-party-aa",
           "metrics": {
-            "compositeIndex": 75.0,
+            "compositeIndex": 75,
             "reasoningBba": 99.2,
             "agenticTask": 54.6,
             "tauVoice2": null,
             "dynamics": 98.4,
             "ttfaSec": 1.54,
-            "interruptStopSec": 1.041,
+            "interruptStopSec": null,
             "costUsdPerHour": 4.42,
             "sessionPriceNote": null,
-            "arenaElo": 802.0,
+            "arenaElo": 802,
             "arenaEloCi": [
-              782.0,
-              822.0
+              782,
+              822
             ],
             "arenaSuccess": 86.6,
             "werNote": null,
@@ -9061,7 +9117,7 @@
             "sideTalkResponseRate": null
           },
           "highlights": [],
-          "notes": null,
+          "notes": "早期 Qwen 报告 / 旧版打断停声口径与本期 Cekura CK-Turn v2.0（90 通真实通话）不可混比，本期不沿用旧停声数值",
           "sourceLabel": "Artificial Analysis",
           "sourceUrl": "https://artificialanalysis.ai/speech-to-speech",
           "observedDate": "2026-12-27"
@@ -9088,10 +9144,10 @@
             "interruptStopSec": null,
             "costUsdPerHour": null,
             "sessionPriceNote": null,
-            "arenaElo": 845.0,
+            "arenaElo": 845,
             "arenaEloCi": [
-              827.0,
-              863.0
+              827,
+              863
             ],
             "arenaSuccess": 62.8,
             "werNote": null,
@@ -9117,7 +9173,7 @@
           "chineseNote": "中文商业生态低成本主力；注意与 Cekura 实测 Qwen-Audio-3.1-Live 为独立配置",
           "evidenceTier": "third-party-aa",
           "metrics": {
-            "compositeIndex": 85.0,
+            "compositeIndex": 85,
             "reasoningBba": 98.6,
             "agenticTask": null,
             "tauVoice2": null,
@@ -9126,10 +9182,10 @@
             "interruptStopSec": null,
             "costUsdPerHour": 0.49,
             "sessionPriceNote": null,
-            "arenaElo": 982.0,
+            "arenaElo": 982,
             "arenaEloCi": [
-              956.0,
-              1008.0
+              956,
+              1008
             ],
             "arenaSuccess": 90.2,
             "werNote": null,
@@ -9158,7 +9214,7 @@
           "chineseNote": "中文生态主力商业 API（低延迟档）；缺少统一第三方中文偏好榜",
           "evidenceTier": "third-party-aa",
           "metrics": {
-            "compositeIndex": 65.0,
+            "compositeIndex": 65,
             "reasoningBba": 96.1,
             "agenticTask": 35.9,
             "tauVoice2": null,
@@ -9167,10 +9223,10 @@
             "interruptStopSec": null,
             "costUsdPerHour": 0.59,
             "sessionPriceNote": null,
-            "arenaElo": 821.0,
+            "arenaElo": 821,
             "arenaEloCi": [
-              801.0,
-              841.0
+              801,
+              841
             ],
             "arenaSuccess": 76.8,
             "werNote": null,
@@ -9197,7 +9253,7 @@
           "evidenceTier": "third-party-aa",
           "metrics": {
             "compositeIndex": null,
-            "reasoningBba": 59.0,
+            "reasoningBba": 59,
             "agenticTask": null,
             "tauVoice2": null,
             "dynamics": null,
@@ -9205,10 +9261,10 @@
             "interruptStopSec": null,
             "costUsdPerHour": null,
             "sessionPriceNote": null,
-            "arenaElo": 805.0,
+            "arenaElo": 805,
             "arenaEloCi": [
-              786.0,
-              823.0
+              786,
+              823
             ],
             "arenaSuccess": 30.8,
             "werNote": null,
@@ -9313,10 +9369,10 @@
             "interruptStopSec": null,
             "costUsdPerHour": 4.89,
             "sessionPriceNote": null,
-            "arenaElo": 970.0,
+            "arenaElo": 970,
             "arenaEloCi": [
-              954.0,
-              987.0
+              954,
+              987
             ],
             "arenaSuccess": 64.7,
             "werNote": null,
@@ -9413,10 +9469,10 @@
           "evidenceTier": "third-party-aa",
           "metrics": {
             "compositeIndex": null,
-            "reasoningBba": 16.0,
+            "reasoningBba": 16,
             "agenticTask": null,
             "tauVoice2": null,
-            "dynamics": 62.0,
+            "dynamics": 62,
             "ttfaSec": null,
             "interruptStopSec": null,
             "costUsdPerHour": null,
@@ -9448,7 +9504,7 @@
           "evidenceTier": "third-party-aa",
           "metrics": {
             "compositeIndex": null,
-            "reasoningBba": 85.0,
+            "reasoningBba": 85,
             "agenticTask": 17.5,
             "tauVoice2": null,
             "dynamics": 85.7,
@@ -9463,7 +9519,9 @@
             "chineseExpressionF1": null,
             "sideTalkResponseRate": null
           },
-          "highlights": [],
+          "highlights": [
+            "AA 显示成本 $1.32/h、首音 0.44s（历史价格曾由 $6.48/h 变动，口径仍在演进）"
+          ],
           "notes": null,
           "sourceLabel": "Artificial Analysis",
           "sourceUrl": "https://artificialanalysis.ai/speech-to-speech",
@@ -9482,7 +9540,7 @@
           "chineseNote": "AA 与 Arena 主榜未单列中文子项，选型建议按中文业务语料实测",
           "evidenceTier": "third-party-aa",
           "metrics": {
-            "compositeIndex": 80.0,
+            "compositeIndex": 80,
             "reasoningBba": 98.8,
             "agenticTask": 47.6,
             "tauVoice2": null,
@@ -9491,17 +9549,19 @@
             "interruptStopSec": null,
             "costUsdPerHour": 4.8,
             "sessionPriceNote": null,
-            "arenaElo": 981.0,
+            "arenaElo": 981,
             "arenaEloCi": [
-              963.0,
-              999.0
+              963,
+              999
             ],
             "arenaSuccess": 89.1,
             "werNote": null,
             "chineseExpressionF1": null,
             "sideTalkResponseRate": null
           },
-          "highlights": [],
+          "highlights": [
+            "官方明确采用联合优化级联架构，非单一原生 S2S 模型"
+          ],
           "notes": "级联/托管语音系统，分数包含 ASR/LLM/TTS 与编排策略综合影响",
           "sourceLabel": "Artificial Analysis",
           "sourceUrl": "https://artificialanalysis.ai/speech-to-speech",
@@ -9520,7 +9580,7 @@
           "chineseNote": "AA 与 Arena 主榜未单列中文子项，选型建议按中文业务语料实测",
           "evidenceTier": "third-party-aa",
           "metrics": {
-            "compositeIndex": 66.0,
+            "compositeIndex": 66,
             "reasoningBba": 75.9,
             "agenticTask": 46.8,
             "tauVoice2": null,
@@ -9529,17 +9589,19 @@
             "interruptStopSec": null,
             "costUsdPerHour": 4.8,
             "sessionPriceNote": null,
-            "arenaElo": 975.0,
+            "arenaElo": 975,
             "arenaEloCi": [
-              957.0,
-              992.0
+              957,
+              992
             ],
             "arenaSuccess": 59.9,
             "werNote": null,
             "chineseExpressionF1": null,
             "sideTalkResponseRate": null
           },
-          "highlights": [],
+          "highlights": [
+            "官方明确采用联合优化级联架构，非单一原生 S2S 模型"
+          ],
           "notes": "级联/托管语音系统，分数包含 ASR/LLM/TTS 与编排策略综合影响",
           "sourceLabel": "Artificial Analysis",
           "sourceUrl": "https://artificialanalysis.ai/speech-to-speech",
@@ -9558,7 +9620,7 @@
           "chineseNote": "开源权重（年营收 $500k 内免费商用）+ $1.20/h API 双选项",
           "evidenceTier": "third-party-aa",
           "metrics": {
-            "compositeIndex": 85.0,
+            "compositeIndex": 85,
             "reasoningBba": 99.7,
             "agenticTask": null,
             "tauVoice2": null,
@@ -9567,10 +9629,10 @@
             "interruptStopSec": null,
             "costUsdPerHour": 1.2,
             "sessionPriceNote": null,
-            "arenaElo": 1000.0,
+            "arenaElo": 1000,
             "arenaEloCi": [
-              974.0,
-              1025.0
+              974,
+              1025
             ],
             "arenaSuccess": 82.6,
             "werNote": null,
@@ -9582,7 +9644,7 @@
             "开源 35B-A3B Thinker + 5B ATD 架构",
             "Fish Audio Community License v1.1"
           ],
-          "notes": null,
+          "notes": "开放权重为 35B-A3B Thinker + 5B ATD，依赖自定义 fish_omni 运行时且无内置音频解码器（自托管需外接流式 TTS）；采用 Fish Audio Community License v1.1，年营收超过 $500k 需另行商业授权。",
           "sourceLabel": "Artificial Analysis",
           "sourceUrl": "https://artificialanalysis.ai/speech-to-speech",
           "observedDate": "2026-12-27"
@@ -9600,7 +9662,7 @@
           "chineseNote": "主打英语音视频并行全双工；多语生产接入可选同日发布的 Gemini Live 1",
           "evidenceTier": "third-party-aa",
           "metrics": {
-            "compositeIndex": 91.0,
+            "compositeIndex": 91,
             "reasoningBba": 98.3,
             "agenticTask": null,
             "tauVoice2": null,
@@ -9609,10 +9671,10 @@
             "interruptStopSec": null,
             "costUsdPerHour": 8.12,
             "sessionPriceNote": null,
-            "arenaElo": 1107.0,
+            "arenaElo": 1107,
             "arenaEloCi": [
-              1079.0,
-              1134.0
+              1079,
+              1134
             ],
             "arenaSuccess": 94.7,
             "werNote": null,
@@ -9642,26 +9704,29 @@
           "chineseNote": "Google 12 月新发布，首音骤降至 0.41s；AA 未单列中文子项",
           "evidenceTier": "third-party-aa",
           "metrics": {
-            "compositeIndex": 87.0,
+            "compositeIndex": 87,
             "reasoningBba": 97.9,
-            "agenticTask": 75.0,
+            "agenticTask": 75,
             "tauVoice2": null,
             "dynamics": 95.6,
             "ttfaSec": 0.41,
             "interruptStopSec": null,
             "costUsdPerHour": 4.15,
             "sessionPriceNote": null,
-            "arenaElo": 1015.0,
+            "arenaElo": 1015,
             "arenaEloCi": [
-              989.0,
-              1040.0
+              989,
+              1040
             ],
             "arenaSuccess": 90.7,
             "werNote": null,
             "chineseExpressionF1": null,
             "sideTalkResponseRate": null
           },
-          "highlights": [],
+          "highlights": [
+            "首音 0.41s，较 3.8 Extended Thinking 缩短 940ms",
+            "AA 综合指数 87（取整展示，底层 86.6），Agentic 75.0%，成本 $4.15/h"
+          ],
           "notes": null,
           "sourceLabel": "Artificial Analysis",
           "sourceUrl": "https://artificialanalysis.ai/speech-to-speech",
@@ -9680,7 +9745,7 @@
           "chineseNote": "AA 与 Arena 主榜未单列中文子项，选型建议按中文业务语料实测",
           "evidenceTier": "third-party-aa",
           "metrics": {
-            "compositeIndex": 79.0,
+            "compositeIndex": 79,
             "reasoningBba": 97.7,
             "agenticTask": 68.6,
             "tauVoice2": null,
@@ -9689,10 +9754,10 @@
             "interruptStopSec": null,
             "costUsdPerHour": 3.5,
             "sessionPriceNote": null,
-            "arenaElo": 901.0,
+            "arenaElo": 901,
             "arenaEloCi": [
-              884.0,
-              919.0
+              884,
+              919
             ],
             "arenaSuccess": 86.2,
             "werNote": null,
@@ -9718,7 +9783,7 @@
           "chineseNote": "官方支持 70+ 语言（含中文）；自测 τ-Bench 3.0 Voice 多语 88.0%（单独保留）",
           "evidenceTier": "third-party-aa",
           "metrics": {
-            "compositeIndex": 90.0,
+            "compositeIndex": 90,
             "reasoningBba": 96.9,
             "agenticTask": null,
             "tauVoice2": null,
@@ -9727,10 +9792,10 @@
             "interruptStopSec": null,
             "costUsdPerHour": 3.59,
             "sessionPriceNote": null,
-            "arenaElo": 1023.0,
+            "arenaElo": 1023,
             "arenaEloCi": [
-              996.0,
-              1049.0
+              996,
+              1049
             ],
             "arenaSuccess": 95.8,
             "werNote": null,
@@ -9760,7 +9825,7 @@
           "chineseNote": "AA 与 Arena 主榜未单列中文子项，选型建议按中文业务语料实测",
           "evidenceTier": "third-party-aa",
           "metrics": {
-            "compositeIndex": 71.0,
+            "compositeIndex": 71,
             "reasoningBba": 96.6,
             "agenticTask": 37.7,
             "tauVoice2": null,
@@ -9769,10 +9834,10 @@
             "interruptStopSec": null,
             "costUsdPerHour": 1.75,
             "sessionPriceNote": null,
-            "arenaElo": 1048.0,
+            "arenaElo": 1048,
             "arenaEloCi": [
-              1031.0,
-              1065.0
+              1031,
+              1065
             ],
             "arenaSuccess": 73.1,
             "werNote": null,
@@ -9798,7 +9863,7 @@
           "chineseNote": "AA 与 Arena 主榜未单列中文子项，选型建议按中文业务语料实测",
           "evidenceTier": "third-party-aa",
           "metrics": {
-            "compositeIndex": 76.0,
+            "compositeIndex": 76,
             "reasoningBba": 91.7,
             "agenticTask": 30.1,
             "tauVoice2": null,
@@ -9807,10 +9872,10 @@
             "interruptStopSec": null,
             "costUsdPerHour": 0.84,
             "sessionPriceNote": null,
-            "arenaElo": 1053.0,
+            "arenaElo": 1053,
             "arenaEloCi": [
-              1036.0,
-              1071.0
+              1036,
+              1071
             ],
             "arenaSuccess": 94.9,
             "werNote": null,
@@ -9871,7 +9936,7 @@
           "chineseNote": "AA 与 Arena 主榜未单列中文子项，选型建议按中文业务语料实测",
           "evidenceTier": "third-party-aa",
           "metrics": {
-            "compositeIndex": 63.0,
+            "compositeIndex": 63,
             "reasoningBba": 71.3,
             "agenticTask": 26.2,
             "tauVoice2": null,
@@ -9880,10 +9945,10 @@
             "interruptStopSec": null,
             "costUsdPerHour": 1.5,
             "sessionPriceNote": null,
-            "arenaElo": 1065.0,
+            "arenaElo": 1065,
             "arenaEloCi": [
-              1047.0,
-              1082.0
+              1047,
+              1082
             ],
             "arenaSuccess": 74.3,
             "werNote": null,
@@ -9983,7 +10048,7 @@
             "reasoningBba": null,
             "agenticTask": 22.8,
             "tauVoice2": null,
-            "dynamics": 44.0,
+            "dynamics": 44,
             "ttfaSec": null,
             "interruptStopSec": null,
             "costUsdPerHour": null,
@@ -10053,7 +10118,7 @@
             "reasoningBba": 4.4,
             "agenticTask": null,
             "tauVoice2": null,
-            "dynamics": 61.0,
+            "dynamics": 61,
             "ttfaSec": null,
             "interruptStopSec": null,
             "costUsdPerHour": null,
@@ -10100,7 +10165,9 @@
             "chineseExpressionF1": null,
             "sideTalkResponseRate": null
           },
-          "highlights": [],
+          "highlights": [
+            "AA 主榜全双工交互得分 98.8%，测试成本 $2.40/h"
+          ],
           "notes": null,
           "sourceLabel": "Artificial Analysis",
           "sourceUrl": "https://artificialanalysis.ai/speech-to-speech",
@@ -10119,7 +10186,7 @@
           "chineseNote": "官方验证 11 种语言含普通话；适合低成本实时语音代理",
           "evidenceTier": "third-party-aa",
           "metrics": {
-            "compositeIndex": 87.0,
+            "compositeIndex": 87,
             "reasoningBba": 98.4,
             "agenticTask": null,
             "tauVoice2": null,
@@ -10128,10 +10195,10 @@
             "interruptStopSec": null,
             "costUsdPerHour": 1.41,
             "sessionPriceNote": null,
-            "arenaElo": 1053.0,
+            "arenaElo": 1053,
             "arenaEloCi": [
-              1026.0,
-              1081.0
+              1026,
+              1081
             ],
             "arenaSuccess": 82.7,
             "werNote": null,
@@ -10162,7 +10229,7 @@
           "evidenceTier": "third-party-aa",
           "metrics": {
             "compositeIndex": null,
-            "reasoningBba": 27.0,
+            "reasoningBba": 27,
             "agenticTask": null,
             "tauVoice2": null,
             "dynamics": 52.9,
@@ -10200,7 +10267,7 @@
             "reasoningBba": 19.1,
             "agenticTask": null,
             "tauVoice2": null,
-            "dynamics": 91.0,
+            "dynamics": 91,
             "ttfaSec": null,
             "interruptStopSec": null,
             "costUsdPerHour": null,
@@ -10231,7 +10298,7 @@
           "chineseNote": "内置普通话音色 tanyang / bailin，支持异步任务委托与抢话参数调优",
           "evidenceTier": "third-party-aa",
           "metrics": {
-            "compositeIndex": 88.0,
+            "compositeIndex": 88,
             "reasoningBba": 97.4,
             "agenticTask": null,
             "tauVoice2": null,
@@ -10240,10 +10307,10 @@
             "interruptStopSec": null,
             "costUsdPerHour": 7.5,
             "sessionPriceNote": null,
-            "arenaElo": 995.0,
+            "arenaElo": 995,
             "arenaEloCi": [
-              969.0,
-              1022.0
+              969,
+              1022
             ],
             "arenaSuccess": 91.3,
             "werNote": null,
@@ -10273,19 +10340,19 @@
           "chineseNote": "Qwen 报告 FDB 自测接话 1.799s、打断停声 0.383s（low-effort）；暂缺中文分项",
           "evidenceTier": "third-party-aa",
           "metrics": {
-            "compositeIndex": 72.0,
+            "compositeIndex": 72,
             "reasoningBba": 96.6,
             "agenticTask": 39.8,
             "tauVoice2": null,
             "dynamics": 95.3,
             "ttfaSec": 1.14,
-            "interruptStopSec": 0.383,
+            "interruptStopSec": null,
             "costUsdPerHour": 4.14,
             "sessionPriceNote": null,
-            "arenaElo": 954.0,
+            "arenaElo": 954,
             "arenaEloCi": [
-              937.0,
-              970.0
+              937,
+              970
             ],
             "arenaSuccess": 89.4,
             "werNote": null,
@@ -10293,7 +10360,7 @@
             "sideTalkResponseRate": null
           },
           "highlights": [],
-          "notes": null,
+          "notes": "早期 Qwen 报告 / 旧版打断停声口径与本期 Cekura CK-Turn v2.0（90 通真实通话）不可混比，本期不沿用旧停声数值",
           "sourceLabel": "Artificial Analysis",
           "sourceUrl": "https://artificialanalysis.ai/speech-to-speech",
           "observedDate": "2026-12-27"
@@ -10311,7 +10378,7 @@
           "chineseNote": "DuplexAct-Bench 中英双语打断正确率 47.6%；暂缺独立中文偏好分项",
           "evidenceTier": "third-party-aa",
           "metrics": {
-            "compositeIndex": 73.0,
+            "compositeIndex": 73,
             "reasoningBba": 95.8,
             "agenticTask": 45.7,
             "tauVoice2": null,
@@ -10320,10 +10387,10 @@
             "interruptStopSec": null,
             "costUsdPerHour": 10.75,
             "sessionPriceNote": null,
-            "arenaElo": 955.0,
+            "arenaElo": 955,
             "arenaEloCi": [
-              938.0,
-              972.0
+              938,
+              972
             ],
             "arenaSuccess": 91.3,
             "werNote": null,
@@ -10384,7 +10451,7 @@
           "chineseNote": "AA 与 Arena 主榜未单列中文子项，选型建议按中文业务语料实测",
           "evidenceTier": "third-party-aa",
           "metrics": {
-            "compositeIndex": 84.0,
+            "compositeIndex": 84,
             "reasoningBba": 90.1,
             "agenticTask": 74.5,
             "tauVoice2": null,
@@ -10393,10 +10460,10 @@
             "interruptStopSec": null,
             "costUsdPerHour": 5.83,
             "sessionPriceNote": null,
-            "arenaElo": 951.0,
+            "arenaElo": 951,
             "arenaEloCi": [
-              934.0,
-              968.0
+              934,
+              968
             ],
             "arenaSuccess": 89.6,
             "werNote": null,
@@ -10422,8 +10489,8 @@
           "chineseNote": "AA 与 Arena 主榜未单列中文子项，选型建议按中文业务语料实测",
           "evidenceTier": "third-party-aa",
           "metrics": {
-            "compositeIndex": 83.0,
-            "reasoningBba": 89.0,
+            "compositeIndex": 83,
+            "reasoningBba": 89,
             "agenticTask": 59.3,
             "tauVoice2": null,
             "dynamics": 97.3,
@@ -10431,10 +10498,10 @@
             "interruptStopSec": null,
             "costUsdPerHour": 4.47,
             "sessionPriceNote": null,
-            "arenaElo": 962.0,
+            "arenaElo": 962,
             "arenaEloCi": [
-              945.0,
-              979.0
+              945,
+              979
             ],
             "arenaSuccess": 90.4,
             "werNote": null,
@@ -10460,21 +10527,21 @@
           "chineseNote": "DuplexAct-Bench 中英双语打断正确率 47.6%；暂缺独立中文偏好分项",
           "evidenceTier": "third-party-aa",
           "metrics": {
-            "compositeIndex": 69.0,
+            "compositeIndex": 69,
             "reasoningBba": 86.8,
-            "agenticTask": 38.0,
+            "agenticTask": 38,
             "tauVoice2": null,
             "dynamics": 92.7,
             "ttfaSec": 0.97,
             "interruptStopSec": null,
             "costUsdPerHour": 11.31,
             "sessionPriceNote": null,
-            "arenaElo": 959.0,
+            "arenaElo": 959,
             "arenaEloCi": [
-              942.0,
-              976.0
+              942,
+              976
             ],
-            "arenaSuccess": 88.0,
+            "arenaSuccess": 88,
             "werNote": null,
             "chineseExpressionF1": null,
             "sideTalkResponseRate": null
@@ -10498,7 +10565,7 @@
           "chineseNote": "AA 与 Arena 主榜未单列中文子项，选型建议按中文业务语料实测",
           "evidenceTier": "third-party-aa",
           "metrics": {
-            "compositeIndex": 69.0,
+            "compositeIndex": 69,
             "reasoningBba": 83.3,
             "agenticTask": 30.4,
             "tauVoice2": null,
@@ -10507,10 +10574,10 @@
             "interruptStopSec": null,
             "costUsdPerHour": 11.08,
             "sessionPriceNote": null,
-            "arenaElo": 968.0,
+            "arenaElo": 968,
             "arenaEloCi": [
-              951.0,
-              985.0
+              951,
+              985
             ],
             "arenaSuccess": 90.7,
             "werNote": null,
@@ -10536,7 +10603,7 @@
           "chineseNote": "AA 与 Arena 主榜未单列中文子项，选型建议按中文业务语料实测",
           "evidenceTier": "third-party-aa",
           "metrics": {
-            "compositeIndex": 69.0,
+            "compositeIndex": 69,
             "reasoningBba": 81.4,
             "agenticTask": 38.8,
             "tauVoice2": null,
@@ -10545,10 +10612,10 @@
             "interruptStopSec": null,
             "costUsdPerHour": 11.44,
             "sessionPriceNote": null,
-            "arenaElo": 1000.0,
+            "arenaElo": 1000,
             "arenaEloCi": [
-              1000.0,
-              1000.0
+              1000,
+              1000
             ],
             "arenaSuccess": 88.1,
             "werNote": null,
@@ -10609,7 +10676,7 @@
           "chineseNote": "AA 与 Arena 主榜未单列中文子项，选型建议按中文业务语料实测",
           "evidenceTier": "third-party-aa",
           "metrics": {
-            "compositeIndex": 64.0,
+            "compositeIndex": 64,
             "reasoningBba": 71.8,
             "agenticTask": 30.8,
             "tauVoice2": null,
@@ -10618,10 +10685,10 @@
             "interruptStopSec": null,
             "costUsdPerHour": 3.07,
             "sessionPriceNote": null,
-            "arenaElo": 941.0,
+            "arenaElo": 941,
             "arenaEloCi": [
-              924.0,
-              958.0
+              924,
+              958
             ],
             "arenaSuccess": 88.3,
             "werNote": null,
@@ -10682,7 +10749,7 @@
           "chineseNote": "AA 与 Arena 主榜未单列中文子项，选型建议按中文业务语料实测",
           "evidenceTier": "third-party-aa",
           "metrics": {
-            "compositeIndex": 58.0,
+            "compositeIndex": 58,
             "reasoningBba": 63.6,
             "agenticTask": 15.1,
             "tauVoice2": null,
@@ -10691,10 +10758,10 @@
             "interruptStopSec": null,
             "costUsdPerHour": 3.04,
             "sessionPriceNote": null,
-            "arenaElo": 948.0,
+            "arenaElo": 948,
             "arenaEloCi": [
-              931.0,
-              964.0
+              931,
+              964
             ],
             "arenaSuccess": 79.6,
             "werNote": null,
@@ -10720,7 +10787,7 @@
           "chineseNote": "DuplexAct-Bench 中英双语打断正确率 47.6%；暂缺独立中文偏好分项",
           "evidenceTier": "third-party-aa",
           "metrics": {
-            "compositeIndex": 55.0,
+            "compositeIndex": 55,
             "reasoningBba": 62.7,
             "agenticTask": 22.5,
             "tauVoice2": null,
@@ -10729,12 +10796,12 @@
             "interruptStopSec": null,
             "costUsdPerHour": 4.6,
             "sessionPriceNote": null,
-            "arenaElo": 866.0,
+            "arenaElo": 866,
             "arenaEloCi": [
-              849.0,
-              884.0
+              849,
+              884
             ],
-            "arenaSuccess": 74.0,
+            "arenaSuccess": 74,
             "werNote": null,
             "chineseExpressionF1": null,
             "sideTalkResponseRate": null
@@ -10828,7 +10895,7 @@
           "chineseNote": "AA 与 Arena 主榜未单列中文子项，选型建议按中文业务语料实测",
           "evidenceTier": "third-party-aa",
           "metrics": {
-            "compositeIndex": 90.0,
+            "compositeIndex": 90,
             "reasoningBba": 99.5,
             "agenticTask": 82.8,
             "tauVoice2": null,
@@ -10837,10 +10904,10 @@
             "interruptStopSec": null,
             "costUsdPerHour": 4.2,
             "sessionPriceNote": null,
-            "arenaElo": 1039.0,
+            "arenaElo": 1039,
             "arenaEloCi": [
-              1012.0,
-              1065.0
+              1012,
+              1065
             ],
             "arenaSuccess": 93.2,
             "werNote": null,
@@ -10866,7 +10933,7 @@
           "chineseNote": "AA 与 Arena 主榜未单列中文子项，选型建议按中文业务语料实测",
           "evidenceTier": "third-party-aa",
           "metrics": {
-            "compositeIndex": 89.0,
+            "compositeIndex": 89,
             "reasoningBba": 98.9,
             "agenticTask": 79.9,
             "tauVoice2": null,
@@ -10875,10 +10942,10 @@
             "interruptStopSec": null,
             "costUsdPerHour": 4.2,
             "sessionPriceNote": null,
-            "arenaElo": 1021.0,
+            "arenaElo": 1021,
             "arenaEloCi": [
-              1003.0,
-              1039.0
+              1003,
+              1039
             ],
             "arenaSuccess": 94.4,
             "werNote": null,
@@ -10905,7 +10972,7 @@
           "evidenceTier": "third-party-aa",
           "metrics": {
             "compositeIndex": null,
-            "reasoningBba": 97.0,
+            "reasoningBba": 97,
             "agenticTask": 47.1,
             "tauVoice2": null,
             "dynamics": null,
@@ -10920,7 +10987,9 @@
             "chineseExpressionF1": null,
             "sideTalkResponseRate": null
           },
-          "highlights": [],
+          "highlights": [
+            "开源权重（Apache-2.0, 31.4B）：BBA 97.0%，Agentic 47.1%，音频输入→文本/工具输出"
+          ],
           "notes": "31.4B 开放权重模型（Apache-2.0），支持音频/文本输入并输出文本或工具调用，完整语音对话需外接 TTS",
           "sourceLabel": "Artificial Analysis",
           "sourceUrl": "https://artificialanalysis.ai/speech-to-speech",
@@ -10939,19 +11008,19 @@
           "chineseNote": "AA 与 Arena 主榜未单列中文子项，选型建议按中文业务语料实测",
           "evidenceTier": "third-party-aa",
           "metrics": {
-            "compositeIndex": 86.0,
+            "compositeIndex": 86,
             "reasoningBba": 98.5,
             "agenticTask": 71.6,
             "tauVoice2": null,
-            "dynamics": 97.0,
+            "dynamics": 97,
             "ttfaSec": 0.81,
             "interruptStopSec": null,
             "costUsdPerHour": 4.8,
             "sessionPriceNote": null,
-            "arenaElo": 1062.0,
+            "arenaElo": 1062,
             "arenaEloCi": [
-              1044.0,
-              1081.0
+              1044,
+              1081
             ],
             "arenaSuccess": 94.8,
             "werNote": null,
@@ -11047,7 +11116,7 @@
           "chineseNote": null,
           "evidenceTier": "third-party-aa",
           "metrics": {
-            "compositeIndex": 87.0,
+            "compositeIndex": 87,
             "reasoningBba": 99.1,
             "agenticTask": null,
             "tauVoice2": null,
@@ -11056,10 +11125,10 @@
             "interruptStopSec": null,
             "costUsdPerHour": null,
             "sessionPriceNote": null,
-            "arenaElo": 967.0,
+            "arenaElo": 967,
             "arenaEloCi": [
-              941.0,
-              993.0
+              941,
+              993
             ],
             "arenaSuccess": 88.8,
             "werNote": null,
@@ -11089,7 +11158,7 @@
           "chineseNote": null,
           "evidenceTier": "third-party-aa",
           "metrics": {
-            "compositeIndex": 87.0,
+            "compositeIndex": 87,
             "reasoningBba": 97.7,
             "agenticTask": null,
             "tauVoice2": null,
@@ -11098,10 +11167,10 @@
             "interruptStopSec": null,
             "costUsdPerHour": null,
             "sessionPriceNote": null,
-            "arenaElo": 1039.0,
+            "arenaElo": 1039,
             "arenaEloCi": [
-              1012.0,
-              1066.0
+              1012,
+              1066
             ],
             "arenaSuccess": 90.4,
             "werNote": null,
@@ -11151,6 +11220,333 @@
           "notes": null,
           "sourceLabel": "Artificial Analysis",
           "sourceUrl": "https://artificialanalysis.ai/speech-to-speech",
+          "observedDate": "2026-12-27"
+        },
+        {
+          "id": "cartesia-managed-agents",
+          "name": "Cartesia Managed Agents (Default Cascaded System)",
+          "provider": "Cartesia",
+          "track": "realtime",
+          "deployment": "managed-agent",
+          "openSource": false,
+          "license": null,
+          "toolCalling": true,
+          "chineseOptimized": false,
+          "chineseNote": "Speech Agent Arena 真人盲测未单列中文分项",
+          "evidenceTier": "arena-human",
+          "metrics": {
+            "compositeIndex": null,
+            "reasoningBba": null,
+            "agenticTask": null,
+            "tauVoice2": null,
+            "dynamics": null,
+            "ttfaSec": null,
+            "interruptStopSec": null,
+            "costUsdPerHour": null,
+            "sessionPriceNote": null,
+            "arenaElo": 1106,
+            "arenaEloCi": [
+              1087,
+              1125
+            ],
+            "arenaSuccess": 93.1,
+            "werNote": null,
+            "chineseExpressionF1": null,
+            "sideTalkResponseRate": null
+          },
+          "highlights": [
+            "Speech Agent Arena 偏好 Elo 1106，真人任务成功率 93.1%（样本 1432，排名 #2）",
+            "完整托管/级联语音 Agent 服务，成绩含编排与工具配置"
+          ],
+          "notes": "完整语音 Agent 托管服务，未进入 AA 单模型 TTFA/BBA 主表，不与基础 S2S API 直接等同",
+          "sourceLabel": "Speech Agent Arena",
+          "sourceUrl": "https://artificialanalysis.ai/speech-to-speech/arena",
+          "observedDate": "2026-12-27"
+        },
+        {
+          "id": "elevenlabs-agents-october-2026-default-cascaded-system",
+          "name": "ElevenLabs Agents, October 2026 (Default Cascaded System)",
+          "provider": "ElevenLabs",
+          "track": "realtime",
+          "deployment": "managed-agent",
+          "openSource": false,
+          "license": null,
+          "toolCalling": true,
+          "chineseOptimized": false,
+          "chineseNote": "Speech Agent Arena 真人盲测未单列中文分项",
+          "evidenceTier": "arena-human",
+          "metrics": {
+            "compositeIndex": null,
+            "reasoningBba": null,
+            "agenticTask": null,
+            "tauVoice2": null,
+            "dynamics": null,
+            "ttfaSec": null,
+            "interruptStopSec": null,
+            "costUsdPerHour": null,
+            "sessionPriceNote": null,
+            "arenaElo": 1070,
+            "arenaEloCi": [
+              1048,
+              1093
+            ],
+            "arenaSuccess": 89.7,
+            "werNote": null,
+            "chineseExpressionF1": null,
+            "sideTalkResponseRate": null
+          },
+          "highlights": [
+            "Speech Agent Arena 偏好 Elo 1070，真人任务成功率 89.7%（样本 726，排名 #3）",
+            "完整托管/级联语音 Agent 服务，成绩含编排与工具配置"
+          ],
+          "notes": "完整语音 Agent 托管服务，未进入 AA 单模型 TTFA/BBA 主表，不与基础 S2S API 直接等同",
+          "sourceLabel": "Speech Agent Arena",
+          "sourceUrl": "https://artificialanalysis.ai/speech-to-speech/arena",
+          "observedDate": "2026-12-27"
+        },
+        {
+          "id": "elevenlabs-agents-july-2026-default-cascaded-system",
+          "name": "ElevenLabs Agents, July 2026 (Default Cascaded System)",
+          "provider": "ElevenLabs",
+          "track": "realtime",
+          "deployment": "managed-agent",
+          "openSource": false,
+          "license": null,
+          "toolCalling": true,
+          "chineseOptimized": false,
+          "chineseNote": "Speech Agent Arena 真人盲测未单列中文分项",
+          "evidenceTier": "arena-human",
+          "metrics": {
+            "compositeIndex": null,
+            "reasoningBba": null,
+            "agenticTask": null,
+            "tauVoice2": null,
+            "dynamics": null,
+            "ttfaSec": null,
+            "interruptStopSec": null,
+            "costUsdPerHour": null,
+            "sessionPriceNote": null,
+            "arenaElo": 997,
+            "arenaEloCi": [
+              976,
+              1019
+            ],
+            "arenaSuccess": 88.1,
+            "werNote": null,
+            "chineseExpressionF1": null,
+            "sideTalkResponseRate": null
+          },
+          "highlights": [
+            "Speech Agent Arena 偏好 Elo 997，真人任务成功率 88.1%（样本 1145，排名 #17）",
+            "完整托管/级联语音 Agent 服务，成绩含编排与工具配置"
+          ],
+          "notes": "完整语音 Agent 托管服务，未进入 AA 单模型 TTFA/BBA 主表，不与基础 S2S API 直接等同",
+          "sourceLabel": "Speech Agent Arena",
+          "sourceUrl": "https://artificialanalysis.ai/speech-to-speech/arena",
+          "observedDate": "2026-12-27"
+        },
+        {
+          "id": "inworld-realtime",
+          "name": "Inworld Realtime (Default Cascaded System)",
+          "provider": "Inworld",
+          "track": "realtime",
+          "deployment": "managed-agent",
+          "openSource": false,
+          "license": null,
+          "toolCalling": true,
+          "chineseOptimized": false,
+          "chineseNote": "Speech Agent Arena 真人盲测未单列中文分项",
+          "evidenceTier": "arena-human",
+          "metrics": {
+            "compositeIndex": null,
+            "reasoningBba": null,
+            "agenticTask": null,
+            "tauVoice2": null,
+            "dynamics": null,
+            "ttfaSec": null,
+            "interruptStopSec": null,
+            "costUsdPerHour": null,
+            "sessionPriceNote": null,
+            "arenaElo": 918,
+            "arenaEloCi": [
+              901,
+              935
+            ],
+            "arenaSuccess": 79.9,
+            "werNote": null,
+            "chineseExpressionF1": null,
+            "sideTalkResponseRate": null
+          },
+          "highlights": [
+            "Speech Agent Arena 偏好 Elo 918，真人任务成功率 79.9%（样本 1830，排名 #32）",
+            "完整托管/级联语音 Agent 服务，成绩含编排与工具配置"
+          ],
+          "notes": "完整语音 Agent 托管服务，未进入 AA 单模型 TTFA/BBA 主表，不与基础 S2S API 直接等同",
+          "sourceLabel": "Speech Agent Arena",
+          "sourceUrl": "https://artificialanalysis.ai/speech-to-speech/arena",
+          "observedDate": "2026-12-27"
+        },
+        {
+          "id": "nova-sonic",
+          "name": "Nova Sonic",
+          "provider": "Amazon Bedrock",
+          "track": "realtime",
+          "deployment": "closed-api",
+          "openSource": false,
+          "license": null,
+          "toolCalling": true,
+          "chineseOptimized": false,
+          "chineseNote": "Speech Agent Arena 真人盲测未单列中文分项",
+          "evidenceTier": "arena-human",
+          "metrics": {
+            "compositeIndex": null,
+            "reasoningBba": null,
+            "agenticTask": null,
+            "tauVoice2": null,
+            "dynamics": null,
+            "ttfaSec": null,
+            "interruptStopSec": null,
+            "costUsdPerHour": null,
+            "sessionPriceNote": null,
+            "arenaElo": 908,
+            "arenaEloCi": [
+              881,
+              934
+            ],
+            "arenaSuccess": 60.3,
+            "werNote": null,
+            "chineseExpressionF1": null,
+            "sideTalkResponseRate": null
+          },
+          "highlights": [
+            "Speech Agent Arena 偏好 Elo 908，真人任务成功率 60.3%（样本 806，排名 #33）"
+          ],
+          "notes": "仅收录于 Speech Agent Arena 真人盲测榜，AA 主表暂缺 BBA 与 TTFA",
+          "sourceLabel": "Speech Agent Arena",
+          "sourceUrl": "https://artificialanalysis.ai/speech-to-speech/arena",
+          "observedDate": "2026-12-27"
+        },
+        {
+          "id": "deepgram-voice-agent",
+          "name": "Deepgram Voice Agent (Default Cascaded System)",
+          "provider": "Deepgram",
+          "track": "realtime",
+          "deployment": "managed-agent",
+          "openSource": false,
+          "license": null,
+          "toolCalling": true,
+          "chineseOptimized": false,
+          "chineseNote": "Speech Agent Arena 真人盲测未单列中文分项",
+          "evidenceTier": "arena-human",
+          "metrics": {
+            "compositeIndex": null,
+            "reasoningBba": null,
+            "agenticTask": null,
+            "tauVoice2": null,
+            "dynamics": null,
+            "ttfaSec": null,
+            "interruptStopSec": null,
+            "costUsdPerHour": null,
+            "sessionPriceNote": null,
+            "arenaElo": 886,
+            "arenaEloCi": [
+              868,
+              903
+            ],
+            "arenaSuccess": 79.7,
+            "werNote": null,
+            "chineseExpressionF1": null,
+            "sideTalkResponseRate": null
+          },
+          "highlights": [
+            "Speech Agent Arena 偏好 Elo 886，真人任务成功率 79.7%（样本 1846，排名 #35）",
+            "完整托管/级联语音 Agent 服务，成绩含编排与工具配置"
+          ],
+          "notes": "完整语音 Agent 托管服务，未进入 AA 单模型 TTFA/BBA 主表，不与基础 S2S API 直接等同",
+          "sourceLabel": "Speech Agent Arena",
+          "sourceUrl": "https://artificialanalysis.ai/speech-to-speech/arena",
+          "observedDate": "2026-12-27"
+        },
+        {
+          "id": "nova-2-5-sonic",
+          "name": "Nova 2.5 Sonic",
+          "provider": "Amazon Bedrock",
+          "track": "realtime",
+          "deployment": "closed-api",
+          "openSource": false,
+          "license": null,
+          "toolCalling": true,
+          "chineseOptimized": false,
+          "chineseNote": "Speech Agent Arena 真人盲测未单列中文分项",
+          "evidenceTier": "arena-human",
+          "metrics": {
+            "compositeIndex": null,
+            "reasoningBba": null,
+            "agenticTask": null,
+            "tauVoice2": null,
+            "dynamics": null,
+            "ttfaSec": null,
+            "interruptStopSec": null,
+            "costUsdPerHour": null,
+            "sessionPriceNote": null,
+            "arenaElo": 1044,
+            "arenaEloCi": [
+              1025,
+              1063
+            ],
+            "arenaSuccess": 89.1,
+            "werNote": null,
+            "chineseExpressionF1": null,
+            "sideTalkResponseRate": null
+          },
+          "highlights": [
+            "Speech Agent Arena 新入榜排名 #9：偏好 Elo 1044，真人任务成功率 89.1%（样本 1265）",
+            "Cekura CK-Turn v2.0 得分 53.0（停声 P50 0.29s、插话打断 99%），AA 主表暂缺 BBA 与 TTFA"
+          ],
+          "notes": "仅收录于 Speech Agent Arena 真人盲测榜与 Cekura CK-Turn v2.0，AA 单模型主表暂缺 BBA 与 TTFA",
+          "sourceLabel": "Speech Agent Arena",
+          "sourceUrl": "https://artificialanalysis.ai/speech-to-speech/arena",
+          "observedDate": "2026-12-27"
+        },
+        {
+          "id": "retell-ai-default-agent",
+          "name": "Retell AI Default Agent",
+          "provider": "Retell AI",
+          "track": "realtime",
+          "deployment": "managed-agent",
+          "openSource": false,
+          "license": null,
+          "toolCalling": true,
+          "chineseOptimized": false,
+          "chineseNote": "Speech Agent Arena 真人盲测未单列中文分项",
+          "evidenceTier": "arena-human",
+          "metrics": {
+            "compositeIndex": null,
+            "reasoningBba": null,
+            "agenticTask": null,
+            "tauVoice2": null,
+            "dynamics": null,
+            "ttfaSec": null,
+            "interruptStopSec": null,
+            "costUsdPerHour": null,
+            "sessionPriceNote": null,
+            "arenaElo": 829,
+            "arenaEloCi": [
+              775,
+              884
+            ],
+            "arenaSuccess": null,
+            "werNote": null,
+            "chineseExpressionF1": null,
+            "sideTalkResponseRate": null
+          },
+          "highlights": [
+            "Speech Agent Arena 新入榜排名 #38：偏好 Elo 829（样本 167，成功率暂未披露）",
+            "完整托管语音 Agent 平台默认配置，样本量较少且置信区间较宽（775–884）"
+          ],
+          "notes": "完整语音 Agent 托管服务，未进入 AA 单模型 TTFA/BBA 主表，不与基础 S2S API 直接等同",
+          "sourceLabel": "Speech Agent Arena",
+          "sourceUrl": "https://artificialanalysis.ai/speech-to-speech/arena",
           "observedDate": "2026-12-27"
         },
         {
