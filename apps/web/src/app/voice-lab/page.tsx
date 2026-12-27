@@ -4,6 +4,7 @@ import { SiteShell } from '@/components/SiteShell';
 import { buildPageMetadata, resolvePublicSiteUrl } from '@/lib/seo';
 import { loadSiteSettings } from '@/lib/settings-repository';
 
+import '../styles/voice-shared.css';
 import '../styles/voice-lab.css';
 import { VoiceLabApp } from './VoiceLabApp';
 
