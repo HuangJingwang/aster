@@ -95,3 +95,11 @@ test('project-agentic-self-heal-harness ships a local SVG cover and concise 4-ta
   expect(voiceLab?.coverImageUrl).toBe('/images/projects/voice-lab-avatar.svg');
   expect(existsSync(join(process.cwd(), 'public', voiceLab!.coverImageUrl!.replace(/^\//, '')))).toBe(true);
 });
+
+test('mobile homepage project cards never collapse via zero flex-basis and zero min-height', () => {
+  const css = readFileSync(join(process.cwd(), 'src/app/styles/home-features.css'), 'utf8');
+  expect(css).not.toMatch(/\.home-feature-project\s*\{[^}]*flex:\s*1\s+1\s+0/);
+  const mobileBlock = css.slice(css.indexOf('@media (max-width: 767px)'));
+  expect(mobileBlock).toMatch(/\.home-feature-project\s*\{[^}]*flex:\s*0\s+0\s+auto/);
+  expect(mobileBlock).toMatch(/\.home-feature-project\s*\{[^}]*min-height:\s*auto/);
+});

@@ -55,7 +55,7 @@
   --home-project-accent: light-dark(#1d4ed8, #a9c6ff);
   display: flex;
   flex-direction: column;
-  flex: 1 1 0;
+  flex: 1 0 auto;
   position: relative;
   min-height: 366px;
   padding: 25px 26px 22px;
@@ -158,7 +158,7 @@
   .home-feature-cover { order: -1; width: 100%; height: auto; aspect-ratio: 16 / 9; }
   .home-feature-article:not(:first-of-type) .home-feature-cover { display: none; }
   .home-feature-article-foot { margin-top: 16px; }
-  .home-feature-project { min-height: 0; padding: 22px 23px 19px; }
+  .home-feature-project { flex: 0 0 auto; min-height: auto; padding: 22px 23px 19px; }
   .home-feature-project h3 { margin-top: 16px; font-size: 23px; }
   .home-feature-diagram { min-height: 115px; margin: 8px -4px 7px; gap: 20px; }
   .home-feature-code { padding: 12px 14px; min-width: 110px; }
