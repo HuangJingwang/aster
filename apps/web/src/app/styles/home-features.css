@@ -1,7 +1,11 @@
-/* Warm, lively, lived-in personal homepage (DIYgod-inspired human warmth,
- * de-animed, non-corporate, zero heavy color blocks).
- * Two-column living layout: left writing timeline + right daily fragments rail,
- * followed by light tactile craft cards for personal side projects.
+/* True Personal Homepage (Home-first, DIYgod-inspired human warmth,
+ * de-animed, non-corporate, zero heavy color blocks, zero stacked blog-feed dump).
+ * Hierarchy:
+ *   1. Spacious Personal Hero (who I am + motto + living pills + portrait)
+ *   2. Featured Side Works (2x2 light paper showcase with bespoke SVG diagram emblems)
+ *   3. Life Fragments & Interests (3-column equal-stage strip: music cover, moment + QQ fish, picks + habit)
+ *   4. Quiet Single-Line Reading Index (compact book-TOC list, no heavy summary/thumbnail stacking)
+ *   5. Minimalist Exploration Row
  */
 .editorial-home--compact {
   width: min(1160px, calc(100% - 64px));
@@ -15,15 +19,15 @@
   animation: none;
 }
 
-/* 1. Warm Personal Study Hero — human greeting, motto, gentle living status chips */
+/* 1. Warm Personal Study Hero */
 .editorial-home--compact .home-room-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 144px;
-  gap: 16px 48px;
+  grid-template-columns: minmax(0, 1fr) 172px;
+  gap: 18px 48px;
   align-items: center;
   min-height: 0;
   height: auto;
-  padding: 28px 0 32px;
+  padding: 36px 0 38px;
   margin-bottom: 0;
 }
 .editorial-hero__lead { min-width: 0; }
@@ -35,9 +39,9 @@
 }
 .editorial-home--compact .home-room-hero h1 {
   position: static;
-  margin: 0 0 12px;
-  font: 650 clamp(28px, 3.4vw, 40px)/1.28 var(--journal-editorial);
-  letter-spacing: -.02em;
+  margin: 0 0 14px;
+  font: 650 clamp(30px, 3.6vw, 42px)/1.26 var(--journal-editorial);
+  letter-spacing: -.022em;
   color: var(--journal-ink);
 }
 .editorial-home--compact .editorial-hero__intro {
@@ -59,19 +63,18 @@
   color: color-mix(in srgb, var(--journal-ink) 74%, var(--journal-muted));
 }
 
-/* Subtle living status pills — airy, border-light, zero SaaS telemetry vibe */
 .home-living-pills {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 10px;
-  margin-top: 18px;
+  margin-top: 20px;
 }
 .home-living-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 11px;
+  padding: 5px 12px;
   border-radius: 999px;
   border: 1px solid var(--journal-line);
   background: color-mix(in srgb, var(--journal-surface) 88%, var(--journal-bg));
@@ -98,7 +101,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 20px;
-  margin-top: 18px;
+  margin-top: 20px;
 }
 .home-read-link {
   display: inline-flex;
@@ -132,21 +135,20 @@
 .home-hero-name {
   white-space: nowrap;
 }
-/* Restrained circular blogger avatar medallion (flush to right grid axis) */
 .home-avatar-medallion {
   position: relative;
   justify-self: end;
-  width: 140px;
-  height: 140px;
+  width: 164px;
+  height: 164px;
   border-radius: 50%;
-  padding: 5px;
+  padding: 6px;
   border: 1px solid var(--journal-line);
   background: radial-gradient(
     circle at 50% 35%,
     color-mix(in srgb, var(--journal-surface) 92%, var(--journal-bg)) 0%,
     color-mix(in srgb, var(--journal-raised) 82%, var(--journal-bg)) 100%
   );
-  box-shadow: 0 10px 26px rgb(15 23 42 / .06);
+  box-shadow: 0 12px 28px rgb(15 23 42 / .06);
   overflow: hidden;
   display: grid;
   place-items: center;
@@ -154,15 +156,15 @@
 .editorial-home--compact .home-room-hero .editorial-character {
   position: relative;
   inset: auto;
-  width: 128px;
+  width: 150px;
   max-width: 100%;
 }
 .editorial-home--compact .home-room-hero .editorial-character img {
   filter: none;
-  transform: translateY(4px);
+  transform: translateY(5px);
 }
 
-/* Shared section heading — calm, bookish, readable */
+/* Shared section heading */
 .home-section-head {
   display: flex;
   align-items: flex-end;
@@ -178,7 +180,7 @@
 }
 .home-section-head h2 {
   margin: 0;
-  font: 600 clamp(19px, 1.8vw, 22px)/1.35 var(--journal-editorial);
+  font: 600 clamp(18.5px, 1.75vw, 21px)/1.35 var(--journal-editorial);
   letter-spacing: -.015em;
   color: var(--journal-ink);
 }
@@ -207,144 +209,149 @@
 .home-section-head > a:hover,
 .home-section-head__links a:hover { color: var(--journal-accent); }
 
-/* 2. Living Two-Column Body: Left Writing Timeline + Right Daily Fragments Rail */
-.home-living-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.82fr) minmax(292px, 1fr);
-  gap: 44px;
-  align-items: start;
-  padding: 32px 0 40px;
+/* 2. Featured Side Works (#projects) — First-Screen Showcase */
+.home-works-section {
+  padding: 28px 0 34px;
   border-top: 1px solid var(--journal-line);
 }
-.home-timeline-col { min-width: 0; }
-
-.home-writing-index {
+.home-works-grid {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-}
-.home-writing-index li {
-  border-top: 1px solid var(--journal-line);
-}
-.home-writing-index li:first-child {
-  border-top: 0;
-}
-.home-writing-item {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 18px;
-  align-items: center;
-  padding: 18px 12px;
-  margin: 0 -12px;
-  border-radius: 12px;
-  color: var(--journal-ink);
-  transition: background-color .18s;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
 }
-.home-writing-index li:first-child .home-writing-item {
-  padding-top: 8px;
-}
-.home-writing-item--with-thumb {
-  grid-template-columns: minmax(0, 1fr) 118px;
-}
-.home-writing-item:hover {
-  background: var(--journal-wash);
-}
-.home-writing-item__copy { min-width: 0; }
-.home-writing-item__meta {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  font: 12px/1.4 var(--journal-mono);
-  color: var(--journal-muted);
-}
-.home-article-issue {
-  color: var(--journal-signal);
-  font-weight: 600;
-}
-.home-writing-item__copy h3 {
-  margin: 6px 0 6px;
-  font: 580 18px/1.48 var(--journal-editorial);
-  letter-spacing: -.01em;
-  color: var(--journal-ink);
-  text-wrap: pretty;
-  transition: color .16s;
-}
-.home-writing-item:hover .home-writing-item__copy h3 {
-  color: var(--journal-accent);
-}
-.home-writing-item__copy p {
-  margin: 0;
-  font-size: 13.5px;
-  line-height: 1.72;
-  color: var(--journal-muted);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.home-writing-item__thumb {
-  display: block;
-  width: 118px;
-  aspect-ratio: 16 / 10;
-  border-radius: 10px;
-  overflow: hidden;
+.home-works-grid > li { min-width: 0; }
+.home-work-tile {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  height: 100%;
+  padding: 18px 20px;
+  border-radius: 14px;
   border: 1px solid var(--journal-line);
   background: var(--journal-surface);
-  flex-shrink: 0;
+  color: var(--journal-ink);
+  transition: transform .22s ease, border-color .2s ease, box-shadow .24s ease;
 }
-.home-writing-item__thumb img {
+.home-work-tile:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--journal-accent) 40%, var(--journal-line));
+  box-shadow: 0 10px 26px rgb(15 23 42 / .06);
+}
+:root[data-theme='summer-night'] .home-work-tile:hover {
+  box-shadow: 0 12px 28px rgb(0 0 0 / .28);
+}
+.home-work-tile__emblem {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--journal-line);
+  background: var(--journal-raised);
+  display: block;
+  flex-shrink: 0;
+  transition: transform .26s cubic-bezier(.2, .75, .2, 1);
+}
+.home-work-tile__emblem img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform .4s cubic-bezier(.2, .75, .2, 1);
 }
-.home-writing-item:hover .home-writing-item__thumb img {
-  transform: scale(1.04);
+.home-work-tile:hover .home-work-tile__emblem {
+  transform: scale(1.03);
 }
-:root[data-theme='summer-night'] .home-writing-item__thumb img:not([src$='.svg']) {
-  filter: brightness(.92) contrast(1.03);
-}
-
-/* Right Column: Cozy Daily Fragments Rail */
-.home-daily-rail {
+.home-work-tile__body {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 6px;
   min-width: 0;
 }
-.home-daily-card {
+.home-work-tile__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+.home-work-tile__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: 600 16px/1.4 var(--journal-editorial);
+  letter-spacing: -.01em;
+  color: var(--journal-ink);
+  transition: color .16s;
+}
+.home-work-tile:hover .home-work-tile__title { color: var(--journal-accent); }
+.home-work-tile__title svg {
+  color: var(--journal-muted);
+  transition: transform .2s, color .2s;
+  flex-shrink: 0;
+}
+.home-work-tile:hover .home-work-tile__title svg {
+  color: var(--journal-accent);
+  transform: translate(2px, -2px);
+}
+.home-work-tile__note {
+  font: 11.5px/1.4 var(--journal-mono);
+  color: var(--journal-muted);
+  white-space: nowrap;
+}
+.home-work-tile__body p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--journal-muted);
+  text-wrap: pretty;
+}
+
+/* 3. Life Fragments & Daily Interests — 3-Column Equal Showcase */
+.home-life-section {
+  padding: 28px 0 34px;
+  border-top: 1px solid var(--journal-line);
+}
+.home-life-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+.home-life-card {
+  display: flex;
+  flex-direction: column;
   padding: 18px 20px;
   border-radius: 14px;
   border: 1px solid var(--journal-line);
   background: color-mix(in srgb, var(--journal-surface) 92%, var(--journal-bg));
+  min-width: 0;
 }
-.home-daily-card--note {
+.home-life-card--note {
   background: color-mix(in srgb, #fbf8f1 68%, var(--journal-surface));
 }
-:root[data-theme='summer-night'] .home-daily-card--note {
+:root[data-theme='summer-night'] .home-life-card--note {
   background: color-mix(in srgb, var(--journal-surface) 94%, var(--journal-raised));
 }
-.home-daily-card__head {
+.home-life-card__head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
-.home-daily-card__head h2 {
+.home-life-card__head h3 {
   display: inline-flex;
   align-items: center;
   gap: 7px;
   margin: 0;
-  font: 550 13px/1.4 var(--journal-display);
+  font: 580 13px/1.4 var(--journal-display);
   color: var(--journal-ink);
 }
-.home-daily-card__head h2 svg { color: var(--journal-muted); }
-.home-daily-card__head > a {
+.home-life-card__head h3 svg { color: var(--journal-muted); }
+.home-life-card__head > a {
   display: inline-flex;
   align-items: center;
   gap: 3px;
@@ -352,44 +359,14 @@
   color: var(--journal-muted);
   transition: color .16s;
 }
-.home-daily-card__head > a:hover { color: var(--journal-accent); }
+.home-life-card__head > a:hover { color: var(--journal-accent); }
 
-.home-moment-title {
-  margin: 0 0 6px;
-  font: 580 15.5px/1.45 var(--journal-editorial);
-  color: var(--journal-ink);
-}
-.home-moment-text {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.75;
-  color: var(--journal-muted);
-  text-wrap: pretty;
-}
-.home-moment-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: 12px;
-  padding-top: 10px;
-  border-top: 1px dashed var(--journal-line);
-  font: 12px/1.4 var(--journal-mono);
-  color: var(--journal-muted);
-}
-.home-moment-foot a {
-  font-family: var(--journal-display);
-  color: var(--journal-ink);
-  transition: color .16s;
-}
-.home-moment-foot a:hover { color: var(--journal-accent); }
-
-/* Music & favorites card */
+/* Music & album sleeve inside Card 1 */
 .home-music-item {
   display: grid;
-  grid-template-columns: 56px minmax(0, 1fr) 16px;
+  grid-template-columns: 64px minmax(0, 1fr) 14px;
   align-items: center;
-  gap: 13px;
+  gap: 12px;
   padding: 8px 10px;
   margin: 0 -10px;
   border-radius: 12px;
@@ -398,16 +375,16 @@
 }
 .home-music-item:hover { background: var(--journal-wash); }
 .home-music-cover {
-  width: 56px;
-  height: 56px;
-  border-radius: 10px;
+  width: 64px;
+  height: 64px;
+  border-radius: 11px;
   overflow: hidden;
   display: grid;
   place-items: center;
   border: 1px solid var(--journal-line);
   background: var(--journal-raised);
   color: var(--journal-signal);
-  box-shadow: 0 6px 14px rgb(15 23 42 / .1);
+  box-shadow: 0 6px 16px rgb(15 23 42 / .11);
   transition: transform .32s cubic-bezier(.2, .75, .2, 1), box-shadow .32s;
 }
 .home-music-cover img {
@@ -418,21 +395,21 @@
 }
 .home-music-item:hover .home-music-cover {
   transform: scale(1.04) rotate(-2deg);
-  box-shadow: 0 10px 20px rgb(15 23 42 / .16);
+  box-shadow: 0 10px 22px rgb(15 23 42 / .16);
 }
 .home-music-copy {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
   min-width: 0;
 }
 .home-music-copy strong {
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 600;
   color: var(--journal-ink);
 }
 .home-music-copy small {
-  font-size: 12.5px;
+  font-size: 12px;
   line-height: 1.55;
   color: var(--journal-muted);
 }
@@ -449,11 +426,118 @@
   color: var(--journal-accent);
   transform: translate(2px, -2px);
 }
+.home-life-card__foot {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px dashed var(--journal-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--journal-muted);
+}
+.home-life-card__foot a {
+  color: var(--journal-ink);
+  white-space: nowrap;
+  transition: color .16s;
+}
+.home-life-card__foot a:hover { color: var(--journal-accent); }
+
+/* Moment + QQ Fish inside Card 2 */
+.home-moment-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.home-moment-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.home-moment-title {
+  margin: 0;
+  font: 600 15px/1.45 var(--journal-editorial);
+  color: var(--journal-ink);
+}
+.home-moment-head time {
+  font: 11.5px/1.4 var(--journal-mono);
+  color: var(--journal-muted);
+  flex-shrink: 0;
+}
+.home-moment-text {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.72;
+  color: var(--journal-muted);
+  text-wrap: pretty;
+}
+.home-fish-feature {
+  margin-top: auto;
+  padding: 12px 8px 4px;
+  margin-left: -8px;
+  margin-right: -8px;
+  border-top: 1px dashed var(--journal-line);
+  border-radius: 0 0 10px 10px;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 14px;
+  align-items: center;
+  gap: 10px;
+  color: var(--journal-ink);
+  transition: background-color .16s;
+}
+.home-fish-feature:hover {
+  background: var(--journal-wash);
+  border-radius: 10px;
+}
+.home-fish-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 1px solid var(--journal-line);
+  background: var(--journal-raised);
+  display: block;
+}
+.home-fish-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.home-fish-feature__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.home-fish-feature__copy strong {
+  font-size: 13px;
+  font-weight: 580;
+  color: var(--journal-ink);
+}
+.home-fish-feature__copy small {
+  font-size: 11.5px;
+  color: var(--journal-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.home-fish-feature > svg {
+  color: var(--journal-muted);
+  transition: transform .2s, color .2s;
+}
+.home-fish-feature:hover > svg {
+  color: var(--journal-accent);
+  transform: translate(2px, -2px);
+}
+
+/* Curated tool picks + LeetCode habit inside Card 3 */
 .home-mini-picks {
   list-style: none;
-  margin: 10px 0 0;
-  padding: 10px 0 0;
-  border-top: 1px dashed var(--journal-line);
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -506,179 +590,127 @@
   color: var(--journal-muted);
   flex-shrink: 0;
 }
-
-/* Daily footprints list */
-.home-footprint-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-}
-.home-footprint-list li + li {
-  border-top: 1px solid var(--journal-line);
-}
-.home-footprint-list a {
+.home-habit-row {
+  margin-top: auto;
+  padding: 12px 8px 4px;
+  margin-left: -8px;
+  margin-right: -8px;
+  border-top: 1px dashed var(--journal-line);
   display: grid;
-  grid-template-columns: 28px minmax(0, 1fr) 14px;
+  grid-template-columns: 20px minmax(0, 1fr) 14px;
   align-items: center;
   gap: 10px;
-  padding: 11px 6px;
-  margin: 0 -6px;
-  border-radius: 9px;
   color: var(--journal-ink);
   transition: background-color .16s;
 }
-.home-footprint-list li:first-child a { padding-top: 4px; }
-.home-footprint-list li:last-child a { padding-bottom: 4px; }
-.home-footprint-list a:hover { background: var(--journal-wash); }
-.home-footprint-list a > svg:first-child {
+.home-habit-row:hover {
+  background: var(--journal-wash);
+  border-radius: 10px;
+}
+.home-habit-row > svg:first-child {
   color: var(--journal-muted);
   justify-self: center;
 }
-.home-footprint-list a > span:nth-child(2) {
+.home-habit-row__copy {
   display: flex;
   flex-direction: column;
   gap: 1px;
   min-width: 0;
 }
-.home-footprint-list strong {
-  font-size: 13.5px;
-  font-weight: 550;
+.home-habit-row__copy strong {
+  font-size: 13px;
+  font-weight: 580;
   color: var(--journal-ink);
 }
-.home-footprint-list small {
-  font-size: 12px;
+.home-habit-row__copy small {
+  font-size: 11.5px;
   color: var(--journal-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.home-footprint-list a > svg:last-child {
+.home-habit-row > svg:last-child {
   color: var(--journal-muted);
   transition: transform .2s, color .2s;
 }
-.home-footprint-list a:hover > svg:last-child {
+.home-habit-row:hover > svg:last-child {
   color: var(--journal-accent);
   transform: translate(2px, -2px);
 }
-.home-fish-badge {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  overflow: hidden;
-  border: 1px solid var(--journal-line);
-  background: var(--journal-raised);
-  display: block;
-}
-.home-fish-badge img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
 
-/* 3. Light Paper Craft Cards (#projects): zero heavy dark blocks */
-.home-works-section {
-  padding: 32px 0 38px;
+/* 4. Quiet Single-Line Reading Index (#latest) — Zero Blog Stacking */
+.home-notes-section {
+  padding: 28px 0 34px;
   border-top: 1px solid var(--journal-line);
 }
-.home-works-grid {
+.home-writing-index {
   list-style: none;
   margin: 0;
   padding: 0;
+  border-top: 1px solid var(--journal-line);
+}
+.home-writing-index li {
+  border-bottom: 1px solid var(--journal-line);
+}
+.home-writing-row {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-.home-works-grid > li { min-width: 0; }
-.home-work-tile {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  height: 100%;
-  padding: 20px 22px;
-  border-radius: 14px;
-  border: 1px solid var(--journal-line);
-  background: var(--journal-surface);
-  color: var(--journal-ink);
-  transition: transform .22s ease, border-color .2s ease, box-shadow .24s ease;
-}
-.home-work-tile:hover {
-  transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--journal-accent) 40%, var(--journal-line));
-  box-shadow: 0 10px 26px rgb(15 23 42 / .06);
-}
-:root[data-theme='summer-night'] .home-work-tile:hover {
-  box-shadow: 0 12px 28px rgb(0 0 0 / .28);
-}
-.home-work-tile__top {
-  display: flex;
+  grid-template-columns: 84px minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-.home-work-tile__icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--journal-line);
-}
-.home-work-tile__icon--blue {
-  color: var(--journal-accent);
-  background: color-mix(in srgb, var(--journal-accent) 8%, var(--journal-surface));
-}
-.home-work-tile__icon--terracotta {
-  color: var(--journal-signal);
-  background: color-mix(in srgb, var(--journal-signal) 9%, var(--journal-surface));
-}
-.home-work-tile__icon--sage {
-  color: var(--journal-ok);
-  background: var(--journal-ok-soft);
-}
-.home-work-tile__icon--slate {
+  gap: 16px;
+  padding: 13px 10px;
+  margin: 0 -10px;
+  border-radius: 9px;
   color: var(--journal-ink);
-  background: var(--journal-raised);
+  transition: background-color .16s;
 }
-.home-work-tile__note {
-  font: 12px/1.4 var(--journal-mono);
+.home-writing-row:hover {
+  background: var(--journal-wash);
+}
+.home-writing-row__date {
+  font: 12.5px/1.4 var(--journal-mono);
   color: var(--journal-muted);
   white-space: nowrap;
 }
-.home-work-tile__body {
+.home-writing-row__main {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
 }
-.home-work-tile__title {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font: 600 17px/1.4 var(--journal-editorial);
-  letter-spacing: -.01em;
+.home-writing-row__main h3 {
+  margin: 0;
+  font: 520 15.5px/1.45 var(--journal-editorial);
+  letter-spacing: -.008em;
   color: var(--journal-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   transition: color .16s;
 }
-.home-work-tile:hover .home-work-tile__title { color: var(--journal-accent); }
-.home-work-tile__title svg {
+.home-writing-row:hover .home-writing-row__main h3 {
+  color: var(--journal-accent);
+}
+.home-article-issue {
+  font: 600 12px/1.4 var(--journal-mono);
+  color: var(--journal-signal);
+  flex-shrink: 0;
+}
+.home-writing-row__tail {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.home-writing-row__arrow {
   color: var(--journal-muted);
   transition: transform .2s, color .2s;
 }
-.home-work-tile:hover .home-work-tile__title svg {
+.home-writing-row:hover .home-writing-row__arrow {
   color: var(--journal-accent);
   transform: translate(2px, -2px);
 }
-.home-work-tile__body p {
-  margin: 0;
-  font-size: 13.5px;
-  line-height: 1.72;
-  color: var(--journal-muted);
-  text-wrap: pretty;
-}
 
-/* 4. Quiet bottom exploration row */
+/* 5. Quiet bottom exploration row */
 .home-explore-strip {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -727,14 +759,15 @@
   color: var(--journal-muted);
 }
 
-.home-writing-item:focus-visible,
+.home-writing-row:focus-visible,
 .home-work-tile:focus-visible,
 .home-explore-link:focus-visible,
 .home-read-link:focus-visible,
 .editorial-text-link:focus-visible,
 .home-living-pill--link:focus-visible,
 .home-music-item:focus-visible,
-.home-footprint-list a:focus-visible {
+.home-fish-feature:focus-visible,
+.home-habit-row:focus-visible {
   outline: 2px solid var(--journal-accent);
   outline-offset: 3px;
   border-radius: 8px;
@@ -742,23 +775,9 @@
 
 @media (max-width: 1024px) {
   .editorial-home--compact { width: calc(100% - 48px); }
-  .home-living-layout { gap: 32px; }
+  .home-life-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-life-card:last-child { grid-column: 1 / -1; }
   .home-explore-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
-@media (max-width: 900px) {
-  .home-living-layout {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-  .home-daily-rail {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-  }
-  .home-daily-card:last-child {
-    grid-column: 1 / -1;
-  }
 }
 
 @media (max-width: 767px) {
@@ -767,10 +786,10 @@
     padding-bottom: 44px;
   }
   .editorial-home--compact .home-room-hero {
-    grid-template-columns: minmax(0, 1fr) 78px;
+    grid-template-columns: minmax(0, 1fr) 82px;
     gap: 8px 14px;
     align-items: start;
-    padding: 20px 0 24px;
+    padding: 22px 0 26px;
   }
   .editorial-hero__lead { display: contents; }
   .home-eyebrow { grid-column: 1; grid-row: 1; margin-bottom: 4px; }
@@ -784,12 +803,12 @@
   .home-avatar-medallion {
     grid-column: 2;
     grid-row: 1 / 3;
-    width: 76px;
-    height: 76px;
+    width: 80px;
+    height: 80px;
     padding: 3px;
   }
   .editorial-home--compact .home-room-hero .editorial-character {
-    width: 68px;
+    width: 72px;
   }
   .editorial-home--compact .editorial-hero__intro {
     grid-column: 1 / -1;
@@ -797,35 +816,78 @@
   }
   .editorial-home--compact .editorial-hero__intro > p { font-size: 14px; }
   .home-motto { font-size: 13px; }
-  .home-living-layout { padding: 24px 0 30px; }
-  .home-daily-rail { grid-template-columns: 1fr; }
   .home-section-head__copy p { display: none; }
-  .home-writing-item {
-    padding: 14px 4px;
-    margin: 0 -4px;
+  .home-works-section,
+  .home-life-section,
+  .home-notes-section {
+    padding: 24px 0 28px;
+  }
+  .home-works-grid {
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
-  .home-writing-item--with-thumb {
-    grid-template-columns: minmax(0, 1fr) 96px;
+  .home-work-tile {
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 12px;
+    padding: 15px 16px;
   }
-  .home-writing-item__copy h3 { font-size: 17px; }
-  .home-writing-item__thumb { width: 96px; border-radius: 8px; }
-  .home-works-section { padding: 26px 0 30px; }
-  .home-works-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .home-work-tile { padding: 16px 18px; }
+  .home-work-tile__emblem {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+  }
+  .home-life-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .home-life-card:last-child { grid-column: auto; }
+  .home-music-item {
+    grid-template-columns: 56px minmax(0, 1fr) 14px;
+    gap: 12px;
+  }
+  .home-music-cover {
+    width: 56px;
+    height: 56px;
+    border-radius: 9px;
+  }
+  .home-writing-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 10px;
+    padding: 12px 4px;
+    margin: 0 -4px;
+  }
+  .home-writing-row__date {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 11.5px;
+  }
+  .home-writing-row__main {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .home-writing-row__main h3 {
+    white-space: normal;
+    font-size: 15px;
+  }
+  .home-writing-row__tail {
+    grid-column: 2;
+    grid-row: 1;
+  }
   .home-explore-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; }
   .home-explore-link { padding: 8px 4px; margin: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .home-read-link svg,
-  .home-writing-item,
-  .home-writing-item__thumb img,
+  .home-work-tile,
+  .home-work-tile__emblem,
+  .home-work-tile__title svg,
   .home-music-cover,
   .home-music-arrow,
-  .home-footprint-list a > svg:last-child,
-  .home-work-tile,
-  .home-work-tile__title svg,
+  .home-fish-feature > svg,
+  .home-habit-row > svg:last-child,
+  .home-writing-row,
+  .home-writing-row__arrow,
   .home-explore-link,
   .home-explore-link__top > svg {
     transition: none !important;

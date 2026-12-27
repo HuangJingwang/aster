@@ -99,12 +99,11 @@ test('flagship projects ship verified OG preview assets and concise 4-tag stack'
   expect(existsSync(join(process.cwd(), 'public', voiceLab!.coverImageUrl!.replace(/^\//, '')))).toBe(true);
 });
 
-test('homepage renders warm living two-column stream, daily fragments, and light craft project cards', () => {
+test('homepage prioritizes works and life fragments ahead of a compact single-line writing index', () => {
   const css = readFileSync(join(process.cwd(), 'src/app/styles/home-features.css'), 'utf8');
-  expect(css).toContain('.home-living-layout');
-  expect(css).toContain('.home-writing-index');
   expect(css).toContain('.home-works-grid');
-  expect(css).toContain('.home-daily-rail');
+  expect(css).toContain('.home-life-grid');
+  expect(css).toContain('.home-writing-row');
   expect(css).not.toMatch(/flex:\s*1\s+1\s+0/);
   const html = renderToStaticMarkup(
     <EditorialHome
@@ -122,17 +121,20 @@ test('homepage renders warm living two-column stream, daily fragments, and light
       }]}
     />,
   );
-  expect(html).toContain('home-daily-rail');
+  expect(html).toContain('home-life-grid');
   expect(html).toContain('赵雷《署前街少年》');
   expect(html).toContain('/images/recommended-shares/zhao-lei-shuqianjie-shaonian.jpg');
   expect(html).toContain('home-music-cover');
   expect(html).toContain('home-mini-picks__avatar');
   expect(html).toContain('home-work-tile');
+  expect(html).toContain('home-writing-row');
   expect(html).toContain('/projects/qq-fish');
+  expect(html.indexOf('id="projects"')).toBeLessThan(html.indexOf('id="latest"'));
   for (const cover of [
-    'images/personal-llm-wiki-design/cover.svg',
-    'images/agentic-self-heal-harness-design/cover.svg',
-    'images/mina-agent-architecture/cover.svg',
+    'images/projects/voice-benchmark-avatar.svg',
+    'images/projects/voice-lab-avatar.svg',
+    'images/projects/personal-llm-wiki-avatar.svg',
+    'images/projects/agentic-self-heal-harness-avatar.svg',
     'images/recommended-shares/zhao-lei-shuqianjie-shaonian.jpg',
   ]) {
     expect(existsSync(join(process.cwd(), 'public', cover))).toBe(true);

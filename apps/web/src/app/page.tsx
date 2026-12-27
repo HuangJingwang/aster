@@ -52,6 +52,7 @@ export default async function HomePage() {
         tagline={settings.hero?.tagline}
         favoriteShare={favoriteShare}
         curatedShares={curatedShares}
+        totalShareCount={recommendedShares.length}
         wikiCardCount={wikiCardCount}
         studyDays={studySummary.totalDays}
         socialLinks={settings.profile?.socialLinks}
