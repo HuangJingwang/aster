@@ -13,7 +13,7 @@ export default async function LeetCodeArchivePage() {
   return (
     <SiteShell>
       <main className="study-archive-page">
-        <header className="page-title"><p className="eyebrow">刷题记录</p><h1>刷题日记</h1><p>每天练一点，记录解题过程与复习轨迹。</p></header>
+        <header className="page-title"><p className="eyebrow">刷题记录</p><h1>刷题日记</h1><p>偶尔刷两道题保持手感，把卡壳的思路记下来防忘。</p></header>
         <StudySnapshotHero viewModel={viewModel} />
 
         <p className="study-return-home">

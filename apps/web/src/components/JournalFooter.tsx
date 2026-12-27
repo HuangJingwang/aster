@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import { SiteRuntimeCounter } from './SiteRuntimeCounter';
 
 const footerGroups = [
   {
@@ -38,7 +39,7 @@ export function JournalFooter() {
     <div className="journal-footer__main">
       <div className="journal-footer__brand">
         <p className="journal-footer__title">Aster</p>
-        <p className="journal-footer__tagline">Aster.H 的文章、项目与日常记录。</p>
+        <p className="journal-footer__tagline">写代码，听歌，打游戏，也留一点记录。</p>
         <Link className="journal-footer__cta" href="/about">认识一下 <ArrowUpRight size={15} aria-hidden="true" /></Link>
       </div>
       <nav className="journal-footer__columns" aria-label="浏览内容">
@@ -49,7 +50,11 @@ export function JournalFooter() {
       </nav>
     </div>
     <div className="journal-footer__bottom">
-      <span>© Aster.H</span>
+      <span className="journal-footer__copy">
+        <span>© Aster.H</span>
+        <span aria-hidden="true">·</span>
+        <SiteRuntimeCounter />
+      </span>
       <nav aria-label="页脚导航">
         <Link className="journal-footer__home-only" href="/categories">分类</Link>
         <Link className="journal-footer__home-only" href="/tags">标签</Link>

@@ -23,7 +23,7 @@ export default async function SeriesPage() {
         <div className="page-title">
           <p className="eyebrow">连续写作</p>
           <h1>专题</h1>
-          <p>把连续写作、项目日志和长期主题串起来，方便按一条线索回看完整上下文。</p>
+          <p>同一个坑连续写了好几篇的，全串在一条线里。</p>
         </div>
         <nav className="journal-taxonomy-index journal-taxonomy-index--directory" aria-label="专题索引">
           {groups.map((group) => (

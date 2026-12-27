@@ -45,7 +45,7 @@ export default async function SearchPage({
         <div className="page-title">
           <p className="eyebrow">站内搜索</p>
           <h1>搜索</h1>
-          <p>搜索已发布的文章、推荐分享和项目。</p>
+          <p>翻翻站里写过的文章、项目和收藏。</p>
         </div>
         <form className="search-form" action="/search" role="search" aria-label="站内搜索">
           <input name="q" type="search" enterKeyHint="search" defaultValue={query} placeholder="输入关键词" aria-label="搜索关键词" />

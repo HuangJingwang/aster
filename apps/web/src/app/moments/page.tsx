@@ -20,7 +20,7 @@ export default function MomentsPage() {
         <ReaderReveal className="share-page__heading">
           <p className="eyebrow">资源与爱好</p>
           <h1>推荐分享</h1>
-          <p>收藏常用工具、开源项目、学习资料，也放一点平时喜欢的歌。</p>
+          <p>平时反复会打开的工具、开源仓库和好文章，也放几首循环的歌。</p>
         </ReaderReveal>
         <RecommendedShareGrid resources={recommendedShares} />
       </main>

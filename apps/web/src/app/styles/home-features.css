@@ -91,26 +91,67 @@
 }
 .editorial-hero__lead { min-width: 0; }
 
-.home-status-badge {
+/* Interactive Live Beijing Time Greeting Pill + Whisper */
+.home-greeting-bar {
+  margin-bottom: 18px;
+}
+.home-greeting-shell {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+.home-greeting-pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 13px;
-  margin-bottom: 22px;
+  height: 36px;
+  padding: 0 14px 0 11px;
   border-radius: 999px;
-  border: 1px solid var(--journal-line);
-  background: color-mix(in srgb, var(--journal-surface) 92%, var(--journal-bg));
-  font: 500 12px/1.3 var(--journal-mono);
-  letter-spacing: .04em;
+  border: 1px dashed color-mix(in srgb, var(--journal-signal) 48%, var(--journal-line));
+  background: color-mix(in srgb, #fbf7ee 82%, var(--journal-surface));
+  color: var(--journal-ink);
+  font: 600 14.5px/1 var(--journal-editorial);
+  cursor: pointer;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+:root[data-theme='summer-night'] .home-greeting-pill {
+  background: color-mix(in srgb, var(--journal-surface) 92%, var(--journal-raised));
+  border-color: color-mix(in srgb, var(--journal-signal) 46%, var(--journal-line));
+}
+.home-greeting-pill:hover {
+  transform: translateY(-1px);
+  border-style: solid;
+  border-color: var(--journal-signal);
+  box-shadow: 0 6px 16px rgb(200 109 72 / .12);
+}
+.home-greeting-pill__icon {
+  color: var(--journal-signal);
+  flex-shrink: 0;
+}
+.home-greeting-pill__slot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  height: 20px;
+  overflow: hidden;
+}
+.home-greeting-whisper {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  font-size: 13px;
+  line-height: 1.5;
   color: var(--journal-muted);
 }
-.home-living-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--journal-ok);
-  box-shadow: 0 0 0 3px var(--journal-ok-soft);
-  flex-shrink: 0;
+.home-greeting-clock {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--journal-raised) 82%, transparent);
+  font: 500 11.5px/1.3 var(--journal-mono);
+  color: var(--journal-ink);
 }
 
 .editorial-home--compact .home-landing-hero h1 {
@@ -137,17 +178,74 @@
   position: static;
   max-width: 560px;
 }
-.editorial-home--compact .editorial-hero__intro > p {
-  margin: 0;
-  font-size: 15.5px;
-  line-height: 1.85;
-  color: var(--journal-muted);
-  text-wrap: pretty;
+
+/* Styled Interactive Mini Lyric Tape Strip (NetEase-inspired) */
+.home-hero-lyric {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  margin-top: 4px;
+  padding: 11px 16px 11px 13px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, #c86d48 26%, var(--journal-line));
+  border-left: 3px solid #c86d48;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, #fbf7ee 84%, var(--journal-surface)) 0%,
+    color-mix(in srgb, #f6efe0 68%, var(--journal-surface)) 100%
+  );
+  color: var(--journal-ink);
+  transition: transform .2s ease, border-color .2s ease, box-shadow .22s ease;
 }
-.home-hero-motto {
-  margin-top: 10px !important;
-  font-size: 13.5px !important;
-  color: color-mix(in srgb, var(--journal-ink) 56%, var(--journal-muted)) !important;
+:root[data-theme='summer-night'] .home-hero-lyric {
+  border-color: color-mix(in srgb, #f0a180 24%, var(--journal-line));
+  border-left-color: #f0a180;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--journal-surface) 94%, #261d19) 0%,
+    color-mix(in srgb, var(--journal-raised) 88%, var(--journal-surface)) 100%
+  );
+}
+.home-hero-lyric:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, #c86d48 48%, var(--journal-line));
+  box-shadow: 0 8px 22px rgb(200 109 72 / .1);
+}
+.home-hero-lyric__icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, #c86d48 12%, transparent);
+  color: #b8532e;
+  flex-shrink: 0;
+}
+:root[data-theme='summer-night'] .home-hero-lyric__icon {
+  background: rgb(240 161 128 / .14);
+  color: #f0a180;
+}
+.home-hero-lyric__body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.home-hero-lyric__line {
+  font: 500 14px/1.55 var(--journal-editorial);
+  letter-spacing: .02em;
+  color: var(--journal-ink);
+}
+.home-hero-lyric__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font: 11.5px/1.3 var(--journal-mono);
+  color: var(--journal-muted);
+}
+.home-hero-lyric:hover .home-hero-lyric__meta {
+  color: var(--journal-signal);
 }
 
 .home-hero-cta {
@@ -197,11 +295,10 @@
 }
 .home-hero-portrait {
   position: relative;
-  z-index: 1;
+  z-index: 4;
   width: 268px;
   height: 268px;
   border-radius: 50%;
-  overflow: hidden;
   border: 1px solid var(--journal-line);
   background: radial-gradient(
     circle at 50% 30%,
@@ -212,6 +309,10 @@
   display: grid;
   place-items: center;
 }
+.home-hero-portrait .editorial-character-bubble {
+  top: -54px;
+  left: 34%;
+}
 :root[data-theme='summer-night'] .home-hero-portrait {
   box-shadow: 0 24px 60px rgb(0 0 0 / .42);
 }
@@ -219,7 +320,10 @@
   position: relative;
   inset: auto;
   width: 248px;
+  height: 248px;
   max-width: 100%;
+  border-radius: 50%;
+  overflow: hidden;
 }
 .editorial-home--compact .home-landing-hero .editorial-character img {
   filter: none;
@@ -250,8 +354,8 @@
   border-color: color-mix(in srgb, var(--journal-accent) 44%, var(--journal-line));
 }
 .home-float-chip--music {
-  top: 12px;
-  right: -14px;
+  top: 30px;
+  right: -18px;
 }
 .home-float-chip--wiki {
   bottom: 14px;
@@ -1167,15 +1271,17 @@
     gap: 24px;
     padding-bottom: 24px;
   }
-  .home-status-badge { margin-bottom: 14px; font-size: 11px; }
-  .home-hero-greeting { font-size: 30px; }
-  .home-hero-statement { font-size: 18.5px; margin-top: 8px; }
-  .editorial-home--compact .editorial-hero__intro > p { font-size: 14px; }
+  .home-greeting-bar { margin-bottom: 12px; }
+  .home-greeting-pill { height: 32px; font-size: 13.5px; }
+  .home-hero-greeting { font-size: 32px; }
+  .home-hero-statement { font-size: 18px; margin-top: 8px; }
+  .home-hero-lyric { padding: 10px 12px; }
+  .home-hero-lyric__line { font-size: 13px; }
   .home-hero-cta { margin-top: 20px; gap: 10px; }
   .home-btn { min-height: 38px; padding: 0 16px; font-size: 13.5px; }
   .home-hero-stage { width: 220px; }
   .home-hero-portrait { width: 176px; height: 176px; }
-  .editorial-home--compact .home-landing-hero .editorial-character { width: 160px; }
+  .editorial-home--compact .home-landing-hero .editorial-character { width: 160px; height: 160px; }
   .home-float-chip { display: none; }
   .home-proof-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));

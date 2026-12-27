@@ -25,7 +25,7 @@ export default async function ArchivesPage() {
         <div className="page-title">
           <p className="eyebrow">内容归档</p>
           <h1>归档</h1>
-          <p>按发布时间整理所有公开内容，方便从时间线回看文章、日常和项目。</p>
+          <p>按时间倒着翻，从最早的一篇看到现在。</p>
         </div>
         <section className="archive-timeline" aria-label="内容归档">
           {groups.map((group) => (

@@ -5,10 +5,12 @@ import {
   ArrowRight,
   ArrowUpRight,
   Bookmark,
+  BookOpen,
   Code2,
   Feather,
   Layers,
-  MessageCircle,
+  Music2,
+  Play,
   Sparkles,
 } from 'lucide-react';
 import type { SiteContentItem } from '@/lib/content-types';
@@ -25,13 +27,13 @@ import { HomeVinylPlayer } from './HomeVinylPlayer';
 
 function buildHomeEntries(hasNotes: boolean) {
   return [
-    { href: '/moments', label: '推荐分享', description: '收藏的工具、网站，还有常听的歌', icon: Bookmark },
+    { href: '/moments', label: '推荐分享', description: '常用工具、开源仓库和循环的歌', icon: Bookmark },
     hasNotes
-      ? { href: '/notes', label: '笔记', description: '零散想法与顺手记下的片段', icon: Layers }
-      : { href: '/series', label: '专题', description: '按主题连贯读完一个长期系列', icon: Layers },
-    { href: '/leetcode', label: '刷题日记', description: '算法思路记录与定期复习', icon: Code2 },
-    { href: '/guestbook', label: '留言板', description: '路过聊两句，聊聊代码或游戏', icon: MessageCircle },
-    { href: '/archives', label: '全部归档', description: '按时间轴回看写过的全部内容', icon: Archive },
+      ? { href: '/notes', label: '笔记', description: '零碎想法和随手记的片段', icon: Layers }
+      : { href: '/series', label: '专题', description: '同一个坑连续写下来的系列', icon: Layers },
+    { href: '/wiki', label: '个人知识库', description: '离线整理的双向技术卡片', icon: BookOpen },
+    { href: '/leetcode', label: '刷题日记', description: '偶尔练手保持手感的解题记录', icon: Code2 },
+    { href: '/archives', label: '全部归档', description: '按时间倒着翻站里的全部内容', icon: Archive },
   ];
 }
 
@@ -50,13 +52,13 @@ function buildShowcaseWorks(benchmarkSummary: HomeBenchmarkSummary, wikiCardCoun
       tabLabel: 'Voice AI 评测站',
       title: '中文 Voice AI 评测基准站',
       note: `${benchmarkSummary.editionCount} 期快照 · 速度 × 成本`,
-      summary: '把双周持续追踪的 67 款语音模型速度和价格整理成可交互的评测活表，帮你一眼看清性价比折中边界，不再凭感觉盲选模型。',
+      summary: '每隔两周测一次市面上的语音模型，把 67 款模型的延迟和价格做成能筛选、能算账的活表，选型前直接对照着看。',
       highlights: [
-        '收录 67 款实时语音与多模态模型，支持按期回看演变',
-        '支持对数/线性视角切换、最优折中连线与多模型并排对比',
-        '内置月度通话分钟数成本估算与 CSV 一键导出',
+        '收录 67 款实时语音与多模态模型，能按期对比变化',
+        '支持对数/线性散点图切换、折中边界连线与多模型并排',
+        '内置月度通话分钟成本估算，也能直接导出 CSV',
       ],
-      ctaLabel: '进入评测基准站',
+      ctaLabel: '进入评测站',
       emblemSrc: '/images/projects/voice-benchmark-cover.jpg',
       emblemAlt: '中文 Voice AI 评测基准站作品封面缩略图',
       previewSrc: '/images/projects/voice-benchmark-cover.jpg',
@@ -70,11 +72,11 @@ function buildShowcaseWorks(benchmarkSummary: HomeBenchmarkSummary, wikiCardCoun
       tabLabel: 'Mina 推演沙箱',
       title: 'Mina / Voice Agent 推演沙箱',
       note: '6 节点交互手记',
-      summary: '把实时语音会议助手最容易踩坑的工程链路做成能单步推进、能随时注入故障的交互沙箱，把并发时序拆开给你看。',
+      summary: '做实时语音会议助手时踩过不少并发坑，干脆把前后台解耦、抢话停播和超时重试做成能一步步点着看的沙箱。',
       highlights: [
-        '6 模块实时拓扑联动，直观演示前后台解耦与共享屏幕采集',
-        '一键注入抢话打断、工具超时、屏幕改数字、网络抖动等 6 类故障',
-        '支持键盘步进、回退重放与 Write-Once 幂等收口验证',
+        '6 模块拓扑实时联动，直观看到前后台解耦和共享屏幕采集',
+        '支持手动注入抢话打断、工具超时、屏幕改数字等 6 类故障',
+        '键盘就能单步推进或回退，看清 Write-Once 幂等怎么兜底',
       ],
       ctaLabel: '打开推演沙箱',
       emblemSrc: '/images/projects/voice-lab-cover.jpg',
@@ -90,13 +92,13 @@ function buildShowcaseWorks(benchmarkSummary: HomeBenchmarkSummary, wikiCardCoun
       tabLabel: '个人知识库',
       title: '编译型个人知识库',
       note: wikiCardCount > 0 ? `已沉淀 ${wikiCardCount} 张卡片` : '思源风三栏工作台',
-      summary: '把散落在本机、博客和复盘里的工程经验按 OKF 0.2 结构整理成双向链接卡片，经脱敏同步到站内，断网也能顺手翻阅。',
+      summary: '平时踩过的坑、读过的文章太散，按 OKF 0.2 整理成双向链接卡片，本机脱敏后同步到站里，方便自己随时翻。',
       highlights: [
-        `已沉淀 ${wikiCardCount > 0 ? wikiCardCount : 35} 张结构化卡片，涵盖概念、模式与架构决策`,
-        '思源笔记风三栏布局，支持图谱漫游、反链跳转与关键词过滤',
-        '人机分区维护：机器负责提炼归档，人工备注保留个人判断',
+        `已有 ${wikiCardCount > 0 ? wikiCardCount : 35} 张卡片，分概念、工程模式和架构决策`,
+        '思源笔记风三栏布局，支持图谱漫游、反链跳转和搜索过滤',
+        '人机分区维护：机器负责整理索引，人工备注只留自己的判断',
       ],
-      ctaLabel: '浏览知识库',
+      ctaLabel: '逛逛知识库',
       emblemSrc: '/images/projects/personal-llm-wiki-cover.jpg',
       emblemAlt: '个人知识库作品封面缩略图',
       previewSrc: '/images/projects/personal-llm-wiki-cover.jpg',
@@ -110,11 +112,11 @@ function buildShowcaseWorks(benchmarkSummary: HomeBenchmarkSummary, wikiCardCoun
       tabLabel: 'Agent 自愈护栏',
       title: 'Agentic Self-Heal Harness',
       note: '隔离分支 · 四层熔断',
-      summary: '给自动修 Bug 的 Coding Agent 装上一套确定性工程护栏：把盲目循环重试收敛成可审计、可回滚、防删测试的安全闭环。',
+      summary: '让 Coding Agent 自己修 Bug 最怕死循环或乱删测试，给它套了层本地护栏：隔离分支跑、超限就熔断、修完人审批。',
       highlights: [
-        '每次修复跑在独立 Git Worktree，绝不污染主工作区',
-        '4 层防循环熔断账本 + 脱敏证据归档，超限自动收手交人审批',
-        '反测试作弊守卫，拦截 Agent 通过删断言「伪造绿灯」',
+        '每次修复都在独立 Git Worktree 里跑，不碰主工作区',
+        '4 层熔断账本 + 脱敏证据留存，连败自动停手交给人看',
+        '防作弊守卫专门盯着 Agent，防止它删断言凑绿灯',
       ],
       ctaLabel: '查看架构详情',
       emblemSrc: '/images/projects/agentic-self-heal-harness-cover.jpg',
@@ -130,7 +132,7 @@ export function EditorialHome({
   projects,
   moments = [],
   motto = '去向同样地方的人很多，而走在角落的人却只有我。',
-  tagline = '平时写代码，下班和朋友打游戏。这里记下做过的事，也留一点自己真正想说的话。',
+  tagline = '平时写后端和 AI，下班和朋友打游戏。',
   favoriteShare,
   curatedShares = [],
   totalShareCount = 22,
@@ -170,25 +172,36 @@ export function EditorialHome({
       <section className="editorial-hero home-landing-hero" aria-labelledby="home-title">
         <div className="home-landing-hero__grid">
           <div className="editorial-hero__lead">
-            <div className="home-status-badge">
-              <span className="home-living-dot" aria-hidden="true" />
-              <span>ASTER · 个人主页 · 正在折腾 Voice AI 与 Agent</span>
+            <div className="home-greeting-bar">
+              <HomeLiveGreeting />
             </div>
 
             <h1 id="home-title" aria-label="Aster，Aster.H 的个人博客">
               <span aria-hidden="true">
                 <span className="home-hero-greeting">
-                  <HomeLiveGreeting />，我是 Aster.H<span className="editorial-period">.</span>
+                  我是 Aster.H<span className="editorial-period">.</span>
                 </span>
                 <span className="home-hero-statement">
-                  写代码，造好玩的小工具，也留一点真正想说的话。
+                  {tagline}
                 </span>
               </span>
             </h1>
 
             <div className="editorial-hero__intro">
-              <p>{tagline}</p>
-              {motto ? <p className="home-hero-motto">“{motto}”</p> : null}
+              {motto ? (
+                <a className="home-hero-lyric" href="#music-player" aria-label="跳转到常听歌单：赵雷《小行迹》">
+                  <span className="home-hero-lyric__icon" aria-hidden="true">
+                    <Music2 size={14} />
+                  </span>
+                  <span className="home-hero-lyric__body">
+                    <span className="home-hero-lyric__line">{motto}</span>
+                    <span className="home-hero-lyric__meta">
+                      赵雷 · 《小行迹》
+                      <Play size={10} aria-hidden="true" />
+                    </span>
+                  </span>
+                </a>
+              ) : null}
 
               <div className="home-hero-cta">
                 <a className="home-btn home-btn--primary" href="#projects">
@@ -278,7 +291,7 @@ export function EditorialHome({
           <li>
             <Link href="/leetcode">
               <strong>{studyDays > 0 ? `${studyDays} 天打卡` : '持续复盘'}</strong>
-              <span>Hot100 算法刷题日记</span>
+              <span>Hot100 刷题日记</span>
             </Link>
           </li>
         </ul>
@@ -287,9 +300,9 @@ export function EditorialHome({
       {/* Chapter 2: Interactive Featured Works Showcase */}
       <section className="home-chapter home-chapter--showcase" id="projects" aria-labelledby="projects-title">
         <div className="home-chapter__head home-chapter__head--center">
-          <p className="home-chapter__eyebrow">FEATURED WORKS · 代表作</p>
-          <h2 id="projects-title">顺手做的小东西，都能直接点开体验</h2>
-          <p>不是停在想法里的草稿——选一个先看实时界面，再直接点进去玩。</p>
+          <p className="home-chapter__eyebrow">ASTER · SIDE PROJECTS</p>
+          <h2 id="projects-title">几个能直接点开玩的东西</h2>
+          <p>选一个先看看界面，点进去就能直接试。</p>
           <Link className="home-chapter__all-link" href="/projects">
             浏览全部项目 <ArrowUpRight size={14} aria-hidden="true" />
           </Link>
@@ -302,12 +315,12 @@ export function EditorialHome({
         )}
       </section>
 
-      {/* Chapter 3: Behind the Code — Life, Music & Curated Taste */}
+      {/* Chapter 3: Beyond the Code — Life, Music & Curated Taste */}
       <section className="home-chapter home-chapter--story" aria-labelledby="life-section-title">
         <div className="home-chapter__head">
           <div>
-            <p className="home-chapter__eyebrow">BEYOND CODE · 日常与温度</p>
-            <h2 id="life-section-title">写代码之外，也留一点自己的喜好</h2>
+            <p className="home-chapter__eyebrow">BEYOND CODE · 代码之外</p>
+            <h2 id="life-section-title">最近在听，还有平时折腾的小玩意</h2>
           </div>
           <Link id="recommendations" className="home-chapter__link" href="/moments">
             推荐分享 <ArrowUpRight size={15} aria-hidden="true" />
@@ -342,7 +355,7 @@ export function EditorialHome({
                   {latestMoment.summary ? <p className="home-moment-text">{latestMoment.summary}</p> : null}
                 </>
               ) : (
-                <p className="home-moment-text">平时冒出来的小想法和日常碎片都会记在这里，路过也可以去留言板打个招呼。</p>
+                <p className="home-moment-text">平时冒出来的小想法和日常碎片，都会随手记在这儿。</p>
               )}
             </article>
 
@@ -409,7 +422,7 @@ export function EditorialHome({
       <section className="home-chapter home-chapter--writing" id="latest" aria-labelledby="latest-title">
         <div className="home-chapter__head">
           <div>
-            <p className="home-chapter__eyebrow">WRITING · 写作目录</p>
+            <p className="home-chapter__eyebrow">WRITING · 文章目录</p>
             <h2 id="latest-title">最近写下的</h2>
           </div>
           <div className="home-section-head__links">
@@ -427,21 +440,27 @@ export function EditorialHome({
         )}
       </section>
 
-      {/* Chapter 5: Warm Personal Closing CTA + Quiet Exploration Strip */}
+      {/* Chapter 5: Honest Personal Closing Band + Quiet Exploration Strip */}
       <section className="home-closing-band" aria-labelledby="closing-cta-title">
         <div className="home-closing-band__copy">
-          <p className="home-chapter__eyebrow">SAY HELLO · 路过打个招呼</p>
-          <h2 id="closing-cta-title">逛完了？欢迎来留言板坐坐</h2>
-          <p>不管是聊 Voice AI、Agent 工程，还是顺便聊聊最近在玩的游戏、常听的歌，都很欢迎留一句话。</p>
+          <p className="home-chapter__eyebrow">ABOUT · 认识一下</p>
+          <h2 id="closing-cta-title">逛到这儿了，去关于页看看歌词票根？</h2>
+          <p>那边有我最喜欢的《小行迹》年度听歌纪念票，也写了这个小站是怎么一点点搭起来的。</p>
         </div>
         <div className="home-closing-band__actions">
-          <Link className="home-btn home-btn--primary" href="/guestbook">
-            去留言板说两句
+          <Link className="home-btn home-btn--primary" href="/about">
+            去关于页看看
             <ArrowRight size={15} aria-hidden="true" />
           </Link>
-          <Link className="home-btn home-btn--outline" href="/about">
-            关于 Aster.H
-          </Link>
+          <a
+            className="home-btn home-btn--outline"
+            href="https://github.com/HuangJingwang"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+            <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
         </div>
       </section>
 

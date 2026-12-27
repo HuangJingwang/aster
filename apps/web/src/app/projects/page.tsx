@@ -52,7 +52,7 @@ export default async function ProjectsPage() {
         <section className="projects-section" aria-labelledby="projects-featured-title">
           <div className="projects-section__head">
             <h2 id="projects-featured-title">精选代表作</h2>
-            <span>{showcaseList.length} 项主力开源与交互作品</span>
+            <span>{showcaseList.length} 个能直接点开试的作品</span>
           </div>
           <div className="projects-page__grid">
             {showcaseList.map((item, index) => (
@@ -64,8 +64,8 @@ export default async function ProjectsPage() {
         {others.length > 0 && (
           <section className="projects-archive-section" aria-labelledby="projects-others-title">
             <div className="projects-section__head">
-              <h2 id="projects-others-title">更多实践与早期项目</h2>
-              <span>{others.length} 项历史与工具探索</span>
+              <h2 id="projects-others-title">其他折腾过的小玩意</h2>
+              <span>{others.length} 个早期项目和日常工具</span>
             </div>
             <ul className="projects-compact-list">
               {others.map((item) => {

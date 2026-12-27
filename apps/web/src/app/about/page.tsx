@@ -77,7 +77,7 @@ export default async function AboutPage() {
           <ReaderReveal className={styles.intro}>
             <p className={styles.eyebrow}>关于本站</p>
             <h1><span>你好，我是</span>Aster.H<span className={styles.period}>.</span></h1>
-            <p className={styles.lead}>平时写代码，下班和朋友打游戏。这里放我写过的文章、做过的小项目，也留一点自己真正想说的话。</p>
+            <p className={styles.lead}>平时写后端和 AI，下班和朋友打游戏。文章、做过的小东西和偶尔想留的话，全放在这里。</p>
             {settings.profile.socialLinks.length > 0 ? (
               <nav className="about-social" aria-label="社交链接">
                 {settings.profile.socialLinks.map((link) => {
@@ -114,7 +114,7 @@ export default async function AboutPage() {
         <section className="about-note" aria-labelledby="about-writing">
           <ReaderReveal className={styles.sectionIntro}>
             <h2 id="about-writing">写在这里</h2>
-            <p>站里 AI 参与的文章都加了标注，没标的都是我自己慢慢写出来的。</p>
+            <p>AI 帮忙整理的文章都标出来了，没标的就是我自己慢慢敲出来的。</p>
             <Link className={styles.handwrittenLink} href="/posts?authorship=human">
               只看手写文章
               <ArrowUpRight size={15} aria-hidden="true" />
@@ -141,7 +141,7 @@ export default async function AboutPage() {
         <ReaderReveal className={styles.build}>
           <section className={styles.buildCopy} aria-labelledby="about-building">
             <h2 id="about-building">这个网站怎么搭的</h2>
-            <p>页面用 Next.js 和 React 搭建，文章用 Markdown 保存，代码和内容一起放在 GitHub 仓库里，部署在 Vercel。以后要修改、备份或迁移，都有文件可查。</p>
+            <p>Next.js + Markdown，内容和代码全放 GitHub 仓库，部署在 Vercel。不依赖花哨后端，以后想改、备份或搬家都方便。</p>
           </section>
           <div className="about-note__meta">
             <h3>技术栈</h3>

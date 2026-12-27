@@ -40,7 +40,7 @@ export default async function PostsPage() {
           <div className="writing-intro__copy">
             <p className="writing-intro__edition">01 <span /> JOURNAL</p>
             <h1>文章</h1>
-            <p className="writing-intro__description">技术实践、原理探索，<br />以及那些值得认真聊聊的事。</p>
+            <p className="writing-intro__description">踩过的坑、拆过的源码，<br />还有偶尔想认真写下来的事。</p>
             <div className="writing-intro__links">
               <a href="#writing-list">浏览文章 <span aria-hidden="true">↓</span></a>
               {hasNotes ? <a href="/notes">随手笔记 ↗</a> : <a href="/series">按专题浏览 ↗</a>}
