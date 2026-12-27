@@ -228,6 +228,8 @@ describe('SEO helpers', () => {
     ]);
 
     expect(xml).toContain('<loc>https://example.com</loc>');
+    expect(xml).toContain('<loc>https://example.com/voice-benchmark</loc>');
+    expect(xml).toContain('<loc>https://example.com/voice-lab</loc>');
     expect(xml).toContain('<loc>https://example.com/series</loc>');
     expect(xml).not.toContain('<loc>https://example.com/guestbook</loc>');
     expect(xml).toContain('<loc>https://example.com/categories/writing-notes</loc>');
