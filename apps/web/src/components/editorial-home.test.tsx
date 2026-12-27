@@ -1,4 +1,6 @@
 // @vitest-environment jsdom
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, test, vi } from 'vitest';
 import { EditorialHome } from './EditorialHome';
@@ -64,4 +66,19 @@ test('homepage gives GitHub and Juejin local brand icons without changing config
     expect(icon?.getAttribute('height')).toBe('22');
   });
   expect(anchors[2]?.querySelector('img')).toBeNull();
+});
+
+test('project-agentic-self-heal-harness ships a local SVG cover and concise 4-tag stack', () => {
+  const items = JSON.parse(readFileSync(join(process.cwd(), 'content/public-content.json'), 'utf8')) as Array<{
+    id: string;
+    coverImageUrl?: string;
+    coverAltText?: string;
+    project?: { stack?: string[] };
+  }>;
+  const harness = items.find((item) => item.id === 'project-agentic-self-heal-harness');
+  expect(harness).toBeDefined();
+  expect(harness?.coverImageUrl).toBe('/images/projects/agentic-self-heal-harness-avatar.svg');
+  expect(harness?.coverAltText?.length).toBeGreaterThan(5);
+  expect(existsSync(join(process.cwd(), 'public', harness!.coverImageUrl!.replace(/^\//, '')))).toBe(true);
+  expect(harness?.project?.stack).toEqual(['Python 3', 'Git Worktree', 'Circuit Breaker', 'Web Studio']);
 });

@@ -5,6 +5,8 @@ import { EditorialHome } from '@/components/EditorialHome';
 import { SiteShell } from '@/components/SiteShell';
 import { selectEditorialHome } from '@/lib/editorial-home';
 import { loadSiteSettings } from '@/lib/settings-repository';
+import { formatEditionSpan } from '@/lib/voice-benchmark';
+import { loadVoiceBenchmarkDataset } from '@/lib/voice-benchmark-repository';
 import '@fontsource/lxgw-wenkai-tc/400.css';
 import './styles/home-features.css';
 
@@ -17,5 +19,19 @@ export const metadata: Metadata = {
 
 export default async function HomePage() {
   const [content, settings] = await Promise.all([loadSiteContent(), loadSiteSettings()]);
-  return <SiteShell><EditorialHome {...selectEditorialHome(content)} socialLinks={settings.profile.socialLinks} /></SiteShell>;
+  const benchmarkDataset = loadVoiceBenchmarkDataset();
+  const benchmarkSummary = {
+    editionCount: benchmarkDataset.editions.length,
+    spanLabel: formatEditionSpan(benchmarkDataset.editions, 'compact'),
+  };
+
+  return (
+    <SiteShell>
+      <EditorialHome
+        {...selectEditorialHome(content)}
+        socialLinks={settings.profile.socialLinks}
+        benchmarkSummary={benchmarkSummary}
+      />
+    </SiteShell>
+  );
 }

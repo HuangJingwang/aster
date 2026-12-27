@@ -57,11 +57,15 @@ test('all public routes retain the mobile-only shortcut navigation', async () =>
   }
 });
 
-test('primary navigation and directory menu expose voice-benchmark and voice-lab with active state', async () => {
+test('primary navigation and directory menu expose voice-benchmark and voice-lab with active state and desktop dedup class', async () => {
   location.pathname = '/voice-benchmark';
   await render();
   expect(host.querySelector('.editorial-primary-nav a[href="/voice-benchmark"]')?.getAttribute('aria-current')).toBe('page');
   expect(host.querySelector('.editorial-primary-nav a[href="/voice-lab"]')).not.toBeNull();
-  expect(host.querySelector('.editorial-directory nav a[href="/voice-benchmark"]')).not.toBeNull();
-  expect(host.querySelector('.editorial-directory nav a[href="/voice-lab"]')).not.toBeNull();
+  const dirBench = host.querySelector('.editorial-directory nav a[href="/voice-benchmark"]');
+  const dirLab = host.querySelector('.editorial-directory nav a[href="/voice-lab"]');
+  expect(dirBench).not.toBeNull();
+  expect(dirLab).not.toBeNull();
+  expect(dirBench?.classList.contains('editorial-directory__mobile-only')).toBe(true);
+  expect(dirLab?.classList.contains('editorial-directory__mobile-only')).toBe(true);
 });

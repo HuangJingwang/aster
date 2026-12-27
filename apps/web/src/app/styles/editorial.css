@@ -12,6 +12,14 @@
   --journal-muted: #94a3b8;
   --journal-accent: #7ca2ff;
   --journal-signal: #ff8a5b;
+  --journal-ok: #4ea87b;
+  --journal-ok-soft: rgb(78 168 123 / .14);
+  --journal-warn: #d49b4b;
+  --journal-warn-soft: rgb(212 155 75 / .14);
+  --journal-danger: #d96b6b;
+  --journal-danger-soft: rgb(217 107 107 / .15);
+  --journal-info: #56a8c6;
+  --journal-info-soft: rgb(86 168 198 / .14);
   --journal-line: rgb(226 232 240 / .14);
   --journal-wash: rgb(124 162 255 / .07);
   --cyber-panel: var(--journal-surface);
@@ -25,6 +33,14 @@
   --journal-muted: #5b6675;
   --journal-accent: #1d4ed8;
   --journal-signal: #d9480f;
+  --journal-ok: #1f6f4a;
+  --journal-ok-soft: rgb(31 111 74 / .10);
+  --journal-warn: #9a5b13;
+  --journal-warn-soft: rgb(154 91 19 / .10);
+  --journal-danger: #b53838;
+  --journal-danger-soft: rgb(181 56 56 / .10);
+  --journal-info: #1c6b8a;
+  --journal-info-soft: rgb(28 107 138 / .10);
   --journal-line: rgb(15 23 42 / .12);
   --journal-wash: rgb(29 78 216 / .05);
 }

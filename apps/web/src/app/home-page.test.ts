@@ -24,6 +24,8 @@ describe('unified journal homepage', () => {
     expect(html).toContain('aria-label="Aster，Aster.H 的个人博客"');
     expect(html).toContain('id="recommendations"');
     expect(html).toContain('推荐分享');
+    expect(html).toContain('5 期快照 · 帕累托前沿');
+    expect(html).not.toContain('4 期快照');
     expect(html).not.toContain('不可公开的草稿');
     for (const destination of ['/posts', '/moments', '/projects', '/voice-benchmark', '/voice-lab', '/series', '/categories', '/tags', '/archives', '/search', '/about']) expect(html).toContain('href="' + destination + '"');
   });

@@ -60,6 +60,8 @@
     "series": [
       "Project Archive"
     ],
+    "coverImageUrl": "/images/projects/agentic-self-heal-harness-avatar.svg",
+    "coverAltText": "Agentic Self-Heal Harness 项目头像：隔离 Git Worktree 自愈闭环与三层熔断护盾示意图",
     "project": {
       "status": "active",
       "links": {
@@ -68,9 +70,8 @@
       "stack": [
         "Python 3",
         "Git Worktree",
-        "Zero-Dependency Web UI",
         "Circuit Breaker",
-        "MIT"
+        "Web Studio"
       ],
       "startedAt": "2026-12-27"
     },

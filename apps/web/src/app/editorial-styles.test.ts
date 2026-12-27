@@ -70,4 +70,9 @@ test('navigation layering, reading progress, and homepage column balance regress
   expect(journalCss).toContain('--journal-reading-color: var(--journal-accent);');
   expect(readerCss).toContain(":root[data-theme='summer-night'] img[src*=\"/images/voice-ai-and-voice-agents-primer/\"][src$=\".svg\"]");
   expect(homeFeaturesCss).toContain('align-items: stretch;');
+  expect(homeFeaturesCss).toContain('.home-voice-card:hover { transform: none; }');
+  expect(layoutCss).toContain('.editorial-directory nav a.editorial-directory__mobile-only { display: none; }');
+  expect(layoutCss).toMatch(/\.editorial-primary-nav a\s*\{[^}]*white-space:\s*nowrap;/);
+  expect(css).toContain('--journal-ok:');
+  expect(css).toContain('--journal-danger:');
 });
