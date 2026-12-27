@@ -88,3 +88,39 @@ test('changing search, topic, or sort restarts the continuous list', async () =>
     expect(host.querySelectorAll('.posts-archive-item')).toHaveLength(12);
   }
 });
+
+test('renders authorship filter tabs and AI badges when archive contains AI-labeled posts', async () => {
+  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+  navigation.search = 'authorship=human';
+  host = document.createElement('div');
+  document.body.append(host);
+  root = createRoot(host);
+  const groups: SortableArchiveGroup[] = [
+    {
+      year: '2026',
+      items: [
+        { id: 'h1', href: '/posts/h1', dateLabel: '05-30', dateTime: '2026-05-30', title: '手写复盘', pinned: false, statsLabel: '0 喜欢', taxonomyItems: [] },
+        { id: 'a1', href: '/posts/a1', dateLabel: '08-31', dateTime: '2026-08-31', title: '润色文章', pinned: false, authorship: 'ai-assisted', sourceType: 'original', statsLabel: '0 喜欢', taxonomyItems: [] },
+        { id: 'a2', href: '/posts/a2', dateLabel: '12-27', dateTime: '2026-12-27', title: 'AI 架构文', pinned: false, authorship: 'ai-generated', sourceType: 'original', statsLabel: '0 喜欢', taxonomyItems: [] },
+      ],
+    },
+  ];
+  const renderWithSearch = async (search: string) => {
+    navigation.search = search;
+    await act(async () => root.render(<SortableContentArchive latestGroups={groups} popularGroups={groups} contentLabel="文章" sortAriaLabel="文章排序" browseAriaLabel="文章浏览" browseHref="/series" browseLabel="专题" baseHref="/posts" />));
+  };
+
+  await renderWithSearch('authorship=human');
+  const tabs = host.querySelector('nav[aria-label="按创作方式筛选"]');
+  expect(tabs).not.toBeNull();
+  expect(tabs?.textContent).toContain('全部3');
+  expect(tabs?.textContent).toContain('仅手写1');
+  expect(tabs?.textContent).toContain('AI 标注2');
+  expect(host.querySelectorAll('.posts-archive-item')).toHaveLength(1);
+  expect(host.querySelector('.authorship-badge')).toBeNull();
+
+  await renderWithSearch('authorship=ai');
+  expect(host.querySelectorAll('.posts-archive-item')).toHaveLength(2);
+  const badgeTexts = [...host.querySelectorAll('.authorship-badge')].map(el => el.textContent);
+  expect(badgeTexts).toEqual(['AI 润色', 'AI 撰写']);
+});

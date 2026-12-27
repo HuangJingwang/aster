@@ -3,7 +3,7 @@ import { renderMarkdown } from '@starry-summer/markdown';
 import Link from 'next/link';
 import { cookies } from 'next/headers';
 
-import { canShowComments, estimateReadingTime, getContentHref, getContentTaxonomyLinkGroups, getSeriesHref, type AdjacentContent, type SiteContentItem } from '@/lib/content';
+import { canShowComments, estimateReadingTime, getAuthorshipDisplay, getContentHref, getContentTaxonomyLinkGroups, getSeriesHref, type AdjacentContent, type SiteContentItem } from '@/lib/content';
 import { getContentCover } from '@/lib/content-cover';
 import { buildContentTableOfContents } from '@/lib/content-toc';
 import type { CommentTargetType } from '@/lib/interaction-client';
@@ -19,6 +19,7 @@ import { XMindPreviewEnhancer } from './XMindPreviewEnhancer';
 import { ArticleImageLightbox } from './ArticleImageLightbox';
 import { ArticleReadingGuide } from './ArticleReadingGuide';
 import { ArticleShareButton } from './ArticleShareButton';
+import { AuthorshipBadge } from './AuthorshipBadge';
 
 function isCommentTargetType(type: SiteContentItem['type']): type is CommentTargetType {
   return type === 'post' || type === 'note' || type === 'project';
@@ -32,6 +33,7 @@ export async function ContentDetail({ item, adjacent }: { item: SiteContentItem;
   const readingTime = estimateReadingTime(markdown);
   const updatedAt = item.updatedAt && item.updatedAt !== item.publishedAt ? item.updatedAt : undefined;
   const taxonomyGroups = getContentTaxonomyLinkGroups(item);
+  const authorshipDisplay = getAuthorshipDisplay(item.authorship, item.sourceType);
   const cover = getContentCover(item);
   const showHeroCover = Boolean(cover && !markdown.includes(cover.imageUrl));
   const cookieHeader = (await cookies()).toString();
@@ -68,6 +70,7 @@ export async function ContentDetail({ item, adjacent }: { item: SiteContentItem;
           {updatedAt ? <time dateTime={updatedAt}>更新于 {updatedAt}</time> : null}
           <span>{readingTime}</span>
           <span>{item.sourceType === 'repost' ? '转载' : '原创'}</span>
+          <AuthorshipBadge authorship={item.authorship} sourceType={item.sourceType} />
           {item.sourceType === 'repost' && item.sourceUrl ? (
             <a href={item.sourceUrl} target="_blank" rel="nofollow noopener noreferrer">
               原文
@@ -76,6 +79,12 @@ export async function ContentDetail({ item, adjacent }: { item: SiteContentItem;
           {interactionsEnabled ? <LikeButton targetType={item.type} targetId={item.id} initialCount={item.likeCount ?? 0} /> : null}
         </div>
         {item.summary && <p className="journal-article-standfirst">{item.summary}</p>}
+        {authorshipDisplay ? (
+          <p className={`detail-authorship-note detail-authorship-note--${authorshipDisplay.tone}`} role="note">
+            <strong>{authorshipDisplay.label}</strong>
+            <span>{authorshipDisplay.detailNote}</span>
+          </p>
+        ) : null}
         </div>
         {showHeroCover && cover ? <figure className="reader-cover"><EditorialImage src={cover.imageUrl} alt={cover.altText} /></figure> : null}
         </header>

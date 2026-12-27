@@ -82,6 +82,7 @@ export function buildRepositoryContentRecord(
     seoDescription: payload.seoDescription || undefined,
     bodyMarkdown: payload.bodyMarkdown ?? '',
     sourceType: payload.sourceType ?? 'original',
+    ...(payload.authorship ? { authorship: payload.authorship } : {}),
     sourceUrl: payload.sourceUrl ?? '',
     coverAssetId: payload.coverAssetId ?? '',
     allowComments: payload.allowComments ?? true,

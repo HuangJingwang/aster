@@ -6,6 +6,7 @@ import { getContentCover } from '@/lib/content-cover';
 import type { SiteSocialLink } from '@/lib/settings';
 import { getContentHref } from '@/lib/content-routing';
 import { EditorialImage } from './EditorialImage';
+import { AuthorshipBadge } from './AuthorshipBadge';
 import { HeroCharacter, TiltMedia } from './EditorialMotion';
 
 function buildHomeEntries(hasNotes: boolean) {
@@ -232,6 +233,7 @@ function LeadArticleCard({ item }: { item: SiteContentItem }) {
             <time dateTime={item.publishedAt}>{item.publishedAt.slice(0, 10).replaceAll('-', '.')}</time>
             {heading.kicker ? <><span>·</span><span>{heading.kicker}</span></> : null}
             {heading.issue ? <span className="home-article-issue">#{heading.issue}</span> : null}
+            <AuthorshipBadge authorship={item.authorship} sourceType={item.sourceType} size="sm" />
           </div>
           <h3>{heading.title}</h3>
           {item.summary && <p className="home-lead-article__summary">{item.summary}</p>}
@@ -255,6 +257,7 @@ function SecondaryArticleRow({ item }: { item: SiteContentItem }) {
             <time dateTime={item.publishedAt}>{item.publishedAt.slice(0, 10).replaceAll('-', '.')}</time>
             {heading.kicker ? <><span>·</span><span>{heading.kicker}</span></> : null}
             {heading.issue ? <span className="home-article-issue">#{heading.issue}</span> : null}
+            <AuthorshipBadge authorship={item.authorship} sourceType={item.sourceType} size="sm" />
           </div>
           <h3>{heading.title}</h3>
           {item.summary && <p>{item.summary}</p>}

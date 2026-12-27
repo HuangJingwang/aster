@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import type { ContentSourceType, ContentStatus, ContentType, ContentVisibility, ProjectMetadata } from '@starry-summer/shared';
+import type { ContentAuthorship, ContentSourceType, ContentStatus, ContentType, ContentVisibility, ProjectMetadata } from '@starry-summer/shared';
 
 import type { StoredAsset } from '@/lib/assets';
 import { buildPublishQualityChecklist } from '@/lib/admin-publish-quality';
@@ -19,6 +19,7 @@ interface AdminPublishSettingsInitialValue {
   seoTitle?: string;
   seoDescription?: string;
   sourceType?: ContentSourceType;
+  authorship?: ContentAuthorship;
   sourceUrl?: string;
   coverAssetId?: string;
   coverImageUrl?: string;
@@ -169,6 +170,14 @@ export function AdminPublishSettingsPanel({
           <select name="sourceType" defaultValue={initialValue?.sourceType ?? 'original'}>
             <option value="original">原创</option>
             <option value="repost">转载</option>
+          </select>
+        </label>
+        <label>
+          创作标注
+          <select name="authorship" defaultValue={initialValue?.authorship ?? 'human'}>
+            <option value="human">手写（默认不标）</option>
+            <option value="ai-assisted">AI 润色 / 译制</option>
+            <option value="ai-generated">AI 撰写</option>
           </select>
         </label>
         <label>

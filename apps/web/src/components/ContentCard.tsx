@@ -1,4 +1,5 @@
 import { EditorialImage } from './EditorialImage';
+import { AuthorshipBadge } from './AuthorshipBadge';
 import Link from 'next/link';
 
 import type { SiteContentItem } from '@/lib/content';
@@ -17,9 +18,10 @@ export function ContentCard({ item }: { item: SiteContentItem }) {
         </Link>
       ) : null}
       <div className="content-card__meta">
-        <span>
+        <span className="content-card__meta-tags">
           {item.pinned ? <span className="content-card__pin">置顶</span> : null}
           {formatPublicContentType(item.type)}
+          <AuthorshipBadge authorship={item.authorship} sourceType={item.sourceType} size="sm" />
         </span>
         <time dateTime={item.publishedAt}>{item.publishedAt}</time>
       </div>

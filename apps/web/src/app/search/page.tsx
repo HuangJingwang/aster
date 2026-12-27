@@ -1,5 +1,6 @@
 import Link from 'next/link';
 
+import { AuthorshipBadge } from '@/components/AuthorshipBadge';
 import { SiteShell } from '@/components/SiteShell';
 import {
   buildSearchResultPreviews,
@@ -85,6 +86,7 @@ export default async function SearchPage({
                 <div className="search-result-card__meta">
                   <span>{formatPublicContentType(result.item.type)}</span>
                   <time dateTime={result.item.publishedAt}>{result.item.publishedAt}</time>
+                  <AuthorshipBadge authorship={result.item.authorship} sourceType={result.item.sourceType} size="sm" />
                 </div>
                 <h2>
                   <Link href={getContentHref(result.item)}>

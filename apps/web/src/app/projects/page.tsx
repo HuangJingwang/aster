@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import { AuthorshipBadge } from '@/components/AuthorshipBadge';
 import { EditorialImage } from '@/components/EditorialImage';
 
 import { SiteShell } from '@/components/SiteShell';
@@ -78,6 +79,7 @@ export default async function ProjectsPage() {
                     <div className="projects-compact-row__main">
                       <div className="projects-compact-row__title">
                         <Link href={href}>{item.title}</Link>
+                        <AuthorshipBadge authorship={item.authorship} sourceType={item.sourceType} size="sm" />
                         <time dateTime={item.publishedAt}>{Number.isFinite(year) ? year : 'NOW'}</time>
                       </div>
                       {item.summary ? <p>{item.summary}</p> : null}
@@ -132,6 +134,7 @@ function ProjectShowcaseCard({ item }: { item: SiteContentItem }) {
             <h2>
               <Link href={href}>{item.title}</Link>
             </h2>
+            <AuthorshipBadge authorship={item.authorship} sourceType={item.sourceType} size="sm" />
             <time dateTime={item.publishedAt}>{Number.isFinite(year) ? year : 'NOW'}</time>
           </div>
 

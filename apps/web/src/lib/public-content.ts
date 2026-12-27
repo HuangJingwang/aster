@@ -1,8 +1,8 @@
-import type { ContentSourceType, ContentStatus, ContentType, ProjectLinks, ProjectMetadata, ProjectStatus } from '@starry-summer/shared';
+import type { ContentAuthorship, ContentSourceType, ContentStatus, ContentType, ProjectLinks, ProjectMetadata, ProjectStatus } from '@starry-summer/shared';
 import { readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { getPublicContent, searchContent, seedContent, type ContentSort, type PublicContentKind, type SiteContentItem } from './content';
+import { getPublicContent, normalizeContentAuthorship, searchContent, seedContent, type ContentSort, type PublicContentKind, type SiteContentItem } from './content';
 
 export interface PublicContentApiRecord {
   id: string;
@@ -17,6 +17,7 @@ export interface PublicContentApiRecord {
   featured?: boolean;
   pinned?: boolean;
   sourceType?: ContentSourceType;
+  authorship?: ContentAuthorship;
   sourceUrl?: string;
   coverAssetId?: string;
   coverImageUrl?: string;
@@ -121,6 +122,7 @@ export function buildPublicContentListRequest(options: PublicContentListRequestO
 export function normalizePublicContentItem(record: PublicContentApiRecord): SiteContentItem {
   const project = normalizeProjectMetadata(record.project);
   const cover = normalizeCoverMetadata(record);
+  const authorship = normalizeContentAuthorship(record.authorship);
 
   return {
     id: record.id,
@@ -137,6 +139,7 @@ export function normalizePublicContentItem(record: PublicContentApiRecord): Site
     featured: record.featured ?? false,
     pinned: record.pinned ?? false,
     sourceType: record.sourceType ?? 'original',
+    ...(authorship ? { authorship } : {}),
     sourceUrl: record.sourceUrl ?? '',
     ...cover,
     categories: record.categories ?? [],
@@ -328,6 +331,8 @@ function normalizeRepositoryContentItem(record: unknown): SiteContentItem {
     throw new Error('Repository content records require id, title, type, status, visibility, and publishedAt.');
   }
 
+  const authorship = normalizeContentAuthorship(item.authorship);
+
   return {
     ...item,
     id: item.id,
@@ -349,6 +354,7 @@ function normalizeRepositoryContentItem(record: unknown): SiteContentItem {
     featured: item.featured ?? false,
     pinned: item.pinned ?? false,
     sourceType: item.sourceType ?? 'original',
+    ...(authorship ? { authorship } : {}),
     sourceUrl: item.sourceUrl ?? '',
     project: normalizeProjectMetadata(item.project),
   };

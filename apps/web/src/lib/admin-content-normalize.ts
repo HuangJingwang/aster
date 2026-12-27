@@ -1,6 +1,6 @@
-import type { ContentSourceType, ContentStatus, ContentType, ContentVisibility, ProjectLinks, ProjectMetadata, ProjectStatus } from '@starry-summer/shared';
+import type { ContentAuthorship, ContentSourceType, ContentStatus, ContentType, ContentVisibility, ProjectLinks, ProjectMetadata, ProjectStatus } from '@starry-summer/shared';
 
-import type { SiteContentItem } from './content';
+import { normalizeContentAuthorship, type SiteContentItem } from './content';
 import type { AdminContentApiRecord, AdminContentFilters, AdminContentPayload, AdminContentSearchParams } from './admin-content-types';
 
 const validContentStatuses = new Set<ContentStatus>(['draft', 'published', 'private', 'archived']);
@@ -17,6 +17,7 @@ function dateOnly(value: string | null | undefined): string {
 export function normalizeAdminContentItem(record: AdminContentApiRecord): SiteContentItem {
   const project = normalizeProjectMetadata(record.project);
   const cover = normalizeCoverMetadata(record);
+  const authorship = normalizeContentAuthorship(record.authorship);
 
   return {
     id: record.id,
@@ -32,6 +33,7 @@ export function normalizeAdminContentItem(record: AdminContentApiRecord): SiteCo
     featured: record.featured ?? false,
     bodyMarkdown: record.bodyMarkdown ?? '',
     sourceType: record.sourceType ?? 'original',
+    ...(authorship ? { authorship } : {}),
     sourceUrl: record.sourceUrl ?? '',
     allowComments: record.allowComments ?? true,
     pinned: record.pinned ?? false,
@@ -68,7 +70,8 @@ function normalizeSlug(value: string): string {
 
 export function normalizeContentPayload(input: AdminContentPayload): AdminContentPayload {
   const project = input.project !== undefined ? normalizeProjectMetadata(input.project) : undefined;
-  const { project: _project, ...rest } = input;
+  const authorship = normalizeContentAuthorship(input.authorship);
+  const { project: _project, authorship: _authorship, ...rest } = input;
 
   return {
     ...rest,
@@ -78,6 +81,7 @@ export function normalizeContentPayload(input: AdminContentPayload): AdminConten
     seoTitle: input.seoTitle?.trim(),
     seoDescription: input.seoDescription?.trim(),
     sourceType: input.sourceType === 'repost' ? 'repost' : 'original',
+    ...(authorship ? { authorship } : {}),
     sourceUrl: input.sourceUrl?.trim() ?? '',
     coverAssetId: input.coverAssetId?.trim() ?? '',
     visibility: validContentVisibility.has(input.visibility as ContentVisibility) ? input.visibility : undefined,
@@ -101,6 +105,7 @@ export function buildContentPayloadFromFormData(formData: FormData): AdminConten
     seoTitle: formText(formData, 'seoTitle'),
     seoDescription: formText(formData, 'seoDescription'),
     sourceType: formText(formData, 'sourceType') as ContentSourceType,
+    authorship: normalizeContentAuthorship(formText(formData, 'authorship')),
     sourceUrl: formText(formData, 'sourceUrl'),
     coverAssetId: formText(formData, 'coverAssetId'),
     visibility: formText(formData, 'visibility') as ContentVisibility,

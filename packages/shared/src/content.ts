@@ -6,6 +6,8 @@ export type ContentType = 'post' | 'note' | 'moment' | 'page' | 'project';
 
 export type ContentSourceType = 'original' | 'repost';
 
+export type ContentAuthorship = 'human' | 'ai-assisted' | 'ai-generated';
+
 export type ProjectStatus = 'active' | 'paused' | 'completed' | 'archived';
 
 export interface ProjectLinks {

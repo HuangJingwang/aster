@@ -1,4 +1,4 @@
-import type { ContentSourceType, ContentStatus, ContentType, ContentVisibility, ProjectMetadata } from '@starry-summer/shared';
+import type { ContentAuthorship, ContentSourceType, ContentStatus, ContentType, ContentVisibility, ProjectMetadata } from '@starry-summer/shared';
 
 import type { SiteContentItem } from './content';
 
@@ -119,6 +119,7 @@ export interface AdminContentApiRecord {
   featured?: boolean;
   bodyMarkdown?: string;
   sourceType?: ContentSourceType;
+  authorship?: ContentAuthorship;
   sourceUrl?: string;
   coverAssetId?: string;
   coverImageUrl?: string;
@@ -145,6 +146,7 @@ export interface AdminContentPayload {
   seoDescription?: string;
   bodyMarkdown?: string;
   sourceType?: ContentSourceType;
+  authorship?: ContentAuthorship;
   sourceUrl?: string;
   coverAssetId?: string;
   visibility?: ContentVisibility;

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 
+import { AuthorshipBadge } from '@/components/AuthorshipBadge';
 import { SiteShell } from '@/components/SiteShell';
 import { formatPublicContentType, getContentHref, groupContentByMonth } from '@/lib/content';
 import { loadPublicPageMetadata } from '@/lib/page-metadata';
@@ -37,7 +38,10 @@ export default async function ArchivesPage() {
                 {group.items.map((item) => (
                   <Link key={item.id} href={getContentHref(item)} className="archive-item">
                     <time dateTime={item.publishedAt}>{item.publishedAt.slice(5)}</time>
-                    <strong>{item.title}</strong>
+                    <strong className="archive-item__title">
+                      {item.title}
+                      <AuthorshipBadge authorship={item.authorship} sourceType={item.sourceType} size="sm" className="archive-item__authorship" />
+                    </strong>
                     <span>{formatPublicContentType(item.type)}</span>
                   </Link>
                 ))}

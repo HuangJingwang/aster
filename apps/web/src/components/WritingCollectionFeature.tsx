@@ -1,4 +1,5 @@
 import { EditorialImage } from './EditorialImage';
+import { AuthorshipBadge } from './AuthorshipBadge';
 import Link from 'next/link';
 import { ArrowUpRight, PenLine } from 'lucide-react';
 import { getContentHref, type SiteContentItem } from '@/lib/content';
@@ -22,6 +23,12 @@ export function WritingCollectionFeature({ item, kind }: { item?: SiteContentIte
       <h2>{item.title}</h2>
       {cover && <EditorialImage src={cover.imageUrl} alt={cover.altText} />}
     </div>
-    <div className="writing-paper__foot"><time dateTime={item.publishedAt}>{formatArchiveDate(item.publishedAt)}</time><span>阅读全文 ↗</span></div>
+    <div className="writing-paper__foot">
+      <span className="writing-paper__foot-meta">
+        <time dateTime={item.publishedAt}>{formatArchiveDate(item.publishedAt)}</time>
+        <AuthorshipBadge authorship={item.authorship} sourceType={item.sourceType} size="sm" />
+      </span>
+      <span>阅读全文 ↗</span>
+    </div>
   </Link>;
 }

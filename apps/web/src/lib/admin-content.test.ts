@@ -771,6 +771,21 @@ describe('admin content helpers', () => {
       coverAssetId: '',
     });
   });
+
+  test('reads authorship setting from content form data', () => {
+    const formData = new FormData();
+    formData.set('title', 'AI Draft');
+    formData.set('slug', 'ai-draft');
+    formData.set('type', 'post');
+    formData.set('sourceType', 'original');
+    formData.set('authorship', 'ai-generated');
+    formData.set('visibility', 'public');
+    formData.set('bodyMarkdown', '# AI Draft');
+
+    expect(buildContentPayloadFromFormData(formData)).toMatchObject({
+      authorship: 'ai-generated',
+    });
+  });
 });
 
 function writeRepositoryContentFixture(records: unknown[]): string {

@@ -1,4 +1,5 @@
 export * from './content-types';
+export * from './content-authorship';
 export * from './content-public';
 export * from './content-routing';
 export * from './content-archive';

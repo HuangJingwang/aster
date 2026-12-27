@@ -47,6 +47,7 @@ describe('web content helpers', () => {
       'src/lib/content-taxonomy.ts',
       'src/lib/content-search.ts',
       'src/lib/content-seed.ts',
+      'src/lib/content-authorship.ts',
     ];
     const barrel = readFileSync(join(process.cwd(), 'src/lib/content.ts'), 'utf8');
 
@@ -55,6 +56,7 @@ describe('web content helpers', () => {
     }
 
     expect(barrel).toContain("export * from './content-types';");
+    expect(barrel).toContain("export * from './content-authorship';");
     expect(barrel).toContain("export * from './content-public';");
     expect(barrel).toContain("export * from './content-routing';");
     expect(barrel).toContain("export * from './content-archive';");
@@ -62,7 +64,7 @@ describe('web content helpers', () => {
     expect(barrel).toContain("export * from './content-taxonomy';");
     expect(barrel).toContain("export * from './content-search';");
     expect(barrel).toContain("export * from './content-seed';");
-    expect(barrel.split('\n')).toHaveLength(9);
+    expect(barrel.split('\n')).toHaveLength(10);
   });
 
   test('uses explicit and default post covers for seed featured items instead of the home workspace image', () => {

@@ -1,7 +1,10 @@
+import type { ContentAuthorship, ContentSourceType } from '@starry-summer/shared';
 import { EditorialImage } from './EditorialImage';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { buildArchiveSortHref } from '@/lib/archive-filter';
+import type { ContentAuthorshipFilter } from '@/lib/content-authorship';
+import { AuthorshipBadge } from './AuthorshipBadge';
 
 export interface SortableArchiveItem {
   id: string;
@@ -11,6 +14,8 @@ export interface SortableArchiveItem {
   title: string;
   excerpt?: string;
   pinned: boolean;
+  authorship?: ContentAuthorship;
+  sourceType?: ContentSourceType;
   taxonomyItems: Array<{ href: string; label: string }>;
   statsLabel: string;
   cover?: { imageUrl: string };
@@ -26,6 +31,7 @@ export interface SortableArchiveGroup {
 interface ContentArchiveActionsProps {
   query?: string;
   tag?: string;
+  authorship?: ContentAuthorshipFilter;
   sort: 'latest' | 'popular';
   sortAriaLabel: string;
   browseAriaLabel: string;
@@ -37,6 +43,7 @@ interface ContentArchiveActionsProps {
 export function ContentArchiveActions({
   query,
   tag,
+  authorship = 'all',
   sort,
   sortAriaLabel,
   browseAriaLabel,
@@ -47,10 +54,10 @@ export function ContentArchiveActions({
   return (
     <div className="posts-page-actions">
       <nav className="sort-tabs" aria-label={sortAriaLabel}>
-        <Link href={buildArchiveSortHref(baseHref, 'latest', query, tag)} aria-current={sort === 'latest' ? 'page' : undefined}>
+        <Link href={buildArchiveSortHref(baseHref, 'latest', query, tag, authorship)} aria-current={sort === 'latest' ? 'page' : undefined}>
           最新
         </Link>
-        <Link href={buildArchiveSortHref(baseHref, 'popular', query, tag)} aria-current={sort === 'popular' ? 'page' : undefined}>
+        <Link href={buildArchiveSortHref(baseHref, 'popular', query, tag, authorship)} aria-current={sort === 'popular' ? 'page' : undefined}>
           热门
         </Link>
       </nav>
@@ -83,6 +90,7 @@ export function ContentArchiveMarkup({ groups, contentLabel }: { groups: Sortabl
                 <span className="posts-archive-item__title">
                   {item.title}
                   {item.pinned ? <span className="posts-archive-item__pin">置顶</span> : null}
+                  <AuthorshipBadge authorship={item.authorship} sourceType={item.sourceType} size="sm" className="posts-archive-item__authorship" />
                 </span>
                 {item.excerpt && <span className="posts-archive-item__excerpt">{item.excerpt}</span>}
                 <span className="posts-archive-item__tags" aria-label={`${contentLabel}标签`}>

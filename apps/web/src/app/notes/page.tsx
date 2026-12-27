@@ -99,6 +99,8 @@ function toArchiveItem(item: SiteContentItem): SortableArchiveGroup['items'][num
     title: item.title,
     excerpt: item.summary,
     pinned: Boolean(item.pinned),
+    authorship: item.authorship,
+    sourceType: item.sourceType,
     taxonomyItems,
     statsLabel: `${item.likeCount ?? 0} 喜欢`,
     ...(cover ? { cover: { imageUrl: cover.imageUrl } } : {}),

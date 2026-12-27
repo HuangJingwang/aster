@@ -2,7 +2,7 @@
 
 import { renderMarkdown } from '@starry-summer/markdown';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { ContentSourceType, ContentStatus, ContentType, ContentVisibility, ProjectMetadata } from '@starry-summer/shared';
+import type { ContentAuthorship, ContentSourceType, ContentStatus, ContentType, ContentVisibility, ProjectMetadata } from '@starry-summer/shared';
 
 import {
   insertMarkdownAsset,
@@ -35,6 +35,7 @@ interface AdminContentFormInitialValue {
   seoDescription?: string;
   bodyMarkdown?: string;
   sourceType?: ContentSourceType;
+  authorship?: ContentAuthorship;
   sourceUrl?: string;
   coverAssetId?: string;
   coverImageUrl?: string;
