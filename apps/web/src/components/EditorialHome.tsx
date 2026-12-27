@@ -8,6 +8,7 @@ import { getContentHref } from '@/lib/content-routing';
 import { EditorialImage } from './EditorialImage';
 import { AuthorshipBadge } from './AuthorshipBadge';
 import { HeroCharacter, TiltMedia } from './EditorialMotion';
+import { WorkMacroVisual, type WorkMacroSlug } from './WorkMacroVisual';
 
 function buildHomeEntries(hasNotes: boolean) {
   return [
@@ -26,47 +27,42 @@ export interface HomeBenchmarkSummary {
 }
 
 interface HomeWorkShowcase {
+  slug: WorkMacroSlug;
   href: string;
   title: string;
   note: string;
   description: string;
-  previewSrc: string;
-  previewAlt: string;
 }
 
 function buildFeaturedWorks(benchmarkSummary: HomeBenchmarkSummary): HomeWorkShowcase[] {
   return [
     {
+      slug: 'voice-ai-benchmark',
       href: '/voice-benchmark',
       title: '中文 Voice AI 评测基准站',
       note: `${benchmarkSummary.editionCount} 期快照 · 速度 × 成本`,
       description: '把双周跟踪的 67 款语音模型速度和价格做成一张可筛选的活表，方便自己做选型权衡。',
-      previewSrc: '/images/projects/voice-benchmark-cover.jpg',
-      previewAlt: 'VOICE BENCHMARK · SPEED × COST：暖白洞石面上暗钛抛物线轨道托起四颗哑光陶瓷前沿球体与三颗磨砂玻璃对照点',
     },
     {
+      slug: 'voice-agent-lab',
       href: '/voice-lab',
       title: 'Mina / Voice Agent 推演沙箱',
       note: '6 节点交互沙箱',
       description: '把实时语音助手的前后台解耦、抢话停播和超时幂等重放，做成能一步步点着看的交互手记。',
-      previewSrc: '/images/projects/voice-lab-cover.jpg',
-      previewAlt: 'VOICE AGENT LAB · DUAL-LOOP SANDBOX：双平行哑光象牙白精密轨道、陶土声波旋钮、深岩状态块与青灰陶瓷核验环',
     },
     {
+      slug: 'agentic-self-heal-harness',
       href: '/projects/agentic-self-heal-harness',
       title: 'Agentic Self-Heal Harness',
       note: '隔离分支 · 四层熔断',
       description: '给自动修 Bug 的 Coding Agent 加上护栏：隔离 worktree、防循环熔断与反删断言。',
-      previewSrc: '/images/projects/agentic-self-heal-harness-cover.jpg',
-      previewAlt: 'SELF-HEAL HARNESS · ISOLATED GUARDRAIL：深灰页岩底座上的拉丝铝主干轨与钴蓝隔离卡槽、陶土熔断拨片及黄铜青灰核验珠',
     },
     {
+      slug: 'personal-llm-wiki',
       href: '/projects/personal-llm-wiki',
       title: 'Personal OKF / LLM Wiki',
       note: '离线知识图谱',
       description: '自己用的离线知识编译工具，把博客和复盘整理成双向链接卡片，断网也能多跳检索。',
-      previewSrc: '/images/projects/personal-llm-wiki-cover.jpg',
-      previewAlt: 'PERSONAL LLM WIKI · OFFLINE KNOWLEDGE：洞石拼白蜡木索引盒盛装彩色标签棉纸卡片，旁置黄铜串联五球陶瓷知识星图镇纸',
     },
   ];
 }
@@ -160,14 +156,7 @@ export function EditorialHome({
             <li key={work.href}>
               <Link href={work.href} className="home-work-card">
                 <div className="home-work-card__media">
-                  <EditorialImage
-                    src={work.previewSrc}
-                    alt={work.previewAlt}
-                    width="1024"
-                    height="640"
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <WorkMacroVisual slug={work.slug} editionCount={benchmarkSummary.editionCount} />
                 </div>
                 <div className="home-work-card__caption">
                   <div className="home-work-card__head">

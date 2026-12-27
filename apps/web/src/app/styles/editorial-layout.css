@@ -21,13 +21,12 @@
 :root[data-theme]:has(.reader-page) .editorial-header { width: min(1160px, calc(100% - 64px)); }
 
 /* A missing or failed cover leaves no empty media slot or spare grid column. */
-:root[data-theme] .journal-shell :is(.content-card__cover,.posts-archive-item__cover-preview,.project-showcase-card__thumbnail,.reader-cover,.home-feature-project-cover):not(:has(img)) { display: none; }
+:root[data-theme] .journal-shell :is(.content-card__cover,.posts-archive-item__cover-preview,.reader-cover,.home-feature-project-cover):not(:has(img)),
+:root[data-theme] .journal-shell .project-showcase-card__thumbnail:not(:has(img, .work-macro-visual)) { display: none; }
 :root[data-theme] .journal-shell .writing-paper__entry:not(:has(img)) { grid-template-columns: minmax(0, 1fr); }
 :root[data-theme] .journal-shell .writing-collection .posts-archive-item:not(:has(img)) { grid-template-columns: 64px minmax(0, 1fr); grid-template-areas: 'date title' 'date excerpt' 'date tags'; }
 :root[data-theme] .journal-shell .posts-archive-item__cover-preview { background: var(--journal-surface); border: 1px solid var(--journal-line); }
 :root[data-theme='summer-night'] .journal-shell .writing-collection .posts-archive-item__cover-preview img[src*="/images/voice-ai-and-voice-agents-primer/"][src$=".svg"],
-:root[data-theme='summer-night'] .journal-shell img[src*="/images/personal-llm-wiki-design/"][src$=".svg"],
-:root[data-theme='summer-night'] .journal-shell img[src*="/images/agentic-self-heal-harness-design/"][src$=".svg"],
 :root[data-theme='summer-night'] .journal-shell img[src*="/images/projects/"][src$=".svg"] {
   filter: invert(.89) hue-rotate(180deg) saturate(.95) contrast(.96);
 }
@@ -43,8 +42,8 @@
 /* Projects read as case studies, with a consistent framed preview. */
 :root[data-theme] .journal-shell .projects-page .project-showcase-card { padding: 36px 0; border: 0; border-top: 1px solid var(--journal-line); border-radius: 0; box-shadow: none; background: transparent; }
 :root[data-theme] .journal-shell .projects-page .project-showcase-card:hover { transform: none; box-shadow: none; }
-:root[data-theme] .journal-shell .project-showcase-card__header { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 36px; align-items: start; }
-:root[data-theme] .journal-shell .project-showcase-card__header:not(:has(img)) { grid-template-columns: minmax(0, 1fr); }
+:root[data-theme] .journal-shell .project-showcase-card__header { grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); gap: 36px; align-items: start; }
+:root[data-theme] .journal-shell .project-showcase-card__header:not(:has(img, .work-macro-visual)) { grid-template-columns: minmax(0, 1fr); }
 :root[data-theme] .journal-shell .project-showcase-card__intro { padding: 0; display: flex; flex-direction: column; min-width: 0; }
 :root[data-theme] .journal-shell .project-showcase-card__thumbnail { aspect-ratio: 16 / 10; background: var(--journal-surface); border: 1px solid var(--journal-line); border-radius: 10px; overflow: hidden; }
 :root[data-theme] .journal-shell .project-showcase-card__thumbnail img { object-fit: cover; padding: 0; background: transparent; }

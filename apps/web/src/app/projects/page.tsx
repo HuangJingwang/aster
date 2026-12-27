@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { AuthorshipBadge } from '@/components/AuthorshipBadge';
 import { EditorialImage } from '@/components/EditorialImage';
+import { hasWorkMacroVisual, WorkMacroVisual } from '@/components/WorkMacroVisual';
 
 import { SiteShell } from '@/components/SiteShell';
 import { ReaderReveal } from '@/components/ReaderMotion';
@@ -125,9 +126,15 @@ function ProjectShowcaseCard({ item }: { item: SiteContentItem }) {
   return (
     <article className="project-showcase-card">
       <div className="project-showcase-card__header">
-        {cover && <Link aria-label={`查看项目：${item.title}`} className="project-showcase-card__thumbnail" href={href}>
-          <TiltMedia className="reader-project-media"><EditorialImage src={cover.imageUrl} alt={cover.altText} loading="lazy" decoding="async" /></TiltMedia>
-        </Link>}
+        {hasWorkMacroVisual(item.slug) ? (
+          <Link aria-label={`查看项目：${item.title}`} className="project-showcase-card__thumbnail" href={href}>
+            <WorkMacroVisual slug={item.slug} />
+          </Link>
+        ) : cover ? (
+          <Link aria-label={`查看项目：${item.title}`} className="project-showcase-card__thumbnail" href={href}>
+            <TiltMedia className="reader-project-media"><EditorialImage src={cover.imageUrl} alt={cover.altText} loading="lazy" decoding="async" /></TiltMedia>
+          </Link>
+        ) : null}
 
         <div className="project-showcase-card__intro">
           <div className="project-showcase-card__title-row">

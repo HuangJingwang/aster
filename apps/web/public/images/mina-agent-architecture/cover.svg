@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" fill="none" role="img" aria-label="Mina Agent 架构设计：暖陶土与炭黑几何现代主义插画，三股输入波流穿过对称半圆棱镜化为秩序卡片">
+  <defs>
+    <filter id="clay-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="7" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="mono"/>
+      <feComponentTransfer in="mono" result="soft">
+        <feFuncA type="linear" slope="0.055"/>
+      </feComponentTransfer>
+      <feBlend mode="overlay" in="SourceGraphic" in2="soft"/>
+    </filter>
+  </defs>
+
+  <!-- Anthropic warm terracotta-clay editorial canvas -->
+  <rect width="960" height="600" fill="#D97A58"/>
+
+  <!-- Subtle architectural vertical composition band -->
+  <rect x="468" y="0" width="492" height="600" fill="#CE6D4B" fill-opacity="0.5"/>
+  <g stroke="#181C24" stroke-opacity="0.1" stroke-width="1">
+    <path d="M120 0V600M240 0V600M360 0V600M480 0V600M600 0V600M720 0V600M840 0V600"/>
+    <path d="M0 150H960M0 300H960M0 450H960"/>
+  </g>
+
+  <!-- Left zone: three multi-channel input wave streams -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M-20 182 C88 122 170 250 286 196 C352 166 400 220 468 232" stroke="#181C24" stroke-width="26"/>
+    <path d="M-20 302 C92 362 178 242 292 296 C356 326 404 300 468 300" stroke="#F6F1E7" stroke-width="26"/>
+    <path d="M-20 420 C96 368 184 476 296 410 C358 374 402 368 468 368" stroke="#26406E" stroke-width="26"/>
+  </g>
+
+  <!-- Center Anthropic signature offset semicircle architectural gate -->
+  <g>
+    <path d="M468 116 A184 184 0 0 0 468 484 Z" fill="#181C24"/>
+    <path d="M468 176 A124 124 0 0 1 468 424 Z" fill="#F6F1E7"/>
+    <circle cx="468" cy="300" r="42" fill="#26406E"/>
+    <circle cx="468" cy="300" r="14" fill="#F6F1E7"/>
+  </g>
+
+  <!-- Right zone: calm, structured, parallel controlled output streams & ordered cards -->
+  <g>
+    <!-- Top ordered output proposal card -->
+    <line x1="556" y1="204" x2="640" y2="204" stroke="#181C24" stroke-width="10" stroke-linecap="round"/>
+    <rect x="640" y="166" width="236" height="76" rx="12" fill="#F6F1E7"/>
+    <circle cx="676" cy="204" r="12" fill="#181C24"/>
+    <rect x="706" y="191" width="136" height="10" rx="5" fill="#181C24" fill-opacity="0.72"/>
+    <rect x="706" y="211" width="92" height="8" rx="4" fill="#181C24" fill-opacity="0.28"/>
+
+    <!-- Middle ordered output card -->
+    <line x1="592" y1="300" x2="640" y2="300" stroke="#F6F1E7" stroke-width="10" stroke-linecap="round"/>
+    <rect x="640" y="262" width="236" height="76" rx="12" fill="#181C24"/>
+    <circle cx="676" cy="300" r="12" fill="#D97A58"/>
+    <rect x="706" y="287" width="132" height="10" rx="5" fill="#F6F1E7" fill-opacity="0.9"/>
+    <rect x="706" y="307" width="84" height="8" rx="4" fill="#F6F1E7" fill-opacity="0.38"/>
+
+    <!-- Bottom ordered output card -->
+    <line x1="556" y1="396" x2="640" y2="396" stroke="#26406E" stroke-width="10" stroke-linecap="round"/>
+    <rect x="640" y="358" width="236" height="76" rx="12" fill="#26406E"/>
+    <circle cx="676" cy="396" r="12" fill="#F6F1E7"/>
+    <rect x="706" y="383" width="124" height="10" rx="5" fill="#F6F1E7" fill-opacity="0.88"/>
+    <rect x="706" y="403" width="98" height="8" rx="4" fill="#F6F1E7" fill-opacity="0.4"/>
+  </g>
+
+  <!-- Minimal corner registration ticks -->
+  <g stroke="#181C24" stroke-opacity="0.28" stroke-width="1.5">
+    <path d="M36 46V36H46M924 46V36H914M36 554V564H46M924 554V564H914"/>
+  </g>
+
+  <rect width="960" height="600" fill="transparent" filter="url(#clay-grain)"/>
+</svg>

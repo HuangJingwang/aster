@@ -1,40 +1,112 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" width="300" height="220" fill="none">
-  <rect width="300" height="220" fill="#F5F2EA"/>
-  <!-- Subtle editorial drafting grid -->
-  <g stroke="#E4DFD4" stroke-width="1">
-    <path d="M24 64H276M24 104H276M24 144H276M24 184H276"/>
-    <path d="M72 56V196M136 56V196M200 56V196M264 56V196"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" fill="none" role="img" aria-label="个人知识编译引擎：深青绿版画底色上散落卡片穿过几何拱门汇聚为金色知识星图">
+  <defs>
+    <filter id="riso-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" seed="11" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="mono"/>
+      <feComponentTransfer in="mono" result="soft">
+        <feFuncA type="linear" slope="0.06"/>
+      </feComponentTransfer>
+      <feBlend mode="overlay" in="SourceGraphic" in2="soft"/>
+    </filter>
+    <radialGradient id="wiki-glow" cx="68%" cy="50%" r="44%">
+      <stop offset="0%" stop-color="#255A56" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#112E2D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="arch-cream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6F0E4"/>
+      <stop offset="100%" stop-color="#E7DEC9"/>
+    </linearGradient>
+    <linearGradient id="ochre-band" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EBB253"/>
+      <stop offset="100%" stop-color="#D4882E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Deep forest-teal editorial print backdrop -->
+  <rect width="960" height="600" fill="#112E2D"/>
+  <rect width="960" height="600" fill="url(#wiki-glow)"/>
+
+  <!-- Subtle architectural drafting hairlines -->
+  <g stroke="#F4EFE6" stroke-opacity="0.075" stroke-width="1">
+    <path d="M96 0V600M240 0V600M384 0V600M528 0V600M672 0V600M816 0V600"/>
+    <path d="M0 120H960M0 240H960M0 360H960M0 480H960"/>
   </g>
-  <!-- Top editorial kicker matching site art direction -->
-  <text x="24" y="34" fill="#1F242C" font-family="'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">COMPILED WIKI</text>
-  <text x="24" y="49" fill="#7D766B" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, monospace" font-size="8.5" letter-spacing="0.8">OKF 0.2 · FTS5 + PPR</text>
-  <!-- Left raw sources stack (blogs, notes, git themes) -->
-  <rect x="28" y="80" width="46" height="16" rx="3" fill="#FFFDF8" stroke="#9A9285" stroke-width="2"/>
-  <rect x="28" y="106" width="46" height="16" rx="3" fill="#FFFDF8" stroke="#9A9285" stroke-width="2"/>
-  <rect x="28" y="132" width="46" height="16" rx="3" fill="#FFFDF8" stroke="#9A9285" stroke-width="2"/>
-  <line x1="36" y1="88" x2="62" y2="88" stroke="#7D766B" stroke-width="2" stroke-linecap="round"/>
-  <line x1="36" y1="114" x2="58" y2="114" stroke="#7D766B" stroke-width="2" stroke-linecap="round"/>
-  <line x1="36" y1="140" x2="64" y2="140" stroke="#7D766B" stroke-width="2" stroke-linecap="round"/>
-  <!-- Compilation pipeline lines converging into graph hub -->
-  <path d="M74 88 H96 L112 114" stroke="#2D56C8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M74 114 H140" stroke="#2D56C8" stroke-width="3" stroke-linecap="round"/>
-  <path d="M74 140 H96 L112 114" stroke="#2D56C8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M132 108 L142 114 L132 120" stroke="#2D56C8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- Multi-hop bidirectional knowledge graph -->
-  <g stroke-width="2.4" stroke-linecap="round">
-    <line x1="176" y1="114" x2="216" y2="82" stroke="#1E293B"/>
-    <line x1="176" y1="114" x2="250" y2="114" stroke="#2D56C8"/>
-    <line x1="176" y1="114" x2="216" y2="150" stroke="#C8532F"/>
-    <line x1="216" y1="82" x2="250" y2="114" stroke="#267D73" stroke-dasharray="3 4"/>
-    <line x1="216" y1="150" x2="250" y2="114" stroke="#267D73" stroke-dasharray="3 4"/>
+
+  <!-- Left zone: scattered archival note fragments drifting toward the compiler arch -->
+  <g transform="translate(88, 128) rotate(-8)">
+    <rect width="128" height="72" rx="6" fill="#F4EFE6" fill-opacity="0.92"/>
+    <rect x="16" y="18" width="54" height="6" rx="3" fill="#112E2D" fill-opacity="0.32"/>
+    <rect x="16" y="34" width="90" height="5" rx="2.5" fill="#112E2D" fill-opacity="0.18"/>
+    <rect x="16" y="48" width="68" height="5" rx="2.5" fill="#112E2D" fill-opacity="0.14"/>
   </g>
-  <!-- Graph nodes: central hub, concept, pattern, ADR -->
-  <circle cx="176" cy="114" r="14" fill="#FFFDF8" stroke="#1E293B" stroke-width="4"/>
-  <circle cx="176" cy="114" r="4.5" fill="#2D56C8"/>
-  <circle cx="216" cy="82" r="9" fill="#FFFDF8" stroke="#2D56C8" stroke-width="3.5"/>
-  <circle cx="250" cy="114" r="10" fill="#FFFDF8" stroke="#267D73" stroke-width="3.5"/>
-  <circle cx="216" cy="150" r="9" fill="#FFFDF8" stroke="#C8532F" stroke-width="3.5"/>
-  <!-- Bottom minimal legend -->
-  <text x="28" y="176" fill="#5A554D" font-family="'SF Mono', ui-monospace, monospace" font-size="8.5" font-weight="600">SOURCES</text>
-  <text x="158" y="176" fill="#2D56C8" font-family="'SF Mono', ui-monospace, monospace" font-size="8.5" font-weight="600">GRAPH · LLMS.TXT</text>
+  <g transform="translate(116, 256) rotate(4)">
+    <rect width="136" height="74" rx="6" fill="url(#ochre-band)"/>
+    <rect x="18" y="20" width="64" height="6" rx="3" fill="#112E2D" fill-opacity="0.4"/>
+    <rect x="18" y="36" width="96" height="5" rx="2.5" fill="#112E2D" fill-opacity="0.22"/>
+    <rect x="18" y="50" width="58" height="5" rx="2.5" fill="#112E2D" fill-opacity="0.16"/>
+  </g>
+  <g transform="translate(92, 396) rotate(-5)">
+    <rect width="124" height="68" rx="6" fill="#D56241"/>
+    <rect x="16" y="18" width="56" height="6" rx="3" fill="#F6F0E4" fill-opacity="0.72"/>
+    <rect x="16" y="34" width="84" height="5" rx="2.5" fill="#F6F0E4" fill-opacity="0.42"/>
+    <rect x="16" y="47" width="62" height="5" rx="2.5" fill="#F6F0E4" fill-opacity="0.28"/>
+  </g>
+
+  <!-- Flowing compilation trajectories converging through the geometric arch -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M214 166 C296 166 322 252 404 286" stroke="#F4EFE6" stroke-opacity="0.55" stroke-width="2.2" stroke-dasharray="5 7"/>
+    <path d="M250 296 C312 296 344 300 404 300" stroke="#EBB253" stroke-opacity="0.88" stroke-width="2.8"/>
+    <path d="M216 426 C298 426 324 348 404 314" stroke="#E07250" stroke-opacity="0.78" stroke-width="2.2" stroke-dasharray="5 7"/>
+  </g>
+
+  <!-- Center Anthropic-style modernist offset geometric arch / compiler prism -->
+  <g>
+    <path d="M356 492 V264 A118 118 0 0 1 474 146 H490 V492 Z" fill="#1E4B48"/>
+    <path d="M388 492 V276 A92 92 0 0 1 480 184 V492 Z" fill="url(#arch-cream)"/>
+    <path d="M480 184 A92 92 0 0 1 572 276 V492 H480 Z" fill="#183F3D" stroke="#F4EFE6" stroke-opacity="0.22" stroke-width="1.5"/>
+    <!-- Vertical axis registration line -->
+    <line x1="480" y1="86" x2="480" y2="528" stroke="#EBB253" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="4 6"/>
+  </g>
+
+  <!-- Right zone: harmonic compiled knowledge constellation -->
+  <g transform="translate(664, 300)">
+    <!-- Outer concentric editorial arcs -->
+    <circle r="196" stroke="#F4EFE6" stroke-opacity="0.14" stroke-width="1.5"/>
+    <circle r="136" stroke="#EBB253" stroke-opacity="0.34" stroke-width="1.5" stroke-dasharray="6 8"/>
+    <circle r="76" stroke="#F4EFE6" stroke-opacity="0.24" stroke-width="1.5"/>
+    <!-- Offset Bauhaus half-circle accent -->
+    <path d="M0 -136 A136 136 0 0 1 136 0 H0 Z" fill="#EBB253" fill-opacity="0.12"/>
+    <path d="M0 136 A136 136 0 0 1 -136 0 H0 Z" fill="#D56241" fill-opacity="0.14"/>
+
+    <!-- Bidirectional graph chords -->
+    <g stroke-width="2.2" stroke-linecap="round">
+      <line x1="0" y1="0" x2="-96" y2="-96" stroke="#F4EFE6" stroke-opacity="0.72"/>
+      <line x1="0" y1="0" x2="118" y2="-68" stroke="#EBB253"/>
+      <line x1="0" y1="0" x2="128" y2="52" stroke="#F4EFE6" stroke-opacity="0.68"/>
+      <line x1="0" y1="0" x2="-34" y2="132" stroke="#E07250"/>
+      <line x1="0" y1="0" x2="-142" y2="12" stroke="#62B6AA"/>
+      <line x1="-96" y1="-96" x2="118" y2="-68" stroke="#F4EFE6" stroke-opacity="0.32" stroke-dasharray="4 6"/>
+      <line x1="118" y1="-68" x2="128" y2="52" stroke="#EBB253" stroke-opacity="0.5"/>
+      <line x1="128" y1="52" x2="-34" y2="132" stroke="#F4EFE6" stroke-opacity="0.32" stroke-dasharray="4 6"/>
+      <line x1="-34" y1="132" x2="-142" y2="12" stroke="#62B6AA" stroke-opacity="0.55"/>
+    </g>
+
+    <!-- Nodes: central compiled hub + typed satellite nodes -->
+    <circle cx="0" cy="0" r="28" fill="#F4EFE6"/>
+    <circle cx="0" cy="0" r="11" fill="#112E2D"/>
+    <circle cx="-96" cy="-96" r="16" fill="#EBB253"/>
+    <circle cx="118" cy="-68" r="20" fill="#F4EFE6"/>
+    <circle cx="118" cy="-68" r="8" fill="#D56241"/>
+    <circle cx="128" cy="52" r="14" fill="#62B6AA"/>
+    <circle cx="-34" cy="132" r="18" fill="#D56241"/>
+    <circle cx="-142" cy="12" r="13" fill="#F4EFE6" stroke="#112E2D" stroke-width="4"/>
+  </g>
+
+  <!-- Minimal corner registration ticks (editorial print aesthetic, zero text) -->
+  <g stroke="#F4EFE6" stroke-opacity="0.32" stroke-width="1.5">
+    <path d="M36 46V36H46M924 46V36H914M36 554V564H46M924 554V564H914"/>
+  </g>
+
+  <!-- Subtle print grain overlay -->
+  <rect width="960" height="600" fill="transparent" filter="url(#riso-grain)"/>
 </svg>

@@ -27,8 +27,8 @@
     "series": [
       "AI Agent 工程实践"
     ],
-    "coverImageUrl": "/images/personal-llm-wiki-design/cover.jpg",
-    "coverAltText": "COMPILED WIKI · OKF 0.2 GRAPH：暖白微粒纸底上手作棉纸卡片与洞石隔片引出钴蓝和陶土纸带，交织成哑光陶瓷球状知识星图",
+    "coverImageUrl": "/images/personal-llm-wiki-design/cover.svg",
+    "coverAltText": "个人知识编译引擎概念版画：深青绿底色上散落卡片穿过几何拱门，汇聚为暖金与象牙白知识星图",
     "allowComments": true,
     "viewCount": 0,
     "likeCount": 0
@@ -61,8 +61,8 @@
     "series": [
       "AI Agent 工程实践"
     ],
-    "coverImageUrl": "/images/agentic-self-heal-harness-design/cover.jpg",
-    "coverAltText": "SELF-HEAL LOOP · WORKTREE BREAKER：暖白纸底上粗砺深岩主干旁伸出钴蓝陶瓷受控闭环，穿过陶土熔断拱门与青灰核验圆环后回归",
+    "coverImageUrl": "/images/agentic-self-heal-harness-design/cover.svg",
+    "coverAltText": "Agent 自愈框架工程蓝图：普鲁士蓝坐标底图上受保护主干线、隔离自愈旁路、四层熔断门禁与翠绿核验环",
     "allowComments": true,
     "viewCount": 0,
     "likeCount": 0
@@ -129,8 +129,8 @@
     "series": [
       "Project Archive"
     ],
-    "coverImageUrl": "/images/projects/voice-benchmark-cover.jpg",
-    "coverAltText": "VOICE BENCHMARK · SPEED × COST：暖白洞石面上暗钛抛物线轨道托起四颗哑光陶瓷前沿球体与三颗磨砂玻璃对照点",
+    "coverImageUrl": "/images/projects/voice-benchmark-preview.png",
+    "coverAltText": "中文 Voice AI 评测基准站速度与成本权衡散点图界面",
     "project": {
       "status": "active",
       "links": {
@@ -177,8 +177,8 @@
     "series": [
       "Project Archive"
     ],
-    "coverImageUrl": "/images/projects/voice-lab-cover.jpg",
-    "coverAltText": "VOICE AGENT LAB · DUAL-LOOP SANDBOX：双平行哑光象牙白精密轨道、陶土声波旋钮、深岩状态块与青灰陶瓷核验环",
+    "coverImageUrl": "/images/projects/voice-lab-notebook.png",
+    "coverAltText": "Mina Voice Agent 六模块交互拓扑与状态机推演界面",
     "project": {
       "status": "active",
       "links": {
@@ -225,8 +225,8 @@
     "series": [
       "Project Archive"
     ],
-    "coverImageUrl": "/images/projects/agentic-self-heal-harness-cover.jpg",
-    "coverAltText": "SELF-HEAL HARNESS · ISOLATED GUARDRAIL：深灰页岩底座上的拉丝铝主干轨与钴蓝隔离卡槽、陶土熔断拨片及黄铜青灰核验珠",
+    "coverImageUrl": "/images/projects/agentic-self-heal-harness-studio.png",
+    "coverAltText": "Agentic Self-Heal Harness Studio 30 次验证健康时间线与四层熔断控制台",
     "project": {
       "status": "active",
       "links": {
@@ -269,8 +269,8 @@
       "Graph Retrieval",
       "llms.txt"
     ],
-    "coverImageUrl": "/images/projects/personal-llm-wiki-cover.jpg",
-    "coverAltText": "PERSONAL LLM WIKI · OFFLINE KNOWLEDGE：洞石拼白蜡木索引盒盛装彩色标签棉纸卡片，旁置黄铜串联五球陶瓷知识星图镇纸",
+    "coverImageUrl": "/images/projects/personal-llm-wiki-workbench.png",
+    "coverAltText": "Personal OKF / LLM Wiki 离线双向链接知识图谱与检索工作台",
     "project": {
       "status": "active",
       "links": {
@@ -345,8 +345,8 @@
       "Voice Agent"
     ],
     "series": [],
-    "coverImageUrl": "/images/mina-agent-architecture/cover.jpg",
-    "coverAltText": "MINA AGENT · CONTROLLED FLOW：钴蓝、陶土与深蓝三道染纸输入流穿过象牙白陶瓷棱镜，在右侧理顺输出为两张秩序折页卡片",
+    "coverImageUrl": "/images/mina-agent-architecture/cover.svg",
+    "coverAltText": "Mina Agent 架构几何插画：暖陶土与炭黑现代主义构图，三股多路输入波流穿过对称半圆门禁转为秩序输出卡片",
     "viewCount": 0,
     "likeCount": 0,
     "allowComments": true,
