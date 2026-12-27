@@ -6,7 +6,6 @@ import {
   ArrowUpRight,
   Bookmark,
   Code2,
-  Disc3,
   Feather,
   Layers,
   MessageCircle,
@@ -22,13 +21,7 @@ import { EditorialImage } from './EditorialImage';
 import { HeroCharacter } from './EditorialMotion';
 import { HomeLiveGreeting } from './HomeLiveGreeting';
 import { HomeShowcaseStage, type HomeShowcaseWork } from './HomeShowcaseStage';
-
-const lyricLines = [
-  '去向同样地方的人很多',
-  '而走在角落的人却只有我',
-  '我只想静静离开独自徘徊',
-  '在这陌生却最自由的时刻',
-] as const;
+import { HomeVinylPlayer } from './HomeVinylPlayer';
 
 function buildHomeEntries(hasNotes: boolean) {
   return [
@@ -170,8 +163,6 @@ export function EditorialHome({
   const musicAttr = favoriteShare?.attribution ?? '专辑 · 包含《小行迹》《我记得》等';
   const musicCover = favoriteShare?.avatarSrc ?? '/images/recommended-shares/zhao-lei-shuqianjie-shaonian.jpg';
   const musicCoverAlt = favoriteShare?.avatarAlt ?? '赵雷《署前街少年》专辑封面';
-  const musicHref = favoriteShare?.url ?? '/moments';
-  const musicExternal = /^https?:\/\//i.test(musicHref);
 
   return (
     <main id="main-content" tabIndex={-1} className="editorial-home editorial-home--compact">
@@ -237,7 +228,7 @@ export function EditorialHome({
                 <HeroCharacter />
               </div>
 
-              <Link className="home-float-chip home-float-chip--music" href="/moments?kind=favorite">
+              <a className="home-float-chip home-float-chip--music" href="#music-player">
                 <span className="home-float-chip__cover" aria-hidden="true">
                   <EditorialImage
                     src={musicCover}
@@ -252,7 +243,7 @@ export function EditorialHome({
                   <small>常听</small>
                   <strong>署前街少年</strong>
                 </span>
-              </Link>
+              </a>
 
               <Link className="home-float-chip home-float-chip--wiki" href="/wiki">
                 <span className="home-float-chip__dot" aria-hidden="true" />
@@ -324,54 +315,13 @@ export function EditorialHome({
         </div>
 
         <div className="home-story-grid">
-          <article className="home-vinyl-card" aria-labelledby="daily-music-title">
-            <div className="home-vinyl-card__top">
-              <span className="home-card-kicker" id="daily-music-title">
-                <Disc3 size={14} aria-hidden="true" />
-                最近常听
-              </span>
-              <Link href="/moments?kind=favorite">
-                日常爱好 <ArrowUpRight size={13} aria-hidden="true" />
-              </Link>
-            </div>
-
-            <a
-              className="home-vinyl-feature"
-              href={musicHref}
-              target={musicExternal ? '_blank' : undefined}
-              rel={musicExternal ? 'noopener noreferrer' : undefined}
-            >
-              <span className="home-vinyl-sleeve">
-                <span className="home-vinyl-disc" aria-hidden="true" />
-                <span className="home-music-cover">
-                  <EditorialImage
-                    src={musicCover}
-                    alt={musicCoverAlt}
-                    width="200"
-                    height="200"
-                    loading="eager"
-                    decoding="async"
-                    fallback={<Disc3 size={24} aria-hidden="true" />}
-                  />
-                </span>
-              </span>
-              <span className="home-music-copy">
-                <strong>{musicName}</strong>
-                <small>{musicDesc}</small>
-                <em>{musicAttr}</em>
-              </span>
-              <ArrowUpRight size={16} className="home-music-arrow" aria-hidden="true" />
-            </a>
-
-            <figure className="home-lyric-card" aria-label="喜欢的歌词">
-              <blockquote>
-                {lyricLines.map((line) => (
-                  <p key={line}>{line}</p>
-                ))}
-              </blockquote>
-              <figcaption>—— 赵雷《小行迹》</figcaption>
-            </figure>
-          </article>
+          <HomeVinylPlayer
+            fallbackName={musicName}
+            fallbackDesc={musicDesc}
+            fallbackAttr={musicAttr}
+            fallbackCover={musicCover}
+            fallbackCoverAlt={musicCoverAlt}
+          />
 
           <div className="home-story-stack">
             <article className="home-story-panel home-story-panel--note" aria-labelledby="daily-moment-title">

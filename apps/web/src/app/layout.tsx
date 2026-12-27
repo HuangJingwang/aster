@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
 
+import { GlobalMusicDock } from '@/components/GlobalMusicDock';
+import { MusicPlayerProvider } from '@/components/MusicPlayerProvider';
 import { PersistentPublicBackground } from '@/components/PersistentPublicBackground';
 import { PublicPersistentNav } from '@/components/PublicPersistentNav';
 import { getPublicContent } from '@/lib/content-public';
 import { getContentHref } from '@/lib/content-routing';
+import { loadMusicPlaylist } from '@/lib/music-playlist';
 import { buildPublicNavigation } from '@/lib/navigation';
 import { loadSiteContent } from '@/lib/public-content';
 import { buildSiteMetadata, resolvePublicSiteUrl } from '@/lib/seo';
@@ -19,6 +22,7 @@ import './styles/reader.css';
 import './styles/writing-collection.css';
 import './styles/editorial-layout.css';
 import './styles/command-palette.css';
+import './styles/music-player.css';
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await loadSiteSettings();
@@ -34,6 +38,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const [settings, content] = await Promise.all([loadSiteSettings(), loadSiteContent()]);
+  const musicPlaylist = loadMusicPlaylist();
   const navItems = buildPublicNavigation(settings.navigation);
   const commandEntries = getPublicContent(content)
     .filter((item) => item.type === 'post' || item.type === 'project')
@@ -54,9 +59,12 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <script id="theme-init" dangerouslySetInnerHTML={{ __html: getThemeInitScript() }} />
       </head>
       <body>
-        <PersistentPublicBackground />
-        <PublicPersistentNav title={settings.profile.title} navItems={navItems} commandEntries={commandEntries} />
-        {children}
+        <MusicPlayerProvider initialTracks={musicPlaylist.tracks}>
+          <PersistentPublicBackground />
+          <PublicPersistentNav title={settings.profile.title} navItems={navItems} commandEntries={commandEntries} />
+          {children}
+          <GlobalMusicDock />
+        </MusicPlayerProvider>
       </body>
     </html>
   );
