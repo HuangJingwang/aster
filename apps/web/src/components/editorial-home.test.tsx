@@ -110,16 +110,30 @@ test('homepage renders warm living two-column stream, daily fragments, and light
     <EditorialHome
       articles={[{ id: 'a1', slug: 'a1', title: 'Test', type: 'post', status: 'published', visibility: 'public', publishedAt: '2026-12-27' }]}
       projects={[]}
+      curatedShares={[{
+        name: 'Superpowers',
+        url: 'https://github.com/obra/superpowers',
+        logo: 'SP',
+        avatarSrc: '/images/recommended-shares/superpowers-avatar.jpg',
+        avatarAlt: 'Superpowers GitHub 项目图标',
+        description: 'test',
+        tags: ['开源项目'],
+        stars: 5,
+      }]}
     />,
   );
   expect(html).toContain('home-daily-rail');
   expect(html).toContain('赵雷《署前街少年》');
+  expect(html).toContain('/images/recommended-shares/zhao-lei-shuqianjie-shaonian.jpg');
+  expect(html).toContain('home-music-cover');
+  expect(html).toContain('home-mini-picks__avatar');
   expect(html).toContain('home-work-tile');
   expect(html).toContain('/projects/qq-fish');
   for (const cover of [
     'images/personal-llm-wiki-design/cover.svg',
     'images/agentic-self-heal-harness-design/cover.svg',
     'images/mina-agent-architecture/cover.svg',
+    'images/recommended-shares/zhao-lei-shuqianjie-shaonian.jpg',
   ]) {
     expect(existsSync(join(process.cwd(), 'public', cover))).toBe(true);
   }

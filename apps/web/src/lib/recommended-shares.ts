@@ -249,6 +249,8 @@ export const recommendedShares: RecommendedShare[] = [
     name: '赵雷《署前街少年》',
     url: 'https://music.apple.com/us/album/%E5%B0%8F%E8%A1%8C%E8%BF%B9/1722409787?i=1722409795',
     logo: '雷',
+    avatarSrc: '/images/recommended-shares/zhao-lei-shuqianjie-shaonian.jpg',
+    avatarAlt: '赵雷《署前街少年》专辑封面',
     description: '平时常听的一张专辑，尤其是《小行迹》。',
     tags: ['日常爱好'],
     kind: 'favorite',

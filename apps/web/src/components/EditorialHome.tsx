@@ -123,6 +123,8 @@ export function EditorialHome({
   const musicName = favoriteShare?.name ?? '赵雷《署前街少年》';
   const musicDesc = favoriteShare?.description ?? '平时常听的一张专辑，尤其是《小行迹》。';
   const musicAttr = favoriteShare?.attribution ?? '专辑 · 包含《小行迹》《我记得》等';
+  const musicCover = favoriteShare?.avatarSrc ?? '/images/recommended-shares/zhao-lei-shuqianjie-shaonian.jpg';
+  const musicCoverAlt = favoriteShare?.avatarAlt ?? '赵雷《署前街少年》专辑封面';
   const musicHref = favoriteShare?.url ?? '/moments';
   const musicExternal = /^https?:\/\//i.test(musicHref);
 
@@ -251,8 +253,16 @@ export function EditorialHome({
             target={musicExternal ? '_blank' : undefined}
             rel={musicExternal ? 'noopener noreferrer' : undefined}
           >
-            <span className="home-music-disc" aria-hidden="true">
-              <Disc3 size={20} />
+            <span className="home-music-cover">
+              <EditorialImage
+                src={musicCover}
+                alt={musicCoverAlt}
+                width="112"
+                height="112"
+                loading="eager"
+                decoding="async"
+                fallback={<Disc3 size={20} aria-hidden="true" />}
+              />
             </span>
             <span className="home-music-copy">
               <strong>{musicName}</strong>
@@ -266,6 +276,18 @@ export function EditorialHome({
               {curatedShares.map((share) => (
                 <li key={share.name}>
                   <a href={share.url} target="_blank" rel="noopener noreferrer">
+                    {share.avatarSrc ? (
+                      <span className="home-mini-picks__avatar" aria-hidden="true">
+                        <EditorialImage
+                          src={share.avatarSrc}
+                          alt=""
+                          width="20"
+                          height="20"
+                          loading="eager"
+                          decoding="async"
+                        />
+                      </span>
+                    ) : null}
                     <span className="home-mini-picks__name">{share.name}</span>
                     <span className="home-mini-picks__tag">{share.tags[0] ?? '推荐'}</span>
                     <ArrowUpRight size={12} aria-hidden="true" />

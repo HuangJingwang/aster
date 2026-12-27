@@ -108,7 +108,7 @@ describe('recommended share page', () => {
       ['LINUX DO', '/images/recommended-shares/linux-do-logo.svg', 'LINUX DO 网站图标'],
       ['小林面试笔记', '/images/recommended-shares/xiaolinnote-logo.png', '小林面试笔记图标'],
       ['Agent知识库这些年：从Rag到OKF0.2', undefined, undefined],
-      ['赵雷《署前街少年》', undefined, undefined],
+      ['赵雷《署前街少年》', '/images/recommended-shares/zhao-lei-shuqianjie-shaonian.jpg', '赵雷《署前街少年》专辑封面'],
     ]);
     expect(
       recommendedShares
