@@ -39,23 +39,25 @@ describe('/voice-benchmark page & interactive dashboard', () => {
   });
 
   test('server-renders the benchmark page with latest edition, Pareto SVG, and honest null placeholders', () => {
+    const dataset = loadVoiceBenchmarkDataset();
+    const latest = dataset.editions[dataset.editions.length - 1]!;
     const html = renderToStaticMarkup(<VoiceBenchmarkPage />);
     expect(html).toContain('中文 Voice AI 评测基准站');
-    expect(html).toContain('Gemini 4 Live (High)');
-    expect(html).toContain('Phonic 1.1 (High)');
-    expect(html).toContain('/posts/voice-model-comparison-20261213');
+    expect(html).toContain(latest.entries[0]!.name);
+    expect(html).toContain(`/posts/${latest.articleSlug}`);
     expect(html).toContain('vb-pareto-svg');
     expect(html).toContain('—');
   });
 
   test('supports edition switching, track filtering, scenario presets, and side-by-side comparison', async () => {
     const dataset = loadVoiceBenchmarkDataset();
+    const latest = dataset.editions[dataset.editions.length - 1]!;
     await act(async () => {
       root.render(<VoiceBenchmarkApp dataset={dataset} />);
     });
 
-    // Default latest edition 2026-12-13 shows Gemini 4 Live
-    expect(host.textContent).toContain('Gemini 4 Live (High)');
+    // Default latest edition shows its entries
+    expect(host.textContent).toContain(latest.entries[0]!.name);
 
     // Quick compare Top 3 opens the comparison matrix
     const quickCompareBtn = [...host.querySelectorAll('button')].find((b) =>
@@ -66,7 +68,13 @@ describe('/voice-benchmark page & interactive dashboard', () => {
     expect(host.querySelector('.vb-compare-matrix')).not.toBeNull();
     expect(host.querySelectorAll('.vb-compare-matrix thead th').length).toBe(4); // label col + 3 models
 
-    // Switch track to ASR
+    // Switch edition to 2026-12-13 and filter ASR track
+    const dec13Btn = [...host.querySelectorAll<HTMLButtonElement>('.vb-edition-pills button')].find((b) =>
+      b.textContent?.includes('2026-12-13'),
+    )!;
+    await act(async () => dec13Btn.click());
+    expect(host.textContent).toContain('Gemini 4 Live (High)');
+
     const asrTab = [...host.querySelectorAll<HTMLButtonElement>('.vb-track-tabs button')].find((b) =>
       b.textContent?.includes('ASR'),
     )!;

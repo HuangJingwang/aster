@@ -14,8 +14,8 @@ const publishedSlugs = new Set((Array.isArray(publicContent) ? publicContent : p
 // 1. Validate real repository snapshots.json against public-content.json
 const realCheck = validateBenchmarkDataset(realDataset, { publishedSlugs });
 assert.equal(realCheck.valid, true, `Expected real snapshots.json to be valid, got: ${realCheck.errors.join('; ')}`);
-assert.equal(realCheck.stats.editionCount, 4);
-assert.equal(realCheck.stats.latestEditionId, '2026-12-13');
+assert.ok(realCheck.stats.editionCount >= 5, `Expected >= 5 editions, got ${realCheck.stats.editionCount}`);
+assert.ok(realCheck.stats.latestEditionId >= '2026-12-27');
 
 // 2. Reject non-monotonic edition IDs, missing article slugs, duplicate ids, and unverified $0 cost
 const brokenDataset = {
@@ -106,23 +106,31 @@ assert.ok(brokenCheck.errors.some((e) => e.includes('duplicate entry id')));
 assert.ok(brokenCheck.errors.some((e) => e.includes('invalid track')));
 assert.ok(brokenCheck.errors.some((e) => e.includes('monotonically increasing')));
 
-// 3. Summary compares latest vs previous edition accurately
-const summary = buildBiweeklySummary(realDataset);
-assert.equal(summary.latestEditionId, '2026-12-13');
-assert.equal(summary.previousEditionId, '2026-11-29');
-assert.ok(summary.added.some((item) => item.id === 'gemini-4-live-high'));
-assert.ok(summary.added.some((item) => item.id === 'moss-live'));
-assert.ok(summary.markdown.includes('Gemini 4 Live (High)'));
-assert.ok(summary.markdown.includes('v2.1'));
+// 3. Summary compares latest vs previous edition accurately (and preserves 2026-12-13 diff accuracy)
+const dec13Slice = { ...realDataset, editions: realDataset.editions.filter((e) => e.editionId <= '2026-12-13') };
+const dec13Summary = buildBiweeklySummary(dec13Slice);
+assert.equal(dec13Summary.latestEditionId, '2026-12-13');
+assert.equal(dec13Summary.previousEditionId, '2026-11-29');
+assert.ok(dec13Summary.added.some((item) => item.id === 'gemini-4-live-high'));
+assert.ok(dec13Summary.added.some((item) => item.id === 'moss-live'));
+assert.ok(dec13Summary.markdown.includes('Gemini 4 Live (High)'));
+assert.ok(dec13Summary.markdown.includes('v2.1'));
 
-// 4. Scaffold creates a valid forward edition draft and rejects past dates
+const latestSummary = buildBiweeklySummary(realDataset);
+assert.equal(latestSummary.latestEditionId, realCheck.stats.latestEditionId);
+assert.ok(latestSummary.previousEditionId < latestSummary.latestEditionId);
+
+// 4. Scaffold creates a valid forward edition draft and rejects past/current dates
+const latestDate = new Date(`${realCheck.stats.latestEditionId}T00:00:00Z`);
+const nextDate = new Date(latestDate.getTime() + 14 * 86400_000).toISOString().slice(0, 10);
+const nextSlug = `voice-model-comparison-${nextDate.replace(/-/g, '')}`;
 const draft = scaffoldNewEdition(realDataset, {
-  editionId: '2026-12-27',
-  periodLabel: '2026.12.14 — 12.27',
+  editionId: nextDate,
+  periodLabel: `Future ${nextDate}`,
 });
-assert.equal(draft.editionId, '2026-12-27');
-assert.equal(draft.articleSlug, 'voice-model-comparison-20261227');
+assert.equal(draft.editionId, nextDate);
+assert.equal(draft.articleSlug, nextSlug);
 assert.ok(draft.entries.length >= 45);
-assert.throws(() => scaffoldNewEdition(realDataset, { editionId: '2026-12-13' }), /strictly greater/);
+assert.throws(() => scaffoldNewEdition(realDataset, { editionId: realCheck.stats.latestEditionId }), /strictly greater/);
 
 console.log('voice benchmark sync tests passed');

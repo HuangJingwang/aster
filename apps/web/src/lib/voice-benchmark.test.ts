@@ -16,13 +16,16 @@ import { loadVoiceBenchmarkDataset } from './voice-benchmark-repository';
 describe('voice benchmark core library', () => {
   const dataset = loadVoiceBenchmarkDataset();
 
-  test('loads all 4 verified biweekly editions with zero unverified $0 cost values', () => {
-    expect(dataset.editions.map((e) => e.editionId)).toEqual([
+  test('loads all verified biweekly editions with zero unverified $0 cost values', () => {
+    const editionIds = dataset.editions.map((e) => e.editionId);
+    expect(editionIds.slice(0, 5)).toEqual([
       '2026-11-01',
       '2026-11-15',
       '2026-11-29',
       '2026-12-13',
+      '2026-12-27',
     ]);
+    expect(dataset.editions.length).toBeGreaterThanOrEqual(5);
 
     for (const edition of dataset.editions) {
       expect(edition.entries.length).toBeGreaterThan(50);
