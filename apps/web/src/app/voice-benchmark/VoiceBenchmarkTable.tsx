@@ -1,7 +1,7 @@
 'use client';
 
 import { Fragment } from 'react';
-import { Check, ExternalLink, Search, Sparkles } from 'lucide-react';
+import { ArrowDown, ArrowUp, Check, Download, ExternalLink, Search, Sparkles } from 'lucide-react';
 
 import {
   formatMetricValue,
@@ -70,6 +70,59 @@ export function VoiceBenchmarkTable({
   onToggleExpandRow,
   onResetFilters,
 }: VoiceBenchmarkTableProps) {
+  const handleExportCsv = () => {
+    const headers = ['model', 'provider', 'track', 'deployment', 'compositeIndex', 'reasoningBba', 'agenticTask', 'ttfaSec', 'interruptStopSec', 'costUsdPerHour', 'arenaElo'];
+    const escCsv = (val: unknown) => {
+      const s = val === null || val === undefined ? '' : String(val);
+      return /[",\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;
+    };
+    const lines = [
+      headers.join(','),
+      ...filteredEntries.map((e) =>
+        [
+          e.name,
+          e.provider,
+          e.track,
+          e.deployment,
+          e.metrics.compositeIndex,
+          e.metrics.reasoningBba,
+          e.metrics.agenticTask,
+          e.metrics.ttfaSec,
+          e.metrics.interruptStopSec,
+          e.metrics.costUsdPerHour,
+          e.metrics.arenaElo,
+        ]
+          .map(escCsv)
+          .join(','),
+      ),
+    ];
+    const blob = new Blob([lines.join('\n') + '\n'], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `voice-benchmark-${currentEdition.editionId}-filtered.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  const renderSortHeader = (key: BenchmarkSortKey, label: string, lowerBetter = false) => {
+    const active = sortKey === key;
+    return (
+      <th className="vb-num" aria-sort={active ? (lowerBetter ? 'ascending' : 'descending') : 'none'}>
+        <button
+          type="button"
+          className={`vb-sort-th${active ? ' is-active' : ''}`}
+          onClick={() => onChangeSortKey(key)}
+        >
+          <span>{label}</span>
+          {active ? (lowerBetter ? <ArrowUp size={12} aria-hidden="true" /> : <ArrowDown size={12} aria-hidden="true" />) : null}
+        </button>
+      </th>
+    );
+  };
+
   return (
     <section className="vb-board-section" aria-labelledby="vb-board-title">
       <div className="vb-section-head v-section-head">
@@ -87,7 +140,60 @@ export function VoiceBenchmarkTable({
             const count = trackCounts[t];
             const isEmpty = t !== 'all' && count === 0;
             const active = track === t;
-            return (
+            const handleExportCsv = () => {
+    const headers = ['model', 'provider', 'track', 'deployment', 'compositeIndex', 'reasoningBba', 'agenticTask', 'ttfaSec', 'interruptStopSec', 'costUsdPerHour', 'arenaElo'];
+    const escCsv = (val: unknown) => {
+      const s = val === null || val === undefined ? '' : String(val);
+      return /[",\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;
+    };
+    const lines = [
+      headers.join(','),
+      ...filteredEntries.map((e) =>
+        [
+          e.name,
+          e.provider,
+          e.track,
+          e.deployment,
+          e.metrics.compositeIndex,
+          e.metrics.reasoningBba,
+          e.metrics.agenticTask,
+          e.metrics.ttfaSec,
+          e.metrics.interruptStopSec,
+          e.metrics.costUsdPerHour,
+          e.metrics.arenaElo,
+        ]
+          .map(escCsv)
+          .join(','),
+      ),
+    ];
+    const blob = new Blob([lines.join('\n') + '\n'], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `voice-benchmark-${currentEdition.editionId}-filtered.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  const renderSortHeader = (key: BenchmarkSortKey, label: string, lowerBetter = false) => {
+    const active = sortKey === key;
+    return (
+      <th className="vb-num" aria-sort={active ? (lowerBetter ? 'ascending' : 'descending') : 'none'}>
+        <button
+          type="button"
+          className={`vb-sort-th${active ? ' is-active' : ''}`}
+          onClick={() => onChangeSortKey(key)}
+        >
+          <span>{label}</span>
+          {active ? (lowerBetter ? <ArrowUp size={12} aria-hidden="true" /> : <ArrowDown size={12} aria-hidden="true" />) : null}
+        </button>
+      </th>
+    );
+  };
+
+  return (
               <button
                 key={t}
                 type="button"
@@ -164,6 +270,10 @@ export function VoiceBenchmarkTable({
             <option value="scenarioScore">场景适配分（高→低）</option>
           </select>
         </label>
+        <button type="button" className="vb-export-btn" onClick={handleExportCsv} title="导出当前筛选结果为 CSV">
+          <Download size={13} aria-hidden="true" />
+          导出 CSV
+        </button>
       </div>
 
       {compareSlot}
@@ -185,12 +295,12 @@ export function VoiceBenchmarkTable({
               <tr>
                 <th className="vb-col-check">对比</th>
                 <th>模型 / 配置</th>
-                <th className="vb-num">综合指数</th>
-                <th className="vb-num">BBA 推理</th>
-                <th className="vb-num">任务完成</th>
-                <th className="vb-num">首音 TTFA</th>
-                <th className="vb-num">测试成本</th>
-                <th className="vb-num">Arena Elo</th>
+                {renderSortHeader('compositeIndex', '综合指数')}
+                {renderSortHeader('reasoningBba', 'BBA 推理')}
+                {renderSortHeader('agenticTask', '任务完成')}
+                {renderSortHeader('ttfaSec', '首音 TTFA', true)}
+                {renderSortHeader('costUsdPerHour', '测试成本', true)}
+                {renderSortHeader('arenaElo', 'Arena Elo')}
                 <th className="vb-col-action">详情</th>
               </tr>
             </thead>
@@ -204,7 +314,60 @@ export function VoiceBenchmarkTable({
                 const costDelta = formatSignedDelta(diff?.costDeltaUsd ?? null, '$/h', true);
                 const eloDelta = formatSignedDelta(diff?.eloDelta ?? null, '', false);
 
-                return (
+                const handleExportCsv = () => {
+    const headers = ['model', 'provider', 'track', 'deployment', 'compositeIndex', 'reasoningBba', 'agenticTask', 'ttfaSec', 'interruptStopSec', 'costUsdPerHour', 'arenaElo'];
+    const escCsv = (val: unknown) => {
+      const s = val === null || val === undefined ? '' : String(val);
+      return /[",\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;
+    };
+    const lines = [
+      headers.join(','),
+      ...filteredEntries.map((e) =>
+        [
+          e.name,
+          e.provider,
+          e.track,
+          e.deployment,
+          e.metrics.compositeIndex,
+          e.metrics.reasoningBba,
+          e.metrics.agenticTask,
+          e.metrics.ttfaSec,
+          e.metrics.interruptStopSec,
+          e.metrics.costUsdPerHour,
+          e.metrics.arenaElo,
+        ]
+          .map(escCsv)
+          .join(','),
+      ),
+    ];
+    const blob = new Blob([lines.join('\n') + '\n'], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `voice-benchmark-${currentEdition.editionId}-filtered.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  const renderSortHeader = (key: BenchmarkSortKey, label: string, lowerBetter = false) => {
+    const active = sortKey === key;
+    return (
+      <th className="vb-num" aria-sort={active ? (lowerBetter ? 'ascending' : 'descending') : 'none'}>
+        <button
+          type="button"
+          className={`vb-sort-th${active ? ' is-active' : ''}`}
+          onClick={() => onChangeSortKey(key)}
+        >
+          <span>{label}</span>
+          {active ? (lowerBetter ? <ArrowUp size={12} aria-hidden="true" /> : <ArrowDown size={12} aria-hidden="true" />) : null}
+        </button>
+      </th>
+    );
+  };
+
+  return (
                   <Fragment key={entry.id}>
                     <tr className={`vb-row${isCompared ? ' is-compared' : ''}${isExpanded ? ' is-expanded' : ''}`}>
                       <td className="vb-col-check" data-label="对比">
@@ -240,17 +403,17 @@ export function VoiceBenchmarkTable({
                           )}
                         </div>
                       </td>
-                      <td className="vb-num" data-label="综合指数">
+                      <td className="vb-num" data-label="综合指数" data-empty={entry.metrics.compositeIndex === null ? 'true' : undefined}>
                         <div className="vb-num-val">
                           <span>{formatMetricValue(entry.metrics.compositeIndex, 'score')}</span>
                         </div>
                       </td>
-                      <td className="vb-num" data-label="BBA 推理">
+                      <td className="vb-num" data-label="BBA 推理" data-empty={entry.metrics.reasoningBba === null ? 'true' : undefined}>
                         <div className="vb-num-val">
                           <span>{formatMetricValue(entry.metrics.reasoningBba, '%')}</span>
                         </div>
                       </td>
-                      <td className="vb-num" data-label="任务完成">
+                      <td className="vb-num" data-label="任务完成" data-empty={entry.metrics.agenticTask === null ? 'true' : undefined}>
                         <div className="vb-num-val">
                           <span>{formatMetricValue(entry.metrics.agenticTask, '%')}</span>
                           {entry.metrics.tauVoice2 !== null && (
@@ -258,19 +421,19 @@ export function VoiceBenchmarkTable({
                           )}
                         </div>
                       </td>
-                      <td className="vb-num" data-label="首音 TTFA">
+                      <td className="vb-num" data-label="首音 TTFA" data-empty={entry.metrics.ttfaSec === null ? 'true' : undefined}>
                         <div className="vb-num-val">
                           <span>{formatMetricValue(entry.metrics.ttfaSec, 's')}</span>
                           {ttfaDelta && <small className={`vb-delta vb-delta--${ttfaDelta.tone}`}>{ttfaDelta.text}</small>}
                         </div>
                       </td>
-                      <td className="vb-num" data-label="测试成本">
+                      <td className="vb-num" data-label="测试成本" data-empty={entry.metrics.costUsdPerHour === null ? 'true' : undefined}>
                         <div className="vb-num-val">
                           <span>{formatMetricValue(entry.metrics.costUsdPerHour, '$/h')}</span>
                           {costDelta && <small className={`vb-delta vb-delta--${costDelta.tone}`}>{costDelta.text}</small>}
                         </div>
                       </td>
-                      <td className="vb-num" data-label="Arena Elo">
+                      <td className="vb-num" data-label="Arena Elo" data-empty={entry.metrics.arenaElo === null ? 'true' : undefined}>
                         <div className="vb-num-val">
                           <span>{formatMetricValue(entry.metrics.arenaElo, 'Elo')}</span>
                           {eloDelta && <small className={`vb-delta vb-delta--${eloDelta.tone}`}>{eloDelta.text}</small>}

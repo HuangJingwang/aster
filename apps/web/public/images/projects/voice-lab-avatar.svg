@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" aria-hidden="true">
+  <rect width="256" height="256" fill="#F7F5EF"/>
+  <g stroke="#E2DCD0" stroke-width="1.2">
+    <path d="M40 64h176M40 128h176M40 192h176"/>
+    <path d="M64 40v176M128 40v176M192 40v176"/>
+  </g>
+  <!-- Fast Foreground Voice Loop (top track) -->
+  <rect x="44" y="56" width="168" height="46" rx="6" fill="#FFFFFF" stroke="#1C1E21" stroke-width="3.5"/>
+  <rect x="56" y="54" width="32" height="4" rx="1.5" fill="#D9480F"/>
+  <!-- Waveform inside fast loop -->
+  <path d="M64 79h14l7-14 10 28 10-22 8 16 7-8h18" stroke="#D9480F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="188" cy="79" r="7" fill="#1C1E21"/>
+  <!-- Async Decoupled Arrows -->
+  <path d="M98 104v44M158 148v-44" stroke="#1C1E21" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round"/>
+  <path d="M92 140l6 8 6-8M152 112l6-8 6 8" stroke="#1C1E21" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Slow Background Worker & Write-Once Gateway (bottom track) -->
+  <rect x="44" y="152" width="168" height="48" rx="6" fill="#FFFFFF" stroke="#1C1E21" stroke-width="3.5"/>
+  <rect x="56" y="150" width="32" height="4" rx="1.5" fill="#215A40"/>
+  <path d="M66 176h52M66 186h34" stroke="#585C63" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Write-once check emblem -->
+  <circle cx="176" cy="176" r="14" fill="#E7F4EC" stroke="#215A40" stroke-width="3"/>
+  <path d="M170 176l4 4 9-9" stroke="#215A40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

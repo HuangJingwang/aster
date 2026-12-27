@@ -58,8 +58,8 @@ export function EditorialHome({
     </div>
     <section className="home-voice-showcase" aria-labelledby="voice-showcase-title">
       <div className="home-feature-heading">
-        <h2 id="voice-showcase-title">Voice AI 交互实验室</h2>
-        <span className="home-voice-showcase__note">基于已公开发表的语音模型双周对比与 Mina 架构系列</span>
+        <h2 id="voice-showcase-title">AI 工程实验室 · 四大个人实践项目</h2>
+        <span className="home-voice-showcase__note">实时语音评测基准、多模态状态机沙箱、自愈测试底座与编译型个人知识库</span>
       </div>
       <div className="home-voice-showcase__grid">
         <Link className="home-voice-card" href="/voice-benchmark">
@@ -68,17 +68,35 @@ export function EditorialHome({
             <span className="home-voice-card__pill">{benchmarkSummary.editionCount} 期快照 · 帕累托前沿</span>
           </div>
           <h3>中文 Voice AI 评测基准站</h3>
-          <p>按期切换 {benchmarkSummary.spanLabel} 实测快照，查看延迟 × 成本帕累托包络、双期 Diff 变化与多模型并排对比。</p>
+          <p>按期切换 {benchmarkSummary.spanLabel} 实测快照，查看延迟 × 成本帕累托包络、月度通话 TCO 估算与多模型并排对比。</p>
           <span className="home-voice-card__cta">进入评测活榜单 <ArrowUpRight size={15} aria-hidden="true" /></span>
         </Link>
         <Link className="home-voice-card home-voice-card--lab" href="/voice-lab">
           <div className="home-voice-card__top">
             <span className="home-voice-card__kicker">VOICE LAB · 架构沙箱</span>
-            <span className="home-voice-card__pill">6 节点状态机 · 5 大剧本</span>
+            <span className="home-voice-card__pill">三范式对比 · 6 节点状态机</span>
           </div>
           <h3>Mina / Voice Agent 推演沙箱</h3>
-          <p>交互式推演前后台解耦、50ms 抢话停播、Write-Once 幂等重试与 L1/L2 共享屏幕去重漏斗。</p>
+          <p>切换原生全双工、混合双循环与经典级联架构，交互式推演 &lt;50ms 抢话停播、Write-Once 幂等重试与 L1/L2 去重漏斗。</p>
           <span className="home-voice-card__cta">启动交互式沙箱 <ArrowUpRight size={15} aria-hidden="true" /></span>
+        </Link>
+        <Link className="home-voice-card home-voice-card--harness" href="/projects/agentic-self-heal-harness">
+          <div className="home-voice-card__top">
+            <span className="home-voice-card__kicker">SELF-HEAL HARNESS · 工程治理</span>
+            <span className="home-voice-card__pill">隔离 Worktree · 4 层熔断</span>
+          </div>
+          <h3>Agentic Self-Heal Harness</h3>
+          <p>零核心依赖的 Agent 工程自愈框架：确定性验证、不可变脱敏证据、隔离分支护栏与 Studio 审批控制台。</p>
+          <span className="home-voice-card__cta">了解工程自愈框架 <ArrowUpRight size={15} aria-hidden="true" /></span>
+        </Link>
+        <Link className="home-voice-card home-voice-card--wiki" href="/projects/personal-llm-wiki">
+          <div className="home-voice-card__top">
+            <span className="home-voice-card__kicker">PERSONAL LLM WIKI · 知识复利</span>
+            <span className="home-voice-card__pill">OKF 0.2 · 混合图检索</span>
+          </div>
+          <h3>Personal OKF / LLM Wiki</h3>
+          <p>离线优先的编译型个人知识引擎：将博客、随笔与工程复盘编译为双向链接 Markdown、知识图谱与 Agent 可读上下文包。</p>
+          <span className="home-voice-card__cta">探索知识蒸馏工作台 <ArrowUpRight size={15} aria-hidden="true" /></span>
         </Link>
       </div>
     </section>

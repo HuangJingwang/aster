@@ -1,4 +1,11 @@
-import type { FaultInjectorSpec, LabEdgeSpec, LabNodeSpec, WaterfallLaneId } from './voice-agent-types';
+import type {
+  FaultInjectorSpec,
+  LabEdgeSpec,
+  LabNodeSpec,
+  VoiceArchParadigmSpec,
+  VoiceModelProfileSpec,
+  WaterfallLaneId,
+} from './voice-agent-types';
 
 export const LAB_NODES: LabNodeSpec[] = [
   {
@@ -162,5 +169,84 @@ export const FAULT_INJECTORS: FaultInjectorSpec[] = [
     label: '注入网络抖动',
     shortDesc: '模拟 RTC 瞬断重连，触发 epoch 递增与游标补拉',
     targetNode: 'background-worker',
+  },
+  {
+    id: 'permission-revoke',
+    label: '注入旁听/撤权熔断',
+    shortDesc: '模拟成员变更与权限收缩，permission_version 递增触发即时清队阻断',
+    targetNode: 'output-stream',
+  },
+];
+
+export const VOICE_ARCH_PARADIGMS: VoiceArchParadigmSpec[] = [
+  {
+    id: 'hybrid-dual',
+    label: '混合双循环 (Fast Loop + Slow Worker)',
+    badge: '默认推荐',
+    ttfaMultiplier: 1.0,
+    bargeInMs: 42,
+    summary: '前台原生低延迟口播 + 后台异步记忆/工具网关解耦，兼顾 <50ms 停播与 Write-Once 强一致写入。',
+    tradeoff: '适合复杂会议协作与多步工具调用',
+  },
+  {
+    id: 'native-duplex',
+    label: '原生全双工 S2S (Native Duplex)',
+    badge: '极速口播',
+    ttfaMultiplier: 0.78,
+    bargeInMs: 36,
+    summary: '单一端到端原生音频模型直连 WebRTC，免去 ASR/TTS 拼接摩擦，情感语调与抢话自然度最优。',
+    tradeoff: '慢工具与长文档推理仍需异步委托，否则容易阻塞音轨',
+  },
+  {
+    id: 'cascaded-pipeline',
+    label: '经典级联管线 (ASR → LLM → TTS)',
+    badge: '模块可控',
+    ttfaMultiplier: 1.48,
+    bargeInMs: 135,
+    summary: '流式转写 + 推理模型 + 专用音色合成三段串行流式分块，文本审查与私有化替换最灵活。',
+    tradeoff: '三段网络抖动叠加导致 TTFA 偏高，需配合语义停顿与抢跑生成补偿',
+  },
+];
+
+export const VOICE_MODEL_PROFILES: VoiceModelProfileSpec[] = [
+  {
+    id: 'mina-local',
+    label: 'Mina 生产基准 (310ms)',
+    provider: 'Reference',
+    baseTtfaMs: 310,
+    costUsdPerHour: 1.8,
+    note: '内置默认基准延迟，与 5 大剧本原始时间戳严格对齐',
+  },
+  {
+    id: 'gemini-4-live',
+    label: 'Gemini 4 Live · High (410ms)',
+    provider: 'Google',
+    baseTtfaMs: 410,
+    costUsdPerHour: 4.15,
+    note: '2026-12-27 榜单最快商业旗舰，兼顾高速首音与多模态理解',
+  },
+  {
+    id: 'gemini-live-duplex',
+    label: 'Gemini Live Duplex 1 (580ms)',
+    provider: 'Google',
+    baseTtfaMs: 580,
+    costUsdPerHour: 8.12,
+    note: '2026-12-27 综合指数与 Arena Elo 双榜领跑，支持原生全双工音视频',
+  },
+  {
+    id: 'gpt-live-1-2',
+    label: 'GPT-Live-1.2 Astra (1400ms)',
+    provider: 'OpenAI',
+    baseTtfaMs: 1400,
+    costUsdPerHour: 7.5,
+    note: '高强度推理与工具完成率领先，异步后台委托收益最显著',
+  },
+  {
+    id: 'qwen-audio-3-1-flash',
+    label: 'Qwen Audio 3.1 Flash ($0.49/h)',
+    provider: 'Alibaba',
+    baseTtfaMs: 1180,
+    costUsdPerHour: 0.49,
+    note: '高性价比中文语音方案，适合高并发会议与成本敏感场景',
   },
 ];

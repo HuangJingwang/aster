@@ -7,10 +7,13 @@ import { ArrowUpRight } from 'lucide-react';
 import {
   LAB_NODES,
   SIM_PRESETS,
+  VOICE_ARCH_PARADIGMS,
+  VOICE_MODEL_PROFILES,
   createSimState,
   getExecutedSteps,
   getPresetById,
   injectFault,
+  replaySimToIndex,
   resetSim,
   stepSim,
   type FaultInjectionId,
@@ -18,6 +21,8 @@ import {
   type SimEventStep,
   type SimPresetId,
   type SimState,
+  type TurnEagernessId,
+  type VoiceArchParadigmId,
 } from '@/lib/voice-agent-sim';
 
 import { VoiceLabAuditLog } from './VoiceLabAuditLog';
@@ -61,12 +66,16 @@ interface VoiceLabUiState {
   selectedNodeId: LabNodeId;
   selectedStepId: string | null;
   logFilter: 'all' | LabNodeId;
+  paradigmId: VoiceArchParadigmId;
+  modelProfileId: string;
+  turnEagerness: TurnEagernessId;
 }
 
 type VoiceLabAction =
   | { type: 'SELECT_PRESET'; presetId: SimPresetId }
   | { type: 'TICK_STEP' }
   | { type: 'MANUAL_STEP' }
+  | { type: 'STEP_BACK' }
   | { type: 'TOGGLE_PLAY' }
   | { type: 'RUN_ALL' }
   | { type: 'RESET' }
@@ -74,7 +83,10 @@ type VoiceLabAction =
   | { type: 'INJECT_FAULT'; faultId: FaultInjectionId }
   | { type: 'SELECT_NODE'; nodeId: LabNodeId }
   | { type: 'SELECT_STEP'; step: SimEventStep }
-  | { type: 'SET_LOG_FILTER'; filter: 'all' | LabNodeId };
+  | { type: 'SET_LOG_FILTER'; filter: 'all' | LabNodeId }
+  | { type: 'SET_PARADIGM'; paradigmId: VoiceArchParadigmId }
+  | { type: 'SET_MODEL_PROFILE'; modelProfileId: string }
+  | { type: 'SET_TURN_EAGERNESS'; turnEagerness: TurnEagernessId };
 
 function createInitialUiState(): VoiceLabUiState {
   return {
@@ -84,6 +96,9 @@ function createInitialUiState(): VoiceLabUiState {
     selectedNodeId: 'foreground-loop',
     selectedStepId: null,
     logFilter: 'all',
+    paradigmId: 'hybrid-dual',
+    modelProfileId: 'mina-local',
+    turnEagerness: 'balanced',
   };
 }
 
@@ -123,6 +138,18 @@ function voiceLabReducer(state: VoiceLabUiState, action: VoiceLabAction): VoiceL
         isPlaying: false,
         selectedNodeId: lastStep ? lastStep.nodeId : state.selectedNodeId,
         selectedStepId: lastStep ? lastStep.id : state.selectedStepId,
+      };
+    }
+    case 'STEP_BACK': {
+      if (state.sim.stepIndex <= 0) return state;
+      const prevSim = replaySimToIndex(state.sim, state.sim.stepIndex - 1);
+      const lastStep = prevSim.steps[prevSim.stepIndex - 1];
+      return {
+        ...state,
+        sim: prevSim,
+        isPlaying: false,
+        selectedNodeId: lastStep ? lastStep.nodeId : state.selectedNodeId,
+        selectedStepId: lastStep ? lastStep.id : null,
       };
     }
     case 'TOGGLE_PLAY': {
@@ -173,7 +200,7 @@ function voiceLabReducer(state: VoiceLabUiState, action: VoiceLabAction): VoiceL
       };
     }
     case 'SELECT_NODE': {
-      return { ...state, selectedNodeId: action.nodeId };
+      return { ...state, selectedNodeId: action.nodeId, selectedStepId: null };
     }
     case 'SELECT_STEP': {
       return {
@@ -185,25 +212,100 @@ function voiceLabReducer(state: VoiceLabUiState, action: VoiceLabAction): VoiceL
     case 'SET_LOG_FILTER': {
       return { ...state, logFilter: action.filter };
     }
+    case 'SET_PARADIGM': {
+      return { ...state, paradigmId: action.paradigmId };
+    }
+    case 'SET_MODEL_PROFILE': {
+      return { ...state, modelProfileId: action.modelProfileId };
+    }
+    case 'SET_TURN_EAGERNESS': {
+      return { ...state, turnEagerness: action.turnEagerness };
+    }
   }
 }
 
 export function VoiceLabApp() {
   const [state, dispatch] = useReducer(voiceLabReducer, undefined, createInitialUiState);
-  const { sim, isPlaying, speed, selectedNodeId, selectedStepId, logFilter } = state;
+  const { sim, isPlaying, speed, selectedNodeId, selectedStepId, logFilter, paradigmId, modelProfileId, turnEagerness } = state;
 
   const currentPreset = useMemo(() => getPresetById(sim.presetId), [sim.presetId]);
+  const activeParadigm = useMemo(
+    () => VOICE_ARCH_PARADIGMS.find((p) => p.id === paradigmId) ?? VOICE_ARCH_PARADIGMS[0]!,
+    [paradigmId],
+  );
+  const activeModel = useMemo(
+    () => VOICE_MODEL_PROFILES.find((m) => m.id === modelProfileId) ?? VOICE_MODEL_PROFILES[0]!,
+    [modelProfileId],
+  );
+
+  // Dynamic 2026 architecture & Smart Turn v3 / Preemptive Generation projection
+  const projectedMetrics = useMemo(() => {
+    const turnOffsetMs = turnEagerness === 'preemptive' ? -95 : turnEagerness === 'conservative' ? 140 : 0;
+    const isDefaultConfig = paradigmId === 'hybrid-dual' && modelProfileId === 'mina-local' && turnEagerness === 'balanced';
+    if (isDefaultConfig) return sim.metrics;
+    const baseTtfa = sim.metrics.ttfaMs ?? activeModel.baseTtfaMs;
+    const scaledTtfa = Math.max(120, Math.round((activeModel.baseTtfaMs * activeParadigm.ttfaMultiplier) + turnOffsetMs));
+    return {
+      ...sim.metrics,
+      ttfaMs: sim.metrics.ttfaMs !== null ? scaledTtfa : baseTtfa ? scaledTtfa : null,
+      bargeInRecoveryMs: sim.metrics.bargeInRecoveryMs !== null ? activeParadigm.bargeInMs : null,
+    };
+  }, [sim.metrics, paradigmId, modelProfileId, turnEagerness, activeModel, activeParadigm]);
+
   const selectedNode = useMemo(
     () => LAB_NODES.find((node) => node.id === selectedNodeId) ?? LAB_NODES[0]!,
     [selectedNodeId],
   );
   const executedSteps = useMemo(() => getExecutedSteps(sim), [sim]);
   const latestExecutedStep = executedSteps[executedSteps.length - 1] ?? null;
+  const selectedStep = useMemo(
+    () => (selectedStepId ? sim.steps.find((s) => s.id === selectedStepId) ?? null : null),
+    [sim.steps, selectedStepId],
+  );
+  const displayTickerStep = selectedStep ?? latestExecutedStep;
+  const hasQueuedAtomicFollowup = useMemo(() => {
+    const prev = sim.steps[sim.stepIndex - 1];
+    const next = sim.steps[sim.stepIndex];
+    return Boolean(prev?.atomicGroupId && next?.atomicGroupId && prev.atomicGroupId === next.atomicGroupId);
+  }, [sim.steps, sim.stepIndex]);
 
   const filteredLogs = useMemo(() => {
     const list = logFilter === 'all' ? executedSteps : executedSteps.filter((step) => step.nodeId === logFilter);
     return [...list].reverse();
   }, [executedSteps, logFilter]);
+
+  // URL ?preset= deep-link hydration
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const presetParam = new URLSearchParams(window.location.search).get('preset') as SimPresetId | null;
+    if (presetParam && SIM_PRESETS.some((p) => p.id === presetParam)) {
+      dispatch({ type: 'SELECT_PRESET', presetId: presetParam });
+    }
+  }, []);
+
+  // Keyboard shortcuts: Space (Play/Pause), ArrowRight (Step), ArrowLeft (Step Back), R (Reset)
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (target && ['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON', 'A'].includes(target.tagName)) return;
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      if (event.code === 'Space') {
+        event.preventDefault();
+        dispatch({ type: 'TOGGLE_PLAY' });
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        dispatch({ type: 'MANUAL_STEP' });
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        dispatch({ type: 'STEP_BACK' });
+      } else if (event.key === 'r' || event.key === 'R') {
+        event.preventDefault();
+        dispatch({ type: 'RESET' });
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   useEffect(() => {
     if (!isPlaying || sim.completed) return;
@@ -272,10 +374,14 @@ export function VoiceLabApp() {
       <VoiceLabControlDeck
         isPlaying={isPlaying}
         completed={sim.completed}
+        canStepBack={sim.stepIndex > 0}
         speed={speed}
         currentPreset={currentPreset}
-        latestExecutedStep={latestExecutedStep}
+        latestExecutedStep={displayTickerStep}
+        isInspectingStep={Boolean(selectedStep && selectedStep.id !== latestExecutedStep?.id)}
+        hasQueuedAtomicFollowup={hasQueuedAtomicFollowup}
         onTogglePlay={() => dispatch({ type: 'TOGGLE_PLAY' })}
+        onStepBack={() => dispatch({ type: 'STEP_BACK' })}
         onStep={() => dispatch({ type: 'MANUAL_STEP' })}
         onRunAll={() => dispatch({ type: 'RUN_ALL' })}
         onReset={() => dispatch({ type: 'RESET' })}
@@ -283,16 +389,14 @@ export function VoiceLabApp() {
         onInjectFault={(faultId) => dispatch({ type: 'INJECT_FAULT', faultId })}
       />
 
-      <VoiceLabMetrics metrics={sim.metrics} />
-
       <section className="vl-stage-grid" aria-label="实时架构拓扑与节点原理解析">
         <div className="vl-topology-card">
           <div className="vl-card-head">
             <div>
-              <p className="vl-kicker v-kicker">LIVE TOPOLOGY · 实时状态流转</p>
+              <p className="vl-kicker v-kicker">FIGURE 01 · 实时状态流转</p>
               <h2>六模块交互拓扑图</h2>
             </div>
-            <span className="vl-muted-hint">点击任意节点查看设计原理</span>
+            <span className="vl-muted-hint">点击节点查看旁注 · Space / ← / → / R</span>
           </div>
           <VoiceLabTopologySvg
             nodeStates={sim.nodeStates}
@@ -305,8 +409,67 @@ export function VoiceLabApp() {
         <VoiceLabInspector
           selectedNode={selectedNode}
           runtimeState={sim.nodeStates[selectedNode.id]}
-          payload={sim.nodeLastPayload[selectedNode.id]}
+          payload={selectedStep?.payload ?? sim.nodeLastPayload[selectedNode.id]}
+          selectedStep={selectedStep}
         />
+      </section>
+
+      <VoiceLabMetrics metrics={projectedMetrics} />
+
+      <section className="vl-paradigm-bar" aria-label="架构范式与基准模型推演配置">
+        <div className="vl-paradigm-group">
+          <span className="vl-paradigm-label">架构范式</span>
+          <div className="vl-paradigm-pills" role="group" aria-label="切换语音 Agent 架构范式">
+            {VOICE_ARCH_PARADIGMS.map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                aria-pressed={paradigmId === p.id}
+                className={paradigmId === p.id ? 'is-active' : undefined}
+                onClick={() => dispatch({ type: 'SET_PARADIGM', paradigmId: p.id })}
+              >
+                {p.label.split(' (')[0]}
+                <small>{p.badge}</small>
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="vl-paradigm-controls">
+          <label className="vl-paradigm-select">
+            <span>基准模型延迟</span>
+            <select
+              value={modelProfileId}
+              onChange={(e) => dispatch({ type: 'SET_MODEL_PROFILE', modelProfileId: e.target.value })}
+            >
+              {VOICE_MODEL_PROFILES.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {m.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <div className="vl-eagerness-group" role="group" aria-label="轮次检测与抢跑生成策略">
+            <span>Smart Turn：</span>
+            {([
+              ['conservative', '稳健停顿'],
+              ['balanced', '语义均衡'],
+              ['preemptive', '抢跑生成 (-95ms)'],
+            ] as const).map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={turnEagerness === id}
+                className={turnEagerness === id ? 'is-active' : undefined}
+                onClick={() => dispatch({ type: 'SET_TURN_EAGERNESS', turnEagerness: id })}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <p className="vl-paradigm-note">
+          <b>{activeParadigm.label}</b>：{activeParadigm.summary} · {activeParadigm.tradeoff}（{activeModel.note}）
+        </p>
       </section>
 
       <VoiceLabWaterfall

@@ -81,4 +81,17 @@ test('project-agentic-self-heal-harness ships a local SVG cover and concise 4-ta
   expect(harness?.coverAltText?.length).toBeGreaterThan(5);
   expect(existsSync(join(process.cwd(), 'public', harness!.coverImageUrl!.replace(/^\//, '')))).toBe(true);
   expect(harness?.project?.stack).toEqual(['Python 3', 'Git Worktree', 'Circuit Breaker', 'Web Studio']);
+
+  const wiki = items.find((item) => item.id === 'project-personal-llm-wiki');
+  expect(wiki).toBeDefined();
+  expect(wiki?.coverImageUrl).toBe('/images/projects/personal-llm-wiki-avatar.svg');
+  expect(existsSync(join(process.cwd(), 'public', wiki!.coverImageUrl!.replace(/^\//, '')))).toBe(true);
+
+  const voiceBench = items.find((item) => item.id === 'project-voice-benchmark');
+  expect(voiceBench?.coverImageUrl).toBe('/images/projects/voice-benchmark-avatar.svg');
+  expect(existsSync(join(process.cwd(), 'public', voiceBench!.coverImageUrl!.replace(/^\//, '')))).toBe(true);
+
+  const voiceLab = items.find((item) => item.id === 'project-voice-lab');
+  expect(voiceLab?.coverImageUrl).toBe('/images/projects/voice-lab-avatar.svg');
+  expect(existsSync(join(process.cwd(), 'public', voiceLab!.coverImageUrl!.replace(/^\//, '')))).toBe(true);
 });

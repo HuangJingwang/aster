@@ -5,21 +5,26 @@ import {
   LAB_EDGES,
   LAB_NODES,
   SIM_PRESETS,
+  VOICE_ARCH_PARADIGMS,
+  VOICE_MODEL_PROFILES,
   WATERFALL_LANES,
   createSimState,
   getExecutedSteps,
   injectFault,
+  replaySimToIndex,
   resetSim,
   runPresetToCompletion,
   stepSim,
 } from './voice-agent-sim';
 
 describe('Mina / Voice Agent deterministic simulation engine', () => {
-  test('models all 6 architecture nodes, 6 waterfall lanes, directed edges, 5 presets, and 5 fault injectors', () => {
+  test('models all 6 architecture nodes, 6 waterfall lanes, directed edges, 5 presets, and 6 fault injectors', () => {
     expect(LAB_NODES).toHaveLength(6);
     expect(WATERFALL_LANES).toHaveLength(6);
     expect(WATERFALL_LANES.some((lane) => lane.id === 'output-stream')).toBe(true);
     expect(LAB_EDGES.length).toBeGreaterThanOrEqual(8);
+    expect(VOICE_ARCH_PARADIGMS).toHaveLength(3);
+    expect(VOICE_MODEL_PROFILES.length).toBeGreaterThanOrEqual(4);
     expect(SIM_PRESETS.map((p) => p.id)).toEqual([
       'normal-turn',
       'barge-in',
@@ -33,6 +38,7 @@ describe('Mina / Voice Agent deterministic simulation engine', () => {
       'screen-number-edit',
       'subtitle-noise',
       'rtc-jitter',
+      'permission-revoke',
     ]);
 
     const nodeIds = new Set(LAB_NODES.map((n) => n.id));
@@ -40,6 +46,15 @@ describe('Mina / Voice Agent deterministic simulation engine', () => {
       expect(nodeIds.has(edge.from)).toBe(true);
       expect(nodeIds.has(edge.to)).toBe(true);
     }
+
+    // Time-travel replay & permission-revoke fault verification
+    let state = stepSim(stepSim(createSimState('normal-turn')));
+    const injected = stepSim(injectFault(state, 'permission-revoke'));
+    expect(injected.metrics.requestVersion).toBe(2);
+    expect(injected.nodeStates['output-stream']).toBe('interrupted');
+    const rewound = replaySimToIndex(injected, 2);
+    expect(rewound.stepIndex).toBe(2);
+    expect(rewound.metrics.requestVersion).toBe(1);
   });
 
   test('executes normal-turn deterministically with low TTFA and single clean write', () => {

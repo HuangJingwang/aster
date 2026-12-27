@@ -38,9 +38,9 @@ export function packLaneSteps(
 
   for (const { step, index } of sorted) {
     const rawLeftPct = (step.atMs / maxMs) * 100;
-    const leftPct = Math.min(92, Math.max(0, rawLeftPct));
-    const rawWidthPct = Math.max(6.5, (step.durationMs / maxMs) * 100);
-    const widthPct = Math.max(4.5, Math.min(100 - leftPct, rawWidthPct));
+    const leftPct = Math.min(89, Math.max(0, rawLeftPct));
+    const rawWidthPct = Math.max(9.5, (step.durationMs / maxMs) * 100);
+    const widthPct = Math.max(6.5, Math.min(100 - leftPct, rawWidthPct));
     const rightPct = leftPct + widthPct;
 
     let assignedTrack = -1;

@@ -1,40 +1,111 @@
-/* Shared editorial primitives for /voice-benchmark and /voice-lab */
+/* Shared editorial notebook primitives for /voice-benchmark and /voice-lab
+ * Philosophy: "Reading is an open page, not a small panel inside another panel."
+ * Restrained ink-on-paper surfaces, crisp 1px hairlines, serene serif headings, zero SaaS box-in-box clutter.
+ */
 .voice-benchmark-page, .voice-lab-page {
-  --v-accent-soft: color-mix(in srgb, var(--journal-accent) 12%, transparent);
-  --v-signal-soft: color-mix(in srgb, var(--journal-signal) 13%, transparent);
+  --v-accent-soft: color-mix(in srgb, var(--journal-accent) 9%, transparent);
+  --v-signal-soft: color-mix(in srgb, var(--journal-signal) 9%, transparent);
+  --v-ink-soft: color-mix(in srgb, var(--journal-ink) 6%, transparent);
+  --v-hairline: var(--journal-line);
 }
-.v-hero { padding-bottom: 24px; border-bottom: 1px solid var(--journal-line); }
-.v-hero h1 { margin: 8px 0 12px; font: 400 clamp(32px, 4vw, 52px) / 1.25 var(--journal-editorial); letter-spacing: 0.03em; color: var(--journal-ink); }
-.v-hero__lead { margin: 0; max-width: 72ch; font-size: 15px; line-height: 1.85; color: var(--journal-muted); }
-.v-kicker { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 6px; font: 600 11px/1.4 var(--journal-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--journal-accent); }
-.v-section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
-.v-section-head h2 { margin: 0; font: 500 clamp(21px, 2.3vw, 27px) / 1.3 var(--journal-editorial); }
 
-/* Shared editorial button & pill controls */
+.v-hero {
+  padding: 6px 0 34px;
+  border-bottom: 1px solid var(--journal-line);
+  min-width: 0;
+  max-width: 100%;
+}
+.v-hero h1 {
+  margin: 10px 0 14px;
+  font: 400 clamp(30px, 4.2vw, 52px) / 1.24 var(--journal-editorial);
+  letter-spacing: 0.025em;
+  color: var(--journal-ink);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.v-hero__lead {
+  margin: 0;
+  max-width: 66ch;
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--journal-muted);
+  overflow-wrap: break-word;
+}
+.v-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 8px;
+  font: 500 10.5px/1.4 var(--journal-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--journal-muted);
+}
+.v-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 20px;
+}
+.v-section-head h2 {
+  margin: 0;
+  font: 400 clamp(22px, 2.3vw, 28px) / 1.32 var(--journal-editorial);
+  letter-spacing: 0.015em;
+  color: var(--journal-ink);
+}
+
+/* Editorial ink-on-paper links & controls — calm, quiet, tactile */
 :is(.vb-primary-link, .vb-secondary-link, .vb-primary-btn, .vb-ghost-btn, .vl-link-btn, .vl-btn) {
-  display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 15px;
-  border-radius: 999px; font: inherit; font-size: 13px; font-weight: 550; cursor: pointer; white-space: nowrap;
-  transition: border-color 0.2s, background 0.2s, color 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 15px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s, transform 0.2s;
 }
 :is(.vb-primary-link, .vb-primary-btn, .vl-link-btn, .vl-btn--primary) {
-  border: 1px solid var(--journal-ink); background: var(--journal-ink); color: var(--journal-bg);
+  border: 1px solid var(--journal-ink);
+  background: var(--journal-ink);
+  color: var(--journal-bg);
 }
 :is(.vb-secondary-link, .vb-ghost-btn, .vl-link-btn--ghost, .vl-btn) {
-  border: 1px solid var(--journal-line); background: var(--journal-surface); color: var(--journal-ink);
+  border: 1px solid var(--journal-line);
+  background: transparent;
+  color: var(--journal-ink);
 }
 :is(.vb-secondary-link, .vb-ghost-btn, .vl-link-btn--ghost, .vl-btn:not(.vl-btn--primary)):hover:not(:disabled) {
-  border-color: var(--journal-accent); color: var(--journal-accent);
+  border-color: var(--journal-ink);
+  background: var(--v-ink-soft);
 }
-:is(.vb-primary-btn, .vl-btn):disabled { opacity: 0.45; cursor: not-allowed; }
-.vl-btn--primary:hover:not(:disabled) { opacity: 0.92; }
+:is(.vb-primary-link, .vb-primary-btn, .vl-link-btn, .vl-btn--primary):hover:not(:disabled) {
+  opacity: 0.88;
+}
+:is(.vb-primary-btn, .vl-btn):disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
 
 /* Consistent accessible focus rings across all interactive controls and SVG buttons */
 .voice-benchmark-page :is(button, a, select, input, [role='button']):focus-visible,
 .voice-lab-page :is(button, a, select, input, [role='button']):focus-visible {
-  outline: 2px solid var(--journal-accent); outline-offset: 2px;
+  outline: 2px solid var(--journal-ink);
+  outline-offset: 2px;
 }
 
-.vb-mobile-scroll-hint, .vl-mobile-scroll-hint { display: none; margin: 0 0 6px; font-size: 11px; color: var(--journal-muted); }
+.vb-mobile-scroll-hint, .vl-mobile-scroll-hint {
+  display: none;
+  margin: 0 0 8px;
+  font: 11px/1.5 var(--journal-mono);
+  color: var(--journal-muted);
+}
 @media (max-width: 767px) {
   .vb-mobile-scroll-hint, .vl-mobile-scroll-hint { display: block; }
 }

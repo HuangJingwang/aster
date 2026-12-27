@@ -1,7 +1,7 @@
 'use client';
 
-import { useMemo } from 'react';
-import { X } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { Calculator, X } from 'lucide-react';
 
 import { formatMetricValue, type VoiceBenchmarkEntry } from '@/lib/voice-benchmark';
 
@@ -22,6 +22,9 @@ export function VoiceBenchmarkCompareMatrix({
   onToggleExpanded,
   onClearCompare,
 }: VoiceBenchmarkCompareMatrixProps) {
+  const [dailyHours, setDailyHours] = useState(10);
+  const [cacheHitPct, setCacheHitPct] = useState(50);
+
   const bestCompareValues = useMemo(() => {
     if (comparedEntries.length < 2) return null;
     const maxOf = (getter: (e: VoiceBenchmarkEntry) => number | null) => {
@@ -38,6 +41,7 @@ export function VoiceBenchmarkCompareMatrix({
       agenticTask: maxOf((e) => e.metrics.agenticTask),
       dynamics: maxOf((e) => e.metrics.dynamics),
       ttfaSec: minOf((e) => e.metrics.ttfaSec),
+      interruptStopSec: minOf((e) => e.metrics.interruptStopSec),
       costUsdPerHour: minOf((e) => e.metrics.costUsdPerHour),
       arenaElo: maxOf((e) => e.metrics.arenaElo),
       arenaSuccess: maxOf((e) => e.metrics.arenaSuccess),
@@ -83,6 +87,37 @@ export function VoiceBenchmarkCompareMatrix({
 
       {compareExpanded && comparedEntries.length >= 2 && bestCompareValues && (
         <div className="vb-compare-matrix-wrap" role="region" aria-label="多模型并排对比矩阵">
+          <div className="vb-tco-bar" aria-label="月度真实通话成本估算器">
+            <span className="vb-tco-bar__title">
+              <Calculator size={14} aria-hidden="true" />
+              月度真实通话 TCO 估算器
+            </span>
+            <label className="vb-tco-control">
+              日均通话 <b>{dailyHours}h</b>（{dailyHours * 30}h/月）
+              <input
+                type="range"
+                min={1}
+                max={200}
+                step={1}
+                value={dailyHours}
+                onChange={(e) => setDailyHours(Number(e.target.value))}
+              />
+            </label>
+            <div className="vb-tco-cache" role="group" aria-label="隐式上下文缓存命中率">
+              <span>上下文缓存命中：</span>
+              {[0, 50, 85].map((pct) => (
+                <button
+                  key={pct}
+                  type="button"
+                  aria-pressed={cacheHitPct === pct}
+                  className={cacheHitPct === pct ? 'is-active' : undefined}
+                  onClick={() => setCacheHitPct(pct)}
+                >
+                  {pct}%
+                </button>
+              ))}
+            </div>
+          </div>
           <table className="vb-compare-matrix">
             <thead>
               <tr>
@@ -159,6 +194,21 @@ export function VoiceBenchmarkCompareMatrix({
                 ))}
               </tr>
               <tr>
+                <th>对话自然度 Dynamics（高优）</th>
+                {comparedEntries.map((e) => (
+                  <td
+                    key={e.id}
+                    className={
+                      e.metrics.dynamics !== null && e.metrics.dynamics === bestCompareValues.dynamics
+                        ? 'is-best'
+                        : undefined
+                    }
+                  >
+                    {formatMetricValue(e.metrics.dynamics, '%')}
+                  </td>
+                ))}
+              </tr>
+              <tr>
                 <th>首音时间 TTFA（低优）</th>
                 {comparedEntries.map((e) => (
                   <td
@@ -170,6 +220,21 @@ export function VoiceBenchmarkCompareMatrix({
                     }
                   >
                     {formatMetricValue(e.metrics.ttfaSec, 's')}
+                  </td>
+                ))}
+              </tr>
+              <tr>
+                <th>打断停声 P50（低优）</th>
+                {comparedEntries.map((e) => (
+                  <td
+                    key={e.id}
+                    className={
+                      e.metrics.interruptStopSec !== null && e.metrics.interruptStopSec === bestCompareValues.interruptStopSec
+                        ? 'is-best'
+                        : undefined
+                    }
+                  >
+                    {formatMetricValue(e.metrics.interruptStopSec, 's')}
                   </td>
                 ))}
               </tr>
@@ -203,6 +268,37 @@ export function VoiceBenchmarkCompareMatrix({
                     {e.metrics.arenaEloCi ? <small> ({e.metrics.arenaEloCi[0]}–{e.metrics.arenaEloCi[1]})</small> : null}
                   </td>
                 ))}
+              </tr>
+              <tr>
+                <th>Arena 真人成功率（高优）</th>
+                {comparedEntries.map((e) => (
+                  <td
+                    key={e.id}
+                    className={
+                      e.metrics.arenaSuccess !== null && e.metrics.arenaSuccess === bestCompareValues.arenaSuccess
+                        ? 'is-best'
+                        : undefined
+                    }
+                  >
+                    {formatMetricValue(e.metrics.arenaSuccess, '%')}
+                  </td>
+                ))}
+              </tr>
+              <tr>
+                <th>月度估算开销 (TCO)</th>
+                {comparedEntries.map((e) => {
+                  const base = e.metrics.costUsdPerHour;
+                  if (base === null) return <td key={e.id}>—</td>;
+                  // Real multi-turn sessions benefit from implicit context caching (~75% discount on cached portion)
+                  const cacheFactor = 1 - (cacheHitPct / 100) * 0.65;
+                  const monthlyUsd = base * dailyHours * 30 * cacheFactor;
+                  return (
+                    <td key={e.id}>
+                      <strong>${monthlyUsd >= 100 ? Math.round(monthlyUsd).toLocaleString('en-US') : monthlyUsd.toFixed(1)}</strong>
+                      <small>/月</small>
+                    </td>
+                  );
+                })}
               </tr>
               <tr>
                 <th>中文覆盖说明</th>

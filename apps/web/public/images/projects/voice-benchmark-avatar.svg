@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" aria-hidden="true">
+  <rect width="256" height="256" fill="#F7F5EF"/>
+  <g stroke="#E2DCD0" stroke-width="1.2">
+    <path d="M40 64h176M40 128h176M40 192h176"/>
+    <path d="M64 40v176M128 40v176M192 40v176"/>
+  </g>
+  <!-- Axes -->
+  <path d="M52 48v156h156" stroke="#1C1E21" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pareto frontier curve -->
+  <path d="M74 164C92 118 124 90 194 74" stroke="#1C1E21" stroke-width="4.5" stroke-dasharray="9 7" stroke-linecap="round"/>
+  <!-- Non-frontier points -->
+  <circle cx="116" cy="158" r="7" fill="#9AA3AE"/>
+  <circle cx="152" cy="146" r="7" fill="#9AA3AE"/>
+  <circle cx="174" cy="120" r="7" fill="#9AA3AE"/>
+  <circle cx="136" cy="176" r="6" fill="#9AA3AE"/>
+  <!-- Frontier highlighted nodes -->
+  <circle cx="74" cy="164" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="4.5"/>
+  <circle cx="106" cy="112" r="11" fill="#D9480F" stroke="#F7F5EF" stroke-width="3"/>
+  <circle cx="144" cy="88" r="10" fill="#FFFFFF" stroke="#1C1E21" stroke-width="4.5"/>
+  <circle cx="194" cy="74" r="10" fill="#215A40" stroke="#F7F5EF" stroke-width="3"/>
+  <!-- Editorial corner signal bar -->
+  <rect x="170" y="48" width="38" height="4" rx="2" fill="#D9480F"/>
+</svg>

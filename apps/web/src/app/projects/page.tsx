@@ -102,5 +102,5 @@ function getProjectLinks(item: SiteContentItem): Array<{ label: string; href: st
     { label: 'Article', href: links?.article },
   ]
     .filter((link): link is { label: string; href: string } => Boolean(link.href?.trim()))
-    .map((link) => ({ ...link, external: true }));
+    .map((link) => ({ ...link, external: /^https?:\/\//i.test(link.href) }));
 }

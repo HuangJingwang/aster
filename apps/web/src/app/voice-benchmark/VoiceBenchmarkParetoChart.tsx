@@ -68,6 +68,8 @@ export function VoiceBenchmarkParetoChart({
 }: VoiceBenchmarkParetoChartProps) {
   const [presetId, setPresetId] = useState<ParetoPreset['id']>('latency-vs-cost');
   const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [pinnedId, setPinnedId] = useState<string | null>(null);
+  const [logX, setLogX] = useState(false);
 
   const preset: ParetoPreset = useMemo(
     () => PARETO_PRESETS.find((item) => item.id === presetId) ?? PARETO_PRESETS[0]!,
@@ -75,6 +77,8 @@ export function VoiceBenchmarkParetoChart({
   );
 
   const pareto = useMemo(() => computeParetoFrontier(entries, preset), [entries, preset]);
+  const canUseLogX = useMemo(() => pareto.points.length >= 2 && pareto.points.every((p) => p.x > 0), [pareto.points]);
+  const activeLogX = logX && canUseLogX;
 
   const { xMin, xMax, yMin, yMax, plotW, plotH } = useMemo(() => {
     const plotWidth = CHART_WIDTH - PAD.left - PAD.right;
@@ -95,22 +99,34 @@ export function VoiceBenchmarkParetoChart({
     const ySpan = Math.max(rawYMax - rawYMin, 0.25);
 
     return {
-      xMin: Math.max(0, rawXMin - xSpan * 0.08),
-      xMax: rawXMax + xSpan * 0.1,
+      xMin: activeLogX ? Math.max(0.02, rawXMin * 0.82) : Math.max(0, rawXMin - xSpan * 0.08),
+      xMax: activeLogX ? rawXMax * 1.15 : rawXMax + xSpan * 0.1,
       yMin: Math.max(0, rawYMin - ySpan * 0.1),
       yMax: rawYMax + ySpan * 0.1,
       plotW: plotWidth,
       plotH: plotHeight,
     };
-  }, [pareto.points]);
+  }, [pareto.points, activeLogX]);
 
-  const toSvgX = (value: number) => PAD.left + ((value - xMin) / Math.max(xMax - xMin, 1e-6)) * plotW;
+  const toSvgX = (value: number) => {
+    if (activeLogX) {
+      const lo = Math.log10(Math.max(xMin, 0.01));
+      const hi = Math.log10(Math.max(xMax, 0.02));
+      const cur = Math.log10(Math.max(value, 0.01));
+      return PAD.left + ((cur - lo) / Math.max(hi - lo, 1e-6)) * plotW;
+    }
+    return PAD.left + ((value - xMin) / Math.max(xMax - xMin, 1e-6)) * plotW;
+  };
   const toSvgY = (value: number) => PAD.top + plotH - ((value - yMin) / Math.max(yMax - yMin, 1e-6)) * plotH;
 
-  const xTicks = useMemo(
-    () => Array.from({ length: 5 }, (_, i) => xMin + ((xMax - xMin) * i) / 4),
-    [xMin, xMax],
-  );
+  const xTicks = useMemo(() => {
+    if (activeLogX) {
+      const lo = Math.log10(Math.max(xMin, 0.01));
+      const hi = Math.log10(Math.max(xMax, 0.02));
+      return Array.from({ length: 5 }, (_, i) => Math.pow(10, lo + ((hi - lo) * i) / 4));
+    }
+    return Array.from({ length: 5 }, (_, i) => xMin + ((xMax - xMin) * i) / 4);
+  }, [xMin, xMax, activeLogX]);
   const yTicks = useMemo(
     () => Array.from({ length: 5 }, (_, i) => yMin + ((yMax - yMin) * i) / 4),
     [yMin, yMax],
@@ -124,11 +140,12 @@ export function VoiceBenchmarkParetoChart({
   }, [pareto.frontier, xMin, xMax, yMin, yMax, plotW, plotH]);
 
   const activePoint = useMemo(() => {
-    if (hoveredId) {
-      return pareto.points.find((p) => p.entry.id === hoveredId) ?? null;
+    const focusId = hoveredId ?? pinnedId;
+    if (focusId) {
+      return pareto.points.find((p) => p.entry.id === focusId) ?? null;
     }
     return pareto.frontier[0] ?? pareto.points[0] ?? null;
-  }, [hoveredId, pareto]);
+  }, [hoveredId, pinnedId, pareto]);
 
   const labelPlacements = useMemo(() => {
     const allPoints = pareto.points.map((pt) => {
@@ -182,12 +199,24 @@ export function VoiceBenchmarkParetoChart({
                 onClick={() => {
                   setPresetId(item.id);
                   setHoveredId(null);
+                  setPinnedId(null);
                 }}
               >
                 {item.label}
               </button>
             );
           })}
+          {canUseLogX && (
+            <button
+              type="button"
+              aria-pressed={activeLogX}
+              className={`vb-scale-toggle${activeLogX ? ' is-active' : ''}`}
+              title="切换对数 X 轴以展开低延迟密集区"
+              onClick={() => setLogX((v) => !v)}
+            >
+              {activeLogX ? '对数 X 轴 ✓' : '展开密集区 (Log)'}
+            </button>
+          )}
         </div>
       </div>
 
@@ -265,10 +294,18 @@ export function VoiceBenchmarkParetoChart({
                       tabIndex={0}
                       role="button"
                       aria-pressed={isSelected}
-                      aria-label={`${pt.entry.name}，${preset.xLabel} ${formatPointMetric(pt.x, preset.xUnit)}，${preset.yLabel} ${formatPointMetric(pt.y, preset.yUnit)}${pt.isPareto ? '，帕累托最优' : ''}。点击加入或移出对比`}
+                      aria-label={`${pt.entry.name}，${preset.xLabel} ${formatPointMetric(pt.x, preset.xUnit)}，${preset.yLabel} ${formatPointMetric(pt.y, preset.yUnit)}${pt.isPareto ? '，帕累托最优' : ''}。点击检视详情或按回车加入对比`}
                       onMouseEnter={() => setHoveredId(pt.entry.id)}
+                      onMouseLeave={() => setHoveredId((prev) => (prev === pt.entry.id ? null : prev))}
                       onFocus={() => setHoveredId(pt.entry.id)}
-                      onClick={() => onToggleCompare(pt.entry.id)}
+                      onBlur={() => setHoveredId((prev) => (prev === pt.entry.id ? null : prev))}
+                      onClick={() => {
+                        if (pinnedId === pt.entry.id) {
+                          onToggleCompare(pt.entry.id);
+                        } else {
+                          setPinnedId(pt.entry.id);
+                        }
+                      }}
                       onKeyDown={(event) => {
                         if (event.key === 'Enter' || event.key === ' ') {
                           event.preventDefault();
@@ -276,6 +313,7 @@ export function VoiceBenchmarkParetoChart({
                         }
                       }}
                     >
+                      <circle cx={cx} cy={cy} r={16} fill="transparent" />
                       {(pt.isPareto || isSelected || isHovered) && (
                         <circle cx={cx} cy={cy} r={radius + 5} className="vb-point-halo" />
                       )}
@@ -289,7 +327,7 @@ export function VoiceBenchmarkParetoChart({
                   );
                 })}
 
-                <g className="vb-point-labels" aria-hidden="true">
+                <g className="vb-point-labels" aria-hidden="true" style={{ pointerEvents: 'none' }}>
                   {pareto.points.map((pt) => {
                     const placement = labelPlacements.get(pt.entry.id);
                     if (!placement) return null;

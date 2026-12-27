@@ -291,22 +291,49 @@ function buildInjectedSteps(state: SimState, faultId: FaultInjectionId, baseMs: 
     ];
   }
 
-  // rtc-jitter
+  if (faultId === 'rtc-jitter') {
+    return [
+      {
+        id: `inj-jitter-${seqNum}-1`,
+        atMs: baseMs,
+        durationMs: 220,
+        lane: 'background-worker',
+        nodeId: 'background-worker',
+        edgeId: 'vad-to-bg',
+        title: `[实时注入] RTC 网络抖动！单槽保序 + cursor 补拉恢复`,
+        detail: `媒体轨瞬断重连后 epoch 递增作废脏帧，后台沿游标 seq #${state.metrics.cursorSeq} 补齐漏收事件并去重恢复。`,
+        severity: 'recovery',
+        nodeStates: { 'audio-vad': 'recovered', 'screen-collector': 'recovered', 'background-worker': 'recovered' },
+        tags: ['手动注入', 'epoch 递增', '游标续传'],
+        payload: { injected: true, cursorFrom: state.metrics.cursorSeq, recoveredEvents: 2 },
+        metricsDelta: { cursorSeqDelta: 2, vlmSavedDelta: 1 },
+        injectedFault: faultId,
+      },
+    ];
+  }
+
+  // permission-revoke (audience change / side-talk / permission_version circuit breaker)
+  const nextPermVersion = seqNum + 1;
   return [
     {
-      id: `inj-jitter-${seqNum}-1`,
+      id: `inj-perm-${seqNum}-1`,
       atMs: baseMs,
-      durationMs: 220,
-      lane: 'background-worker',
-      nodeId: 'background-worker',
-      edgeId: 'vad-to-bg',
-      title: `[实时注入] RTC 网络抖动！单槽保序 + cursor 补拉恢复`,
-      detail: `媒体轨瞬断重连后 epoch 递增作废脏帧，后台沿游标 seq #${state.metrics.cursorSeq} 补齐漏收事件并去重恢复。`,
-      severity: 'recovery',
-      nodeStates: { 'audio-vad': 'recovered', 'screen-collector': 'recovered', 'background-worker': 'recovered' },
-      tags: ['手动注入', 'epoch 递增', '游标续传'],
-      payload: { injected: true, cursorFrom: state.metrics.cursorSeq, recoveredEvents: 2 },
-      metricsDelta: { cursorSeqDelta: 2, vlmSavedDelta: 1 },
+      durationMs: 55,
+      lane: 'output-stream',
+      nodeId: 'output-stream',
+      edgeId: 'fg-to-out',
+      title: `[实时注入] 成员变更/权限收缩！permission_version v${nextPermVersion} 熔断清队`,
+      detail: `检测到非授权旁听成员入会或文档权限被撤销：输出流立即清空排队中的私密摘要播报，要求版本升至 v${nextVersion} 防止越权泄露。`,
+      severity: 'interrupt',
+      nodeStates: { 'foreground-loop': 'interrupted', 'output-stream': 'interrupted', 'tool-gateway': 'idle' },
+      tags: ['手动注入', `perm v${nextPermVersion}`, '权限熔断'],
+      payload: {
+        injected: true,
+        permissionVersion: nextPermVersion,
+        action: 'flush_private_queue',
+        requestVersion: nextVersion,
+      },
+      metricsDelta: { requestVersionSet: nextVersion, cursorSeqDelta: 1 },
       injectedFault: faultId,
     },
   ];
@@ -353,6 +380,24 @@ export function runPresetToCompletion(presetId: SimPresetId): SimState {
     state = stepSim(state);
   }
   return state;
+}
+
+/**
+ * Replays the current timeline (including any injected fault steps) deterministically
+ * to any target step index `0..steps.length`, enabling instant step-back & waterfall scrubbing.
+ */
+export function replaySimToIndex(state: SimState, targetIndex: number): SimState {
+  const clamped = Math.max(0, Math.min(state.steps.length, targetIndex));
+  const fresh = createSimState(state.presetId);
+  let cursor: SimState = {
+    ...fresh,
+    steps: state.steps.map((s) => ({ ...s, tags: [...s.tags] })),
+    faultCount: state.faultCount,
+  };
+  for (let i = 0; i < clamped; i += 1) {
+    cursor = stepSim(cursor);
+  }
+  return cursor;
 }
 
 export function getExecutedSteps(state: SimState): SimEventStep[] {

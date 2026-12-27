@@ -6,6 +6,7 @@ import {
   Pause,
   Play,
   RotateCcw,
+  StepBack,
   StepForward,
   Zap,
 } from 'lucide-react';
@@ -26,10 +27,14 @@ export const SPEED_OPTIONS = [
 interface VoiceLabControlDeckProps {
   isPlaying: boolean;
   completed: boolean;
+  canStepBack?: boolean;
   speed: number;
   currentPreset: SimPresetSpec;
   latestExecutedStep: SimEventStep | null;
+  isInspectingStep?: boolean;
+  hasQueuedAtomicFollowup?: boolean;
   onTogglePlay: () => void;
+  onStepBack?: () => void;
   onStep: () => void;
   onRunAll: () => void;
   onReset: () => void;
@@ -40,10 +45,14 @@ interface VoiceLabControlDeckProps {
 export function VoiceLabControlDeck({
   isPlaying,
   completed,
+  canStepBack = false,
   speed,
   currentPreset,
   latestExecutedStep,
+  isInspectingStep = false,
+  hasQueuedAtomicFollowup = false,
   onTogglePlay,
+  onStepBack,
   onStep,
   onRunAll,
   onReset,
@@ -57,7 +66,13 @@ export function VoiceLabControlDeck({
           {isPlaying ? <Pause size={15} aria-hidden="true" /> : <Play size={15} aria-hidden="true" />}
           {isPlaying ? '暂停播放' : completed ? '重新播放' : '播放剧本'}
         </button>
-        <button type="button" className="vl-btn" onClick={onStep} disabled={completed}>
+        {onStepBack && (
+          <button type="button" className="vl-btn" onClick={onStepBack} disabled={!canStepBack} title="回退一步 (←)">
+            <StepBack size={15} aria-hidden="true" />
+            上一步
+          </button>
+        )}
+        <button type="button" className="vl-btn" onClick={onStep} disabled={completed} title="单步推进 (→)">
           <StepForward size={15} aria-hidden="true" />
           单步推进
         </button>
@@ -109,9 +124,11 @@ export function VoiceLabControlDeck({
         <Activity size={16} aria-hidden="true" />
         <div>
           <strong>
+            {isInspectingStep ? '【历史检视】' : ''}
             {latestExecutedStep
               ? `+${latestExecutedStep.atMs} ms · ${latestExecutedStep.title}`
               : `就绪：${currentPreset.title}`}
+            {hasQueuedAtomicFollowup ? '（下一拍将自动执行恢复动作）' : ''}
           </strong>
           <p>{latestExecutedStep ? latestExecutedStep.detail : currentPreset.learningGoal}</p>
         </div>

@@ -34,7 +34,30 @@ export type FaultInjectionId =
   | 'tool-timeout'
   | 'screen-number-edit'
   | 'subtitle-noise'
-  | 'rtc-jitter';
+  | 'rtc-jitter'
+  | 'permission-revoke';
+
+export type VoiceArchParadigmId = 'hybrid-dual' | 'native-duplex' | 'cascaded-pipeline';
+export type TurnEagernessId = 'conservative' | 'balanced' | 'preemptive';
+
+export interface VoiceArchParadigmSpec {
+  id: VoiceArchParadigmId;
+  label: string;
+  badge: string;
+  ttfaMultiplier: number;
+  bargeInMs: number;
+  summary: string;
+  tradeoff: string;
+}
+
+export interface VoiceModelProfileSpec {
+  id: string;
+  label: string;
+  provider: string;
+  baseTtfaMs: number;
+  costUsdPerHour: number;
+  note: string;
+}
 
 export interface LabNodeSpec {
   id: LabNodeId;
