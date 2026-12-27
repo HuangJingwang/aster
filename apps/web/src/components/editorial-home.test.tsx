@@ -99,10 +99,11 @@ test('flagship projects ship verified OG preview assets and concise 4-tag stack'
   expect(existsSync(join(process.cwd(), 'public', voiceLab!.coverImageUrl!.replace(/^\//, '')))).toBe(true);
 });
 
-test('homepage prioritizes works and life fragments ahead of a compact single-line writing index', () => {
+test('homepage renders marketing landing-page hero, interactive showcase stage, vinyl story, and compact writing index', () => {
   const css = readFileSync(join(process.cwd(), 'src/app/styles/home-features.css'), 'utf8');
-  expect(css).toContain('.home-works-grid');
-  expect(css).toContain('.home-life-grid');
+  expect(css).toContain('.home-landing-hero');
+  expect(css).toContain('.home-showcase__stage');
+  expect(css).toContain('.home-vinyl-sleeve');
   expect(css).toContain('.home-writing-row');
   expect(css).not.toMatch(/flex:\s*1\s+1\s+0/);
   const html = renderToStaticMarkup(
@@ -121,12 +122,13 @@ test('homepage prioritizes works and life fragments ahead of a compact single-li
       }]}
     />,
   );
-  expect(html).toContain('home-life-grid');
+  expect(html).toContain('home-landing-hero');
+  expect(html).toContain('home-showcase__stage');
+  expect(html).toContain('home-vinyl-sleeve');
   expect(html).toContain('赵雷《署前街少年》');
   expect(html).toContain('/images/recommended-shares/zhao-lei-shuqianjie-shaonian.jpg');
   expect(html).toContain('home-music-cover');
   expect(html).toContain('home-mini-picks__avatar');
-  expect(html).toContain('home-work-tile');
   expect(html).toContain('home-writing-row');
   expect(html).toContain('/projects/qq-fish');
   expect(html.indexOf('id="projects"')).toBeLessThan(html.indexOf('id="latest"'));
@@ -135,6 +137,10 @@ test('homepage prioritizes works and life fragments ahead of a compact single-li
     'images/projects/voice-lab-avatar.svg',
     'images/projects/personal-llm-wiki-avatar.svg',
     'images/projects/agentic-self-heal-harness-avatar.svg',
+    'images/projects/voice-benchmark-preview.png',
+    'images/projects/voice-lab-notebook.png',
+    'images/projects/personal-llm-wiki-workbench.png',
+    'images/projects/agentic-self-heal-harness-studio.png',
     'images/recommended-shares/zhao-lei-shuqianjie-shaonian.jpg',
   ]) {
     expect(existsSync(join(process.cwd(), 'public', cover))).toBe(true);
