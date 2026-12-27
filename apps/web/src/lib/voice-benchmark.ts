@@ -103,7 +103,7 @@ export const PARETO_PRESETS: ParetoPreset[] = [
     yLabel: '测试成本（越低越好）',
     yUnit: '$/h',
     yDirection: 'lower',
-    insight: '越靠近左下角代表越快且越省钱；实线包络为非支配帕累托最优前沿。',
+    insight: '越靠近左下角代表越快且越省钱；连线上的模型没有被其他模型在速度和价格上同时超过。',
   },
   {
     id: 'agentic-vs-latency',

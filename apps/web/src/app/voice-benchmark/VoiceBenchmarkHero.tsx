@@ -107,9 +107,9 @@ export function VoiceBenchmarkHero({
           </span>
         </article>
         <article className="vb-kpi-card">
-          <span className="vb-kpi-card__label">延迟 × 成本帕累托前沿</span>
+          <span className="vb-kpi-card__label">延迟 × 成本最优选</span>
           <strong className="vb-kpi-card__value">{kpiStats.paretoCount} 款</strong>
-          <span className="vb-kpi-card__meta">双维度非支配最优包络</span>
+          <span className="vb-kpi-card__meta">未被同时更快更省超越</span>
         </article>
         <article className="vb-kpi-card">
           <span className="vb-kpi-card__label">AA 最快首音 TTFA（含综合分）</span>

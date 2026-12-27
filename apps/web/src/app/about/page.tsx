@@ -34,7 +34,7 @@ const recentWorks = [
     kicker: 'VOICE BENCHMARK',
     title: '中文 Voice AI 评测基准站',
     href: '/voice-benchmark',
-    summary: '持续追踪 67 款实时语音模型、5 期跨月演变与延迟 × 成本帕累托前沿。',
+    summary: '持续追踪 67 款实时语音模型、5 期跨月演变与延迟 × 成本最优边界。',
   },
   {
     kicker: 'VOICE LAB',

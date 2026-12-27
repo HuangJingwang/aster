@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata(
     {
       title: '中文 Voice AI 评测基准站',
-      description: '基于双周公开实测快照的 Voice AI 活榜单：涵盖实时端到端 S2S、ASR、TTS 与开源可部署模型，提供帕累托前沿分析、双期 Diff 与多模型并排对比。',
+      description: '基于双周公开实测快照的 Voice AI 活榜单：涵盖实时端到端 S2S、ASR、TTS 与开源可部署模型，提供延迟 × 成本最优边界分析、双期 Diff 与多模型并排对比。',
       path: '/voice-benchmark',
     },
     settings,

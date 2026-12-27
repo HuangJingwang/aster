@@ -65,10 +65,10 @@ export function EditorialHome({
         <Link className="home-voice-card" href="/voice-benchmark">
           <div className="home-voice-card__top">
             <span className="home-voice-card__kicker">VOICE BENCHMARK · 活榜单</span>
-            <span className="home-voice-card__pill">{benchmarkSummary.editionCount} 期快照 · 帕累托前沿</span>
+            <span className="home-voice-card__pill">{benchmarkSummary.editionCount} 期快照 · 速度 × 成本</span>
           </div>
           <h3>中文 Voice AI 评测基准站</h3>
-          <p>按期切换 {benchmarkSummary.spanLabel} 实测快照，查看延迟 × 成本帕累托包络、月度通话 TCO 估算与多模型并排对比。</p>
+          <p>按期切换 {benchmarkSummary.spanLabel} 实测快照，查看延迟 × 成本最优边界、月度通话成本估算与多模型并排对比。</p>
           <span className="home-voice-card__cta">进入评测活榜单 <ArrowUpRight size={15} aria-hidden="true" /></span>
         </Link>
         <Link className="home-voice-card home-voice-card--lab" href="/voice-lab">

@@ -182,12 +182,12 @@ export function VoiceBenchmarkParetoChart({
         <div>
           <p className="vb-kicker v-kicker">
             <Sparkles size={14} aria-hidden="true" />
-            帕累托前沿包络 · PARETO FRONTIER
+            性价比最优边界 · TRADE-OFF FRONTIER
           </p>
           <h2 id="vb-pareto-title">多目标权衡散点图</h2>
           <p className="vb-pareto-insight">{preset.insight}</p>
         </div>
-        <div className="vb-axis-switcher" role="group" aria-label="切换帕累托坐标轴">
+        <div className="vb-axis-switcher" role="group" aria-label="切换对比坐标轴">
           {PARETO_PRESETS.map((item) => {
             const active = preset.id === item.id;
             return (
@@ -223,7 +223,7 @@ export function VoiceBenchmarkParetoChart({
       {pareto.points.length < 2 ? (
         <div className="vb-empty-panel">
           <p>当前筛选条件下同时具备「{preset.xLabel}」与「{preset.yLabel}」实测数据的模型不足 2 个。</p>
-          <p>请放宽上方筛选条件或切换到其他坐标轴组合查看帕累托包络。</p>
+          <p>请放宽上方筛选条件或切换到其他坐标轴组合查看最优边界。</p>
         </div>
       ) : (
         <div className="vb-pareto-stage">
@@ -234,7 +234,7 @@ export function VoiceBenchmarkParetoChart({
                 className="vb-pareto-svg"
                 viewBox={`0 0 ${CHART_WIDTH} ${CHART_HEIGHT}`}
                 role="group"
-                aria-label={`${preset.label} 帕累托前沿散点图，共 ${pareto.points.length} 个有效模型，其中 ${pareto.frontier.length} 个位于前沿`}
+                aria-label={`${preset.label} 性价比对比散点图，共 ${pareto.points.length} 个有效模型，其中 ${pareto.frontier.length} 个位于最优边界`}
               >
                 {yTicks.map((tick, idx) => {
                   const y = toSvgY(tick);
@@ -294,7 +294,7 @@ export function VoiceBenchmarkParetoChart({
                       tabIndex={0}
                       role="button"
                       aria-pressed={isSelected}
-                      aria-label={`${pt.entry.name}，${preset.xLabel} ${formatPointMetric(pt.x, preset.xUnit)}，${preset.yLabel} ${formatPointMetric(pt.y, preset.yUnit)}${pt.isPareto ? '，帕累托最优' : ''}。点击检视详情或按回车加入对比`}
+                      aria-label={`${pt.entry.name}，${preset.xLabel} ${formatPointMetric(pt.x, preset.xUnit)}，${preset.yLabel} ${formatPointMetric(pt.y, preset.yUnit)}${pt.isPareto ? '，位于最优边界' : ''}。点击检视详情或按回车加入对比`}
                       onMouseEnter={() => setHoveredId(pt.entry.id)}
                       onMouseLeave={() => setHoveredId((prev) => (prev === pt.entry.id ? null : prev))}
                       onFocus={() => setHoveredId(pt.entry.id)}
@@ -362,7 +362,7 @@ export function VoiceBenchmarkParetoChart({
             <div className="vb-pareto-legend" aria-label="散点图图例">
               <span>
                 <i className="vb-dot vb-dot--pareto" />
-                帕累托前沿模型
+                最优折中模型
               </span>
               <span>
                 <i className="vb-dot vb-dot--closed" />
@@ -388,7 +388,7 @@ export function VoiceBenchmarkParetoChart({
               <>
                 <div className="vb-inspector-top">
                   <span className="vb-inspector-provider">{activePoint.entry.provider}</span>
-                  {activePoint.isPareto && <span className="vb-badge vb-badge--accent">Pareto 最优</span>}
+                  {activePoint.isPareto && <span className="vb-badge vb-badge--accent">最优折中</span>}
                 </div>
                 <h3>{activePoint.entry.name}</h3>
                 <dl className="vb-inspector-metrics">
@@ -427,7 +427,7 @@ export function VoiceBenchmarkParetoChart({
             ) : null}
 
             <div className="vb-frontier-chips">
-              <p>本期当前坐标轴前沿（{pareto.frontier.length} 款）：</p>
+              <p>当前坐标轴最优选（{pareto.frontier.length} 款）：</p>
               <div className="vb-frontier-chip-list">
                 {pareto.frontier.map((pt) => (
                   <button
