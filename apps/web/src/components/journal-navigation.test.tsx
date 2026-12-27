@@ -53,7 +53,7 @@ test('admin routes never receive the public redesign controls', async () => {
 });
 
 test('all public routes retain the mobile-only shortcut navigation', async () => {
-  for (const pathname of ['/', '/posts', '/posts/story', '/notes/note', '/projects', '/projects/project', '/voice-benchmark', '/voice-lab', '/moments', '/moments/moment', '/about', '/tags/example']) {
+  for (const pathname of ['/', '/posts', '/posts/story', '/wiki', '/notes/note', '/projects', '/projects/project', '/voice-benchmark', '/voice-lab', '/moments', '/moments/moment', '/about', '/tags/example']) {
     location.pathname = pathname;
     await render();
     expect(host.querySelectorAll('.editorial-dock a')).toHaveLength(5);
@@ -64,6 +64,7 @@ test('primary navigation stays quiet and directory menu exposes voice-benchmark 
   location.pathname = '/voice-benchmark';
   await render();
   expect(host.querySelector('.editorial-primary-nav a[href="/posts"]')).not.toBeNull();
+  expect(host.querySelector('.editorial-primary-nav a[href="/wiki"]')).not.toBeNull();
   expect(host.querySelector('.editorial-primary-nav a[href="/projects"]')).not.toBeNull();
   expect(host.querySelector('.editorial-primary-nav a[href="/moments"]')).not.toBeNull();
   expect(host.querySelector('.editorial-primary-nav a[href="/about"]')).not.toBeNull();

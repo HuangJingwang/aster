@@ -31,7 +31,6 @@ const FLAGSHIP_PROJECT_SLUGS = new Set([
   'voice-ai-benchmark',
   'voice-agent-lab',
   'agentic-self-heal-harness',
-  'personal-llm-wiki',
 ]);
 
 export default async function ProjectsPage() {

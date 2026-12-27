@@ -6,6 +6,7 @@ const footerGroups = [
     heading: '内容',
     links: [
       { href: '/posts', label: '文章' },
+      { href: '/wiki', label: '知识库' },
       { href: '/projects', label: '项目' },
       { href: '/moments', label: '推荐分享' },
       { href: '/leetcode', label: '刷题日记' },

@@ -66,11 +66,11 @@ const QUICK_DESTINATIONS: QuickDestination[] = [
   },
   {
     id: 'quick-wiki',
-    title: 'Personal OKF / LLM Wiki',
-    subtitle: '离线编译型个人知识引擎 · OKF 0.2 · FTS5 + PPR 多跳检索',
-    href: '/projects/personal-llm-wiki',
-    badge: '知识引擎',
-    keywords: 'wiki okf fts5 ppr llms.txt 知识库',
+    title: '个人知识库',
+    subtitle: '本机脱敏同步 · 思源风三栏工作台 · 星图与双链检索',
+    href: '/wiki',
+    badge: '知识库',
+    keywords: 'wiki 知识库 笔记 思源 siyuan voice agent 图谱',
     icon: 'projects',
   },
   {

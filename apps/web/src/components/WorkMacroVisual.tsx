@@ -244,12 +244,12 @@ function WikiMacroCard() {
     <div
       className="work-macro-visual work-macro--wiki"
       role="img"
-      aria-label="Personal OKF LLM Wiki 离线多跳知识图谱与 6.7ms FTS5+PPR 检索视图"
+      aria-label="个人知识库关系星图与双链检索预览视图"
     >
       <div className="wm-wiki-search">
         <span className="wm-wiki-kbd">⌘K</span>
-        <span className="wm-wiki-query">Write-Once 前后台分离</span>
-        <span className="wm-wiki-latency">6.7ms · FTS5+PPR</span>
+        <span className="wm-wiki-query">Voice Agent 前后台分离</span>
+        <span className="wm-wiki-latency">35 篇笔记 · 78 关联</span>
       </div>
 
       <div className="wm-wiki-graph">
@@ -266,22 +266,22 @@ function WikiMacroCard() {
 
         <span className="wm-wiki-node wm-wiki-node--tl">
           <i className="wm-nd wm-nd--accent" aria-hidden="true" />
-          [[前后台双循环]]
+          [[前后台拆开跑]]
         </span>
         <span className="wm-wiki-node wm-wiki-node--tr">
           <i className="wm-nd wm-nd--ok" aria-hidden="true" />
-          [[Write-Once 幂等]]
+          [[工具超时防重]]
         </span>
         <span className="wm-wiki-node wm-wiki-node--hub">
-          [[OKF 0.2]]
+          [[Voice Agent]]
         </span>
         <span className="wm-wiki-node wm-wiki-node--bl">
           <i className="wm-nd wm-nd--signal" aria-hidden="true" />
-          [[七层脱敏]]
+          [[共享屏幕抽帧]]
         </span>
         <span className="wm-wiki-node wm-wiki-node--br">
           <i className="wm-nd wm-nd--accent" aria-hidden="true" />
-          [[llms.txt]]
+          [[本机脱敏同步]]
         </span>
       </div>
     </div>

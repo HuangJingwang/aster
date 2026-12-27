@@ -245,48 +245,6 @@
     "likeCount": 0
   },
   {
-    "id": "project-personal-llm-wiki",
-    "title": "Personal OKF / LLM Wiki",
-    "type": "project",
-    "status": "published",
-    "visibility": "public",
-    "publishedAt": "2026-12-27",
-    "updatedAt": "2026-12-27",
-    "summary": "离线优先的编译型个人知识引擎：零第三方核心依赖，自动把博客、工程复盘与随笔脱敏蒸馏为双向链接 Markdown、混合图谱检索（FTS5 + PPR/RRF）与 Agent 可读上下文包。",
-    "bodyMarkdown": "把散落在博客、随手记与日常演进里的零散思考，编译成人类与 AI 都能秒级检索、持续复利的个人知识库。\n\n![Personal OKF / LLM Wiki 交互式知识图谱工作台](/images/projects/personal-llm-wiki-workbench.png)\n\n## 核心设计理念\n\n传统检索每次提问都在临时切块、临时拼接，知识无法沉淀；编译型个人 Wiki 把「消化、归类、建立双向链接与记录权衡决策」前置到入库阶段，让结构化 Markdown 成为长期复利的一等公民。\n\n## 关键工程能力\n\n1. **只读增量采集与 7 层强脱敏**：多源采集与内容哈希幂等去重，自动拦截敏感凭证、内网域名与本机隐私路径，所有编译产物经统一脱敏审计复核（0 泄露）。\n2. **人机分区协议与原子编译**：通过 `AUTO` / `HUMAN` 区块与 `locked` 标记保护人工批注绝不被重编译覆盖，支持工作台内联编辑与 `⌘S` 原子落盘。\n3. **混合检索与多跳图谱联想**：结合中英文 SQLite FTS5 BM25 精确检索与基于双向链接的个性化 PageRank 多跳扩散融合（RRF），同时支持全局 `⌘K` 命令面板与离线可用的「问知识库」带引用综合问答。\n4. **高复利工坊与 Agent 上下文导出**：一键产出周度复盘、空白写作选题大纲、可勾选导出的 PR 避坑清单，以及可直接喂给 AI 编程助手的 `llms.txt` 与含一跳邻域的 Token 预算上下文包。\n\n## 快速体验\n\n```bash\ngit clone https://github.com/HuangJingwang/personal-llm-wiki.git\ncd personal-llm-wiki\npython3 wiki_cli.py sync-blog /path/to/public-content.json --distill\npython3 wiki_cli.py ask \"Write-Once 前后台分离\"\npython3 wiki_cli.py serve --port 8790\n```\n\n## 仓库与验证\n\n- GitHub 仓库：[HuangJingwang/personal-llm-wiki](https://github.com/HuangJingwang/personal-llm-wiki)（`v0.1.0`，MIT License）\n- 架构深度拆解：[个人知识编译引擎 · 从散落笔记到离线图谱](/posts/personal-llm-wiki-design)\n- 零第三方核心依赖（纯 Python 3 标准库 + SQLite FTS5），附 28 项自动化测试与 Wiki Lint 健康评分巡检。\n",
-    "sourceType": "original",
-    "slug": "personal-llm-wiki",
-    "featured": true,
-    "categories": [
-      "个人项目",
-      "人工智能",
-      "知识管理"
-    ],
-    "tags": [
-      "LLM Wiki",
-      "OKF 0.2",
-      "SQLite FTS5",
-      "Graph Retrieval",
-      "llms.txt"
-    ],
-    "coverImageUrl": "/images/projects/personal-llm-wiki-workbench.png",
-    "coverAltText": "Personal OKF / LLM Wiki 离线双向链接知识图谱与检索工作台",
-    "project": {
-      "status": "active",
-      "links": {
-        "repository": "https://github.com/HuangJingwang/personal-llm-wiki",
-        "article": "/posts/personal-llm-wiki-design"
-      },
-      "stack": [
-        "Python 3",
-        "SQLite FTS5",
-        "OKF 0.2",
-        "Graph Workbench"
-      ],
-      "startedAt": "2026-12-27"
-    }
-  },
-  {
     "id": "video-collector-architecture",
     "title": "AI 会议探索-让 Mina 看懂共享屏幕，定时截个图不就行了？",
     "type": "post",

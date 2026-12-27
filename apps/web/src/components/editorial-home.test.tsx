@@ -82,10 +82,13 @@ test('flagship projects ship verified OG preview assets and concise 4-tag stack'
   expect(existsSync(join(process.cwd(), 'public', harness!.coverImageUrl!.replace(/^\//, '')))).toBe(true);
   expect(harness?.project?.stack).toEqual(['Python 3', 'Git Worktree', 'Circuit Breaker', 'Web Studio']);
 
-  const wiki = items.find((item) => item.id === 'project-personal-llm-wiki');
-  expect(wiki).toBeDefined();
-  expect(wiki?.coverImageUrl).toBe('/images/projects/personal-llm-wiki-workbench.png');
-  expect(existsSync(join(process.cwd(), 'public', wiki!.coverImageUrl!.replace(/^\//, '')))).toBe(true);
+  const wikiData = JSON.parse(readFileSync(join(process.cwd(), 'content/wiki-data.json'), 'utf8')) as {
+    cards?: Array<{ id: string }>;
+    inspiration?: { url?: string };
+  };
+  expect(wikiData.cards?.length).toBeGreaterThanOrEqual(20);
+  expect(wikiData.inspiration?.url).toBe('https://github.com/siyuan-note/siyuan');
+  expect(items.find((item) => item.id === 'project-personal-llm-wiki')).toBeUndefined();
 
   const voiceBench = items.find((item) => item.id === 'project-voice-benchmark');
   expect(voiceBench?.coverImageUrl).toBe('/images/projects/voice-benchmark-preview.png');

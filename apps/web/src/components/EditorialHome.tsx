@@ -59,10 +59,10 @@ function buildFeaturedWorks(benchmarkSummary: HomeBenchmarkSummary): HomeWorkSho
     },
     {
       slug: 'personal-llm-wiki',
-      href: '/projects/personal-llm-wiki',
-      title: 'Personal OKF / LLM Wiki',
-      note: '离线知识图谱',
-      description: '自己用的离线知识编译工具，把博客和复盘整理成双向链接卡片，断网也能多跳检索。',
+      href: '/wiki',
+      title: '个人知识库',
+      note: '站内三栏工作台',
+      description: '本机收集脱敏后同步到站内，汇总 Voice AI 与工程知识点；工作台界面灵感源自思源笔记。',
     },
   ];
 }

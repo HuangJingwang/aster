@@ -58,6 +58,7 @@ export function PublicPersistentNav({
   const primary = [
     { href: '/', label: '首页' },
     { href: '/posts', label: '文章' },
+    { href: '/wiki', label: '知识库' },
     { href: '/projects', label: '项目' },
     { href: '/moments', label: '推荐分享' },
     { href: '/about', label: '关于' },

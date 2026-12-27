@@ -1,0 +1,2794 @@
+{
+  "version": 1,
+  "syncedAt": "2026-12-27",
+  "inspiration": {
+    "name": "思源笔记 (SiYuan)",
+    "url": "https://github.com/siyuan-note/siyuan"
+  },
+  "cards": [
+    {
+      "id": "concept/database-tx-and-consistency",
+      "slug": "database-tx-and-consistency",
+      "type": "concept",
+      "title": "数据库事务与数据一致性",
+      "description": "MySQL / MongoDB 事务踩坑、同一事务里怎么避免自死锁，以及写完后怎么防视图数据不一致。",
+      "domain": "backend-distributed",
+      "domainLabel": "后端与并发",
+      "tags": [
+        "数据库",
+        "事务",
+        "一致性",
+        "MongoDB",
+        "jOOQ"
+      ],
+      "status": "active",
+      "updatedAt": "2026-12-04",
+      "sourcesCount": 6,
+      "managedBy": "auto",
+      "hasHumanNotes": false,
+      "humanNotes": "",
+      "bodyMarkdown": "## 核心要点\n\n- 同一个事务里「先查再改」同一张表，必须共用当前事务连接，不能另起连接或绕去查 ES。\n- 写完数据库不能只看接口返回 200，要同时核对列表视图、详情页和侧边栏统计数字有没有跟着对上。\n- 排序字段（如 LexoRank）和高并发写要配合唯一约束或乐观锁，避免并发插队把顺序写乱。\n\n## 容易踩的坑\n\n- 在事务内偷偷开启独立连接去读刚改过的行，很容易触发自己锁自己的自死锁。\n\n## 相关记录\n\n- `2026-12-03` **事务内先查后改同表必须统一绑定 .dsl(getDsl()) 与 .useEs(false)，防止 ES 延迟漏查与自死锁**：同一数据库事务内执行的 Repository 读写方法（findByWorkItemId/findByNode/save/update/create/batchSave）必须全部显\n- `2026-12-03` **写操作落库后必须跨视图核对列表投影与侧栏聚合计数**：批量创建/套用数据后，同时回读详情接口、列表投影接口（如 <INTERNAL_API_ROUTE>）及目录树接口（<INTERNAL_API_ROUTE>），确认进度、状态与 me\n- `2025-09-22` **【LexoRank】一种解决用户拖拉拽的排序方式**：最近一次业务中，我们实现了对于分享人的拖拉拽排序，这样用户可以通过前端的拖拉拽，实现会议的自定义人员的分享顺序。 一开始我们的方案是，当排序时，前端将计算的位置计算出来，然后传给后\n- `2024-11-26` **【MongoDB实现与优化技巧】如何使用正确的“姿势”开发MongoDB应用**：本文列举了一些在MongoDB中实现与优化的一些技巧，非常适合学习MongoDB的新手进行学习。此文紧接着上篇【MongoDB应用设计技巧】写的，也是参考了《深入学习MongoDB\n- `2024-11-26` **【MongoDB应用设计技巧】适合于小白的MongoDB设计第一课**：我相信很多新手小白都会在MongoDb的使用过程中，常常纠结如何进行结构定义，比如是选择范式还是反范式，选择子文档还是数组，哪些数据应该嵌入，哪些数据不该嵌入。 最近看了一本书——\n- `2024-11-09` **【MongoDb事务原理】我对比了 Mysql 的实现，你总该明白了吧！**：前言 最近想了解一下 Mongo 的事务实现，发现和 Mysql 的实现机制很像，所以对比着 Mysql 的 InnodDb 来比较并总结 Mongo 的WT 引擎事务实现方式。 \n\n## 相关笔记\n\n- [[pattern/write-once-idempotent-tool-retry|工具调用超时：怎么重试不重复写]]\n- [[pattern/transaction-es-consistency-and-projection|事务里别查 ES，改完多视图要对账]]\n- [[decision/adr-openfga-rebac-over-opa|复杂协作权限选 OpenFGA，不用 OPA]]\n- [[decision/adr-anti-bypass-high-fidelity-qa|验收测试走真实 UI 闭环，禁止绕过式修绿]]\n- [[concept/elasticsearch-and-search|Elasticsearch 检索与延迟坑]]\n- [[concept/openfga-and-rebac-auth|OpenFGA 关系权限模型]]\n- [[concept/e2e-and-contract-testing|高保真 E2E 与接口测试]]",
+      "outgoingIds": [
+        "pattern/write-once-idempotent-tool-retry",
+        "pattern/transaction-es-consistency-and-projection",
+        "decision/adr-openfga-rebac-over-opa",
+        "decision/adr-anti-bypass-high-fidelity-qa",
+        "concept/elasticsearch-and-search",
+        "concept/openfga-and-rebac-auth",
+        "concept/e2e-and-contract-testing"
+      ],
+      "provenance": [
+        {
+          "sourceId": "aster:juejin-7435149625390989352",
+          "title": "【MongoDb事务原理】我对比了 Mysql 的实现，你总该明白了吧！",
+          "date": "2024-11-09",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7435149625390989352"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-TEMP-20261203-03",
+          "title": "事务内先查后改同表必须统一绑定 .dsl(getDsl()) 与 .useEs(false)，防止 ES 延迟漏查与自死锁",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "aster:juejin-7441061815372857382",
+          "title": "【MongoDB应用设计技巧】适合于小白的MongoDB设计第一课",
+          "date": "2024-11-26",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7441061815372857382"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-GEN-005",
+          "title": "写操作落库后必须跨视图核对列表投影与侧栏聚合计数",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "aster:juejin-7441415177906634778",
+          "title": "【MongoDB实现与优化技巧】如何使用正确的“姿势”开发MongoDB应用",
+          "date": "2024-11-26",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7441415177906634778"
+        },
+        {
+          "sourceId": "aster:juejin-7551679871972130879",
+          "title": "【LexoRank】一种解决用户拖拉拽的排序方式",
+          "date": "2025-09-22",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7551679871972130879"
+        }
+      ]
+    },
+    {
+      "id": "concept/e2e-and-contract-testing",
+      "slug": "e2e-and-contract-testing",
+      "type": "concept",
+      "title": "高保真 E2E 与接口测试",
+      "description": "怎么避免「测试全绿但线上出 Bug」：不跳过红字、不拿接口直调替 UI 保存、配合 k6 做压测。",
+      "domain": "testing-qa",
+      "domainLabel": "测试与评测",
+      "tags": [
+        "E2E",
+        "k6",
+        "契约测试",
+        "Anti-Bypass",
+        "自愈"
+      ],
+      "status": "active",
+      "updatedAt": "2026-12-27",
+      "sourcesCount": 10,
+      "managedBy": "auto",
+      "hasHumanNotes": false,
+      "humanNotes": "",
+      "bodyMarkdown": "## 核心要点\n\n- 把「发现真问题」当目标，而不是「把用例修绿」：遇到页面报错红字或关键配置缺失直接失败。\n- 核心保存流程必须在 UI 端走完表单和确认弹窗，不能嫌麻烦改成调后端接口塞数据。\n- 分层验证：轻量的字段契约和反向排除交给单测/接口测试，完整交互闭环交给 E2E，并发极限交给 k6。\n\n## 容易踩的坑\n\n- 测试脚本在主搜索查不到新建数据时，如果偷偷改成遍历列表绕过去，就把真实的索引同步 Bug 藏起来了。\n\n## 相关记录\n\n- `2026-12-22` **高频工程主题：性能压测（k6）与接口契约自动化验证**：近 30 天高频工程主题「性能压测（k6）与接口契约自动化验证」，累计 3 次有效提交（近 7 天 3 次）。\n- `2026-12-04` **所有新增桌面 Runner 必须强制接入 --keep-test-data 保留测试数据契约**：新增任何 runner/*.mjs 必须复用 runner/lib/keep-test-data.mjs（KEEP_TEST_DATA_ARG_OPTION、isKeepTestD\n- `2026-12-04` **Pre 环境多副本指标需确认覆盖全部 3 个副本**：排查告警时先核对副本发现率 (replicasDiscovered/3)，必要时执行 ops_cli.py inspect 聚合确认。\n- `2026-12-03` **套用与快照的 includedProperties 必须做反向排除断言且覆盖状态迁移真实任务**：显式传 includedProperties: [\"priority\"] 分别测试 snapshot 与 apply，断言未勾选的子任务/描述/标签/自定义字段均未写入；在有真实任\n- `2026-12-03` **任务快照必须核验子任务完整保留且富文本描述无转义污染**：对含子任务和富文本描述的任务执行 <INTERNAL_API_ROUTE> 后，调用 /detail 精确校验 content.nodes[0].children 包含全部子任务，\n- `2026-12-03` **核心写流程必须在 UI 端走完保存与二次弹窗闭环，禁止用 API 直调替代 UI 保存**：所有核心业务流（尤其依赖服务端下发元数据、签发密文/URL、或保存后弹出二次确认/结果弹窗的流程）必须在 UI 端完整执行「填写 → 断言保存按钮激活 → 真实点击保存 → 校验保\n\n## 相关笔记\n\n- [[pattern/transaction-es-consistency-and-projection|事务里别查 ES，改完多视图要对账]]\n- [[pattern/ui-overlay-isolation-and-anti-occlusion|多层弹窗和右键菜单防遮挡]]\n- [[pattern/anti-bypass-high-fidelity-testing|自动化测试别偷懒绕过真实流程]]\n- [[pattern/zero-secret-persistence-and-observability|调试别落明文凭证，查监控看全副本]]\n- [[decision/adr-anti-bypass-high-fidelity-qa|验收测试走真实 UI 闭环，禁止绕过式修绿]]\n- [[concept/ui-overlay-and-layout|前端弹窗、浮层与遮挡坑]]\n- [[concept/llm-evaluation-and-replayer|语音与 AI 自动化评测]]\n- [[concept/database-tx-and-consistency|数据库事务与数据一致性]]",
+      "outgoingIds": [
+        "pattern/transaction-es-consistency-and-projection",
+        "pattern/ui-overlay-isolation-and-anti-occlusion",
+        "pattern/anti-bypass-high-fidelity-testing",
+        "pattern/zero-secret-persistence-and-observability",
+        "decision/adr-anti-bypass-high-fidelity-qa",
+        "concept/ui-overlay-and-layout",
+        "concept/llm-evaluation-and-replayer",
+        "concept/database-tx-and-consistency"
+      ],
+      "provenance": [
+        {
+          "sourceId": "exp:qa-experiences:EXP-AUTO-001",
+          "title": "Webhook 规则必须强断言环境 webhookUrl 非空并走通 UI 签发、重读、轮换与真投递",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-GEN-20261204-01",
+          "title": "所有新增桌面 Runner 必须强制接入 --keep-test-data 保留测试数据契约",
+          "date": "2026-12-04",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-TPL-004",
+          "title": "套用与快照的 includedProperties 必须做反向排除断言且覆盖状态迁移真实任务",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-GEN-007",
+          "title": "禁止把页面阻塞红字或接口关键配置为空默认归因于本地环境而跳过校验",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "git-cluster:performance-and-contract-testing",
+          "title": "高频工程主题：性能压测（k6）与接口契约自动化验证",
+          "date": "2026-12-22",
+          "kind": "git_theme_cluster"
+        },
+        {
+          "sourceId": "exp:ops-experiences:EXP-GEN-20261204-01",
+          "title": "Pre 环境多副本指标需确认覆盖全部 3 个副本",
+          "date": "2026-12-04",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-GEN-008",
+          "title": "核心写流程必须在 UI 端走完保存与二次弹窗闭环，禁止用 API 直调替代 UI 保存",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-AUTO-002",
+          "title": "自动化编辑器测试须处理 fieldset:disabled、CDK 浮层不滚动与任务抽屉更多菜单选择器",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-GEN-006",
+          "title": "新建数据后 ES 关键词检索未命中时禁止默默换接口绕过",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-TPL-002",
+          "title": "任务快照必须核验子任务完整保留且富文本描述无转义污染",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        }
+      ]
+    },
+    {
+      "id": "concept/elasticsearch-and-search",
+      "slug": "elasticsearch-and-search",
+      "type": "concept",
+      "title": "Elasticsearch 检索与延迟坑",
+      "description": "倒排索引的基本原理，以及 ES 近实时写入延迟在业务和自动化测试里带来的坑。",
+      "domain": "backend-distributed",
+      "domainLabel": "后端与并发",
+      "tags": [
+        "Elasticsearch",
+        "倒排索引",
+        "搜索"
+      ],
+      "status": "active",
+      "updatedAt": "2026-12-04",
+      "sourcesCount": 3,
+      "managedBy": "auto",
+      "hasHumanNotes": false,
+      "humanNotes": "",
+      "bodyMarkdown": "## 核心要点\n\n- ES 靠倒排索引实现毫秒级全文检索，但写入后要等 refresh 才搜得到（近实时，不是强实时）。\n- 核心写链路里做存在性校验或幂等判断时，必须直查主库，不能依赖 ES 查询结果做分支决策。\n\n## 容易踩的坑\n\n- 刚写完立刻查 ES 查不到，既可能导致业务重复创建数据，也容易让自动化测试偶发失败。\n\n## 相关记录\n\n- `2026-12-03` **事务内先查后改同表必须统一绑定 .dsl(getDsl()) 与 .useEs(false)，防止 ES 延迟漏查与自死锁**：同一数据库事务内执行的 Repository 读写方法（findByWorkItemId/findByNode/save/update/create/batchSave）必须全部显\n- `2026-12-03` **新建数据后 ES 关键词检索未命中时禁止默默换接口绕过**：若业务支持新建后立即搜索，必须显式断言 keyword 检索命中（或明确记录 ES 延迟/缺降级为缺陷），不得用无 keyword 列表冒充搜索功能通过\n- `2025-05-12` **【Elasticsearch】深入理解倒排索引！**：学过Elasticsearch的jy们肯定都听说过倒排索引，我也不例外，但是我总是只知道大概，详细的原理就说不上来了。因为很好奇为什么倒排索引就这么快，遂开始深入理解一下其核心原理\n\n## 相关笔记\n\n- [[pattern/transaction-es-consistency-and-projection|事务里别查 ES，改完多视图要对账]]\n- [[pattern/anti-bypass-high-fidelity-testing|自动化测试别偷懒绕过真实流程]]\n- [[decision/adr-okf-llm-wiki-over-pure-rag|个人知识库用整理好的 Markdown，不做纯切块 RAG]]\n- [[concept/database-tx-and-consistency|数据库事务与数据一致性]]\n- [[concept/rag-and-okf-wiki|RAG 与本地知识库]]",
+      "outgoingIds": [
+        "pattern/transaction-es-consistency-and-projection",
+        "pattern/anti-bypass-high-fidelity-testing",
+        "decision/adr-okf-llm-wiki-over-pure-rag",
+        "concept/database-tx-and-consistency",
+        "concept/rag-and-okf-wiki"
+      ],
+      "provenance": [
+        {
+          "sourceId": "exp:qa-experiences:EXP-TEMP-20261203-03",
+          "title": "事务内先查后改同表必须统一绑定 .dsl(getDsl()) 与 .useEs(false)，防止 ES 延迟漏查与自死锁",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "aster:juejin-7502839759855239183",
+          "title": "【Elasticsearch】深入理解倒排索引！",
+          "date": "2025-05-12",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7502839759855239183"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-GEN-006",
+          "title": "新建数据后 ES 关键词检索未命中时禁止默默换接口绕过",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        }
+      ]
+    },
+    {
+      "id": "concept/foreground-background-memory",
+      "slug": "foreground-background-memory",
+      "type": "concept",
+      "title": "前后台分离与记忆管理",
+      "description": "前台只管毫秒级听和说，把总结、查文档、写任务这些慢活挪到后台异步干。",
+      "domain": "ai-agent",
+      "domainLabel": "语音与 AI",
+      "tags": [
+        "前后台分离",
+        "记忆管理",
+        "长期记忆",
+        "Agent"
+      ],
+      "status": "active",
+      "updatedAt": "2026-12-27",
+      "sourcesCount": 4,
+      "managedBy": "auto",
+      "hasHumanNotes": false,
+      "humanNotes": "",
+      "bodyMarkdown": "## 核心要点\n\n- 前台（Voice 主链路）只拿精简上下文：最近几轮对话 + 当前生效的一小份状态摘要，确保每次回复都够快。\n- 后台异步 Worker 订阅对话事件，慢慢做三件事：提炼长期记忆、检索历史资料、调用外部写接口。\n- 记忆分层放：当前轮次放内存，跨天偏好/项目结论定期提炼成结构化条目，别把原始聊天记录一股脑全塞进 Prompt。\n- 后台算完的新状态写回前台时要带版本号，确保「旧任务的慢结果」不会覆盖掉刚刚发生的新变更。\n\n## 容易踩的坑\n\n- 最容易踩的坑是把慢速工具调用或长总结塞进同步回复里，一超时整场对话就卡死。\n- 会上有人临时改口（比如改了交付日期），字幕、摘要和任务卡要能追溯到同一份源事件跟着更新。\n\n## 相关记录\n\n- `2026-12-27` **Mina / Voice Agent 架构推演实验室**：把实时语音会议助手的工程设计做成可步进、可回退、可注入 6 类真实故障的确定性状态机交互手记，直观呈现前后台解耦、<50ms 抢话停播与 Write-Once 幂等重放。\n- `2026-11-22` **Voice Agent 实践与落地（四）：工具调用超时，怎样重试才不会重复写入？**：创建请求超时，再查回执仍为空。沿一笔提案写入说明为什么重试要用原操作 ID、什么时候该换键，以及如何验证最终只创建了一份。\n- `2026-11-16` **我在 QQ 里养了一只大肥鱼**：因为可爱，把大肥鱼接进了 QQ。逛一圈鲸鱼娘的二创鱼塘，再看看我们怎么给她装上记忆、表情包和软乎乎的声音——顺便给铲屎官安排一点运维工作。\n- `2026-11-15` **Voice Agent 实践与落地（三）：前后台分离与记忆管理**：从 Agent 执行模型出发，讲清前后台分工、第二句话的三种去向、写入一致性与记忆同步；对照 Codex、Pipecat、LiveKit，说明 Mina 的实现与取舍。\n\n## 相关笔记\n\n- [[pattern/foreground-background-separation|语音助手：前后台拆开跑]]\n- [[pattern/write-once-idempotent-tool-retry|工具调用超时：怎么重试不重复写]]\n- [[decision/adr-foreground-background-voice-architecture|语音助手拆成前后台 + 写工具强制幂等]]\n- [[concept/voice-agent|Voice Agent 实时语音]]\n- [[concept/rag-and-okf-wiki|RAG 与本地知识库]]\n- [[concept/websocket-high-concurrency|WebSocket 网关与断线补发]]",
+      "outgoingIds": [
+        "pattern/foreground-background-separation",
+        "pattern/write-once-idempotent-tool-retry",
+        "decision/adr-foreground-background-voice-architecture",
+        "concept/voice-agent",
+        "concept/rag-and-okf-wiki",
+        "concept/websocket-high-concurrency"
+      ],
+      "provenance": [
+        {
+          "sourceId": "aster:voice-agent-practice-03-background-memory",
+          "title": "Voice Agent 实践与落地（三）：前后台分离与记忆管理",
+          "date": "2026-11-15",
+          "kind": "aster_post",
+          "href": "/posts/voice-agent-practice-03-background-memory"
+        },
+        {
+          "sourceId": "aster:voice-agent-lab",
+          "title": "Mina / Voice Agent 架构推演实验室",
+          "date": "2026-12-27",
+          "kind": "aster_project",
+          "href": "/projects/voice-agent-lab"
+        },
+        {
+          "sourceId": "aster:voice-agent-practice-04-write-once",
+          "title": "Voice Agent 实践与落地（四）：工具调用超时，怎样重试才不会重复写入？",
+          "date": "2026-11-22",
+          "kind": "aster_post",
+          "href": "/posts/voice-agent-practice-04-write-once"
+        },
+        {
+          "sourceId": "aster:qq-fish",
+          "title": "我在 QQ 里养了一只大肥鱼",
+          "date": "2026-11-16",
+          "kind": "aster_project",
+          "href": "/projects/qq-fish"
+        }
+      ]
+    },
+    {
+      "id": "concept/jvm-concurrency-and-zgc",
+      "slug": "jvm-concurrency-and-zgc",
+      "type": "concept",
+      "title": "Java 21、虚拟线程与 ZGC",
+      "description": "JDK 21 常用新特性、虚拟线程怎么省资源、ZGC 怎么压低停顿时间，以及 Redisson 分布式锁。",
+      "domain": "backend-distributed",
+      "domainLabel": "后端与并发",
+      "tags": [
+        "Java",
+        "JDK21",
+        "虚拟线程",
+        "ZGC",
+        "并发"
+      ],
+      "status": "active",
+      "updatedAt": "2026-12-07",
+      "sourcesCount": 8,
+      "managedBy": "auto",
+      "hasHumanNotes": false,
+      "humanNotes": "",
+      "bodyMarkdown": "## 核心要点\n\n- ZGC（尤其是分代 ZGC）通过染色指针和读屏障把 GC 停顿压到亚毫秒级，对高并发延迟敏感服务很友好。\n- 虚拟线程把线程调度从操作系统搬回 JVM，IO 密集型服务可以用简单同步写法撑住极高并发。\n- 跨进程互斥用 Redisson 分布式锁时，核心是看门狗自动续期、锁粒度尽量小、释放锁确认归属。\n\n## 容易踩的坑\n\n- JDK 21 虚拟线程里在 `synchronized` 块中做耗时 IO 容易发生载体线程钉住（Pinning），尽量改用 `ReentrantLock`。\n\n## 相关记录\n\n- `2026-12-04` **WebSocket 实时网关全链路性能优化与多节点治理实践**：复盘实时协同场景下 WebSocket 网关的完整演进：从单房间高频广播扇出引发的 8 大根因（D1–D8）定位与 Phase 1–4 治理，到废除每连接常驻虚拟线程（改无线程异步\n- `2026-06-16` **easy-yapi-micronaut**：扩展 easy-yapi 的 Micronaut 适配能力，补充注解识别与 JDK21 支持，让接口文档生成更贴近现代 JVM 项目。\n- `2025-11-02` **【JDK新特性】分代ZGC到底做了哪些优化？**：之前介绍了ZGC，埋了个坑，说是会写分代ZGC，但是因为所在的业务组比较忙，且分代ZGC的相关资料较少，所以就搁置了一段时间，现在有时间了，就继续完成。因为网上的ZGC的资料很少介\n- `2025-08-12` **【JDK新特性】聊聊ZGC的核心原理**：由于公司项目采用JDK 21作为运行环境，我们直接使用了ZGC垃圾收集器。此前我对ZGC的了解仅限于其缩短STW（Stop-The-World）的特性，现在借此机会对其实现原理和核\n- `2024-12-08` **一文搞定虚拟线程！java21最重要的新特性**：对于Java21的版本更新，我认为最重要的就是虚拟线程的正式使用（19为预览）。刚看到这个特性时，就感觉和go中的协程很像，应该是差不多的实现方式，也是java在逐渐进化之路上常见\n- `2024-11-02` **JDK8 升到21，语言新工具快速上手！**：前言 相信不少 javaer 都知道这一句话：“版本任你发，我用 java8”。确实，对于一般的项目来说 java8 已经够用，而且稳定性以及框架组件的支持都已经很好了。但是对于当\n\n## 相关笔记\n\n- [[concept/websocket-high-concurrency|WebSocket 网关与断线补发]]\n- [[concept/pulsar-and-event-streaming|Pulsar 与高性能消息队列]]\n- [[concept/database-tx-and-consistency|数据库事务与数据一致性]]",
+      "outgoingIds": [
+        "concept/websocket-high-concurrency",
+        "concept/pulsar-and-event-streaming",
+        "concept/database-tx-and-consistency"
+      ],
+      "provenance": [
+        {
+          "sourceId": "aster:juejin-7445774807880450099",
+          "title": "一文搞定虚拟线程！java21最重要的新特性",
+          "date": "2024-12-08",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7445774807880450099"
+        },
+        {
+          "sourceId": "aster:juejin-7537291323561246754",
+          "title": "【JDK新特性】聊聊ZGC的核心原理",
+          "date": "2025-08-12",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7537291323561246754"
+        },
+        {
+          "sourceId": "aster:juejin-7567612404570308660",
+          "title": "【JDK新特性】分代ZGC到底做了哪些优化？",
+          "date": "2025-11-02",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7567612404570308660"
+        },
+        {
+          "sourceId": "aster:easy-yapi-micronaut",
+          "title": "easy-yapi-micronaut",
+          "date": "2026-06-16",
+          "kind": "aster_project",
+          "href": "/projects/easy-yapi-micronaut"
+        },
+        {
+          "sourceId": "aster:juejin-7432552059289829376",
+          "title": "JDK8 升到21，语言新工具快速上手！",
+          "date": "2024-11-02",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7432552059289829376"
+        },
+        {
+          "sourceId": "aster:juejin-7427044452018454563",
+          "title": "多线程对分布式值进行自增+Redission的分布式锁源码解读",
+          "date": "2024-10-21",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7427044452018454563"
+        },
+        {
+          "sourceId": "aster:juejin-7430692637516546083",
+          "title": "JDK8 升到 21，语言新特性快速上手！",
+          "date": "2024-10-28",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7430692637516546083"
+        },
+        {
+          "sourceId": "aster:websocket-gateway-overhaul",
+          "title": "WebSocket 实时网关全链路性能优化与多节点治理实践",
+          "date": "2026-12-04",
+          "kind": "aster_post",
+          "href": "/posts/websocket-gateway-overhaul"
+        }
+      ]
+    },
+    {
+      "id": "concept/knowledge-publishing-and-web",
+      "slug": "knowledge-publishing-and-web",
+      "type": "concept",
+      "title": "待整理：技术写作发布、可视化图解与个人知识站建设",
+      "description": "近 30 天改得比较多的主题（22 次提交），可以先记几条核心要点。",
+      "domain": "knowledge-architecture",
+      "domainLabel": "知识库与检索",
+      "tags": [
+        "技术写作发布、可视化图解与个人知识站建设",
+        "candidate-concept",
+        "git-cluster"
+      ],
+      "status": "draft",
+      "updatedAt": "2026-12-27",
+      "sourcesCount": 1,
+      "managedBy": "auto",
+      "hasHumanNotes": false,
+      "humanNotes": "",
+      "bodyMarkdown": "## 相关记录\n\n- `2026-12-27` **高频工程主题：技术写作发布、可视化图解与个人知识站建设**：近 30 天高频工程主题「技术写作发布、可视化图解与个人知识站建设」，累计 22 次有效提交（近 7 天 15 次）。\n\n## 相关笔记\n\n- [[concept/rag-and-okf-wiki|RAG 与本地知识库]]",
+      "outgoingIds": [
+        "concept/rag-and-okf-wiki"
+      ],
+      "provenance": [
+        {
+          "sourceId": "git-cluster:knowledge-publishing-and-web",
+          "title": "高频工程主题：技术写作发布、可视化图解与个人知识站建设",
+          "date": "2026-12-27",
+          "kind": "git_theme_cluster"
+        }
+      ]
+    },
+    {
+      "id": "concept/leetcode",
+      "slug": "leetcode",
+      "type": "concept",
+      "title": "待整理：LeetCode",
+      "description": "从 2 篇零散资料里自动归出来的「LeetCode」主题，有空可以补充自己的理解。",
+      "domain": "general-engineering",
+      "domainLabel": "其他笔记",
+      "tags": [
+        "LeetCode",
+        "candidate-concept",
+        "general-engineering"
+      ],
+      "status": "draft",
+      "updatedAt": "2026-04-01",
+      "sourcesCount": 2,
+      "managedBy": "auto",
+      "hasHumanNotes": false,
+      "humanNotes": "",
+      "bodyMarkdown": "## 核心要点\n\n- 项目说明\n- 需求分析\n- 痛点一：手动记录太繁琐\n- 痛点二：复习计划靠脑子\n- 痛点三：看不到进度\n\n## 相关记录\n\n- `2026-04-01` **brushup**：面向刷题复盘的效率工具，覆盖 LeetCode 同步、间隔复习、AI 代码分析、简历优化和模拟面试等流程。\n- `2026-03-12` **【LeetForge】我用AI写了一个 LeetCode 刷题自动追踪工具，从此告别手动打卡**：前言 最近在刷 LeetCode Hot100，给自己定了一个刷题计划，但是维护刷题计划太麻烦了。 每天刷完题之后，还要： 打开桌面上的 Markdown 进度表，找到对应的题目，\n\n## 相关笔记\n\n- [[concept/rag-and-okf-wiki|RAG 与本地知识库]]",
+      "outgoingIds": [
+        "concept/rag-and-okf-wiki"
+      ],
+      "provenance": [
+        {
+          "sourceId": "aster:brushup",
+          "title": "brushup",
+          "date": "2026-04-01",
+          "kind": "aster_project",
+          "href": "/projects/brushup"
+        },
+        {
+          "sourceId": "aster:juejin-7615915954711691304",
+          "title": "【LeetForge】我用AI写了一个 LeetCode 刷题自动追踪工具，从此告别手动打卡",
+          "date": "2026-03-12",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7615915954711691304"
+        }
+      ]
+    },
+    {
+      "id": "concept/llm-evaluation-and-replayer",
+      "slug": "llm-evaluation-and-replayer",
+      "type": "concept",
+      "title": "语音与 AI 自动化评测",
+      "description": "怎么给不稳定输出建回归测试：用模拟用户、固定数据集、打分器和回放器把效果量化。",
+      "domain": "testing-qa",
+      "domainLabel": "测试与评测",
+      "tags": [
+        "AI 评测",
+        "Evals",
+        "Virtual Replayer",
+        "自动化测试"
+      ],
+      "status": "active",
+      "updatedAt": "2026-12-27",
+      "sourcesCount": 9,
+      "managedBy": "auto",
+      "hasHumanNotes": false,
+      "humanNotes": "",
+      "bodyMarkdown": "## 核心要点\n\n- 评测体系拆成四块：固定测试集（Datasets）、确定性规则评分（Graders）、大模型裁判（Judges）和可复现的虚拟回放器（Replayer）。\n- 能用确定性规则检查的（JSON 合法、字段齐全、引用存在、没重复调写工具）尽量用代码判，把 LLM Judge 留给语义质量打分。\n- 测 Voice Agent 可以让另一个 AI 扮演不同性格的测试用户（爱打断、口音重、中途改口）批量跑多轮对话。\n- 每次改 Prompt 或换模型前先跑一轮基线对比，知道是真变好了还是按下了葫芦浮起瓢。\n\n## 容易踩的坑\n\n- 拿不同测试条件下的跑分硬比没意义，换版本评估一定要在同数据集、同口径下重跑。\n- 上线遇到奇葩坏 case 时，顺手脱敏塞进评测集，评测集才会越用越值钱。\n\n## 相关记录\n\n- `2026-12-27` **高频工程主题：AI 系统自动化评测体系（Datasets / Graders / Judges / Replayer）**：近 30 天高频工程主题「AI 系统自动化评测体系（Datasets / Graders / Judges / Replayer）」，累计 10 次有效提交（近 7 天 9 次）。\n- `2026-12-27` **2026 年 12 月 Voice 模型对比（12.14—12.27）**：对比 57 个 Voice 模型条目与 Cekura 真实通话基准：Gemini Live Duplex 1、GPT-Live-1.2、Muse、Inkling、Fish Audi\n- `2026-12-27` **Agent 自愈框架设计 · 从盲目重试到可控闭环**：把无人值守 Agent 自动修 Bug 做成确定性闭环：噪声归一化、四层熔断、Git Worktree 隔离、反测试作弊守卫与 Studio 审批收口。\n- `2026-12-25` **工程随笔：LLM 结构化输出容错与确定性 Grounding 备忘**：在会议理解、阶段纪要与会后成果生成链路里，哪怕开启了 strict `json_schema`，上游模型网关仍然可能返回 HTTP 200 但正文是无效 JSON、字符串内未转义引\n- `2026-12-13` **2026 年 12 月 Voice 模型对比（11.30—12.13）**：对比 49 个 Voice 模型条目：Gemini 4 Live 的延迟与成本、全双工自测，以及 AA 和 Cekura 评分口径调整。\n- `2026-11-29` **2026 年 11 月 Voice 模型对比（11.16—11.29）**：对照 46 个模型配置与 32 个 Arena 条目，记录 Elo 变化、Phonic 1.1 的任务与延迟取舍，以及 GPT-Live、Qwen Live 的会话计费。\n\n## 相关笔记\n\n- [[pattern/llm-structured-output-resilience|大模型输出 JSON 崩了怎么兜底]]\n- [[decision/adr-deterministic-grounding-over-post-regex|撤掉后置正则硬拦，改用来源引用 + 离线评测]]\n- [[concept/voice-agent|Voice Agent 实时语音]]\n- [[concept/llm-structured-output-grounding|大模型 JSON 输出与防胡说]]\n- [[concept/e2e-and-contract-testing|高保真 E2E 与接口测试]]",
+      "outgoingIds": [
+        "pattern/llm-structured-output-resilience",
+        "decision/adr-deterministic-grounding-over-post-regex",
+        "concept/voice-agent",
+        "concept/llm-structured-output-grounding",
+        "concept/e2e-and-contract-testing"
+      ],
+      "provenance": [
+        {
+          "sourceId": "git-cluster:ai-evals-and-virtual-replayer",
+          "title": "高频工程主题：AI 系统自动化评测体系（Datasets / Graders / Judges / Replayer）",
+          "date": "2026-12-27",
+          "kind": "git_theme_cluster"
+        },
+        {
+          "sourceId": "aster:voice-agent-practice-04-testing-and-evaluation",
+          "title": "Voice Agent 实践与落地（五）：让 AI 当测试用户，给语音 Agent 跑评测",
+          "date": "2026-11-23",
+          "kind": "aster_post",
+          "href": "/posts/voice-agent-practice-04-testing-and-evaluation"
+        },
+        {
+          "sourceId": "aster:voice-model-comparison-202610",
+          "title": "2026 年 10 月 Voice 模型对比",
+          "date": "2026-11-01",
+          "kind": "aster_post",
+          "href": "/posts/voice-model-comparison-202610"
+        },
+        {
+          "sourceId": "aster:voice-model-comparison-20261115",
+          "title": "2026 年 11 月 Voice 模型对比（11.01—11.15）",
+          "date": "2026-11-15",
+          "kind": "aster_post",
+          "href": "/posts/voice-model-comparison-20261115"
+        },
+        {
+          "sourceId": "aster:voice-model-comparison-20261129",
+          "title": "2026 年 11 月 Voice 模型对比（11.16—11.29）",
+          "date": "2026-11-29",
+          "kind": "aster_post",
+          "href": "/posts/voice-model-comparison-20261129"
+        },
+        {
+          "sourceId": "aster:voice-model-comparison-20261213",
+          "title": "2026 年 12 月 Voice 模型对比（11.30—12.13）",
+          "date": "2026-12-13",
+          "kind": "aster_post",
+          "href": "/posts/voice-model-comparison-20261213"
+        },
+        {
+          "sourceId": "aster:voice-model-comparison-20261227",
+          "title": "2026 年 12 月 Voice 模型对比（12.14—12.27）",
+          "date": "2026-12-27",
+          "kind": "aster_post",
+          "href": "/posts/voice-model-comparison-20261227"
+        },
+        {
+          "sourceId": "inbox:2026-12-25-structured-output-notes",
+          "title": "工程随笔：LLM 结构化输出容错与确定性 Grounding 备忘",
+          "date": "2026-12-25",
+          "kind": "inbox_note"
+        },
+        {
+          "sourceId": "aster:agentic-self-heal-harness-design",
+          "title": "Agent 自愈框架设计 · 从盲目重试到可控闭环",
+          "date": "2026-12-27",
+          "kind": "aster_post",
+          "href": "/posts/agentic-self-heal-harness-design"
+        }
+      ]
+    },
+    {
+      "id": "concept/llm-structured-output-grounding",
+      "slug": "llm-structured-output-grounding",
+      "type": "concept",
+      "title": "大模型 JSON 输出与防胡说",
+      "description": "怎么让模型稳定吐出合法 JSON（不崩、不被截断），并用原话引用代替脆弱的正则硬拦。",
+      "domain": "ai-agent",
+      "domainLabel": "语音与 AI",
+      "tags": [
+        "LLM",
+        "结构化输出",
+        "Grounding",
+        "容错设计"
+      ],
+      "status": "active",
+      "updatedAt": "2026-12-27",
+      "sourcesCount": 3,
+      "managedBy": "auto",
+      "hasHumanNotes": false,
+      "humanNotes": "",
+      "bodyMarkdown": "## 核心要点\n\n- 不同模型网关对 strict json_schema 支持参差不齐，遇到 HTTP 200 但返回 invalid_json 时，自动降级约束并带报错信息重试一次。\n- 常见坏格式（未转义中文/英文引号、Markdown 代码块包裹、超长截断）先做确定性修复或分段拆分，别一报错就把整份结果扔掉。\n- 如果 10 条结论里只有 1 条有问题，只裁掉那 1 条并记软告警（条目级降级），保住剩下 9 条有用的内容。\n- 防胡说别靠堆一堆后置正则硬拦，改成强制输出「原话/帧 ID 引用（Grounding）」+ 离线评测集把关。\n\n## 容易踩的坑\n\n- 自愈重试一定要把次数锁死在 1 次以内，否则尾部延迟和 Token 账单会悄悄失控。\n- 正则拦口语变体越写越乱，最后误杀正常内容比拦住幻觉还多。\n\n## 相关记录\n\n- `2026-12-27` **高频工程主题：LLM 结构化输出容错、自愈重试与确定性 Grounding**：近 30 天高频工程主题「LLM 结构化输出容错、自愈重试与确定性 Grounding」，累计 29 次有效提交（近 7 天 24 次）。\n- `2026-12-25` **工程随笔：LLM 结构化输出容错与确定性 Grounding 备忘**：在会议理解、阶段纪要与会后成果生成链路里，哪怕开启了 strict `json_schema`，上游模型网关仍然可能返回 HTTP 200 但正文是无效 JSON、字符串内未转义引\n- `2026-05-30` **【AI会议纪要实践】mapReduce、RAG 与结构化输出**：本人一直在做会议系统相关的内容，但我们自己的会议模块里，之前一直缺少一个比较完整的自动会议纪要能力。这个功能其实并不新。像钉钉、飞书、腾讯会议这类成熟会议产品，早在几年前就已经上线\n\n## 相关笔记\n\n- [[pattern/llm-structured-output-resilience|大模型输出 JSON 崩了怎么兜底]]\n- [[pattern/event-driven-multimodal-screen-sampling|共享屏幕按变化抽帧，别定时狂截]]\n- [[decision/adr-deterministic-grounding-over-post-regex|撤掉后置正则硬拦，改用来源引用 + 离线评测]]\n- [[concept/llm-evaluation-and-replayer|语音与 AI 自动化评测]]\n- [[concept/rag-and-okf-wiki|RAG 与本地知识库]]\n- [[concept/multimodal-video-capture|共享屏幕画面采集]]",
+      "outgoingIds": [
+        "pattern/llm-structured-output-resilience",
+        "pattern/event-driven-multimodal-screen-sampling",
+        "decision/adr-deterministic-grounding-over-post-regex",
+        "concept/llm-evaluation-and-replayer",
+        "concept/rag-and-okf-wiki",
+        "concept/multimodal-video-capture"
+      ],
+      "provenance": [
+        {
+          "sourceId": "git-cluster:llm-structured-output-and-grounding",
+          "title": "高频工程主题：LLM 结构化输出容错、自愈重试与确定性 Grounding",
+          "date": "2026-12-27",
+          "kind": "git_theme_cluster"
+        },
+        {
+          "sourceId": "inbox:2026-12-25-structured-output-notes",
+          "title": "工程随笔：LLM 结构化输出容错与确定性 Grounding 备忘",
+          "date": "2026-12-25",
+          "kind": "inbox_note"
+        },
+        {
+          "sourceId": "aster:juejin-7645208859775418403",
+          "title": "【AI会议纪要实践】mapReduce、RAG 与结构化输出",
+          "date": "2026-05-30",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7645208859775418403"
+        }
+      ]
+    },
+    {
+      "id": "concept/multimodal-video-capture",
+      "slug": "multimodal-video-capture",
+      "type": "concept",
+      "title": "共享屏幕画面采集",
+      "description": "让助手看懂屏幕但别每秒傻截屏：画面变了、滚动停稳了再抓关键帧，同时挡住字幕干扰。",
+      "domain": "ai-agent",
+      "domainLabel": "语音与 AI",
+      "tags": [
+        "多模态",
+        "视频采集",
+        "共享屏幕",
+        "RTC",
+        "Vision"
+      ],
+      "status": "active",
+      "updatedAt": "2026-12-27",
+      "sourcesCount": 3,
+      "managedBy": "auto",
+      "hasHumanNotes": false,
+      "humanNotes": "",
+      "bodyMarkdown": "## 核心要点\n\n- 定时每秒截一张图既烧钱又全是重复帧；改成事件驱动：先做轻量画面差分，有明显变化才往下走。\n- 会议底部字幕和光标一直在跳，采集差分前先给字幕区加遮罩（subtitle mask），避免无意义的误触发。\n- 用户快速翻页或滚文档时别急着抓，等滚动停稳（scroll settle）再抓一张清晰的，效果比抓十张糊图好得多。\n- 每张关键帧带上精确时间戳和帧 ID，说话提到「刚才那一页」时就能按时间区间回找对应的画面。\n\n## 容易踩的坑\n\n- 图片上传或视觉模型推理偶尔超时，必须和主文本理解链路解耦，不能因为一张图卡住拖垮整段纪要。\n- 截图只能帮你定位在看什么，真要修改业务数据前，还是得拿到真实的文档/对象 ID。\n\n## 相关记录\n\n- `2026-12-22` **高频工程主题：多模态共享屏幕视觉采集、防抖与代表性配图选配**：近 30 天高频工程主题「多模态共享屏幕视觉采集、防抖与代表性配图选配」，累计 4 次有效提交（近 7 天 3 次）。\n- `2026-12-22` **AI 会议探索-让 Mina 看懂共享屏幕，定时截个图不就行了？**：“这行延迟涨了。”话还没说完，报表就翻过去了。Mina 怎么找回刚才那一页，又怎么分清我是在画圈，还是改了圈里的数字？\n- `2026-11-12` **用 Codex 做了一段 Mina 演示视频**：为公司的模块汇报会，我让 Codex 协助制作了一段 Mina 演示视频：用 AI 生成人物和对白，用 Python 绘制会议界面与运镜，再通过 FFmpeg 合成。\n\n## 相关笔记\n\n- [[pattern/event-driven-multimodal-screen-sampling|共享屏幕按变化抽帧，别定时狂截]]\n- [[decision/adr-event-driven-screen-capture|共享屏幕按画面变化抽帧，不用定时截图]]\n- [[concept/voice-agent|Voice Agent 实时语音]]\n- [[concept/pipecat-and-realtime-pipeline|Pipecat 与实时音视频链路]]\n- [[concept/llm-structured-output-grounding|大模型 JSON 输出与防胡说]]",
+      "outgoingIds": [
+        "pattern/event-driven-multimodal-screen-sampling",
+        "decision/adr-event-driven-screen-capture",
+        "concept/voice-agent",
+        "concept/pipecat-and-realtime-pipeline",
+        "concept/llm-structured-output-grounding"
+      ],
+      "provenance": [
+        {
+          "sourceId": "git-cluster:multimodal-vision-and-screen-capture",
+          "title": "高频工程主题：多模态共享屏幕视觉采集、防抖与代表性配图选配",
+          "date": "2026-12-22",
+          "kind": "git_theme_cluster"
+        },
+        {
+          "sourceId": "aster:video-collector-architecture",
+          "title": "AI 会议探索-让 Mina 看懂共享屏幕，定时截个图不就行了？",
+          "date": "2026-12-22",
+          "kind": "aster_post",
+          "href": "/posts/video-collector-architecture"
+        },
+        {
+          "sourceId": "aster:mina-meeting-video",
+          "title": "用 Codex 做了一段 Mina 演示视频",
+          "date": "2026-11-12",
+          "kind": "aster_post",
+          "href": "/posts/mina-meeting-video"
+        }
+      ]
+    },
+    {
+      "id": "concept/openai",
+      "slug": "openai",
+      "type": "concept",
+      "title": "待整理：OpenAI",
+      "description": "从 2 篇零散资料里自动归出来的「OpenAI」主题，有空可以补充自己的理解。",
+      "domain": "ai-agent",
+      "domainLabel": "语音与 AI",
+      "tags": [
+        "OpenAI",
+        "candidate-concept",
+        "ai-agent"
+      ],
+      "status": "draft",
+      "updatedAt": "2025-10-24",
+      "sourcesCount": 2,
+      "managedBy": "auto",
+      "hasHumanNotes": false,
+      "humanNotes": "",
+      "bodyMarkdown": "## 核心要点\n\n- Apps SDK\n- 三个概念\n- MCP服务器\n- 用户交互\n- OpenAi的年度发布会\n- AgentKit是什么\n- 官方介绍\n- 它解决什么问题\n\n## 容易踩的坑\n\n- 传统 Chatbot 的局限性： 传统聊天机器人在处理多步骤任务时，往往只能按照预设的对话流程进行，难以灵活应对用户的个性化需求。\n- 传统 Chatbot 的局限性： 在长时间对话中，传统 Chatbot 往往难以保持对上下文的准确理解，可能会忽略之前的对话内容，导致回复不相关或重复询问用户信息。\n\n## 相关记录\n\n- `2025-10-24` **【Apps SDK】OpenAI推出的Chatgpt与外部应用集成的工具**：这个月，OpenAI举办了其年度开发者大会，由于我们的产品正在逐步使用AI的相关功能，老板很重视这个发布会，让我研究一下此次发布会的两个重点APP SDK和AgentKit，并让我\n- `2025-10-22` **【AgentKit】2025年OpenAi开发者大会推出的Agent工具包**：这个月，OpenAI举办了其年度开发者大会，由于我们的产品正在逐步使用AI的相关功能，老板很重视这个发布会，让我研究一下此次发布会的两个重点APP SDK和AgentKit，并让我\n\n## 相关笔记\n\n- [[concept/voice-agent|Voice Agent 实时语音]]\n- [[concept/pipecat-and-realtime-pipeline|Pipecat 与实时音视频链路]]",
+      "outgoingIds": [
+        "concept/voice-agent",
+        "concept/pipecat-and-realtime-pipeline"
+      ],
+      "provenance": [
+        {
+          "sourceId": "aster:juejin-7564589390656192546",
+          "title": "【Apps SDK】OpenAI推出的Chatgpt与外部应用集成的工具",
+          "date": "2025-10-24",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7564589390656192546"
+        },
+        {
+          "sourceId": "aster:juejin-7563852840146583586",
+          "title": "【AgentKit】2025年OpenAi开发者大会推出的Agent工具包",
+          "date": "2025-10-22",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7563852840146583586"
+        }
+      ]
+    },
+    {
+      "id": "concept/openfga-and-rebac-auth",
+      "slug": "openfga-and-rebac-auth",
+      "type": "concept",
+      "title": "OpenFGA 关系权限模型",
+      "description": "多人协作下的层级权限怎么管：为什么选 ReBAC 而不是 OPA，以及列表鉴权的性能坑。",
+      "domain": "security-auth",
+      "domainLabel": "权限与安全",
+      "tags": [
+        "OpenFGA",
+        "ReBAC",
+        "权限系统",
+        "安全"
+      ],
+      "status": "active",
+      "updatedAt": "2025-04-15",
+      "sourcesCount": 8,
+      "managedBy": "auto",
+      "hasHumanNotes": false,
+      "humanNotes": "",
+      "bodyMarkdown": "## 核心要点\n\n- 像文档、文件夹、空间这种层层嵌套的共享权限，用 ReBAC（基于关系的权限，OpenFGA）建模比硬写 RBAC 角色表自然得多。\n- OPA 更适合无状态的规则/属性判断；如果让 OPA 管深层对象关系图，同步和维护数据成本会很高。\n- OpenFGA 支持模块化拆分授权模型，适合业务域多、各自演进的团队。\n\n## 容易踩的坑\n\n- 「查我有权限看的所有列表（Search With Permissions）」在大数据量下容易慢，通常要结合业务索引先缩小候选集。\n- 业务数据和 OpenFGA 关系元组（Tuple）的同步一致性要兜底，不然会出现「删了成员还能看到文档」。\n\n## 相关记录\n\n- `2025-03-19` **权限系统探索-OpenFGA的CLI和模块化模型使用**：之前所负责的业务要上线，所以最近都没有研究OpenFGA。今天研究了一下OpenFGA的CLI以及模块化模型，所以总结出这篇文章介绍一下用法，并且给出一些常见错误的解决方案。 下载\n- `2025-02-18` **权限系统探索-OpenFGA的Search With Permissions问题**：在使用OpenFGA做权限系统时，我们发现一个必须要面对的问题——Search With Permissions。 这个问题放到了OpenFGA官方文档的最后一章，也是相当的有复杂\n- `2025-02-12` **权限系统探索-快速部署OpenFGA**：配置Openfga 部署Openfga之前，我们要先去配置数据库，不然的话会默认使用内存作为数据库。 OpenFGA支持多种数据库，如PostgreSQL 14, MySQL 8 \n- `2025-01-20` **权限系统探索-ReBAC框架——OpenFGA实战**：最近在研究权限系统时，发现一个非常新的概念——ReBAC，同时也深入研究了一下其开源实现框架——OpenFGA。 本文将直接带领大家手把手的使用OpenFGA去实现一个鉴权功能。 \n- `2025-01-03` **权限系统探索-ReBAC典型实践——OpenFGA与图数据库**：最近在研究权限系统，选择了ReBAC作为我们统一业务的权限模型。那么本文着重于研究ReBAC的核心原理，OpenFGA的具体实践，以及为什么没有使用图数据库作为存储。\n- `2024-12-31` **权限系统探索-权限模型、策略、ReBAC**：最近老板让我实现一个可以统一全部业务的权限系统，说实话，一开始我自信满满。但是不断深入研究后，心里就开始慌了，尤其是带入一个业务系统的实际需求，以及构建一个可拓展的一致且准确的授权\n\n## 相关笔记\n\n- [[decision/adr-openfga-rebac-over-opa|复杂协作权限选 OpenFGA，不用 OPA]]\n- [[concept/database-tx-and-consistency|数据库事务与数据一致性]]\n- [[concept/security-and-sanitization|调试安全与信息脱敏]]",
+      "outgoingIds": [
+        "decision/adr-openfga-rebac-over-opa",
+        "concept/database-tx-and-consistency",
+        "concept/security-and-sanitization"
+      ],
+      "provenance": [
+        {
+          "sourceId": "aster:juejin-7455516226238152755",
+          "title": "权限系统探索-ReBAC典型实践——OpenFGA与图数据库",
+          "date": "2025-01-03",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7455516226238152755"
+        },
+        {
+          "sourceId": "aster:juejin-7461284240140517427",
+          "title": "权限系统探索-ReBAC框架——OpenFGA实战",
+          "date": "2025-01-20",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7461284240140517427"
+        },
+        {
+          "sourceId": "aster:juejin-7471967132738764851",
+          "title": "权限系统探索-OpenFGA的Search With Permissions问题",
+          "date": "2025-02-18",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7471967132738764851"
+        },
+        {
+          "sourceId": "aster:juejin-7454060947092946982",
+          "title": "权限系统探索-权限模型、策略、ReBAC",
+          "date": "2024-12-31",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7454060947092946982"
+        },
+        {
+          "sourceId": "aster:juejin-7449230223788212251",
+          "title": "关于OpenFGA：必须知道的一些概念（全网唯一中文介绍）",
+          "date": "2024-12-19",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7449230223788212251"
+        },
+        {
+          "sourceId": "aster:juejin-7453005040572432411",
+          "title": "权限系统探索-为什么我不推荐用OPA实现权限系统",
+          "date": "2024-12-28",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7453005040572432411"
+        },
+        {
+          "sourceId": "aster:juejin-7469954995217088562",
+          "title": "权限系统探索-快速部署OpenFGA",
+          "date": "2025-02-12",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7469954995217088562"
+        },
+        {
+          "sourceId": "aster:juejin-7483158015191662626",
+          "title": "权限系统探索-OpenFGA的CLI和模块化模型使用",
+          "date": "2025-03-19",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7483158015191662626"
+        }
+      ]
+    },
+    {
+      "id": "concept/pipecat-and-realtime-pipeline",
+      "slug": "pipecat-and-realtime-pipeline",
+      "type": "concept",
+      "title": "Pipecat 与实时音视频链路",
+      "description": "用 Pipecat、LiveKit 串起麦克风、VAD 停顿检测、模型推理和语音播报的流式管道。",
+      "domain": "ai-agent",
+      "domainLabel": "语音与 AI",
+      "tags": [
+        "Pipecat",
+        "LiveKit",
+        "LiteLLM",
+        "RTC"
+      ],
+      "status": "active",
+      "updatedAt": "2026-12-27",
+      "sourcesCount": 10,
+      "managedBy": "auto",
+      "hasHumanNotes": false,
+      "humanNotes": "",
+      "bodyMarkdown": "## 核心要点\n\n- Pipecat 把整条语音链路拆成一节节处理帧（Frame）的节点：音频帧、文本帧、控制帧顺着管道流过去，想换 ASR 或 TTS 只需替换对应节点。\n- 传输层尽量走 WebRTC（如 LiveKit），比普通 WebSocket 更抗弱网丢包，自带回声消除和抖动缓冲。\n- 轮次判断（Turn Detection）不能只靠静音时长——人说话中途停顿想词时容易被误抢话，通常要结合语义停顿检测。\n- 每个环节（收音、ASR 首字、LLM 首字、TTS 首包、播报结束）都要打时间戳埋点，否则卡顿了根本查不出慢在哪一段。\n\n## 容易踩的坑\n\n- 音频必须边说边传、边生成边播，只要中间有一环变成「攒完再发」，端到端延迟立刻翻倍。\n- 多路输入（麦克风、屏幕帧、系统事件）同时进管道时，要做好会话归属和时序对齐，避免串台。\n\n## 相关记录\n\n- `2026-12-27` **高频工程主题：Voice Agent 实时语音链路与模型演进**：近 30 天高频工程主题「Voice Agent 实时语音链路与模型演进」，累计 34 次有效提交（近 7 天 9 次）。\n- `2026-12-22` **AI 会议探索-让 Mina 看懂共享屏幕，定时截个图不就行了？**：“这行延迟涨了。”话还没说完，报表就翻过去了。Mina 怎么找回刚才那一页，又怎么分清我是在画圈，还是改了圈里的数字？\n- `2026-12-09` **读书会 Pipecat AI 串场播报埋点与排障要点**：核对会议模块「读书会 AI 语音串场链路」卡片的 meeting_reading_ai_transitions_total{status} 与 dispatch 耗时，必要时按 W\n- `2026-12-01` **Voice AI 与 Voice Agent：图解入门指南（译）**：译自 Pipecat 社区的 Voice AI 图解指南，完整介绍模型选型、音频与网络、轮次检测、打断、工具调用、评测和部署，保留全部 26 张原图。\n- `2026-11-23` **Voice Agent 实践与落地（五）：让 AI 当测试用户，给语音 Agent 跑评测**：用 AI 模拟用户和语音助手多轮对话，读回业务记录验工具结果，再把失败对话固化为回归用例。结合开源实现讲解语音打断、并发压测和 Mina 的测试实践。\n- `2026-11-22` **Voice Agent 实践与落地（四）：工具调用超时，怎样重试才不会重复写入？**：创建请求超时，再查回执仍为空。沿一笔提案写入说明为什么重试要用原操作 ID、什么时候该换键，以及如何验证最终只创建了一份。\n\n## 相关笔记\n\n- [[pattern/foreground-background-separation|语音助手：前后台拆开跑]]\n- [[decision/adr-foreground-background-voice-architecture|语音助手拆成前后台 + 写工具强制幂等]]\n- [[concept/voice-agent|Voice Agent 实时语音]]\n- [[concept/multimodal-video-capture|共享屏幕画面采集]]\n- [[concept/foreground-background-memory|前后台分离与记忆管理]]",
+      "outgoingIds": [
+        "pattern/foreground-background-separation",
+        "decision/adr-foreground-background-voice-architecture",
+        "concept/voice-agent",
+        "concept/multimodal-video-capture",
+        "concept/foreground-background-memory"
+      ],
+      "provenance": [
+        {
+          "sourceId": "aster:voice-agent-practice-02-realtime-pipeline",
+          "title": "Voice Agent 实践与落地（二）：从唤醒到多轮对话，拆解实时语音链路",
+          "date": "2026-11-14",
+          "kind": "aster_post",
+          "href": "/posts/voice-agent-practice-02-realtime-pipeline"
+        },
+        {
+          "sourceId": "aster:voice-agent-practice-03-background-memory",
+          "title": "Voice Agent 实践与落地（三）：前后台分离与记忆管理",
+          "date": "2026-11-15",
+          "kind": "aster_post",
+          "href": "/posts/voice-agent-practice-03-background-memory"
+        },
+        {
+          "sourceId": "exp:ops-experiences:EXP-MEET-20261209-01",
+          "title": "读书会 Pipecat AI 串场播报埋点与排障要点",
+          "date": "2026-12-09",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "aster:voice-agent-practice-01-model-integration",
+          "title": "Voice Agent 实践与落地（一）——模型接入",
+          "date": "2026-10-19",
+          "kind": "aster_post",
+          "href": "/posts/voice-agent-practice-01-model-integration"
+        },
+        {
+          "sourceId": "aster:voice-agent-practice-04-testing-and-evaluation",
+          "title": "Voice Agent 实践与落地（五）：让 AI 当测试用户，给语音 Agent 跑评测",
+          "date": "2026-11-23",
+          "kind": "aster_post",
+          "href": "/posts/voice-agent-practice-04-testing-and-evaluation"
+        },
+        {
+          "sourceId": "aster:voice-ai-and-voice-agents-primer-zh",
+          "title": "Voice AI 与 Voice Agent：图解入门指南（译）",
+          "date": "2026-12-01",
+          "kind": "aster_post",
+          "href": "/posts/voice-ai-and-voice-agents-primer-zh"
+        },
+        {
+          "sourceId": "git-cluster:voice-agent-and-realtime-pipeline",
+          "title": "高频工程主题：Voice Agent 实时语音链路与模型演进",
+          "date": "2026-12-27",
+          "kind": "git_theme_cluster"
+        },
+        {
+          "sourceId": "aster:juejin-7680833071233531938",
+          "title": "【Pipecat】基于Pipecat的voice agent实践",
+          "date": "2026-09-03",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7680833071233531938"
+        },
+        {
+          "sourceId": "aster:video-collector-architecture",
+          "title": "AI 会议探索-让 Mina 看懂共享屏幕，定时截个图不就行了？",
+          "date": "2026-12-22",
+          "kind": "aster_post",
+          "href": "/posts/video-collector-architecture"
+        },
+        {
+          "sourceId": "aster:voice-agent-practice-04-write-once",
+          "title": "Voice Agent 实践与落地（四）：工具调用超时，怎样重试才不会重复写入？",
+          "date": "2026-11-22",
+          "kind": "aster_post",
+          "href": "/posts/voice-agent-practice-04-write-once"
+        }
+      ]
+    },
+    {
+      "id": "concept/pulsar-and-event-streaming",
+      "slug": "pulsar-and-event-streaming",
+      "type": "concept",
+      "title": "Pulsar 与高性能消息队列",
+      "description": "Pulsar 存算分离、定时消息、BookKeeper 存储，以及 Disruptor / EventBus 解耦思路。",
+      "domain": "backend-distributed",
+      "domainLabel": "后端与并发",
+      "tags": [
+        "Pulsar",
+        "BookKeeper",
+        "Disruptor",
+        "消息队列"
+      ],
+      "status": "active",
+      "updatedAt": "2026-12-07",
+      "sourcesCount": 5,
+      "managedBy": "auto",
+      "hasHumanNotes": false,
+      "humanNotes": "",
+      "bodyMarkdown": "## 核心要点\n\n- Pulsar 把计算节点（Broker）和存储节点（BookKeeper）拆开，扩容 Broker 不用大规模搬运旧数据分片。\n- 单机高吞吐场景用 Disruptor 环形队列避开锁竞争和 GC 抖动；进程内模块解耦用轻量 EventBus 就够了。\n- 定时/延迟消息要关注底层时间轮或索引开销，避免海量超长延迟任务把内存打满。\n\n## 容易踩的坑\n\n- 引入消息队列后一定伴随乱序和重复消费，消费端逻辑要默认按幂等来写。\n\n## 相关记录\n\n- `2026-12-04` **WebSocket 实时网关全链路性能优化与多节点治理实践**：复盘实时协同场景下 WebSocket 网关的完整演进：从单房间高频广播扇出引发的 8 大根因（D1–D8）定位与 Phase 1–4 治理，到废除每连接常驻虚拟线程（改无线程异步\n- `2025-12-22` **【BookKeeper】pulsar的存储实现原理**：Pulsar 核心架构特点之一就是计算和存储分离（Broker 负责消息处理，BookKeeper 负责消息存储）。想搞明白 Pulsar 的存储机制，就不得不先了解一下 Book\n- `2025-12-10` **【pulsar】pulsar的定时发送实现原理**：背景 在我们的项目中，业务中常常需要解决定时提醒，定时发布等需求，而我们会常常使用pulsar的定时消息作为我们的定时处理的方案，而pulsar天然支持定时消息的发送。Pulsar\n- `2024-11-22` **【深入理解disruptor】高性能内存队列的实现原理以及应用**：前言 大家好哇，我又来了。 最近在工作中接触到了一个开源的内存队列框架--disruptor，所以闲下来就研究一下。发现这个东西非常适合于生产者消费者模型，所以深入研究一下其原理，\n- `2024-10-24` **一文搞定EventBus（含示例及源码解析）**：前言 日常开发中经常遇到一个业务发生之后需要触发好几个业务点，比如订单支付完成之后需要发送短信、送会员积分、发送优惠券等。在分布式系统中我们可以通过消息队列实现，各个系统之间订阅支\n\n## 相关笔记\n\n- [[pattern/websocket-resync-and-multinode-governance|WebSocket 断线重连不丢消息]]\n- [[concept/websocket-high-concurrency|WebSocket 网关与断线补发]]\n- [[concept/jvm-concurrency-and-zgc|Java 21、虚拟线程与 ZGC]]\n- [[concept/database-tx-and-consistency|数据库事务与数据一致性]]",
+      "outgoingIds": [
+        "pattern/websocket-resync-and-multinode-governance",
+        "concept/websocket-high-concurrency",
+        "concept/jvm-concurrency-and-zgc",
+        "concept/database-tx-and-consistency"
+      ],
+      "provenance": [
+        {
+          "sourceId": "aster:juejin-7581741663184011299",
+          "title": "【pulsar】pulsar的定时发送实现原理",
+          "date": "2025-12-10",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7581741663184011299"
+        },
+        {
+          "sourceId": "aster:juejin-7439999637479882789",
+          "title": "【深入理解disruptor】高性能内存队列的实现原理以及应用",
+          "date": "2024-11-22",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7439999637479882789"
+        },
+        {
+          "sourceId": "aster:juejin-7586208617604448290",
+          "title": "【BookKeeper】pulsar的存储实现原理",
+          "date": "2025-12-22",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7586208617604448290"
+        },
+        {
+          "sourceId": "aster:juejin-7428851813304795171",
+          "title": "一文搞定EventBus（含示例及源码解析）",
+          "date": "2024-10-24",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7428851813304795171"
+        },
+        {
+          "sourceId": "aster:websocket-gateway-overhaul",
+          "title": "WebSocket 实时网关全链路性能优化与多节点治理实践",
+          "date": "2026-12-04",
+          "kind": "aster_post",
+          "href": "/posts/websocket-gateway-overhaul"
+        }
+      ]
+    },
+    {
+      "id": "concept/python",
+      "slug": "python",
+      "type": "concept",
+      "title": "待整理：Python",
+      "description": "从 2 篇零散资料里自动归出来的「Python」主题，有空可以补充自己的理解。",
+      "domain": "ai-agent",
+      "domainLabel": "语音与 AI",
+      "tags": [
+        "Python",
+        "candidate-concept",
+        "ai-agent"
+      ],
+      "status": "draft",
+      "updatedAt": "2026-12-27",
+      "sourcesCount": 2,
+      "managedBy": "auto",
+      "hasHumanNotes": false,
+      "humanNotes": "",
+      "bodyMarkdown": "## 核心要点\n\n- 为什么做这个框架\n- 六阶段闭环设计\n- 仓库与版本\n- 项目说明\n\n## 容易踩的坑\n\n- Breaker（防死循环熔断）：基于追加式 events.jsonl 实时推导 4 层门禁——单指纹重试上限、冷却窗口、全局预算上限与修复后复发升级；触发熔断后直接转 circuit_broken / needs_decision 停止烧额度；重跑时自动注入上一轮失败的反思上下文避免重复犯错。\n\n## 相关记录\n\n- `2026-12-27` **Agentic Self-Heal Harness**：零第三方核心依赖的 Agentic 工程自愈框架：将确定性验证、不可变脱敏证据归档、故障指纹归因、隔离 Git Worktree 修复与 4 层防循环熔断账本收口成可复用闭环。\n- `2026-04-01` **brushup**：面向刷题复盘的效率工具，覆盖 LeetCode 同步、间隔复习、AI 代码分析、简历优化和模拟面试等流程。\n\n## 相关笔记\n\n- [[concept/voice-agent|Voice Agent 实时语音]]\n- [[concept/pipecat-and-realtime-pipeline|Pipecat 与实时音视频链路]]",
+      "outgoingIds": [
+        "concept/voice-agent",
+        "concept/pipecat-and-realtime-pipeline"
+      ],
+      "provenance": [
+        {
+          "sourceId": "aster:agentic-self-heal-harness",
+          "title": "Agentic Self-Heal Harness",
+          "date": "2026-12-27",
+          "kind": "aster_project",
+          "href": "/projects/agentic-self-heal-harness"
+        },
+        {
+          "sourceId": "aster:brushup",
+          "title": "brushup",
+          "date": "2026-04-01",
+          "kind": "aster_project",
+          "href": "/projects/brushup"
+        }
+      ]
+    },
+    {
+      "id": "concept/rag-and-okf-wiki",
+      "slug": "rag-and-okf-wiki",
+      "type": "concept",
+      "title": "RAG 与本地知识库",
+      "description": "传统切块 RAG、GraphRAG、LightRAG 和本地编译型笔记的区别，以及各自适合什么场景。",
+      "domain": "knowledge-architecture",
+      "domainLabel": "知识库与检索",
+      "tags": [
+        "OKF",
+        "LLM Wiki",
+        "RAG",
+        "GraphRAG",
+        "LightRAG",
+        "知识图谱"
+      ],
+      "status": "active",
+      "updatedAt": "2026-12-27",
+      "sourcesCount": 7,
+      "managedBy": "auto",
+      "hasHumanNotes": false,
+      "humanNotes": "",
+      "bodyMarkdown": "## 核心要点\n\n- 普通切块 RAG 胜在上手快，但遇到跨多篇文档综合推理、或结论随时间推翻的情况，很容易漏上下文或捞出过时片段。\n- GraphRAG / LightRAG 通过实体关系做多跳检索，适合大规模文档；时序图谱（如 Graphiti）专门解决「事实随时间变化」的问题。\n- 对个人知识沉淀来说，把散落文章提前整理成结构清晰的本地 Markdown + 双向链接 + 全文搜索，比每次临时切块检索靠谱得多。\n- 实时变化很快的业务状态（比如任务最新进度）别硬塞进静态知识库，需要时直接查业务接口。\n\n## 容易踩的坑\n\n- 整理型笔记最大的风险不是搜不到，而是「太久不维护变陈旧」或者「堆满自己都不想读的机器黑话」。\n\n## 相关记录\n\n- `2026-12-27` **个人知识编译引擎 · 从散落笔记到离线图谱**：把散落的博客、工程复盘与随手记编译成离线知识库：OKF 0.2 人机分区卡片、七层脱敏、FTS5+PPR 多跳检索与 Agent 上下文包。\n- `2026-12-27` **Personal OKF / LLM Wiki**：离线优先的编译型个人知识引擎：零第三方核心依赖，自动把博客、工程复盘与随笔脱敏蒸馏为双向链接 Markdown、混合图谱检索（FTS5 + PPR/RRF）与 Agent 可读上下\n- `2026-12-26` **个人知识复利笔记：从检索增强到编译型 LLM Wiki**：过去写过不少文章，也踩过很多一线工程坑，但这些素材一直分散在博客、项目 commit、排障经验和零散笔记里。每次遇到类似问题，都要重新翻记录或靠记忆回想。\n- `2026-09-17` **从 RAG 到 OKF 0.2：让会议助手用对知识（下）**：完整介绍 LLM Wiki 与 OKF 0.2，保留来源、时效和计算核验说明，并结合完整对比表讨论会议助手的组合设计。\n- `2026-09-17` **从 RAG 到 OKF 0.2：让会议助手用对知识（中）**：围绕同样的三个会议问题，完整展开时序知识图谱、PageIndex 和 Agentic RAG 的机制、步骤与适用边界。\n- `2026-09-17` **从 RAG 到 OKF 0.2：让会议助手用对知识（上）**：从会议中的实时检索、上下文与时序问题出发，完整介绍 RAG、GraphRAG 和 LightRAG 的流程、案例与取舍。\n\n## 相关笔记\n\n- [[decision/adr-okf-llm-wiki-over-pure-rag|个人知识库用整理好的 Markdown，不做纯切块 RAG]]\n- [[concept/llm-structured-output-grounding|大模型 JSON 输出与防胡说]]\n- [[concept/foreground-background-memory|前后台分离与记忆管理]]\n- [[concept/elasticsearch-and-search|Elasticsearch 检索与延迟坑]]",
+      "outgoingIds": [
+        "decision/adr-okf-llm-wiki-over-pure-rag",
+        "concept/llm-structured-output-grounding",
+        "concept/foreground-background-memory",
+        "concept/elasticsearch-and-search"
+      ],
+      "provenance": [
+        {
+          "sourceId": "aster:rag-to-okf-02-part-1",
+          "title": "从 RAG 到 OKF 0.2：让会议助手用对知识（上）",
+          "date": "2026-09-17",
+          "kind": "aster_post",
+          "href": "/posts/rag-to-okf-02-part-1"
+        },
+        {
+          "sourceId": "aster:rag-to-okf-02-part-2",
+          "title": "从 RAG 到 OKF 0.2：让会议助手用对知识（中）",
+          "date": "2026-09-17",
+          "kind": "aster_post",
+          "href": "/posts/rag-to-okf-02-part-2"
+        },
+        {
+          "sourceId": "aster:rag-to-okf-02-part-3",
+          "title": "从 RAG 到 OKF 0.2：让会议助手用对知识（下）",
+          "date": "2026-09-17",
+          "kind": "aster_post",
+          "href": "/posts/rag-to-okf-02-part-3"
+        },
+        {
+          "sourceId": "inbox:2026-12-26-okf-compounding-reflection",
+          "title": "个人知识复利笔记：从检索增强到编译型 LLM Wiki",
+          "date": "2026-12-26",
+          "kind": "inbox_reflection"
+        },
+        {
+          "sourceId": "aster:personal-llm-wiki",
+          "title": "Personal OKF / LLM Wiki",
+          "date": "2026-12-27",
+          "kind": "aster_project",
+          "href": "/projects/personal-llm-wiki"
+        },
+        {
+          "sourceId": "aster:personal-llm-wiki-design",
+          "title": "个人知识编译引擎 · 从散落笔记到离线图谱",
+          "date": "2026-12-27",
+          "kind": "aster_post",
+          "href": "/posts/personal-llm-wiki-design"
+        },
+        {
+          "sourceId": "aster:juejin-7645208859775418403",
+          "title": "【AI会议纪要实践】mapReduce、RAG 与结构化输出",
+          "date": "2026-05-30",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7645208859775418403"
+        }
+      ]
+    },
+    {
+      "id": "concept/security-and-sanitization",
+      "slug": "security-and-sanitization",
+      "type": "concept",
+      "title": "调试安全与信息脱敏",
+      "description": "抓包/录制别把明文 Token 和 Cookie 落盘，Webhook 密钥要测轮换，个人笔记要自动脱敏。",
+      "domain": "security-auth",
+      "domainLabel": "权限与安全",
+      "tags": [
+        "安全",
+        "脱敏",
+        "Webhook",
+        "隐私边界"
+      ],
+      "status": "active",
+      "updatedAt": "2026-12-16",
+      "sourcesCount": 4,
+      "managedBy": "auto",
+      "hasHumanNotes": false,
+      "humanNotes": "",
+      "bodyMarkdown": "## 核心要点\n\n- 本地调试面板、录制回放和日志绝对不能把明文 Token、Cookie、API Key 写进磁盘。\n- Webhook 集成不能只测调通，还要验证密钥回读已脱敏掩码，以及轮换后旧密钥失效。\n- 把日常工作踩坑整理进个人笔记前，自动替换掉内网域名、账号和本机绝对路径，既安全又方便复用。\n\n## 容易踩的坑\n\n- 多副本服务排查线上问题时，一定要看全量副本监控，别只盯着某一个正常实例就下结论。\n\n## 相关记录\n\n- `2026-12-04` **录制与试调接口禁止落盘明文 Token 或 Cookie**：共享剧本只保留脱敏占位或运行时注入 Header，个人临时剧本统一放入 flows/local/。\n- `2026-12-03` **禁止把页面阻塞红字或接口关键配置为空默认归因于本地环境而跳过校验**：审图与写断言时，页面出现任何红色阻塞提示（如 [role=alert]、*-issue）或核心能力开关/URL 字段返回 null，必须立刻追查后端读取键与环境配置源码，禁止写 i\n- `2026-12-03` **Webhook 规则必须强断言环境 webhookUrl 非空并走通 UI 签发、重读、轮换与真投递**：AUTO-02 强断言 /rules/query 返回合法 http(s)://.../webhooks 且 GET /rules/{id}/webhook-url 创建与轮换前后\n- `2026-06-24` **【AI概念学习】LLM 和 Transformer 基础知识**：这篇文章梳理 LLM 推理链路、Transformer 架构、解码策略、训练与应用增强，并修正 attention、mask、LM Head、temperature、KV Cach\n\n## 相关笔记\n\n- [[pattern/anti-bypass-high-fidelity-testing|自动化测试别偷懒绕过真实流程]]\n- [[pattern/zero-secret-persistence-and-observability|调试别落明文凭证，查监控看全副本]]\n- [[concept/openfga-and-rebac-auth|OpenFGA 关系权限模型]]\n- [[concept/e2e-and-contract-testing|高保真 E2E 与接口测试]]\n- [[concept/rag-and-okf-wiki|RAG 与本地知识库]]",
+      "outgoingIds": [
+        "pattern/anti-bypass-high-fidelity-testing",
+        "pattern/zero-secret-persistence-and-observability",
+        "concept/openfga-and-rebac-auth",
+        "concept/e2e-and-contract-testing",
+        "concept/rag-and-okf-wiki"
+      ],
+      "provenance": [
+        {
+          "sourceId": "exp:qa-experiences:EXP-AUTO-001",
+          "title": "Webhook 规则必须强断言环境 webhookUrl 非空并走通 UI 签发、重读、轮换与真投递",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "exp:ops-experiences:EXP-GEN-20261204-02",
+          "title": "录制与试调接口禁止落盘明文 Token 或 Cookie",
+          "date": "2026-12-04",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "aster:transformer-from-token-to-generation",
+          "title": "【AI概念学习】LLM 和 Transformer 基础知识",
+          "date": "2026-06-24",
+          "kind": "aster_post",
+          "href": "/posts/transformer-from-token-to-generation"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-GEN-007",
+          "title": "禁止把页面阻塞红字或接口关键配置为空默认归因于本地环境而跳过校验",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        }
+      ]
+    },
+    {
+      "id": "concept/ui-overlay-and-layout",
+      "slug": "ui-overlay-and-layout",
+      "type": "concept",
+      "title": "前端弹窗、浮层与遮挡坑",
+      "description": "复杂工作台里的弹层顽疾：二级弹窗被挡点不到、右键子菜单漂移成孤儿浮层、容器裁切。",
+      "domain": "frontend-ui",
+      "domainLabel": "前端交互",
+      "tags": [
+        "UI",
+        "Overlay",
+        "z-index",
+        "前端治理"
+      ],
+      "status": "active",
+      "updatedAt": "2026-12-04",
+      "sourcesCount": 10,
+      "managedBy": "auto",
+      "hasHumanNotes": false,
+      "humanNotes": "",
+      "bodyMarkdown": "## 核心要点\n\n- 高层弹窗里再弹二级确认框，z-index 很容易打架；用 `elementFromPoint` 检查目标按钮是不是真的露在最上层可点。\n- 列表或侧边栏树连续右键切换菜单时，要按当前菜单作用域隔离状态，否则旧子菜单会漂移到左上角 (0, 0)。\n- 操作浮层里的控件时，选择器必须限定在当前激活的弹层容器里，避免误点到底层页面的同名按钮。\n\n## 容易踩的坑\n\n- 选完下拉或从右键菜单打开新弹窗后，记得确认旧浮层已经收起，不要叠在屏幕上。\n\n## 相关记录\n\n- `2026-12-04` **跨节点连续右键切换菜单时 nz-submenu 受控 signal 必须按菜单作用域隔离，防 (0,0) 孤儿浮层**：桌面 E2E 连续右键切换 空间->项目->工作项 节点（中间不主动关闭）并悬停「模板 >」，断言全局可见 .pm-node-action-submenu-popup 严格为 1 \n- `2026-12-03` **模板工作台防撑满遮挡标题栏与内部 CDK 弹层 z-index 校验**：打开编辑工作台后断言 .tew 的 top >= 36 且宽高小于视口留白；验证工作台内分组下拉、另存为新视图菜单及取消确认框均可正常浮于工作台之上\n- `2026-12-03` **共享 nz-dropdown-menu 含 nz-submenu 会跨行串扰跳位，须改用 NzContextMenuService 与受控 nzOpen**：侧栏节点菜单统一通过 NzContextMenuService 按锚点独立创建，并在悬停「模板」子菜单前后断言 .pm-node-action-menu 仅 1 个且边界框位移 <\n- `2026-12-03` **设置弹窗等高层容器内弹出二级 ui-modal 时必须做 elementFromPoint 防遮挡断言**：在 .settings-dialog-shell 等高层容器内弹出任何 @workspace-platform/ui 二级浮层（.ui-modal-pane / .ui-dropd\n- `2026-12-03` **紧凑卡片底栏文字防重叠与弹窗内下拉防容器裁切**：校验紧凑卡片左右元信息 getBoundingClientRect() 无交叠；校验弹窗内展开下拉菜单的末项可见且不被父容器裁切；报通过前必须人工/多模态审看关键截图\n- `2026-12-03` **点击右键菜单项打开新弹窗后原右键菜单必须自动关闭**：由右键菜单触发任意模态框/抽屉后，断言原右键菜单（如 .pm-node-action-menu）已关闭不可见\n\n## 相关笔记\n\n- [[pattern/ui-overlay-isolation-and-anti-occlusion|多层弹窗和右键菜单防遮挡]]\n- [[decision/adr-anti-bypass-high-fidelity-qa|验收测试走真实 UI 闭环，禁止绕过式修绿]]\n- [[concept/e2e-and-contract-testing|高保真 E2E 与接口测试]]",
+      "outgoingIds": [
+        "pattern/ui-overlay-isolation-and-anti-occlusion",
+        "decision/adr-anti-bypass-high-fidelity-qa",
+        "concept/e2e-and-contract-testing"
+      ],
+      "provenance": [
+        {
+          "sourceId": "exp:qa-experiences:EXP-GEN-009",
+          "title": "设置弹窗等高层容器内弹出二级 ui-modal 时必须做 elementFromPoint 防遮挡断言",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-GEN-002",
+          "title": "下拉选择框选中后必须断言浮层自动收起且未遮挡底部按钮",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-TEMP-20261204-01",
+          "title": "跨节点连续右键切换菜单时 nz-submenu 受控 signal 必须按菜单作用域隔离，防 (0,0) 孤儿浮层",
+          "date": "2026-12-04",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-TPL-003",
+          "title": "模板工作台防撑满遮挡标题栏与内部 CDK 弹层 z-index 校验",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-TEMP-20261203-01",
+          "title": "共享 nz-dropdown-menu 含 nz-submenu 会跨行串扰跳位，须改用 NzContextMenuService 与受控 nzOpen",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-GEN-004",
+          "title": "紧凑卡片底栏文字防重叠与弹窗内下拉防容器裁切",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-AUTO-002",
+          "title": "自动化编辑器测试须处理 fieldset:disabled、CDK 浮层不滚动与任务抽屉更多菜单选择器",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-GEN-003",
+          "title": "点击右键菜单项打开新弹窗后原右键菜单必须自动关闭",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-GEN-001",
+          "title": "浮层内与底层主页面存在同名组件时必须限定浮层作用域",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-AUTO-001",
+          "title": "Webhook 规则必须强断言环境 webhookUrl 非空并走通 UI 签发、重读、轮换与真投递",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        }
+      ]
+    },
+    {
+      "id": "concept/voice-agent",
+      "slug": "voice-agent",
+      "type": "concept",
+      "title": "Voice Agent 实时语音",
+      "description": "实时语音助手怎么搭：端到端和级联模型怎么选、怎么唤醒和打断、前后台怎么拆、效果怎么测。",
+      "domain": "ai-agent",
+      "domainLabel": "语音与 AI",
+      "tags": [
+        "Voice Agent",
+        "Voice AI",
+        "实时语音",
+        "Mina"
+      ],
+      "status": "active",
+      "updatedAt": "2026-12-27",
+      "sourcesCount": 18,
+      "managedBy": "auto",
+      "hasHumanNotes": false,
+      "humanNotes": "",
+      "bodyMarkdown": "## 核心要点\n\n- 两条主流路线：端到端语音模型（如 Gemini Live / GPT Realtime）延迟低、语气自然；级联链路（ASR → LLM → TTS）更可控，方便插业务逻辑和替换模型。\n- 完整对话闭环是「收音 → 唤醒/VAD 判停顿 → 流式识别与推理 → 流式播报 → 随时打断停播」，重点在把首字延迟压到人感觉不卡顿的范围。\n- 唤醒检测本身有几百毫秒延迟，所以音频要提前留环形缓冲，不然唤醒词后面紧跟着的第一句话会被截丢。\n- 对话主链路只管「听清、快速接话、随时闭嘴」；查长文档、写任务、整理会议纪要这些慢操作丢给后台异步跑。\n- 挑模型不能只看跑分：真实通话里长停顿不抢话、嘈杂环境抗噪、打断响应速度比纯文本智商更影响体感。\n\n## 容易踩的坑\n\n- 延迟永远是第一敏感点，很多时候宁可用稍微笨一点但首字快的模型，也不要让用户干等两秒。\n- 抢话打断如果不及时清空客户端播放队列和服务端生成流，就会出现「嘴停了但旧语音还在播」的错位。\n- AI 生成的总结和回复必须带来源标记，防止下一轮对话把自己的猜测当成事实继续放大。\n\n## 相关记录\n\n- `2026-12-27` **高频工程主题：Voice Agent 实时语音链路与模型演进**：近 30 天高频工程主题「Voice Agent 实时语音链路与模型演进」，累计 34 次有效提交（近 7 天 9 次）。\n- `2026-12-27` **2026 年 12 月 Voice 模型对比（12.14—12.27）**：对比 57 个 Voice 模型条目与 Cekura 真实通话基准：Gemini Live Duplex 1、GPT-Live-1.2、Muse、Inkling、Fish Audi\n- `2026-12-27` **中文 Voice AI 评测基准站**：面向工程选型的实时语音与多模态模型评测活榜单：收录 67 款语音模型、5 期跨月演变快照、对数/线性速度 × 成本散点图、月度通话成本估算与 CSV 导出。\n- `2026-12-27` **Mina / Voice Agent 架构推演实验室**：把实时语音会议助手的工程设计做成可步进、可回退、可注入 6 类真实故障的确定性状态机交互手记，直观呈现前后台解耦、<50ms 抢话停播与 Write-Once 幂等重放。\n- `2026-12-22` **AI 会议探索-让 Mina 看懂共享屏幕，定时截个图不就行了？**：“这行延迟涨了。”话还没说完，报表就翻过去了。Mina 怎么找回刚才那一页，又怎么分清我是在画圈，还是改了圈里的数字？\n- `2026-12-14` **Mina Agent 架构设计 · 从多路输入流到可控输出流**：会上有人临时改了交付日期，字幕、总结和任务卡该怎么跟着变？这份设计讨论 Mina 如何追溯发言、更新提案，并在人工确认后写入业务系统。\n\n## 相关笔记\n\n- [[pattern/foreground-background-separation|语音助手：前后台拆开跑]]\n- [[pattern/write-once-idempotent-tool-retry|工具调用超时：怎么重试不重复写]]\n- [[pattern/event-driven-multimodal-screen-sampling|共享屏幕按变化抽帧，别定时狂截]]\n- [[decision/adr-foreground-background-voice-architecture|语音助手拆成前后台 + 写工具强制幂等]]\n- [[decision/adr-event-driven-screen-capture|共享屏幕按画面变化抽帧，不用定时截图]]\n- [[concept/pipecat-and-realtime-pipeline|Pipecat 与实时音视频链路]]\n- [[concept/llm-evaluation-and-replayer|语音与 AI 自动化评测]]\n- [[concept/multimodal-video-capture|共享屏幕画面采集]]\n- [[concept/foreground-background-memory|前后台分离与记忆管理]]",
+      "outgoingIds": [
+        "pattern/foreground-background-separation",
+        "pattern/write-once-idempotent-tool-retry",
+        "pattern/event-driven-multimodal-screen-sampling",
+        "decision/adr-foreground-background-voice-architecture",
+        "decision/adr-event-driven-screen-capture",
+        "concept/pipecat-and-realtime-pipeline",
+        "concept/llm-evaluation-and-replayer",
+        "concept/multimodal-video-capture",
+        "concept/foreground-background-memory"
+      ],
+      "provenance": [
+        {
+          "sourceId": "aster:voice-agent-practice-02-realtime-pipeline",
+          "title": "Voice Agent 实践与落地（二）：从唤醒到多轮对话，拆解实时语音链路",
+          "date": "2026-11-14",
+          "kind": "aster_post",
+          "href": "/posts/voice-agent-practice-02-realtime-pipeline"
+        },
+        {
+          "sourceId": "git-cluster:voice-agent-and-realtime-pipeline",
+          "title": "高频工程主题：Voice Agent 实时语音链路与模型演进",
+          "date": "2026-12-27",
+          "kind": "git_theme_cluster"
+        },
+        {
+          "sourceId": "aster:voice-agent-lab",
+          "title": "Mina / Voice Agent 架构推演实验室",
+          "date": "2026-12-27",
+          "kind": "aster_project",
+          "href": "/projects/voice-agent-lab"
+        },
+        {
+          "sourceId": "aster:voice-ai-and-voice-agents-primer-zh",
+          "title": "Voice AI 与 Voice Agent：图解入门指南（译）",
+          "date": "2026-12-01",
+          "kind": "aster_post",
+          "href": "/posts/voice-ai-and-voice-agents-primer-zh"
+        },
+        {
+          "sourceId": "aster:mina-agent-architecture",
+          "title": "Mina Agent 架构设计 · 从多路输入流到可控输出流",
+          "date": "2026-12-14",
+          "kind": "aster_post",
+          "href": "/posts/mina-agent-architecture"
+        },
+        {
+          "sourceId": "aster:voice-ai-benchmark",
+          "title": "中文 Voice AI 评测基准站",
+          "date": "2026-12-27",
+          "kind": "aster_project",
+          "href": "/projects/voice-ai-benchmark"
+        },
+        {
+          "sourceId": "aster:mina-meeting-video",
+          "title": "用 Codex 做了一段 Mina 演示视频",
+          "date": "2026-11-12",
+          "kind": "aster_post",
+          "href": "/posts/mina-meeting-video"
+        },
+        {
+          "sourceId": "aster:voice-agent-practice-01-model-integration",
+          "title": "Voice Agent 实践与落地（一）——模型接入",
+          "date": "2026-10-19",
+          "kind": "aster_post",
+          "href": "/posts/voice-agent-practice-01-model-integration"
+        },
+        {
+          "sourceId": "aster:voice-agent-practice-04-testing-and-evaluation",
+          "title": "Voice Agent 实践与落地（五）：让 AI 当测试用户，给语音 Agent 跑评测",
+          "date": "2026-11-23",
+          "kind": "aster_post",
+          "href": "/posts/voice-agent-practice-04-testing-and-evaluation"
+        },
+        {
+          "sourceId": "aster:video-collector-architecture",
+          "title": "AI 会议探索-让 Mina 看懂共享屏幕，定时截个图不就行了？",
+          "date": "2026-12-22",
+          "kind": "aster_post",
+          "href": "/posts/video-collector-architecture"
+        },
+        {
+          "sourceId": "aster:voice-agent-practice-03-background-memory",
+          "title": "Voice Agent 实践与落地（三）：前后台分离与记忆管理",
+          "date": "2026-11-15",
+          "kind": "aster_post",
+          "href": "/posts/voice-agent-practice-03-background-memory"
+        },
+        {
+          "sourceId": "aster:voice-model-comparison-202610",
+          "title": "2026 年 10 月 Voice 模型对比",
+          "date": "2026-11-01",
+          "kind": "aster_post",
+          "href": "/posts/voice-model-comparison-202610"
+        }
+      ]
+    },
+    {
+      "id": "concept/websocket-high-concurrency",
+      "slug": "websocket-high-concurrency",
+      "type": "concept",
+      "title": "WebSocket 网关与断线补发",
+      "description": "高并发长连接怎么防丢消息：单调版本号游标、弱网断线补发和多节点路由。",
+      "domain": "backend-distributed",
+      "domainLabel": "后端与并发",
+      "tags": [
+        "WebSocket",
+        "高并发",
+        "实时网关",
+        "性能优化"
+      ],
+      "status": "active",
+      "updatedAt": "2026-12-27",
+      "sourcesCount": 4,
+      "managedBy": "auto",
+      "hasHumanNotes": false,
+      "humanNotes": "",
+      "bodyMarkdown": "## 核心要点\n\n- 弱网下长连接经常处于「服务端以为还连着、客户端其实早断了」的半开状态，不能指望只推一次就能收到。\n- 给每个主题维护单调递增的 `topicVersion`，客户端重连时带上自己收到的最后版本号，缺几条就精准补发几条。\n- 断线太久超出缓存窗口时，直接走全量快照重同步（Snapshot Resync），保证最终画面一致。\n- 多节点集群下要做好会话路由和无阻塞分发队列，避免少数慢连接把整个广播线程卡住。\n\n## 容易踩的坑\n\n- 客户端收到补发消息后必须按版本号幂等去重和排序，防止重复渲染或旧消息盖掉新状态。\n\n## 相关记录\n\n- `2026-12-21` **高频工程主题：WebSocket 实时网关性能优化与断线补偿**：近 30 天高频工程主题「WebSocket 实时网关性能优化与断线补偿」，累计 3 次有效提交（近 7 天 1 次）。\n- `2026-12-04` **WebSocket 实时网关全链路性能优化与多节点治理实践**：复盘实时协同场景下 WebSocket 网关的完整演进：从单房间高频广播扇出引发的 8 大根因（D1–D8）定位与 Phase 1–4 治理，到废除每连接常驻虚拟线程（改无线程异步\n- `2026-02-25` **【WebSocket】消息丢失的补偿/补发机制**：本人一直在负责会议模块，而会议中许多的操作都需要使用WebSocket进行广播，比如主持人禁言，用户入会等消息。但是在用户内测的时候，偶尔会发现状态不同步的情况。 主持人发起了一个\n- `2023-11-19` **websocket还不会？不行，我必须教一教你！**：主管让我做一个实时推送的需求，我直接汗如雨下，赶快到网上搜索相关内容。 实时推送？那最基本的就是websocket啦！\n\n## 相关笔记\n\n- [[pattern/websocket-resync-and-multinode-governance|WebSocket 断线重连不丢消息]]\n- [[concept/pulsar-and-event-streaming|Pulsar 与高性能消息队列]]\n- [[concept/jvm-concurrency-and-zgc|Java 21、虚拟线程与 ZGC]]\n- [[concept/e2e-and-contract-testing|高保真 E2E 与接口测试]]",
+      "outgoingIds": [
+        "pattern/websocket-resync-and-multinode-governance",
+        "concept/pulsar-and-event-streaming",
+        "concept/jvm-concurrency-and-zgc",
+        "concept/e2e-and-contract-testing"
+      ],
+      "provenance": [
+        {
+          "sourceId": "aster:websocket-gateway-overhaul",
+          "title": "WebSocket 实时网关全链路性能优化与多节点治理实践",
+          "date": "2026-12-04",
+          "kind": "aster_post",
+          "href": "/posts/websocket-gateway-overhaul"
+        },
+        {
+          "sourceId": "git-cluster:websocket-and-high-concurrency",
+          "title": "高频工程主题：WebSocket 实时网关性能优化与断线补偿",
+          "date": "2026-12-21",
+          "kind": "git_theme_cluster"
+        },
+        {
+          "sourceId": "aster:juejin-7610328473442254848",
+          "title": "【WebSocket】消息丢失的补偿/补发机制",
+          "date": "2026-02-25",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7610328473442254848"
+        },
+        {
+          "sourceId": "aster:juejin-7302781262320844835",
+          "title": "websocket还不会？不行，我必须教一教你！",
+          "date": "2023-11-19",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7302781262320844835"
+        }
+      ]
+    },
+    {
+      "id": "pattern/anti-bypass-high-fidelity-testing",
+      "slug": "anti-bypass-high-fidelity-testing",
+      "type": "pattern",
+      "title": "自动化测试别偷懒绕过真实流程",
+      "description": "别拿「环境问题」跳过页面红字，别用调接口替代点保存，也别搜不到就偷偷换接口绕过去。",
+      "domain": "testing-qa",
+      "domainLabel": "测试与评测",
+      "tags": [
+        "anti-pattern",
+        "critical",
+        "testing-qa"
+      ],
+      "status": "active",
+      "updatedAt": "2026-12-04",
+      "sourcesCount": 6,
+      "managedBy": "auto",
+      "hasHumanNotes": false,
+      "humanNotes": "",
+      "bodyMarkdown": "## 什么场景会遇到\n\n跑 E2E 遇到新建记录搜不到、关键配置为空或保存按钮不好点时，很容易图省事把脚本改成跳过检查或直接调后端接口。\n\n## 为什么会出问题\n\n把「跑绿」当成了目的而不是「抓真 Bug」，结果把索引延迟、配置缺失和真实 UI 问题全掩盖掉了。\n\n## 怎么解决\n\n- 核心写流程必须在 UI 上走完表单填写、点保存和二次确认，不能用 API 直调偷梁换柱；\n- 页面弹红字错误或 Webhook 等核心配置为空时直接失败，不默认甩锅给环境跳过；\n- 新建数据后主搜索搜不到就直接报出来，不偷偷改用遍历列表绕过去；\n- 所有 E2E 脚本统一遵守测试数据清理与保留契约（`--keep-test-data`）。\n\n## 代价与取舍\n\n- 测试会更频繁暴露底层不稳定因素，但能大幅降低线上漏测。\n\n## 上线前顺手查一下\n\n- [ ] 核心写流程 E2E 是在 UI 上完整走完保存和确认，没有用 API 直调替代\n- [ ] 遇到页面报错红字、搜索未命中或核心配置缺失时直接失败，没有绕过\n- [ ] 新增测试脚本遵守测试数据隔离与清理规范\n\n## 踩过的真实坑\n\n### Webhook 规则必须强断言环境 webhookUrl 非空并走通 UI 签发、重读、轮换与真投递\n\n- **当时怎么漏的**：AUTO-02 对 webhookUrl 使用 if 条件跳过，AUTO-05 未在 UI 新建保存 Webhook 规则，导致后端 WebhookCallbackUrls 丢弃 task-ai.webhook-base-url 兼容和前端签发弹窗 z-index 遮挡两个缺陷同时漏测\n- **后来怎么防的**：AUTO-02 强断言 /rules/query 返回合法 http(s)://.../webhooks 且 GET /rules/{id}/webhook-url 创建与轮换前后均返回准确解密 URL；AUTO-05 严禁出现「当前环境无法签发 Webhook 地址」红字，并在 UI 走通新建保存 → 签发弹窗 elementFromPoint 校验 → 重开编辑「复制 URL / 签发新 URL」就绪 → 轮换后旧 URL 401 / 新 URL 202 真触发任务更新\n\n### 禁止把页面阻塞红字或接口关键配置为空默认归因于本地环境而跳过校验\n\n- **当时怎么漏的**：看到表单红字「当前环境无法签发 Webhook 地址。」以及接口返回 webhookUrl: null 时，未核查后端配置与源码即主观认定为本地未配置，并在脚本中写 if (queryMeta.webhookUrl) 默默跳过断言，导致漏检配置键迁移丢回退的真实缺陷\n- **后来怎么防的**：审图与写断言时，页面出现任何红色阻塞提示（如 [role=alert]、*-issue）或核心能力开关/URL 字段返回 null，必须立刻追查后端读取键与环境配置源码，禁止写 if (meta.xxx) 静默跳过；确属环境缺口必须有配置实锤证据并显式标注\n\n### 所有新增桌面 Runner 必须强制接入 --keep-test-data 保留测试数据契约\n\n- **当时怎么漏的**：他人或 AI 新写桌面自动化 runner 时若未在 parseArgs 声明 --keep-test-data 或未在 cleanup 分支跳过销毁，用户勾选「保留测试数据（不自动清理）」后会因未知参数直接崩溃或依然静默删掉现场数据。\n- **后来怎么防的**：新增任何 runner/*.mjs 必须复用 runner/lib/keep-test-data.mjs（KEEP_TEST_DATA_ARG_OPTION、isKeepTestDataEnabled、runCleanupOrPreserve）：parseArgs 接受 --keep-test-data，report 写入 keepTestData，开启保留时跳过销毁空间/任务/模板/文档/规则并写入 report.preservedData、清理子用例记 skipped（窗口尺寸与用户偏好仍须恢复）；提交前必须通过 npm run check（内含 scripts/check-runner-contracts.mjs 门禁）。\n\n### 核心写流程必须在 UI 端走完保存与二次弹窗闭环，禁止用 API 直调替代 UI 保存\n\n- **当时怎么漏的**：UI 套件仅校验了 Webhook 表单交互与样例调试后便点击返回，未在 UI 端真正点击保存按钮，误以为 API 套件直接 POST /rules 传参通过即覆盖了创建能力，从而漏检 UI 侧签发受阻、保存后弹窗及轮换全链路缺陷\n- **后来怎么防的**：所有核心业务流（尤其依赖服务端下发元数据、签发密文/URL、或保存后弹出二次确认/结果弹窗的流程）必须在 UI 端完整执行「填写 → 断言保存按钮激活 → 真实点击保存 → 校验保存后弹窗/列表回读 → 重开编辑/轮换」闭环\n\n### 新建数据后 ES 关键词检索未命中时禁止默默换接口绕过\n\n- **当时怎么漏的**：新建数据后传 keyword 检索返回 0 条时，脚本直接改用无 keyword 列表查库绕过并报检索通过，掩盖同步延迟或无降级缺陷\n- **后来怎么防的**：若业务支持新建后立即搜索，必须显式断言 keyword 检索命中（或明确记录 ES 延迟/缺降级为缺陷），不得用无 keyword 列表冒充搜索功能通过\n\n\n## 相关笔记\n\n- [[concept/e2e-and-contract-testing|高保真 E2E 与接口测试]]\n- [[concept/elasticsearch-and-search|Elasticsearch 检索与延迟坑]]\n- [[concept/security-and-sanitization|调试安全与信息脱敏]]",
+      "outgoingIds": [
+        "concept/e2e-and-contract-testing",
+        "concept/elasticsearch-and-search",
+        "concept/security-and-sanitization"
+      ],
+      "provenance": [
+        {
+          "sourceId": "exp:qa-experiences:EXP-AUTO-001",
+          "title": "Webhook 规则必须强断言环境 webhookUrl 非空并走通 UI 签发、重读、轮换与真投递",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-GEN-007",
+          "title": "禁止把页面阻塞红字或接口关键配置为空默认归因于本地环境而跳过校验",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-GEN-20261204-01",
+          "title": "所有新增桌面 Runner 必须强制接入 --keep-test-data 保留测试数据契约",
+          "date": "2026-12-04",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-GEN-008",
+          "title": "核心写流程必须在 UI 端走完保存与二次弹窗闭环，禁止用 API 直调替代 UI 保存",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-GEN-006",
+          "title": "新建数据后 ES 关键词检索未命中时禁止默默换接口绕过",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-TPL-002",
+          "title": "任务快照必须核验子任务完整保留且富文本描述无转义污染",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        }
+      ]
+    },
+    {
+      "id": "pattern/event-driven-multimodal-screen-sampling",
+      "slug": "event-driven-multimodal-screen-sampling",
+      "type": "pattern",
+      "title": "共享屏幕按变化抽帧，别定时狂截",
+      "description": "结合画面差分、字幕遮罩和滚动停稳检测（scroll settle）抓关键帧，既省 Token 又更清晰。",
+      "domain": "ai-agent",
+      "domainLabel": "语音与 AI",
+      "tags": [
+        "engineering-pattern",
+        "high",
+        "ai-agent"
+      ],
+      "status": "active",
+      "updatedAt": "2026-12-27",
+      "sourcesCount": 2,
+      "managedBy": "auto",
+      "hasHumanNotes": false,
+      "humanNotes": "",
+      "bodyMarkdown": "## 什么场景会遇到\n\n会议助手要看懂共享屏幕里的 PPT、文档和代码，但持续每秒送视觉大模型实在太贵，还全是重复帧。\n\n## 为什么会出问题\n\n页面静止时定时截屏全是浪费；快速滚屏时抓到的又是模糊半成品，反而干扰总结和配图。\n\n## 怎么解决\n\n- 先做轻量画面差分，同时把底部字幕区遮住（subtitle mask），滤掉字幕跳动带来的假变化；\n- 加上滚动稳定检测（scroll settle），等页面停稳了再抓清晰关键帧；\n- 截图上传超时和主文本理解解耦，会后按时间区间挑最有代表性的画面配图。\n\n## 代价与取舍\n\n- 采集端多了一小块状态机逻辑，差分阈值需要针对代码、PPT、表格实际调一下。\n\n## 上线前顺手查一下\n\n- [ ] 屏幕采集已遮罩字幕区噪声，并等滚动停稳后再抓帧\n- [ ] 图片上传或视觉推理超时不会拖垮主文本理解链路\n\n## 相关笔记\n\n- [[concept/multimodal-video-capture|共享屏幕画面采集]]\n- [[concept/voice-agent|Voice Agent 实时语音]]\n- [[concept/llm-structured-output-grounding|大模型 JSON 输出与防胡说]]",
+      "outgoingIds": [
+        "concept/multimodal-video-capture",
+        "concept/voice-agent",
+        "concept/llm-structured-output-grounding"
+      ],
+      "provenance": [
+        {
+          "sourceId": "git-cluster:multimodal-vision-and-screen-capture",
+          "title": "高频工程主题：多模态共享屏幕视觉采集、防抖与代表性配图选配",
+          "date": "2026-12-22",
+          "kind": "git_theme_cluster"
+        },
+        {
+          "sourceId": "aster:video-collector-architecture",
+          "title": "AI 会议探索-让 Mina 看懂共享屏幕，定时截个图不就行了？",
+          "date": "2026-12-22",
+          "kind": "aster_post",
+          "href": "/posts/video-collector-architecture"
+        }
+      ]
+    },
+    {
+      "id": "pattern/foreground-background-separation",
+      "slug": "foreground-background-separation",
+      "type": "pattern",
+      "title": "语音助手：前后台拆开跑",
+      "description": "让前台专心低延迟听和说，把慢速总结、查文档、写任务全挪到后台异步跑。",
+      "domain": "ai-agent",
+      "domainLabel": "语音与 AI",
+      "tags": [
+        "engineering-pattern",
+        "high",
+        "ai-agent"
+      ],
+      "status": "active",
+      "updatedAt": "2026-12-27",
+      "sourcesCount": 7,
+      "managedBy": "auto",
+      "hasHumanNotes": false,
+      "humanNotes": "",
+      "bodyMarkdown": "## 什么场景会遇到\n\n实时语音助手既要不到一秒就接上用户的话，又要在会议过程中查文档、记待办、整理长上下文记忆。\n\n## 为什么会出问题\n\n如果把记忆摘要、跨文档检索和写工具调用全塞进主对话链路，首字延迟会剧烈抖动，用户一插话还容易把状态搞乱。\n\n## 怎么解决\n\n- 前台只保留收音、流式回复和轻量状态反馈，不干任何耗时的重活；\n- 后台 Worker 监听事件队列，异步做记忆提炼、文档总结和外部接口写入；\n- 后台把更新结果同步回前台时带上版本号，防止慢一步的旧结果把新结论覆盖掉。\n\n## 代价与取舍\n\n- 多了一层前后台状态同步，写代码时要理清哪些信息必须实时查、哪些允许晚几秒生效。\n\n## 上线前顺手查一下\n\n- [ ] 确认实时语音主链路里没有同步卡在慢速总结或外部写接口上\n- [ ] 后台异步写回状态时带了会话或版本号，避免旧任务覆盖最新上下文\n\n## 相关笔记\n\n- [[concept/voice-agent|Voice Agent 实时语音]]\n- [[concept/foreground-background-memory|前后台分离与记忆管理]]\n- [[concept/pipecat-and-realtime-pipeline|Pipecat 与实时音视频链路]]",
+      "outgoingIds": [
+        "concept/voice-agent",
+        "concept/foreground-background-memory",
+        "concept/pipecat-and-realtime-pipeline"
+      ],
+      "provenance": [
+        {
+          "sourceId": "aster:voice-agent-practice-03-background-memory",
+          "title": "Voice Agent 实践与落地（三）：前后台分离与记忆管理",
+          "date": "2026-11-15",
+          "kind": "aster_post",
+          "href": "/posts/voice-agent-practice-03-background-memory"
+        },
+        {
+          "sourceId": "aster:voice-agent-lab",
+          "title": "Mina / Voice Agent 架构推演实验室",
+          "date": "2026-12-27",
+          "kind": "aster_project",
+          "href": "/projects/voice-agent-lab"
+        },
+        {
+          "sourceId": "git-cluster:voice-agent-and-realtime-pipeline",
+          "title": "高频工程主题：Voice Agent 实时语音链路与模型演进",
+          "date": "2026-12-27",
+          "kind": "git_theme_cluster"
+        },
+        {
+          "sourceId": "aster:voice-ai-benchmark",
+          "title": "中文 Voice AI 评测基准站",
+          "date": "2026-12-27",
+          "kind": "aster_project",
+          "href": "/projects/voice-ai-benchmark"
+        },
+        {
+          "sourceId": "aster:mina-agent-architecture",
+          "title": "Mina Agent 架构设计 · 从多路输入流到可控输出流",
+          "date": "2026-12-14",
+          "kind": "aster_post",
+          "href": "/posts/mina-agent-architecture"
+        },
+        {
+          "sourceId": "aster:voice-agent-practice-02-realtime-pipeline",
+          "title": "Voice Agent 实践与落地（二）：从唤醒到多轮对话，拆解实时语音链路",
+          "date": "2026-11-14",
+          "kind": "aster_post",
+          "href": "/posts/voice-agent-practice-02-realtime-pipeline"
+        },
+        {
+          "sourceId": "aster:voice-agent-practice-04-write-once",
+          "title": "Voice Agent 实践与落地（四）：工具调用超时，怎样重试才不会重复写入？",
+          "date": "2026-11-22",
+          "kind": "aster_post",
+          "href": "/posts/voice-agent-practice-04-write-once"
+        }
+      ]
+    },
+    {
+      "id": "pattern/llm-structured-output-resilience",
+      "slug": "llm-structured-output-resilience",
+      "type": "pattern",
+      "title": "大模型输出 JSON 崩了怎么兜底",
+      "description": "用降级重试、修复常见坏格式、条目级裁剪和原话引用，替代动不动误杀的后置正则。",
+      "domain": "ai-agent",
+      "domainLabel": "语音与 AI",
+      "tags": [
+        "engineering-pattern",
+        "high",
+        "ai-agent"
+      ],
+      "status": "active",
+      "updatedAt": "2026-12-27",
+      "sourcesCount": 2,
+      "managedBy": "auto",
+      "hasHumanNotes": false,
+      "humanNotes": "",
+      "bodyMarkdown": "## 什么场景会遇到\n\n会议纪要和会后任务需要稳定输出 JSON，但不同模型网关对 strict json_schema 支持不一，经常出现 200 invalid_json 或输出被截断。\n\n## 为什么会出问题\n\n死磕单一严格模式，或者在输出后面叠一堆正则硬判断语义，既容易被特殊引号击穿，又会误杀正常的口语表达。\n\n## 怎么解决\n\n- 碰到 200 invalid_json 时自动降级 schema 约束，并带着解析错误让模型纠偏重试 1 次；\n- 对未转义引号、代码块包裹、超长截断做轻量修复或分段处理；\n- 单条结论证据不够时只裁掉那一条并记告警，别把整份纪要全作废；\n- 拆掉脆弱的后置正则语义裁判，改用明确来源引用（原话/帧 ID）+ 离线评测回归。\n\n## 代价与取舍\n\n- 纠偏重试会多花一点时间和 Token，所以重试次数上限必须锁死为 1 次；放松硬拦截后需要离线评测集兜底。\n\n## 上线前顺手查一下\n\n- [ ] 结构化输出已兼容 HTTP 200 invalid_json 降级和单次纠偏重试\n- [ ] 单条校验失败时只裁剪该条目，不会把整份输出全部丢弃\n- [ ] 没有用脆弱正则充当语义裁判，改用来源引用 Grounding 和离线评测\n\n## 相关笔记\n\n- [[concept/llm-structured-output-grounding|大模型 JSON 输出与防胡说]]\n- [[concept/llm-evaluation-and-replayer|语音与 AI 自动化评测]]",
+      "outgoingIds": [
+        "concept/llm-structured-output-grounding",
+        "concept/llm-evaluation-and-replayer"
+      ],
+      "provenance": [
+        {
+          "sourceId": "git-cluster:llm-structured-output-and-grounding",
+          "title": "高频工程主题：LLM 结构化输出容错、自愈重试与确定性 Grounding",
+          "date": "2026-12-27",
+          "kind": "git_theme_cluster"
+        },
+        {
+          "sourceId": "inbox:2026-12-25-structured-output-notes",
+          "title": "工程随笔：LLM 结构化输出容错与确定性 Grounding 备忘",
+          "date": "2026-12-25",
+          "kind": "inbox_note"
+        }
+      ]
+    },
+    {
+      "id": "pattern/transaction-es-consistency-and-projection",
+      "slug": "transaction-es-consistency-and-projection",
+      "type": "pattern",
+      "title": "事务里别查 ES，改完多视图要对账",
+      "description": "同一个事务里先查再改必须直连当前事务，别查有延迟的 ES；改完数据要核对列表和统计计数。",
+      "domain": "backend-distributed",
+      "domainLabel": "后端与并发",
+      "tags": [
+        "anti-pattern",
+        "critical",
+        "backend-distributed"
+      ],
+      "status": "active",
+      "updatedAt": "2026-12-04",
+      "sourcesCount": 4,
+      "managedBy": "auto",
+      "hasHumanNotes": false,
+      "humanNotes": "",
+      "bodyMarkdown": "## 什么场景会遇到\n\n后端在事务里先查记录存不存在再决定插入/更新，或者写库后前端马上刷列表和侧边栏计数。\n\n## 为什么会出问题\n\n事务里查 ES 会因为索引刷新延迟漏查刚写的数据，造成重复插入或唯一键冲突；另开新数据库连接去查又会和当前未提交事务互相卡死（自死锁）。\n\n## 怎么解决\n\n- 事务内先查后改同一张表时，强制复用当前事务的 DSL/连接，并显式关闭 ES 查询；\n- 写接口完成后不只看 200，同时核对列表视图、详情页和侧边栏聚合计数三处是否一致；\n- 带开关的参数（如 includedProperties）正反都要测：开了能写入，关了不能偷偷带过去。\n\n## 代价与取舍\n\n- 事务内直查主库会稍微增加主库读压力，所以事务范围要尽量短、查询要有索引。\n\n## 上线前顺手查一下\n\n- [ ] 事务内先查后改同表已复用当前事务连接，且没有走 ES 查询\n- [ ] 写接口变更后已核对列表视图、详情回读和侧栏聚合计数一致\n- [ ] 开关类参数同时测了正向写入和反向排除，防止默认全拷贝\n\n## 踩过的真实坑\n\n### 事务内先查后改同表必须统一绑定 .dsl(getDsl()) 与 .useEs(false)，防止 ES 延迟漏查与自死锁\n\n- **当时怎么漏的**：同一 Command 事务内先用 CreateWorkItemCmd 插入默认视图，随后 ViewManageRepositoryImpl.findByWorkItemId 走 ES 漏查导致视图重复；补完 useEs(false) 后 save() 未绑定 getDsl() 开了第二条 DB 连接与外层行锁自死锁\n- **后来怎么防的**：同一数据库事务内执行的 Repository 读写方法（findByWorkItemId/findByNode/save/update/create/batchSave）必须全部显式绑定 .dsl(getDsl()) 且写后即读强制 .useEs(false)\n\n### 写操作落库后必须跨视图核对列表投影与侧栏聚合计数\n\n- **当时怎么漏的**：仅断言写接口返回 200 或弹窗关闭，未对照检查列表投影字段（如 progress）与侧栏目录树任务数（allTrees metricValue）\n- **后来怎么防的**：批量创建/套用数据后，同时回读详情接口、列表投影接口（如 <INTERNAL_API_ROUTE>）及目录树接口（<INTERNAL_API_ROUTE>），确认进度、状态与 metricValue 计数非 0 且一致\n\n### 套用模板创建工作项后必须核验无重复默认视图标签\n\n- **当时怎么漏的**：仅断言套用弹窗关闭或工作项节点已创建，未查 <INTERNAL_API_ROUTE> 核对视图数量与去重\n- **后来怎么防的**：套用空间/项目/工作项模板后调用 <INTERNAL_API_ROUTE>，断言不出现两套重复的「列表 / 看板 / 甘特图」，且模板自定义视图的 pin 与 config.groupBy 完整落库\n\n\n## 相关笔记\n\n- [[concept/database-tx-and-consistency|数据库事务与数据一致性]]\n- [[concept/elasticsearch-and-search|Elasticsearch 检索与延迟坑]]\n- [[concept/e2e-and-contract-testing|高保真 E2E 与接口测试]]",
+      "outgoingIds": [
+        "concept/database-tx-and-consistency",
+        "concept/elasticsearch-and-search",
+        "concept/e2e-and-contract-testing"
+      ],
+      "provenance": [
+        {
+          "sourceId": "exp:qa-experiences:EXP-TEMP-20261203-03",
+          "title": "事务内先查后改同表必须统一绑定 .dsl(getDsl()) 与 .useEs(false)，防止 ES 延迟漏查与自死锁",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-GEN-005",
+          "title": "写操作落库后必须跨视图核对列表投影与侧栏聚合计数",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "aster:juejin-7435149625390989352",
+          "title": "【MongoDb事务原理】我对比了 Mysql 的实现，你总该明白了吧！",
+          "date": "2024-11-09",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7435149625390989352"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-TPL-001",
+          "title": "套用模板创建工作项后必须核验无重复默认视图标签",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        }
+      ]
+    },
+    {
+      "id": "pattern/ui-overlay-isolation-and-anti-occlusion",
+      "slug": "ui-overlay-isolation-and-anti-occlusion",
+      "type": "pattern",
+      "title": "多层弹窗和右键菜单防遮挡",
+      "description": "高层弹窗里弹二级弹层要查防遮挡，右键子菜单要按实例隔离，防止漂到屏幕左上角。",
+      "domain": "frontend-ui",
+      "domainLabel": "前端交互",
+      "tags": [
+        "anti-pattern",
+        "critical",
+        "frontend-ui"
+      ],
+      "status": "active",
+      "updatedAt": "2026-12-04",
+      "sourcesCount": 10,
+      "managedBy": "auto",
+      "hasHumanNotes": false,
+      "humanNotes": "",
+      "bodyMarkdown": "## 什么场景会遇到\n\n设置弹窗里再弹二级确认框，或者侧边栏树节点连续右键切换带子菜单的菜单。\n\n## 为什么会出问题\n\n共用菜单状态时，跨节点右键容易把旧子菜单甩到 (0, 0) 变成孤儿浮层；z-index 没排好则导致二级弹层被父弹窗挡住点不动。\n\n## 怎么解决\n\n- 跨节点右键菜单按实例隔离状态，关闭时干净销毁子菜单；\n- 自动化定位浮层内按钮时，把选择器限定在当前激活的浮层里，别全局模糊匹配点到底层页面；\n- 对弹窗里的二级浮层做 `elementFromPoint` 检查，确认用户真的点得到；\n- 选完下拉或点完右键项打开新弹窗后，确认旧浮层已自动收起且文字没重叠裁切。\n\n## 代价与取舍\n\n- 按作用域管理弹层要记得清理生命周期，避免内存泄漏。\n\n## 上线前顺手查一下\n\n- [ ] 弹窗里的二级浮层已确认 z-index 和 elementFromPoint 真实可点\n- [ ] 多行/多节点右键子菜单已隔离状态，不会出现 (0,0) 孤儿浮层\n- [ ] 操作浮层后旧弹层会自动关闭，没有遮挡或容器裁切\n\n## 踩过的真实坑\n\n### 设置弹窗等高层容器内弹出二级 ui-modal 时必须做 elementFromPoint 防遮挡断言\n\n- **当时怎么漏的**：仅用 shown() 判断二级弹窗 DOM 存在或读取文本，未校验弹窗在视觉层级上是否被父级伪模态框（.settings-dialog-shell z-index:2000）覆盖，导致二级弹窗实际被埋在底层、用户看不见也点不到\n- **后来怎么防的**：在 .settings-dialog-shell 等高层容器内弹出任何 @workspace-platform/ui 二级浮层（.ui-modal-pane / .ui-dropdown-panel / .ui-select-panel）后，必须对核心内容与操作按钮执行 document.elementFromPoint(cx, cy) 命中校验，确认未被父弹窗遮挡，并核查 task-shell 对 .cdk-global-overlay-wrapper 的 z-index 降级未误伤 @workspace-platform/ui 弹层\n\n### 跨节点连续右键切换菜单时 nz-submenu 受控 signal 必须按菜单作用域隔离，防 (0,0) 孤儿浮层\n\n- **当时怎么漏的**：多个侧栏节点菜单（space<INTERNAL_API_ROUTE>）共用同一个 templateSubmenuOpen boolean signal，连续右键切换节点且未手动关闭前一个菜单时，新菜单或旧已销毁宿主触发子菜单打开并在视口左上角 (0,0) 残留孤儿二级浮层\n- **后来怎么防的**：桌面 E2E 连续右键切换 空间->项目->工作项 节点（中间不主动关闭）并悬停「模板 >」，断言全局可见 .pm-node-action-submenu-popup 严格为 1 个、坐标不在 (0,0) 左上角、文本匹配当前节点，且按 Esc 后所有主/子菜单全部清空\n\n### 下拉选择框选中后必须断言浮层自动收起且未遮挡底部按钮\n\n- **当时怎么漏的**：选中 .ui-select-option 后直接用 evaluate/click 提交，未检查下拉浮层是否残留并盖住整个弹窗底部区域\n- **后来怎么防的**：选择下拉项后断言 .ui-select-option / 下拉面板不可见，且提交按钮不被任何浮层遮挡；禁止用 JS 强点绕过遮挡\n\n### 共享 nz-dropdown-menu 含 nz-submenu 会跨行串扰跳位，须改用 NzContextMenuService 与受控 nzOpen\n\n- **当时怎么漏的**：多行侧栏树节点共享同一个 #spaceMenu/#folderMenu/#projectMenu 且内部含 nz-submenu，悬停子菜单时 isChildSubMenuOpen$ 广播给全部节点，导致浮层瞬间跳到底部行或关闭后残留二级浮层\n- **后来怎么防的**：侧栏节点菜单统一通过 NzContextMenuService 按锚点独立创建，并在悬停「模板」子菜单前后断言 .pm-node-action-menu 仅 1 个且边界框位移 < 6px；同时用 signal 受控 [nzOpen] 确保点击子菜单打开弹窗后主/子浮层全部消失\n\n### 浮层内与底层主页面存在同名组件时必须限定浮层作用域\n\n- **当时怎么漏的**：直接使用裸选择器（如 task-list-view / card-view）匹配到了浮层背后主页面的组件，导致点击或建任务落到了后台页面\n- **后来怎么防的**：所有弹窗、抽屉、沙箱工作台内的控件选择器必须以浮层根容器（如 [data-testid=\"template-edit-workspace\"]）作为前缀作用域\n\n\n## 相关笔记\n\n- [[concept/ui-overlay-and-layout|前端弹窗、浮层与遮挡坑]]\n- [[concept/e2e-and-contract-testing|高保真 E2E 与接口测试]]",
+      "outgoingIds": [
+        "concept/ui-overlay-and-layout",
+        "concept/e2e-and-contract-testing"
+      ],
+      "provenance": [
+        {
+          "sourceId": "exp:qa-experiences:EXP-GEN-009",
+          "title": "设置弹窗等高层容器内弹出二级 ui-modal 时必须做 elementFromPoint 防遮挡断言",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-TEMP-20261204-01",
+          "title": "跨节点连续右键切换菜单时 nz-submenu 受控 signal 必须按菜单作用域隔离，防 (0,0) 孤儿浮层",
+          "date": "2026-12-04",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-GEN-002",
+          "title": "下拉选择框选中后必须断言浮层自动收起且未遮挡底部按钮",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-TEMP-20261203-01",
+          "title": "共享 nz-dropdown-menu 含 nz-submenu 会跨行串扰跳位，须改用 NzContextMenuService 与受控 nzOpen",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-GEN-001",
+          "title": "浮层内与底层主页面存在同名组件时必须限定浮层作用域",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-TPL-003",
+          "title": "模板工作台防撑满遮挡标题栏与内部 CDK 弹层 z-index 校验",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-AUTO-002",
+          "title": "自动化编辑器测试须处理 fieldset:disabled、CDK 浮层不滚动与任务抽屉更多菜单选择器",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-GEN-003",
+          "title": "点击右键菜单项打开新弹窗后原右键菜单必须自动关闭",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-GEN-004",
+          "title": "紧凑卡片底栏文字防重叠与弹窗内下拉防容器裁切",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-AUTO-001",
+          "title": "Webhook 规则必须强断言环境 webhookUrl 非空并走通 UI 签发、重读、轮换与真投递",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        }
+      ]
+    },
+    {
+      "id": "pattern/websocket-resync-and-multinode-governance",
+      "slug": "websocket-resync-and-multinode-governance",
+      "type": "pattern",
+      "title": "WebSocket 断线重连不丢消息",
+      "description": "靠单调版本号游标（topicVersion）+ 断线增量补发 + 超窗全量快照，解决弱网静默丢消息。",
+      "domain": "backend-distributed",
+      "domainLabel": "后端与并发",
+      "tags": [
+        "engineering-pattern",
+        "high",
+        "backend-distributed"
+      ],
+      "status": "active",
+      "updatedAt": "2026-12-27",
+      "sourcesCount": 4,
+      "managedBy": "auto",
+      "hasHumanNotes": false,
+      "humanNotes": "",
+      "bodyMarkdown": "## 什么场景会遇到\n\n弱网或切后台时 WebSocket 频繁瞬断重连，加上服务端是多节点部署，消息容易乱序、漏推或积压。\n\n## 为什么会出问题\n\n长连接半开时服务端根本不知道包丢了；重连回来如果没有单调版本号作锚点，客户端也不知道自己漏了哪几条。\n\n## 怎么解决\n\n- 每个会话/主题维护单调递增的 `topicVersion`，重连时客户端报上最后版本号，服务端精准补发缺口；\n- 网关层用低争用队列和多节点路由治理，防止个别慢连接拖垮节点；\n- 断线太久超过补发缓冲窗口时，自动切到全量快照重同步（Snapshot Resync）。\n\n## 代价与取舍\n\n- 服务端需要留一小段时间的消息回放缓存，客户端要做按版本号去重和排序。\n\n## 上线前顺手查一下\n\n- [ ] 实时推送带单调版本号，支持重连增量补发\n- [ ] 断线超窗时有全量快照重同步兜底\n\n## 相关笔记\n\n- [[concept/websocket-high-concurrency|WebSocket 网关与断线补发]]\n- [[concept/pulsar-and-event-streaming|Pulsar 与高性能消息队列]]",
+      "outgoingIds": [
+        "concept/websocket-high-concurrency",
+        "concept/pulsar-and-event-streaming"
+      ],
+      "provenance": [
+        {
+          "sourceId": "aster:websocket-gateway-overhaul",
+          "title": "WebSocket 实时网关全链路性能优化与多节点治理实践",
+          "date": "2026-12-04",
+          "kind": "aster_post",
+          "href": "/posts/websocket-gateway-overhaul"
+        },
+        {
+          "sourceId": "git-cluster:websocket-and-high-concurrency",
+          "title": "高频工程主题：WebSocket 实时网关性能优化与断线补偿",
+          "date": "2026-12-21",
+          "kind": "git_theme_cluster"
+        },
+        {
+          "sourceId": "aster:juejin-7610328473442254848",
+          "title": "【WebSocket】消息丢失的补偿/补发机制",
+          "date": "2026-02-25",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7610328473442254848"
+        },
+        {
+          "sourceId": "aster:juejin-7302781262320844835",
+          "title": "websocket还不会？不行，我必须教一教你！",
+          "date": "2023-11-19",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7302781262320844835"
+        }
+      ]
+    },
+    {
+      "id": "pattern/write-once-idempotent-tool-retry",
+      "slug": "write-once-idempotent-tool-retry",
+      "type": "pattern",
+      "title": "工具调用超时：怎么重试不重复写",
+      "description": "大模型调写接口超时后，用幂等键 + 回查状态防止自动重试创建出两条一样的数据。",
+      "domain": "ai-agent",
+      "domainLabel": "语音与 AI",
+      "tags": [
+        "engineering-pattern",
+        "critical",
+        "ai-agent"
+      ],
+      "status": "active",
+      "updatedAt": "2026-12-27",
+      "sourcesCount": 5,
+      "managedBy": "auto",
+      "hasHumanNotes": false,
+      "humanNotes": "",
+      "bodyMarkdown": "## 什么场景会遇到\n\n助手帮你创建任务、更新日程或发通知时遇到网络抖动或 504 超时，模型以为没成功又调了一次。\n\n## 为什么会出问题\n\n调用方超时不等于服务端没执行成功；没有请求级幂等键和状态回查时，模型一重试就会写入重复脏数据。\n\n## 怎么解决\n\n- 所有带副作用的写工具都带上确定的业务幂等键（Idempotency Key）；\n- 超时后先回查业务状态，或依赖服务端唯一约束保证同一请求最多落库一次（Write-Once）；\n- 多人并发改同一条数据时叠加乐观锁，冲突时明确告诉模型而不是静默覆盖。\n\n## 代价与取舍\n\n- 需要服务端和工具封装层配合存幂等键；重试策略要把只读查询和写操作分开，不能一刀切。\n\n## 上线前顺手查一下\n\n- [ ] 所有写类 Agent 工具都有幂等键或唯一约束，防止超时重试重复写入\n- [ ] 写操作超时后先回查或返回明确的不确定提示，而不是盲目重放请求\n\n## 踩过的真实坑\n\n### Apply/Snapshot 全配置矩阵必须覆盖正向写入、反向排除与前后端联动边界\n\n- **当时怎么漏的**：只跑默认全量套用，未覆盖 tree=OFF/fields=OFF/views=OFF/statuses=OFF 裁剪、绝对日期 shift、bind_existing_only、幂等键换参冲突与过期 expectedVersion 乐观锁\n- **后来怎么防的**：在 Apifox（9100914）和桌面 E2E 中同时验证 UI 开关联动（fields=OFF 降为 8/9 且隐藏字段策略、tree=OFF 禁用属性下拉并隐藏日期处理）、R1-R5 独立业务回读（关闭项绝不落库、开启项精确落库）以及 409 幂等/乐观锁边界\n\n\n## 相关笔记\n\n- [[concept/voice-agent|Voice Agent 实时语音]]\n- [[concept/foreground-background-memory|前后台分离与记忆管理]]\n- [[concept/database-tx-and-consistency|数据库事务与数据一致性]]",
+      "outgoingIds": [
+        "concept/voice-agent",
+        "concept/foreground-background-memory",
+        "concept/database-tx-and-consistency"
+      ],
+      "provenance": [
+        {
+          "sourceId": "aster:voice-agent-practice-04-write-once",
+          "title": "Voice Agent 实践与落地（四）：工具调用超时，怎样重试才不会重复写入？",
+          "date": "2026-11-22",
+          "kind": "aster_post",
+          "href": "/posts/voice-agent-practice-04-write-once"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-TEMP-20261203-02",
+          "title": "Apply/Snapshot 全配置矩阵必须覆盖正向写入、反向排除与前后端联动边界",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "aster:voice-agent-lab",
+          "title": "Mina / Voice Agent 架构推演实验室",
+          "date": "2026-12-27",
+          "kind": "aster_project",
+          "href": "/projects/voice-agent-lab"
+        },
+        {
+          "sourceId": "git-cluster:llm-structured-output-and-grounding",
+          "title": "高频工程主题：LLM 结构化输出容错、自愈重试与确定性 Grounding",
+          "date": "2026-12-27",
+          "kind": "git_theme_cluster"
+        },
+        {
+          "sourceId": "aster:agentic-self-heal-harness-design",
+          "title": "Agent 自愈框架设计 · 从盲目重试到可控闭环",
+          "date": "2026-12-27",
+          "kind": "aster_post",
+          "href": "/posts/agentic-self-heal-harness-design"
+        }
+      ]
+    },
+    {
+      "id": "pattern/zero-secret-persistence-and-observability",
+      "slug": "zero-secret-persistence-and-observability",
+      "type": "pattern",
+      "title": "调试别落明文凭证，查监控看全副本",
+      "description": "录制和日志绝不落盘明文 Token / Cookie；多副本服务排障要确认监控覆盖了全部在线副本。",
+      "domain": "security-auth",
+      "domainLabel": "权限与安全",
+      "tags": [
+        "anti-pattern",
+        "critical",
+        "security-auth"
+      ],
+      "status": "active",
+      "updatedAt": "2026-12-16",
+      "sourcesCount": 5,
+      "managedBy": "auto",
+      "hasHumanNotes": false,
+      "humanNotes": "",
+      "bodyMarkdown": "## 什么场景会遇到\n\n用本地面板录制接口流程，或在预发/线上多副本环境里排查监控指标和 Webhook 投递。\n\n## 为什么会出问题\n\n把运行态鉴权头直接存进配置文件或笔记极易泄密；排障时只看单副本指标会把局部 OOM 或超时漏过去。\n\n## 怎么解决\n\n- 录制、日志和个人笔记整理全程过脱敏过滤器，自动拦掉 Authorization、Cookie、API Key 和内网域名；\n- Webhook 测试覆盖真签发、重读脱敏掩码和密钥轮换；\n- 多副本排障和压测先确认指标覆盖了所有在线副本，不凭单实例正常下结论。\n\n## 代价与取舍\n\n- 脱敏后查原始日志会多一步对照，但在安全和笔记可复用性上完全值得。\n\n## 上线前顺手查一下\n\n- [ ] 日志、录制产物和知识笔记里没有明文 Token、Cookie 或内网域名\n- [ ] 多副本排障和压测确认监控覆盖了全部活跃副本\n\n## 踩过的真实坑\n\n### Pre 环境多副本指标需确认覆盖全部 3 个副本\n\n- **当时怎么漏的**：单次抓取 /prometheus 只命中 1 个 Pod，容易漏掉其余副本上的局部 5xx 或内存飙升。\n- **后来怎么防的**：排查告警时先核对副本发现率 (replicasDiscovered/3)，必要时执行 ops_cli.py inspect 聚合确认。\n\n### 录制与试调接口禁止落盘明文 Token 或 Cookie\n\n- **当时怎么漏的**：直接保存带 Authorization / Cookie 的调试请求到共享剧本，导致凭证泄漏进 Git。\n- **后来怎么防的**：共享剧本只保留脱敏占位或运行时注入 Header，个人临时剧本统一放入 flows/local/。\n\n### Webhook 规则必须强断言环境 webhookUrl 非空并走通 UI 签发、重读、轮换与真投递\n\n- **当时怎么漏的**：AUTO-02 对 webhookUrl 使用 if 条件跳过，AUTO-05 未在 UI 新建保存 Webhook 规则，导致后端 WebhookCallbackUrls 丢弃 task-ai.webhook-base-url 兼容和前端签发弹窗 z-index 遮挡两个缺陷同时漏测\n- **后来怎么防的**：AUTO-02 强断言 /rules/query 返回合法 http(s)://.../webhooks 且 GET /rules/{id}/webhook-url 创建与轮换前后均返回准确解密 URL；AUTO-05 严禁出现「当前环境无法签发 Webhook 地址」红字，并在 UI 走通新建保存 → 签发弹窗 elementFromPoint 校验 → 重开编辑「复制 URL / 签发新 URL」就绪 → 轮换后旧 URL 401 / 新 URL 202 真触发任务更新\n\n### 禁止把页面阻塞红字或接口关键配置为空默认归因于本地环境而跳过校验\n\n- **当时怎么漏的**：看到表单红字「当前环境无法签发 Webhook 地址。」以及接口返回 webhookUrl: null 时，未核查后端配置与源码即主观认定为本地未配置，并在脚本中写 if (queryMeta.webhookUrl) 默默跳过断言，导致漏检配置键迁移丢回退的真实缺陷\n- **后来怎么防的**：审图与写断言时，页面出现任何红色阻塞提示（如 [role=alert]、*-issue）或核心能力开关/URL 字段返回 null，必须立刻追查后端读取键与环境配置源码，禁止写 if (meta.xxx) 静默跳过；确属环境缺口必须有配置实锤证据并显式标注\n\n\n## 相关笔记\n\n- [[concept/security-and-sanitization|调试安全与信息脱敏]]\n- [[concept/e2e-and-contract-testing|高保真 E2E 与接口测试]]",
+      "outgoingIds": [
+        "concept/security-and-sanitization",
+        "concept/e2e-and-contract-testing"
+      ],
+      "provenance": [
+        {
+          "sourceId": "exp:ops-experiences:EXP-GEN-20261204-01",
+          "title": "Pre 环境多副本指标需确认覆盖全部 3 个副本",
+          "date": "2026-12-04",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "exp:ops-experiences:EXP-GEN-20261204-02",
+          "title": "录制与试调接口禁止落盘明文 Token 或 Cookie",
+          "date": "2026-12-04",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-AUTO-001",
+          "title": "Webhook 规则必须强断言环境 webhookUrl 非空并走通 UI 签发、重读、轮换与真投递",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "aster:transformer-from-token-to-generation",
+          "title": "【AI概念学习】LLM 和 Transformer 基础知识",
+          "date": "2026-06-24",
+          "kind": "aster_post",
+          "href": "/posts/transformer-from-token-to-generation"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-GEN-007",
+          "title": "禁止把页面阻塞红字或接口关键配置为空默认归因于本地环境而跳过校验",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        }
+      ]
+    },
+    {
+      "id": "decision/adr-anti-bypass-high-fidelity-qa",
+      "slug": "adr-anti-bypass-high-fidelity-qa",
+      "type": "decision",
+      "title": "验收测试走真实 UI 闭环，禁止绕过式修绿",
+      "description": "关键写操作和弹窗交互必须在真实界面和真实后端投影上验收，宁可暴露不稳定也不偷懒绕过。",
+      "domain": "testing-qa",
+      "domainLabel": "测试与评测",
+      "tags": [
+        "ADR",
+        "架构决策",
+        "testing-qa"
+      ],
+      "status": "accepted",
+      "updatedAt": "2026-12-27",
+      "sourcesCount": 8,
+      "managedBy": "auto",
+      "hasHumanNotes": false,
+      "humanNotes": "",
+      "bodyMarkdown": "## 当时面临的问题\n\n以前为了省事跳过页面报错横幅，或改用接口直调替代界面保存，结果好几个真实 Bug 漏到了线上。\n\n## 最后怎么选的\n\n定死 Anti-Bypass 原则：保存走完 UI 弹窗、二级浮层查可点性、写后对账列表和计数、统一执行测试数据清理契约。\n\n## 放弃了哪些方案\n\n- 只跑后端单测加宽松 UI 冒烟：根本查不出 z-index 遮挡、孤儿浮层、ES 漏查和前后端字段对不上。\n\n## 要接受的代价\n\n- 跑起来比纯单测慢、更吃环境稳定性，所以分层跑：日常提 PR 跑轻量契约，关键流程跑完整 E2E 和 k6。\n\n## 什么时候重新看\n\n- 主链路保持高保真不动摇，同时持续把能下沉的逻辑挪到更快的契约单测里。\n\n## 相关笔记\n\n- [[concept/e2e-and-contract-testing|高保真 E2E 与接口测试]]\n- [[concept/ui-overlay-and-layout|前端弹窗、浮层与遮挡坑]]\n- [[concept/database-tx-and-consistency|数据库事务与数据一致性]]\n- [[pattern/anti-bypass-high-fidelity-testing|自动化测试别偷懒绕过真实流程]]\n- [[pattern/ui-overlay-isolation-and-anti-occlusion|多层弹窗和右键菜单防遮挡]]\n- [[pattern/transaction-es-consistency-and-projection|事务里别查 ES，改完多视图要对账]]",
+      "outgoingIds": [
+        "concept/e2e-and-contract-testing",
+        "concept/ui-overlay-and-layout",
+        "concept/database-tx-and-consistency",
+        "pattern/anti-bypass-high-fidelity-testing",
+        "pattern/ui-overlay-isolation-and-anti-occlusion",
+        "pattern/transaction-es-consistency-and-projection"
+      ],
+      "provenance": [
+        {
+          "sourceId": "exp:qa-experiences:EXP-GEN-009",
+          "title": "设置弹窗等高层容器内弹出二级 ui-modal 时必须做 elementFromPoint 防遮挡断言",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-GEN-20261204-01",
+          "title": "所有新增桌面 Runner 必须强制接入 --keep-test-data 保留测试数据契约",
+          "date": "2026-12-04",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "git-cluster:performance-and-contract-testing",
+          "title": "高频工程主题：性能压测（k6）与接口契约自动化验证",
+          "date": "2026-12-22",
+          "kind": "git_theme_cluster"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-GEN-005",
+          "title": "写操作落库后必须跨视图核对列表投影与侧栏聚合计数",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-GEN-006",
+          "title": "新建数据后 ES 关键词检索未命中时禁止默默换接口绕过",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-GEN-007",
+          "title": "禁止把页面阻塞红字或接口关键配置为空默认归因于本地环境而跳过校验",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-GEN-008",
+          "title": "核心写流程必须在 UI 端走完保存与二次弹窗闭环，禁止用 API 直调替代 UI 保存",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        },
+        {
+          "sourceId": "exp:qa-experiences:EXP-TPL-002",
+          "title": "任务快照必须核验子任务完整保留且富文本描述无转义污染",
+          "date": "2026-12-03",
+          "kind": "experience_entry"
+        }
+      ]
+    },
+    {
+      "id": "decision/adr-deterministic-grounding-over-post-regex",
+      "slug": "adr-deterministic-grounding-over-post-regex",
+      "type": "decision",
+      "title": "撤掉后置正则硬拦，改用来源引用 + 离线评测",
+      "description": "不再靠越堆越乱的正则猜模型有没有胡说，改用原话引用绑定、单条裁剪和离线评测。",
+      "domain": "ai-agent",
+      "domainLabel": "语音与 AI",
+      "tags": [
+        "ADR",
+        "架构决策",
+        "ai-agent"
+      ],
+      "status": "accepted",
+      "updatedAt": "2026-12-27",
+      "sourcesCount": 4,
+      "managedBy": "auto",
+      "hasHumanNotes": false,
+      "humanNotes": "",
+      "bodyMarkdown": "## 当时面临的问题\n\n做会议总结和任务提取时，曾靠一堆后置正则去拦「疑似幻觉」，结果规则越叠越乱、互相打架，还经常误杀正常口语。\n\n## 最后怎么选的\n\n删掉后置正则语义裁判：协议层做好 JSON 降级和单次纠偏，证据层强制绑定原话/帧引用，质量回归交给离线评测集（Datasets / Graders / Judges / Replayer）。\n\n## 放弃了哪些方案\n\n- 继续打正则补丁：口语变化无穷无尽，维护成本越来越高，误杀率停不下来。\n\n## 要接受的代价\n\n- 前期需要花点精力攒回放评测集；线上配合条目级软告警收集边界 case 反哺评测集。\n\n## 什么时候重新看\n\n- 正则只留给硬红线（脱敏、语法格式校验），语义好坏一直交给引用核对和评测集。\n\n## 相关笔记\n\n- [[concept/llm-structured-output-grounding|大模型 JSON 输出与防胡说]]\n- [[concept/llm-evaluation-and-replayer|语音与 AI 自动化评测]]\n- [[pattern/llm-structured-output-resilience|大模型输出 JSON 崩了怎么兜底]]",
+      "outgoingIds": [
+        "concept/llm-structured-output-grounding",
+        "concept/llm-evaluation-and-replayer",
+        "pattern/llm-structured-output-resilience"
+      ],
+      "provenance": [
+        {
+          "sourceId": "inbox:2026-12-25-structured-output-notes",
+          "title": "工程随笔：LLM 结构化输出容错与确定性 Grounding 备忘",
+          "date": "2026-12-25",
+          "kind": "inbox_note"
+        },
+        {
+          "sourceId": "git-cluster:llm-structured-output-and-grounding",
+          "title": "高频工程主题：LLM 结构化输出容错、自愈重试与确定性 Grounding",
+          "date": "2026-12-27",
+          "kind": "git_theme_cluster"
+        },
+        {
+          "sourceId": "git-cluster:ai-evals-and-virtual-replayer",
+          "title": "高频工程主题：AI 系统自动化评测体系（Datasets / Graders / Judges / Replayer）",
+          "date": "2026-12-27",
+          "kind": "git_theme_cluster"
+        },
+        {
+          "sourceId": "aster:juejin-7645208859775418403",
+          "title": "【AI会议纪要实践】mapReduce、RAG 与结构化输出",
+          "date": "2026-05-30",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7645208859775418403"
+        }
+      ]
+    },
+    {
+      "id": "decision/adr-event-driven-screen-capture",
+      "slug": "adr-event-driven-screen-capture",
+      "type": "decision",
+      "title": "共享屏幕按画面变化抽帧，不用定时截图",
+      "description": "用画面差分、字幕遮罩和滚动停稳检测抓关键帧，省钱又减少糊图。",
+      "domain": "ai-agent",
+      "domainLabel": "语音与 AI",
+      "tags": [
+        "ADR",
+        "架构决策",
+        "ai-agent"
+      ],
+      "status": "accepted",
+      "updatedAt": "2026-12-27",
+      "sourcesCount": 2,
+      "managedBy": "auto",
+      "hasHumanNotes": false,
+      "humanNotes": "",
+      "bodyMarkdown": "## 当时面临的问题\n\n开会共享屏幕时大部分时间页面不动，偶尔快速翻页或滚文档，每秒定时截图既烧视觉模型费用又抓一堆废图。\n\n## 最后怎么选的\n\n改成事件驱动采集：先遮掉字幕区做变化检测，等滚动停稳（scroll settle）再抓清晰关键帧，图片上传超时和主推理链路解耦。\n\n## 放弃了哪些方案\n\n- 每秒固定截图送多模态模型：成本跟会议时长成正比暴涨，而且一大半是重复帧或模糊过渡帧。\n\n## 要接受的代价\n\n- 采集端多了一套变化检测与防抖逻辑，需要针对代码、PPT、表格调一调阈值。\n\n## 什么时候重新看\n\n- 如果以后原生实时视频模型便宜一个数量级且自带去重，可以把前置抽帧逻辑再简化。\n\n## 相关笔记\n\n- [[concept/multimodal-video-capture|共享屏幕画面采集]]\n- [[concept/voice-agent|Voice Agent 实时语音]]\n- [[pattern/event-driven-multimodal-screen-sampling|共享屏幕按变化抽帧，别定时狂截]]",
+      "outgoingIds": [
+        "concept/multimodal-video-capture",
+        "concept/voice-agent",
+        "pattern/event-driven-multimodal-screen-sampling"
+      ],
+      "provenance": [
+        {
+          "sourceId": "aster:video-collector-architecture",
+          "title": "AI 会议探索-让 Mina 看懂共享屏幕，定时截个图不就行了？",
+          "date": "2026-12-22",
+          "kind": "aster_post",
+          "href": "/posts/video-collector-architecture"
+        },
+        {
+          "sourceId": "git-cluster:multimodal-vision-and-screen-capture",
+          "title": "高频工程主题：多模态共享屏幕视觉采集、防抖与代表性配图选配",
+          "date": "2026-12-22",
+          "kind": "git_theme_cluster"
+        }
+      ]
+    },
+    {
+      "id": "decision/adr-foreground-background-voice-architecture",
+      "slug": "adr-foreground-background-voice-architecture",
+      "type": "decision",
+      "title": "语音助手拆成前后台 + 写工具强制幂等",
+      "description": "实时语音通道只管快听快答，记忆整理和写操作放到后台并强制幂等防重。",
+      "domain": "ai-agent",
+      "domainLabel": "语音与 AI",
+      "tags": [
+        "ADR",
+        "架构决策",
+        "ai-agent"
+      ],
+      "status": "accepted",
+      "updatedAt": "2026-12-27",
+      "sourcesCount": 18,
+      "managedBy": "auto",
+      "hasHumanNotes": false,
+      "humanNotes": "",
+      "bodyMarkdown": "## 当时面临的问题\n\n语音会议助手既要自然打断、低延迟接话，又要在会议里持续查记忆、改任务。\n\n## 最后怎么选的\n\n拆成前后台：前台跑实时音视频管道（Pipecat / LiveKit）保证互动流畅，后台异步跑记忆提炼和结构化输出，所有写工具强制带幂等键做 Write-Once 保护。\n\n## 放弃了哪些方案\n\n- 全同步单链路 ReAct 循环：工具一慢或超时，整个语音对话直接卡死，模型重试还会写出重复数据。\n\n## 要接受的代价\n\n- 前后台状态同步和链路追踪更复杂，需要用统一 traceId 把日志串起来。\n\n## 什么时候重新看\n\n- 等原生端到端语音模型能极低延迟且内置可靠事务工具调用时，再看能不能把编排层做薄。\n\n## 相关笔记\n\n- [[concept/voice-agent|Voice Agent 实时语音]]\n- [[concept/pipecat-and-realtime-pipeline|Pipecat 与实时音视频链路]]\n- [[concept/foreground-background-memory|前后台分离与记忆管理]]\n- [[pattern/foreground-background-separation|语音助手：前后台拆开跑]]\n- [[pattern/write-once-idempotent-tool-retry|工具调用超时：怎么重试不重复写]]",
+      "outgoingIds": [
+        "concept/voice-agent",
+        "concept/pipecat-and-realtime-pipeline",
+        "concept/foreground-background-memory",
+        "pattern/foreground-background-separation",
+        "pattern/write-once-idempotent-tool-retry"
+      ],
+      "provenance": [
+        {
+          "sourceId": "aster:voice-agent-practice-03-background-memory",
+          "title": "Voice Agent 实践与落地（三）：前后台分离与记忆管理",
+          "date": "2026-11-15",
+          "kind": "aster_post",
+          "href": "/posts/voice-agent-practice-03-background-memory"
+        },
+        {
+          "sourceId": "aster:voice-agent-lab",
+          "title": "Mina / Voice Agent 架构推演实验室",
+          "date": "2026-12-27",
+          "kind": "aster_project",
+          "href": "/projects/voice-agent-lab"
+        },
+        {
+          "sourceId": "aster:mina-agent-architecture",
+          "title": "Mina Agent 架构设计 · 从多路输入流到可控输出流",
+          "date": "2026-12-14",
+          "kind": "aster_post",
+          "href": "/posts/mina-agent-architecture"
+        },
+        {
+          "sourceId": "aster:voice-agent-practice-02-realtime-pipeline",
+          "title": "Voice Agent 实践与落地（二）：从唤醒到多轮对话，拆解实时语音链路",
+          "date": "2026-11-14",
+          "kind": "aster_post",
+          "href": "/posts/voice-agent-practice-02-realtime-pipeline"
+        },
+        {
+          "sourceId": "aster:voice-agent-practice-04-testing-and-evaluation",
+          "title": "Voice Agent 实践与落地（五）：让 AI 当测试用户，给语音 Agent 跑评测",
+          "date": "2026-11-23",
+          "kind": "aster_post",
+          "href": "/posts/voice-agent-practice-04-testing-and-evaluation"
+        },
+        {
+          "sourceId": "aster:voice-agent-practice-01-model-integration",
+          "title": "Voice Agent 实践与落地（一）——模型接入",
+          "date": "2026-10-19",
+          "kind": "aster_post",
+          "href": "/posts/voice-agent-practice-01-model-integration"
+        },
+        {
+          "sourceId": "aster:voice-agent-practice-04-write-once",
+          "title": "Voice Agent 实践与落地（四）：工具调用超时，怎样重试才不会重复写入？",
+          "date": "2026-11-22",
+          "kind": "aster_post",
+          "href": "/posts/voice-agent-practice-04-write-once"
+        },
+        {
+          "sourceId": "aster:voice-ai-and-voice-agents-primer-zh",
+          "title": "Voice AI 与 Voice Agent：图解入门指南（译）",
+          "date": "2026-12-01",
+          "kind": "aster_post",
+          "href": "/posts/voice-ai-and-voice-agents-primer-zh"
+        }
+      ]
+    },
+    {
+      "id": "decision/adr-okf-llm-wiki-over-pure-rag",
+      "slug": "adr-okf-llm-wiki-over-pure-rag",
+      "type": "decision",
+      "title": "个人知识库用整理好的 Markdown，不做纯切块 RAG",
+      "description": "把常用概念、踩坑和选型整理成本地 Markdown + 全文搜索，随时能手改批注，不用每次临时切块拼凑。",
+      "domain": "knowledge-architecture",
+      "domainLabel": "知识库与检索",
+      "tags": [
+        "ADR",
+        "架构决策",
+        "knowledge-architecture"
+      ],
+      "status": "accepted",
+      "updatedAt": "2026-12-27",
+      "sourcesCount": 7,
+      "managedBy": "auto",
+      "hasHumanNotes": false,
+      "humanNotes": "",
+      "bodyMarkdown": "## 当时面临的问题\n\n文章、工作踩坑和随手记越积越多，纯向量切块 RAG 很容易割裂上下文，而且过时的结论改不动。\n\n## 最后怎么选的\n\n用「原始资料只读 + 本地整理好的 Markdown 笔记（保留自己的手写区）+ SQLite 全文检索」当个人知识库。\n\n## 放弃了哪些方案\n\n- 纯切块向量 RAG：每次问都重新捞碎片，丢前提条件，也没法把自己的思考沉淀回去；\n- 重型 GraphRAG 全量建图：个人笔记规模下太重，建图慢、费钱，还容易抽出一堆没用的实体。\n\n## 要接受的代价\n\n- 需要定期整理和剔除过时内容；高频变化的线上状态还是直接查业务系统，不塞进笔记。\n\n## 什么时候重新看\n\n- 等文档涨到几万篇、关键词和关联检索明显不够用时，再补一层轻量向量召回。\n\n## 相关笔记\n\n- [[concept/rag-and-okf-wiki|RAG 与本地知识库]]\n- [[concept/elasticsearch-and-search|Elasticsearch 检索与延迟坑]]\n- [[pattern/zero-secret-persistence-and-observability|调试别落明文凭证，查监控看全副本]]",
+      "outgoingIds": [
+        "concept/rag-and-okf-wiki",
+        "concept/elasticsearch-and-search",
+        "pattern/zero-secret-persistence-and-observability"
+      ],
+      "provenance": [
+        {
+          "sourceId": "aster:rag-to-okf-02-part-1",
+          "title": "从 RAG 到 OKF 0.2：让会议助手用对知识（上）",
+          "date": "2026-09-17",
+          "kind": "aster_post",
+          "href": "/posts/rag-to-okf-02-part-1"
+        },
+        {
+          "sourceId": "aster:rag-to-okf-02-part-2",
+          "title": "从 RAG 到 OKF 0.2：让会议助手用对知识（中）",
+          "date": "2026-09-17",
+          "kind": "aster_post",
+          "href": "/posts/rag-to-okf-02-part-2"
+        },
+        {
+          "sourceId": "aster:rag-to-okf-02-part-3",
+          "title": "从 RAG 到 OKF 0.2：让会议助手用对知识（下）",
+          "date": "2026-09-17",
+          "kind": "aster_post",
+          "href": "/posts/rag-to-okf-02-part-3"
+        },
+        {
+          "sourceId": "inbox:2026-12-26-okf-compounding-reflection",
+          "title": "个人知识复利笔记：从检索增强到编译型 LLM Wiki",
+          "date": "2026-12-26",
+          "kind": "inbox_reflection"
+        },
+        {
+          "sourceId": "aster:personal-llm-wiki",
+          "title": "Personal OKF / LLM Wiki",
+          "date": "2026-12-27",
+          "kind": "aster_project",
+          "href": "/projects/personal-llm-wiki"
+        },
+        {
+          "sourceId": "aster:personal-llm-wiki-design",
+          "title": "个人知识编译引擎 · 从散落笔记到离线图谱",
+          "date": "2026-12-27",
+          "kind": "aster_post",
+          "href": "/posts/personal-llm-wiki-design"
+        },
+        {
+          "sourceId": "aster:juejin-7645208859775418403",
+          "title": "【AI会议纪要实践】mapReduce、RAG 与结构化输出",
+          "date": "2026-05-30",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7645208859775418403"
+        }
+      ]
+    },
+    {
+      "id": "decision/adr-openfga-rebac-over-opa",
+      "slug": "adr-openfga-rebac-over-opa",
+      "type": "decision",
+      "title": "复杂协作权限选 OpenFGA，不用 OPA",
+      "description": "面对空间、文件夹、文档层层继承的共享关系，选关系图谱模型 OpenFGA 比无状态策略引擎 OPA 更顺手。",
+      "domain": "security-auth",
+      "domainLabel": "权限与安全",
+      "tags": [
+        "ADR",
+        "架构决策",
+        "security-auth"
+      ],
+      "status": "accepted",
+      "updatedAt": "2025-04-15",
+      "sourcesCount": 8,
+      "managedBy": "auto",
+      "hasHumanNotes": false,
+      "humanNotes": "",
+      "bodyMarkdown": "## 当时面临的问题\n\n协作产品里组织、空间、文件夹、文档、任务层层嵌套共享，既要单点鉴权也要做带权限的列表筛选。\n\n## 最后怎么选的\n\n用 OpenFGA 落地 ReBAC（基于关系的权限模型），配合模块化模型定义和预过滤列表查询。\n\n## 放弃了哪些方案\n\n- OPA：擅长无状态规则/属性判定，但处理深层动态对象关系图时要把大量关系同步进内存，维护代价高。\n\n## 要接受的代价\n\n- 需要保证业务数据和关系元组同步一致；超大列表鉴权要配合业务索引先收窄范围。\n\n## 什么时候重新看\n\n- 以后如果冒出大量和对象关系无关的动态风控规则，在网关层再叠加 OPA，不用二选一。\n\n## 相关笔记\n\n- [[concept/openfga-and-rebac-auth|OpenFGA 关系权限模型]]\n- [[concept/database-tx-and-consistency|数据库事务与数据一致性]]\n- [[pattern/transaction-es-consistency-and-projection|事务里别查 ES，改完多视图要对账]]",
+      "outgoingIds": [
+        "concept/openfga-and-rebac-auth",
+        "concept/database-tx-and-consistency",
+        "pattern/transaction-es-consistency-and-projection"
+      ],
+      "provenance": [
+        {
+          "sourceId": "aster:juejin-7455516226238152755",
+          "title": "权限系统探索-ReBAC典型实践——OpenFGA与图数据库",
+          "date": "2025-01-03",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7455516226238152755"
+        },
+        {
+          "sourceId": "aster:juejin-7461284240140517427",
+          "title": "权限系统探索-ReBAC框架——OpenFGA实战",
+          "date": "2025-01-20",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7461284240140517427"
+        },
+        {
+          "sourceId": "aster:juejin-7454060947092946982",
+          "title": "权限系统探索-权限模型、策略、ReBAC",
+          "date": "2024-12-31",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7454060947092946982"
+        },
+        {
+          "sourceId": "aster:juejin-7471967132738764851",
+          "title": "权限系统探索-OpenFGA的Search With Permissions问题",
+          "date": "2025-02-18",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7471967132738764851"
+        },
+        {
+          "sourceId": "aster:juejin-7449230223788212251",
+          "title": "关于OpenFGA：必须知道的一些概念（全网唯一中文介绍）",
+          "date": "2024-12-19",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7449230223788212251"
+        },
+        {
+          "sourceId": "aster:juejin-7453005040572432411",
+          "title": "权限系统探索-为什么我不推荐用OPA实现权限系统",
+          "date": "2024-12-28",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7453005040572432411"
+        },
+        {
+          "sourceId": "aster:juejin-7469954995217088562",
+          "title": "权限系统探索-快速部署OpenFGA",
+          "date": "2025-02-12",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7469954995217088562"
+        },
+        {
+          "sourceId": "aster:juejin-7483158015191662626",
+          "title": "权限系统探索-OpenFGA的CLI和模块化模型使用",
+          "date": "2025-03-19",
+          "kind": "aster_post",
+          "href": "/posts/juejin-7483158015191662626"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "concept/voice-agent",
+      "target": "concept/pipecat-and-realtime-pipeline",
+      "relation": "relates_to",
+      "weight": 2
+    },
+    {
+      "source": "concept/voice-agent",
+      "target": "concept/llm-evaluation-and-replayer",
+      "relation": "relates_to",
+      "weight": 2
+    },
+    {
+      "source": "concept/voice-agent",
+      "target": "concept/multimodal-video-capture",
+      "relation": "relates_to",
+      "weight": 2
+    },
+    {
+      "source": "concept/voice-agent",
+      "target": "concept/foreground-background-memory",
+      "relation": "relates_to",
+      "weight": 2
+    },
+    {
+      "source": "concept/voice-agent",
+      "target": "pattern/foreground-background-separation",
+      "relation": "has_pattern",
+      "weight": 2.5
+    },
+    {
+      "source": "concept/voice-agent",
+      "target": "pattern/write-once-idempotent-tool-retry",
+      "relation": "has_pattern",
+      "weight": 2.5
+    },
+    {
+      "source": "concept/voice-agent",
+      "target": "pattern/event-driven-multimodal-screen-sampling",
+      "relation": "has_pattern",
+      "weight": 2.5
+    },
+    {
+      "source": "concept/voice-agent",
+      "target": "decision/adr-foreground-background-voice-architecture",
+      "relation": "governed_by",
+      "weight": 2.5
+    },
+    {
+      "source": "concept/voice-agent",
+      "target": "decision/adr-event-driven-screen-capture",
+      "relation": "governed_by",
+      "weight": 2.5
+    },
+    {
+      "source": "concept/pipecat-and-realtime-pipeline",
+      "target": "concept/multimodal-video-capture",
+      "relation": "relates_to",
+      "weight": 2
+    },
+    {
+      "source": "concept/pipecat-and-realtime-pipeline",
+      "target": "concept/foreground-background-memory",
+      "relation": "relates_to",
+      "weight": 2
+    },
+    {
+      "source": "concept/pipecat-and-realtime-pipeline",
+      "target": "pattern/foreground-background-separation",
+      "relation": "has_pattern",
+      "weight": 2.5
+    },
+    {
+      "source": "concept/pipecat-and-realtime-pipeline",
+      "target": "decision/adr-foreground-background-voice-architecture",
+      "relation": "governed_by",
+      "weight": 2.5
+    },
+    {
+      "source": "concept/foreground-background-memory",
+      "target": "concept/rag-and-okf-wiki",
+      "relation": "relates_to",
+      "weight": 2
+    },
+    {
+      "source": "concept/foreground-background-memory",
+      "target": "concept/websocket-high-concurrency",
+      "relation": "relates_to",
+      "weight": 2
+    },
+    {
+      "source": "concept/foreground-background-memory",
+      "target": "pattern/foreground-background-separation",
+      "relation": "has_pattern",
+      "weight": 2.5
+    },
+    {
+      "source": "concept/foreground-background-memory",
+      "target": "pattern/write-once-idempotent-tool-retry",
+      "relation": "has_pattern",
+      "weight": 2.5
+    },
+    {
+      "source": "concept/foreground-background-memory",
+      "target": "decision/adr-foreground-background-voice-architecture",
+      "relation": "governed_by",
+      "weight": 2.5
+    },
+    {
+      "source": "concept/multimodal-video-capture",
+      "target": "concept/llm-structured-output-grounding",
+      "relation": "relates_to",
+      "weight": 2
+    },
+    {
+      "source": "concept/multimodal-video-capture",
+      "target": "pattern/event-driven-multimodal-screen-sampling",
+      "relation": "has_pattern",
+      "weight": 2.5
+    },
+    {
+      "source": "concept/multimodal-video-capture",
+      "target": "decision/adr-event-driven-screen-capture",
+      "relation": "governed_by",
+      "weight": 2.5
+    },
+    {
+      "source": "concept/llm-structured-output-grounding",
+      "target": "concept/llm-evaluation-and-replayer",
+      "relation": "relates_to",
+      "weight": 2
+    },
+    {
+      "source": "concept/llm-structured-output-grounding",
+      "target": "concept/rag-and-okf-wiki",
+      "relation": "relates_to",
+      "weight": 2
+    },
+    {
+      "source": "concept/llm-structured-output-grounding",
+      "target": "pattern/llm-structured-output-resilience",
+      "relation": "has_pattern",
+      "weight": 2.5
+    },
+    {
+      "source": "concept/llm-structured-output-grounding",
+      "target": "pattern/event-driven-multimodal-screen-sampling",
+      "relation": "has_pattern",
+      "weight": 2.5
+    },
+    {
+      "source": "concept/llm-structured-output-grounding",
+      "target": "decision/adr-deterministic-grounding-over-post-regex",
+      "relation": "governed_by",
+      "weight": 2.5
+    },
+    {
+      "source": "concept/llm-evaluation-and-replayer",
+      "target": "concept/e2e-and-contract-testing",
+      "relation": "relates_to",
+      "weight": 2
+    },
+    {
+      "source": "concept/llm-evaluation-and-replayer",
+      "target": "pattern/llm-structured-output-resilience",
+      "relation": "has_pattern",
+      "weight": 2.5
+    },
+    {
+      "source": "concept/llm-evaluation-and-replayer",
+      "target": "decision/adr-deterministic-grounding-over-post-regex",
+      "relation": "governed_by",
+      "weight": 2.5
+    },
+    {
+      "source": "concept/rag-and-okf-wiki",
+      "target": "concept/elasticsearch-and-search",
+      "relation": "relates_to",
+      "weight": 2
+    },
+    {
+      "source": "concept/rag-and-okf-wiki",
+      "target": "decision/adr-okf-llm-wiki-over-pure-rag",
+      "relation": "governed_by",
+      "weight": 2.5
+    },
+    {
+      "source": "concept/websocket-high-concurrency",
+      "target": "concept/pulsar-and-event-streaming",
+      "relation": "relates_to",
+      "weight": 2
+    },
+    {
+      "source": "concept/websocket-high-concurrency",
+      "target": "concept/jvm-concurrency-and-zgc",
+      "relation": "relates_to",
+      "weight": 2
+    },
+    {
+      "source": "concept/websocket-high-concurrency",
+      "target": "concept/e2e-and-contract-testing",
+      "relation": "relates_to",
+      "weight": 2
+    },
+    {
+      "source": "concept/websocket-high-concurrency",
+      "target": "pattern/websocket-resync-and-multinode-governance",
+      "relation": "has_pattern",
+      "weight": 2.5
+    },
+    {
+      "source": "concept/pulsar-and-event-streaming",
+      "target": "concept/jvm-concurrency-and-zgc",
+      "relation": "relates_to",
+      "weight": 2
+    },
+    {
+      "source": "concept/pulsar-and-event-streaming",
+      "target": "concept/database-tx-and-consistency",
+      "relation": "relates_to",
+      "weight": 2
+    },
+    {
+      "source": "concept/pulsar-and-event-streaming",
+      "target": "pattern/websocket-resync-and-multinode-governance",
+      "relation": "has_pattern",
+      "weight": 2.5
+    },
+    {
+      "source": "concept/openfga-and-rebac-auth",
+      "target": "concept/database-tx-and-consistency",
+      "relation": "relates_to",
+      "weight": 2
+    },
+    {
+      "source": "concept/openfga-and-rebac-auth",
+      "target": "concept/security-and-sanitization",
+      "relation": "relates_to",
+      "weight": 2
+    },
+    {
+      "source": "concept/openfga-and-rebac-auth",
+      "target": "decision/adr-openfga-rebac-over-opa",
+      "relation": "governed_by",
+      "weight": 2.5
+    },
+    {
+      "source": "concept/jvm-concurrency-and-zgc",
+      "target": "concept/database-tx-and-consistency",
+      "relation": "relates_to",
+      "weight": 2
+    },
+    {
+      "source": "concept/database-tx-and-consistency",
+      "target": "concept/elasticsearch-and-search",
+      "relation": "relates_to",
+      "weight": 2
+    },
+    {
+      "source": "concept/database-tx-and-consistency",
+      "target": "concept/e2e-and-contract-testing",
+      "relation": "relates_to",
+      "weight": 2
+    },
+    {
+      "source": "concept/database-tx-and-consistency",
+      "target": "pattern/write-once-idempotent-tool-retry",
+      "relation": "has_pattern",
+      "weight": 2.5
+    },
+    {
+      "source": "concept/database-tx-and-consistency",
+      "target": "pattern/transaction-es-consistency-and-projection",
+      "relation": "has_pattern",
+      "weight": 2.5
+    },
+    {
+      "source": "concept/database-tx-and-consistency",
+      "target": "decision/adr-openfga-rebac-over-opa",
+      "relation": "governed_by",
+      "weight": 2.5
+    },
+    {
+      "source": "concept/database-tx-and-consistency",
+      "target": "decision/adr-anti-bypass-high-fidelity-qa",
+      "relation": "governed_by",
+      "weight": 2.5
+    },
+    {
+      "source": "concept/elasticsearch-and-search",
+      "target": "pattern/transaction-es-consistency-and-projection",
+      "relation": "has_pattern",
+      "weight": 2.5
+    },
+    {
+      "source": "concept/elasticsearch-and-search",
+      "target": "pattern/anti-bypass-high-fidelity-testing",
+      "relation": "has_pattern",
+      "weight": 2.5
+    },
+    {
+      "source": "concept/elasticsearch-and-search",
+      "target": "decision/adr-okf-llm-wiki-over-pure-rag",
+      "relation": "governed_by",
+      "weight": 2.5
+    },
+    {
+      "source": "concept/e2e-and-contract-testing",
+      "target": "concept/ui-overlay-and-layout",
+      "relation": "relates_to",
+      "weight": 2
+    },
+    {
+      "source": "concept/e2e-and-contract-testing",
+      "target": "pattern/transaction-es-consistency-and-projection",
+      "relation": "has_pattern",
+      "weight": 2.5
+    },
+    {
+      "source": "concept/e2e-and-contract-testing",
+      "target": "pattern/ui-overlay-isolation-and-anti-occlusion",
+      "relation": "has_pattern",
+      "weight": 2.5
+    },
+    {
+      "source": "concept/e2e-and-contract-testing",
+      "target": "pattern/anti-bypass-high-fidelity-testing",
+      "relation": "has_pattern",
+      "weight": 2.5
+    },
+    {
+      "source": "concept/e2e-and-contract-testing",
+      "target": "pattern/zero-secret-persistence-and-observability",
+      "relation": "has_pattern",
+      "weight": 2.5
+    },
+    {
+      "source": "concept/e2e-and-contract-testing",
+      "target": "decision/adr-anti-bypass-high-fidelity-qa",
+      "relation": "governed_by",
+      "weight": 2.5
+    },
+    {
+      "source": "concept/ui-overlay-and-layout",
+      "target": "pattern/ui-overlay-isolation-and-anti-occlusion",
+      "relation": "has_pattern",
+      "weight": 2.5
+    },
+    {
+      "source": "concept/ui-overlay-and-layout",
+      "target": "decision/adr-anti-bypass-high-fidelity-qa",
+      "relation": "governed_by",
+      "weight": 2.5
+    },
+    {
+      "source": "concept/security-and-sanitization",
+      "target": "concept/e2e-and-contract-testing",
+      "relation": "relates_to",
+      "weight": 2
+    },
+    {
+      "source": "concept/security-and-sanitization",
+      "target": "concept/rag-and-okf-wiki",
+      "relation": "relates_to",
+      "weight": 2
+    },
+    {
+      "source": "concept/security-and-sanitization",
+      "target": "pattern/anti-bypass-high-fidelity-testing",
+      "relation": "has_pattern",
+      "weight": 2.5
+    },
+    {
+      "source": "concept/security-and-sanitization",
+      "target": "pattern/zero-secret-persistence-and-observability",
+      "relation": "has_pattern",
+      "weight": 2.5
+    },
+    {
+      "source": "concept/leetcode",
+      "target": "concept/rag-and-okf-wiki",
+      "relation": "relates_to",
+      "weight": 2
+    },
+    {
+      "source": "concept/openai",
+      "target": "concept/voice-agent",
+      "relation": "relates_to",
+      "weight": 2
+    },
+    {
+      "source": "concept/openai",
+      "target": "concept/pipecat-and-realtime-pipeline",
+      "relation": "relates_to",
+      "weight": 2
+    },
+    {
+      "source": "concept/python",
+      "target": "concept/voice-agent",
+      "relation": "relates_to",
+      "weight": 2
+    },
+    {
+      "source": "concept/python",
+      "target": "concept/pipecat-and-realtime-pipeline",
+      "relation": "relates_to",
+      "weight": 2
+    },
+    {
+      "source": "concept/knowledge-publishing-and-web",
+      "target": "concept/rag-and-okf-wiki",
+      "relation": "relates_to",
+      "weight": 2
+    },
+    {
+      "source": "decision/adr-foreground-background-voice-architecture",
+      "target": "pattern/foreground-background-separation",
+      "relation": "enforces",
+      "weight": 2
+    },
+    {
+      "source": "decision/adr-foreground-background-voice-architecture",
+      "target": "pattern/write-once-idempotent-tool-retry",
+      "relation": "enforces",
+      "weight": 2
+    },
+    {
+      "source": "decision/adr-event-driven-screen-capture",
+      "target": "pattern/event-driven-multimodal-screen-sampling",
+      "relation": "enforces",
+      "weight": 2
+    },
+    {
+      "source": "decision/adr-deterministic-grounding-over-post-regex",
+      "target": "pattern/llm-structured-output-resilience",
+      "relation": "enforces",
+      "weight": 2
+    },
+    {
+      "source": "decision/adr-okf-llm-wiki-over-pure-rag",
+      "target": "pattern/zero-secret-persistence-and-observability",
+      "relation": "enforces",
+      "weight": 2
+    },
+    {
+      "source": "decision/adr-openfga-rebac-over-opa",
+      "target": "pattern/transaction-es-consistency-and-projection",
+      "relation": "enforces",
+      "weight": 2
+    },
+    {
+      "source": "decision/adr-anti-bypass-high-fidelity-qa",
+      "target": "pattern/anti-bypass-high-fidelity-testing",
+      "relation": "enforces",
+      "weight": 2
+    },
+    {
+      "source": "decision/adr-anti-bypass-high-fidelity-qa",
+      "target": "pattern/ui-overlay-isolation-and-anti-occlusion",
+      "relation": "enforces",
+      "weight": 2
+    },
+    {
+      "source": "decision/adr-anti-bypass-high-fidelity-qa",
+      "target": "pattern/transaction-es-consistency-and-projection",
+      "relation": "enforces",
+      "weight": 2
+    }
+  ]
+}
