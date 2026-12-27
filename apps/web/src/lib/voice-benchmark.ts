@@ -1,73 +1,53 @@
-export type VoiceModelTrack = 'realtime' | 'asr' | 'tts';
-export type VoiceDeploymentType = 'closed-api' | 'managed-agent' | 'open-weights';
-export type VoiceEvidenceTier = 'third-party-aa' | 'arena-human' | 'vendor-self-test' | 'academic-bench';
+import {
+  COMPARABLE_METRIC_KEYS,
+  DEFAULT_COMPARABILITY,
+  NON_NEGATIVE_METRIC_KEYS,
+  VOICE_DEPLOYMENT_TYPES,
+  VOICE_EVIDENCE_TIERS,
+  VOICE_MODEL_TRACKS,
+  computeEditionDiff,
+  formatComparabilitySummary,
+  resolveEditionComparability,
+  type ComparableMetricKey,
+  type EditionDiffSummary,
+  type EditionMetricChangeRecord,
+  type EntryMetricDiff,
+  type VoiceBenchmarkComparability,
+  type VoiceBenchmarkDataset,
+  type VoiceBenchmarkEdition,
+  type VoiceBenchmarkEntry,
+  type VoiceBenchmarkMetrics,
+  type VoiceDeploymentType,
+  type VoiceEvidenceTier,
+  type VoiceModelTrack,
+} from '@starry-summer/shared';
 
-export interface VoiceBenchmarkMetrics {
-  compositeIndex: number | null;
-  reasoningBba: number | null;
-  agenticTask: number | null;
-  tauVoice2: number | null;
-  dynamics: number | null;
-  ttfaSec: number | null;
-  interruptStopSec: number | null;
-  costUsdPerHour: number | null;
-  sessionPriceNote: string | null;
-  arenaElo: number | null;
-  arenaEloCi: [number, number] | null;
-  arenaSuccess: number | null;
-  werNote: string | null;
-  chineseExpressionF1: number | null;
-  sideTalkResponseRate: number | null;
-}
+export {
+  COMPARABLE_METRIC_KEYS,
+  DEFAULT_COMPARABILITY,
+  NON_NEGATIVE_METRIC_KEYS,
+  VOICE_DEPLOYMENT_TYPES,
+  VOICE_EVIDENCE_TIERS,
+  VOICE_MODEL_TRACKS,
+  computeEditionDiff,
+  formatComparabilitySummary,
+  resolveEditionComparability,
+};
 
-export interface VoiceBenchmarkEntry {
-  id: string;
-  name: string;
-  provider: string;
-  track: VoiceModelTrack;
-  deployment: VoiceDeploymentType;
-  openSource: boolean;
-  license: string | null;
-  toolCalling: boolean | null;
-  chineseOptimized: boolean;
-  chineseNote: string | null;
-  evidenceTier: VoiceEvidenceTier;
-  metrics: VoiceBenchmarkMetrics;
-  highlights: string[];
-  notes: string | null;
-  sourceLabel: string;
-  sourceUrl: string;
-  observedDate: string;
-}
-
-export interface VoiceBenchmarkEdition {
-  editionId: string;
-  periodLabel: string;
-  publishedAt: string;
-  articleSlug: string;
-  articleTitle: string;
-  comparabilityNotice: string | null;
-  summaryHighlights: string[];
-  downloadsBasePath: string;
-  entries: VoiceBenchmarkEntry[];
-}
-
-export interface VoiceBenchmarkDataset {
-  schemaVersion: number;
-  updatedAt: string;
-  methodology: {
-    title: string;
-    principles: string[];
-    metricDefinitions: Array<{
-      key: string;
-      label: string;
-      unit: string;
-      direction: 'higher' | 'lower' | 'info';
-      description: string;
-    }>;
-  };
-  editions: VoiceBenchmarkEdition[];
-}
+export type {
+  ComparableMetricKey,
+  EditionDiffSummary,
+  EditionMetricChangeRecord,
+  EntryMetricDiff,
+  VoiceBenchmarkComparability,
+  VoiceBenchmarkDataset,
+  VoiceBenchmarkEdition,
+  VoiceBenchmarkEntry,
+  VoiceBenchmarkMetrics,
+  VoiceDeploymentType,
+  VoiceEvidenceTier,
+  VoiceModelTrack,
+};
 
 export type BenchmarkSortKey =
   | 'compositeIndex'
@@ -229,35 +209,22 @@ export interface ParetoResult {
   frontierIds: Set<string>;
 }
 
-export interface EntryMetricDiff {
-  id: string;
-  name: string;
-  provider: string;
-  isNew: boolean;
-  ttfaDeltaSec: number | null;
-  costDeltaUsd: number | null;
-  reasoningDelta: number | null;
-  agenticDelta: number | null;
-  indexDelta: number | null;
-  eloDelta: number | null;
-  comparabilityWarning: string | null;
-}
-
-export interface EditionDiffSummary {
-  currentEditionId: string;
-  previousEditionId: string | null;
-  addedIds: Set<string>;
-  removedEntries: VoiceBenchmarkEntry[];
-  byId: Map<string, EntryMetricDiff>;
-  changedCount: number;
-  eloComparable: boolean;
-  indexComparable: boolean;
-}
-
 export interface ScenarioScoreResult {
   score: number | null;
   reasons: string[];
   partial: boolean;
+}
+
+export interface ParetoLabelPlacement {
+  id: string;
+  text: string;
+  x: number;
+  y: number;
+  anchor: 'start' | 'middle' | 'end';
+  box: { left: number; right: number; top: number; bottom: number };
+  needsLeader: boolean;
+  leaderX: number;
+  leaderY: number;
 }
 
 export function getEditionById(dataset: VoiceBenchmarkDataset, editionId?: string): VoiceBenchmarkEdition {
@@ -276,6 +243,69 @@ export function getPreviousEdition(dataset: VoiceBenchmarkDataset, editionId: st
   const idx = dataset.editions.findIndex((edition) => edition.editionId === editionId);
   if (idx <= 0) return null;
   return dataset.editions[idx - 1] ?? null;
+}
+
+export function getOptimalRegionHint(preset: Pick<ParetoPreset, 'xKey' | 'xDirection' | 'yDirection'>): string {
+  if (preset.xDirection === 'lower' && preset.yDirection === 'lower') {
+    return '↙ 最优区域：更快且更省';
+  }
+  if (preset.xDirection === 'lower' && preset.yDirection === 'higher') {
+    return preset.xKey === 'costUsdPerHour' ? '↖ 最优区域：更强且更省' : '↖ 最优区域：更强且更快';
+  }
+  if (preset.xDirection === 'higher' && preset.yDirection === 'higher') {
+    return '↗ 最优区域：双维更强';
+  }
+  return '↘ 最优区域：更强且更低';
+}
+
+const MONTH_SHORT_EN = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+
+export function formatEditionSpan(
+  editions: Pick<VoiceBenchmarkEdition, 'editionId' | 'periodLabel'>[],
+  style: 'english' | 'compact' = 'english',
+): string {
+  if (editions.length === 0) return '';
+  const first = editions[0]!;
+  const last = editions[editions.length - 1]!;
+  const fy = first.editionId.slice(0, 4);
+  const fm = Number(first.editionId.slice(5, 7));
+  const ly = last.editionId.slice(0, 4);
+  const lm = Number(last.editionId.slice(5, 7));
+
+  if (style === 'compact') {
+    if (fy === ly) {
+      return `${fy}.${String(fm).padStart(2, '0')}–${String(lm).padStart(2, '0')}`;
+    }
+    return `${fy}.${String(fm).padStart(2, '0')}–${ly}.${String(lm).padStart(2, '0')}`;
+  }
+
+  const fLabel = MONTH_SHORT_EN[fm - 1] ?? String(fm);
+  const lLabel = MONTH_SHORT_EN[lm - 1] ?? String(lm);
+  if (fy === ly) {
+    return `${fLabel} → ${lLabel} ${ly}`;
+  }
+  return `${fLabel} ${fy} → ${lLabel} ${ly}`;
+}
+
+export function getFastestQualifiedEntry(entries: VoiceBenchmarkEntry[]): VoiceBenchmarkEntry | null {
+  const qualifiedWithIndex = entries.filter(
+    (entry) =>
+      entry.metrics.ttfaSec !== null &&
+      entry.evidenceTier === 'third-party-aa' &&
+      entry.metrics.compositeIndex !== null,
+  );
+  if (qualifiedWithIndex.length > 0) {
+    return [...qualifiedWithIndex].sort((a, b) => a.metrics.ttfaSec! - b.metrics.ttfaSec!)[0] ?? null;
+  }
+
+  const fallback = entries.filter(
+    (entry) =>
+      entry.metrics.ttfaSec !== null &&
+      entry.evidenceTier === 'third-party-aa' &&
+      entry.metrics.reasoningBba !== null &&
+      entry.metrics.reasoningBba >= 75,
+  );
+  return [...fallback].sort((a, b) => a.metrics.ttfaSec! - b.metrics.ttfaSec!)[0] ?? null;
 }
 
 export function filterBenchmarkEntries(
@@ -331,135 +361,165 @@ export function scoreEntryForScenario(
   }
 
   const m = entry.metrics;
-  const components: Array<{ weight: number; value: number; reason?: string }> = [];
+
+  if (scenario === 'best-value') {
+    if (m.costUsdPerHour === null) {
+      return { score: null, reasons: ['缺少测试成本报价'], partial: true };
+    }
+    const hasQuality = m.compositeIndex !== null || m.reasoningBba !== null || m.arenaElo !== null;
+    if (!hasQuality) {
+      return { score: null, reasons: ['缺少质量基准分'], partial: true };
+    }
+
+    const costScore = clamp01(1 - (m.costUsdPerHour - 0.5) / 8.5);
+    const reasoningScore = m.reasoningBba !== null ? clamp01((m.reasoningBba - 50) / 50) : 0.25;
+    const ttfaScore = m.ttfaSec !== null ? clamp01(1 - (m.ttfaSec - 0.35) / 2.2) : 0.2;
+    const indexScore =
+      m.compositeIndex !== null
+        ? clamp01((m.compositeIndex - 50) / 42)
+        : m.arenaElo !== null
+          ? clamp01((m.arenaElo - 800) / 320) * 0.75
+          : 0.2;
+
+    const total = costScore * 0.4 + reasoningScore * 0.26 + ttfaScore * 0.18 + indexScore * 0.16;
+    const reasons: string[] = [];
+    if (m.costUsdPerHour <= 3.5) reasons.push(`低成本 ($${m.costUsdPerHour.toFixed(2)}/h)`);
+    if (m.reasoningBba !== null && m.reasoningBba >= 95) reasons.push(`高推理 (${m.reasoningBba}%)`);
+    if (m.ttfaSec !== null && m.ttfaSec <= 0.9) reasons.push(`响应快 (${m.ttfaSec}s)`);
+    if (m.compositeIndex !== null && m.compositeIndex >= 85 && reasons.length < 3) {
+      reasons.push(`综合指数 ${m.compositeIndex}`);
+    }
+
+    return {
+      score: Number((total * 100).toFixed(1)),
+      reasons: reasons.slice(0, 3),
+      partial: m.ttfaSec === null || m.reasoningBba === null || m.compositeIndex === null,
+    };
+  }
+
+  if (scenario === 'low-latency-support') {
+    if (m.ttfaSec === null) {
+      return { score: null, reasons: ['缺少首音延迟 TTFA 实测'], partial: true };
+    }
+    const hasQualityOrSatisfaction =
+      m.arenaElo !== null || m.arenaSuccess !== null || m.compositeIndex !== null || m.agenticTask !== null;
+    if (!hasQualityOrSatisfaction) {
+      return { score: null, reasons: ['缺少满意度或质量基准分'], partial: true };
+    }
+    if (m.reasoningBba !== null && m.reasoningBba < 70) {
+      return { score: null, reasons: ['语音推理低于客服准入门槛 (<70%)'], partial: true };
+    }
+
+    const ttfaScore = clamp01(1 - (m.ttfaSec - 0.3) / 1.8);
+    const eloScore = m.arenaElo !== null ? clamp01((m.arenaElo - 800) / 320) : 0.2;
+    const successScore = m.arenaSuccess !== null ? clamp01((m.arenaSuccess - 50) / 48) : 0.2;
+    const taskScore =
+      m.agenticTask !== null
+        ? clamp01(m.agenticTask / 85)
+        : m.compositeIndex !== null
+          ? clamp01((m.compositeIndex - 50) / 42) * 0.8
+          : 0.2;
+
+    const total = ttfaScore * 0.36 + eloScore * 0.28 + successScore * 0.22 + taskScore * 0.14;
+    const reasons: string[] = [];
+    if (m.ttfaSec <= 0.7) reasons.push(`超快接话 (${m.ttfaSec}s)`);
+    if (m.arenaElo !== null && m.arenaElo >= 1020) reasons.push(`高偏好 (${m.arenaElo} Elo)`);
+    if (m.arenaSuccess !== null && m.arenaSuccess >= 90) reasons.push(`高成功率 (${m.arenaSuccess}%)`);
+    if (m.agenticTask !== null && m.agenticTask >= 70 && reasons.length < 3) {
+      reasons.push(`任务完成 (${m.agenticTask}%)`);
+    }
+
+    return {
+      score: Number((total * 100).toFixed(1)),
+      reasons: reasons.slice(0, 3),
+      partial: m.arenaElo === null || m.arenaSuccess === null,
+    };
+  }
 
   if (scenario === 'realtime-meeting') {
-    if (m.agenticTask !== null) {
-      components.push({
-        weight: 0.34,
-        value: clamp01(m.agenticTask / 85),
-        reason: m.agenticTask >= 65 ? `任务执行强 (${m.agenticTask}%)` : undefined,
-      });
+    const numericCount = [m.agenticTask, m.ttfaSec, m.dynamics, m.compositeIndex, m.reasoningBba].filter(
+      (v) => v !== null,
+    ).length;
+    if (numericCount < 2) {
+      return { score: null, reasons: ['实测数值指标不足（至少需 2 项）'], partial: true };
     }
-    if (m.ttfaSec !== null) {
-      components.push({
-        weight: 0.24,
-        value: clamp01(1 - (m.ttfaSec - 0.35) / 2.2),
-        reason: m.ttfaSec <= 0.85 ? `低首音 (${m.ttfaSec}s)` : undefined,
-      });
+    if (m.reasoningBba !== null && m.reasoningBba < 70) {
+      return { score: null, reasons: ['语音推理低于会议助手门槛 (<70%)'], partial: true };
     }
-    if (m.dynamics !== null) {
-      components.push({
-        weight: 0.22,
-        value: clamp01((m.dynamics - 50) / 50),
-        reason: m.dynamics >= 94 ? `交互自然 (${m.dynamics}%)` : undefined,
-      });
-    }
-    if (entry.toolCalling === true) {
-      components.push({ weight: 0.1, value: 1, reason: '支持工具调用' });
-    }
-    if (entry.chineseOptimized) {
-      components.push({ weight: 0.1, value: 1, reason: '中文生态适配' });
-    }
+
+    const taskScore =
+      m.agenticTask !== null
+        ? clamp01(m.agenticTask / 85)
+        : m.compositeIndex !== null
+          ? clamp01((m.compositeIndex - 50) / 45) * 0.65
+          : 0.2;
+    const ttfaScore = m.ttfaSec !== null ? clamp01(1 - (m.ttfaSec - 0.35) / 2.2) : 0.2;
+    const dynamicsScore = m.dynamics !== null ? clamp01((m.dynamics - 50) / 50) : 0.25;
+    const toolScore = entry.toolCalling === true ? 1 : 0;
+    const chineseScore = entry.chineseOptimized ? 1 : 0.2;
+    const sideTalkBonus = m.sideTalkResponseRate !== null && m.sideTalkResponseRate <= 15 ? 0.04 : 0;
+
+    const total = Math.min(
+      1,
+      taskScore * 0.34 + ttfaScore * 0.24 + dynamicsScore * 0.22 + toolScore * 0.1 + chineseScore * 0.1 + sideTalkBonus,
+    );
+
+    const reasons: string[] = [];
+    if (m.agenticTask !== null && m.agenticTask >= 65) reasons.push(`任务执行强 (${m.agenticTask}%)`);
+    if (m.ttfaSec !== null && m.ttfaSec <= 0.85) reasons.push(`低首音 (${m.ttfaSec}s)`);
+    if (m.dynamics !== null && m.dynamics >= 94) reasons.push(`交互自然 (${m.dynamics}%)`);
     if (m.sideTalkResponseRate !== null && m.sideTalkResponseRate <= 15) {
-      components.push({ weight: 0.12, value: 1, reason: `旁人抗干扰 (${m.sideTalkResponseRate}%)` });
+      reasons.push(`旁人抗干扰 (${m.sideTalkResponseRate}%)`);
     }
-  } else if (scenario === 'low-latency-support') {
-    if (m.ttfaSec !== null) {
-      components.push({
-        weight: 0.38,
-        value: clamp01(1 - (m.ttfaSec - 0.3) / 1.8),
-        reason: m.ttfaSec <= 0.7 ? `超快接话 (${m.ttfaSec}s)` : undefined,
-      });
-    }
-    if (m.arenaElo !== null) {
-      components.push({
-        weight: 0.28,
-        value: clamp01((m.arenaElo - 800) / 320),
-        reason: m.arenaElo >= 1020 ? `高偏好 (${m.arenaElo} Elo)` : undefined,
-      });
-    }
-    if (m.arenaSuccess !== null) {
-      components.push({
-        weight: 0.2,
-        value: clamp01((m.arenaSuccess - 50) / 48),
-        reason: m.arenaSuccess >= 90 ? `高成功率 (${m.arenaSuccess}%)` : undefined,
-      });
-    }
-    if (m.agenticTask !== null) {
-      components.push({ weight: 0.14, value: clamp01(m.agenticTask / 85) });
-    }
-  } else if (scenario === 'best-value') {
-    if (m.costUsdPerHour !== null) {
-      components.push({
-        weight: 0.42,
-        value: clamp01(1 - (m.costUsdPerHour - 0.8) / 8.5),
-        reason: m.costUsdPerHour <= 3.5 ? `低成本 ($${m.costUsdPerHour}/h)` : undefined,
-      });
-    }
-    if (m.reasoningBba !== null) {
-      components.push({
-        weight: 0.26,
-        value: clamp01((m.reasoningBba - 50) / 50),
-        reason: m.reasoningBba >= 95 ? `高推理 (${m.reasoningBba}%)` : undefined,
-      });
-    }
-    if (m.ttfaSec !== null) {
-      components.push({
-        weight: 0.18,
-        value: clamp01(1 - (m.ttfaSec - 0.35) / 2.2),
-        reason: m.ttfaSec <= 0.9 ? `响应快 (${m.ttfaSec}s)` : undefined,
-      });
-    }
-    if (m.compositeIndex !== null) {
-      components.push({ weight: 0.14, value: clamp01((m.compositeIndex - 50) / 42) });
-    }
-  } else if (scenario === 'private-open-source') {
-    if (!entry.openSource) {
-      return { score: null, reasons: ['非开源权重'], partial: true };
-    }
-    components.push({ weight: 0.25, value: 1, reason: entry.license ? `开源 (${entry.license})` : '开放权重' });
-    if (m.reasoningBba !== null) {
-      components.push({
-        weight: 0.3,
-        value: clamp01(m.reasoningBba / 100),
-        reason: m.reasoningBba >= 90 ? `高推理 (${m.reasoningBba}%)` : undefined,
-      });
-    }
-    if (m.ttfaSec !== null) {
-      components.push({
-        weight: 0.2,
-        value: clamp01(1 - (m.ttfaSec - 0.2) / 2.0),
-        reason: m.ttfaSec <= 1.2 ? `首音 ${m.ttfaSec}s` : undefined,
-      });
-    }
-    if (entry.chineseOptimized) {
-      components.push({ weight: 0.15, value: 1, reason: '中文支持' });
-    }
-    if (m.sideTalkResponseRate !== null && m.sideTalkResponseRate <= 10) {
-      components.push({ weight: 0.15, value: 1, reason: `极低误触 (${m.sideTalkResponseRate}%)` });
-    }
-    if (m.chineseExpressionF1 !== null) {
-      components.push({ weight: 0.15, value: clamp01(m.chineseExpressionF1), reason: `中文表达 F1 ${m.chineseExpressionF1}` });
-    }
+    if (entry.toolCalling === true && reasons.length < 3) reasons.push('支持工具调用');
+    if (entry.chineseOptimized && reasons.length < 3) reasons.push('中文生态适配');
+
+    return {
+      score: Number((total * 100).toFixed(1)),
+      reasons: reasons.slice(0, 3),
+      partial: m.agenticTask === null || m.ttfaSec === null || m.dynamics === null,
+    };
   }
 
-  const totalWeight = components.reduce((sum, c) => sum + c.weight, 0);
-  if (totalWeight <= 0) {
-    return { score: null, reasons: ['指标待补充'], partial: true };
+  // private-open-source: fixed full-weight denominator with conservative low baselines for missing metrics
+  if (!entry.openSource) {
+    return { score: null, reasons: ['非开源权重'], partial: true };
   }
 
-  // Slight coverage factor so entries with only 1 tiny boolean don't beat fully evaluated entries
-  const weightedSum = components.reduce((sum, c) => sum + c.weight * c.value, 0);
-  const rawNormalized = weightedSum / totalWeight;
-  const coverageFactor = scenario === 'private-open-source' ? 0.72 + 0.28 * Math.min(1, totalWeight / 0.65) : 0.65 + 0.35 * Math.min(1, totalWeight / 0.8);
-  const score = Number((rawNormalized * coverageFactor * 100).toFixed(1));
-  const reasons = components.map((c) => c.reason).filter((r): r is string => Boolean(r)).slice(0, 3);
+  const openBase = 1.0;
+  const reasoningScore = m.reasoningBba !== null ? clamp01(m.reasoningBba / 100) : 0.2;
+  const ttfaScore = m.ttfaSec !== null ? clamp01(1 - (m.ttfaSec - 0.2) / 2.0) : 0.15;
+  const chineseScore =
+    m.chineseExpressionF1 !== null
+      ? clamp01(m.chineseExpressionF1)
+      : entry.chineseOptimized
+        ? 0.85
+        : 0.15;
+  const readinessScore =
+    m.compositeIndex !== null
+      ? clamp01((m.compositeIndex - 40) / 55)
+      : m.agenticTask !== null
+        ? clamp01(m.agenticTask / 85)
+        : m.sideTalkResponseRate !== null && m.sideTalkResponseRate <= 10
+          ? 0.9
+          : 0.15;
+
+  const total = openBase * 0.2 + reasoningScore * 0.35 + ttfaScore * 0.22 + chineseScore * 0.13 + readinessScore * 0.1;
+  const reasons: string[] = [entry.license ? `开源 (${entry.license})` : '开放权重'];
+  if (m.reasoningBba !== null && m.reasoningBba >= 90) reasons.push(`高推理 (${m.reasoningBba}%)`);
+  if (m.ttfaSec !== null && m.ttfaSec <= 1.5) reasons.push(`首音 ${m.ttfaSec}s`);
+  if (entry.chineseOptimized && reasons.length < 3) reasons.push('中文支持');
+  if (m.sideTalkResponseRate !== null && m.sideTalkResponseRate <= 10 && reasons.length < 3) {
+    reasons.push(`极低误触 (${m.sideTalkResponseRate}%)`);
+  }
+  if (m.chineseExpressionF1 !== null && reasons.length < 3) {
+    reasons.push(`中文表达 F1 ${m.chineseExpressionF1}`);
+  }
 
   return {
-    score,
-    reasons,
-    partial: totalWeight < 0.55,
+    score: Number((total * 100).toFixed(1)),
+    reasons: reasons.slice(0, 3),
+    partial: m.reasoningBba === null || m.ttfaSec === null,
   };
 }
 
@@ -482,7 +542,6 @@ export function sortBenchmarkEntries(
     const vb = getValue(b);
 
     if (va === null && vb === null) {
-      // Deterministic tie-break: compositeIndex desc -> reasoningBba desc -> name asc
       const ca = a.metrics.compositeIndex ?? -1;
       const cb = b.metrics.compositeIndex ?? -1;
       if (ca !== cb) return cb - ca;
@@ -514,7 +573,6 @@ export function computeParetoFrontier(
     })
     .filter((item): item is { entry: VoiceBenchmarkEntry; x: number; y: number } => item !== null);
 
-  // Transform so that "better" is strictly larger on both axes for domination check
   const normX = (v: number) => (preset.xDirection === 'higher' ? v : -v);
   const normY = (v: number) => (preset.yDirection === 'higher' ? v : -v);
 
@@ -548,7 +606,6 @@ export function computeParetoFrontier(
     isPareto: frontierIds.has(item.entry.id),
   }));
 
-  // Order frontier points by raw X ascending (so SVG polyline draws smoothly left-to-right)
   const frontier = points
     .filter((pt) => pt.isPareto)
     .sort((a, b) => (a.x !== b.x ? a.x - b.x : a.y - b.y));
@@ -556,121 +613,214 @@ export function computeParetoFrontier(
   return { points, frontier, frontierIds };
 }
 
-export function computeEditionDiff(
-  current: VoiceBenchmarkEdition,
-  previous: VoiceBenchmarkEdition | null,
-): EditionDiffSummary {
-  const addedIds = new Set<string>();
-  const byId = new Map<string, EntryMetricDiff>();
-  const isRefitEdition = Boolean(current.comparabilityNotice && /重拟合|v2\.1/.test(current.comparabilityNotice));
-  const isPrecisionOnlyEdition = Boolean(current.comparabilityNotice && /小数|精度/.test(current.comparabilityNotice));
+function estimateLabelWidth(text: string): number {
+  let width = 8;
+  for (const ch of text) {
+    width += /[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]/.test(ch) ? 11.2 : 6.7;
+  }
+  return Math.ceil(width);
+}
 
-  if (!previous) {
-    for (const entry of current.entries) {
-      byId.set(entry.id, {
-        id: entry.id,
-        name: entry.name,
-        provider: entry.provider,
-        isNew: false,
-        ttfaDeltaSec: null,
-        costDeltaUsd: null,
-        reasoningDelta: null,
-        agenticDelta: null,
-        indexDelta: null,
-        eloDelta: null,
-        comparabilityWarning: null,
+function boxesOverlap(
+  a: { left: number; right: number; top: number; bottom: number },
+  b: { left: number; right: number; top: number; bottom: number },
+  pad = 3,
+): boolean {
+  return !(a.right + pad < b.left || a.left - pad > b.right || a.bottom + pad < b.top || a.top - pad > b.bottom);
+}
+
+function segmentIntersectsBox(
+  x1: number,
+  y1: number,
+  x2: number,
+  y2: number,
+  box: { left: number; right: number; top: number; bottom: number },
+): boolean {
+  // Sample 9 points along segment for fast, deterministic envelope avoidance
+  for (let s = 1; s < 9; s += 1) {
+    const t = s / 9;
+    const px = x1 + (x2 - x1) * t;
+    const py = y1 + (y2 - y1) * t;
+    if (px >= box.left - 2 && px <= box.right + 2 && py >= box.top - 2 && py <= box.bottom + 2) {
+      return true;
+    }
+  }
+  return false;
+}
+
+export function computeParetoLabelLayout(
+  allPoints: Array<{ id: string; label: string; cx: number; cy: number; priority: number; showLabel: boolean }>,
+  frontierCoords: Array<{ cx: number; cy: number }>,
+  bounds: { left: number; right: number; top: number; bottom: number },
+): Map<string, ParetoLabelPlacement> {
+  const placedBoxes: Array<{ left: number; right: number; top: number; bottom: number }> = [];
+  const placements = new Map<string, ParetoLabelPlacement>();
+
+  const targets = allPoints
+    .filter((pt) => pt.showLabel)
+    .sort((a, b) => (b.priority !== a.priority ? b.priority - a.priority : a.cy !== b.cy ? a.cy - b.cy : a.cx - b.cx));
+
+  const labelHeight = 16;
+
+  // Candidate offsets across 8 directions and expanding radii for dense clusters
+  const candidateTemplates: Array<{ dx: number; dy: number; anchor: 'start' | 'middle' | 'end' }> = [
+    { dx: 12, dy: 0, anchor: 'start' },
+    { dx: -12, dy: 0, anchor: 'end' },
+    { dx: 10, dy: -16, anchor: 'start' },
+    { dx: 10, dy: 18, anchor: 'start' },
+    { dx: -10, dy: -16, anchor: 'end' },
+    { dx: -10, dy: 18, anchor: 'end' },
+    { dx: 0, dy: -18, anchor: 'middle' },
+    { dx: 0, dy: 20, anchor: 'middle' },
+    { dx: 16, dy: -32, anchor: 'start' },
+    { dx: 16, dy: 34, anchor: 'start' },
+    { dx: -16, dy: -32, anchor: 'end' },
+    { dx: -16, dy: 34, anchor: 'end' },
+    { dx: 0, dy: -36, anchor: 'middle' },
+    { dx: 0, dy: 38, anchor: 'middle' },
+    { dx: 24, dy: -50, anchor: 'start' },
+    { dx: 24, dy: 52, anchor: 'start' },
+    { dx: -24, dy: -50, anchor: 'end' },
+    { dx: -24, dy: 52, anchor: 'end' },
+    { dx: 36, dy: -18, anchor: 'start' },
+    { dx: 36, dy: 20, anchor: 'start' },
+    { dx: -36, dy: -18, anchor: 'end' },
+    { dx: -36, dy: 20, anchor: 'end' },
+    { dx: 48, dy: -40, anchor: 'start' },
+    { dx: 48, dy: 42, anchor: 'start' },
+    { dx: 0, dy: -56, anchor: 'middle' },
+    { dx: 0, dy: 58, anchor: 'middle' },
+    { dx: 64, dy: -22, anchor: 'start' },
+    { dx: 64, dy: 24, anchor: 'start' },
+  ];
+
+  for (const target of targets) {
+    const width = estimateLabelWidth(target.label);
+    let best: {
+      score: number;
+      x: number;
+      y: number;
+      anchor: 'start' | 'middle' | 'end';
+      box: { left: number; right: number; top: number; bottom: number };
+    } | null = null;
+
+    for (const cand of candidateTemplates) {
+      let x = target.cx + cand.dx;
+      let y = target.cy + cand.dy;
+      const anchor = cand.anchor;
+
+      // Clamp gracefully inside bounds
+      const halfW = width / 2;
+      if (anchor === 'start') {
+        x = Math.max(bounds.left, Math.min(bounds.right - width, x));
+      } else if (anchor === 'end') {
+        x = Math.max(bounds.left + width, Math.min(bounds.right, x));
+      } else {
+        x = Math.max(bounds.left + halfW, Math.min(bounds.right - halfW, x));
+      }
+      y = Math.max(bounds.top + labelHeight / 2, Math.min(bounds.bottom - labelHeight / 2, y));
+
+      const left = anchor === 'start' ? x : anchor === 'end' ? x - width : x - halfW;
+      const right = left + width;
+      const top = y - labelHeight / 2;
+      const bottom = y + labelHeight / 2;
+      const box = { left, right, top, bottom };
+
+      let penalty = 0;
+
+      // Out-of-bounds guard (only triggers if width exceeds plot width)
+      if (left < bounds.left || right > bounds.right || top < bounds.top || bottom > bounds.bottom) {
+        penalty += 100_000;
+      }
+
+      // Label-to-label overlap: strictly avoid
+      for (const existing of placedBoxes) {
+        if (boxesOverlap(box, existing, 4)) {
+          penalty += 50_000;
+        }
+      }
+
+      // Label-to-dot overlap (including own dot and neighbor dots)
+      for (const pt of allPoints) {
+        const dotBox = { left: pt.cx - 8, right: pt.cx + 8, top: pt.cy - 8, bottom: pt.cy + 8 };
+        if (boxesOverlap(box, dotBox, 1)) {
+          penalty += pt.id === target.id ? 8_000 : 1_800;
+        }
+      }
+
+      // Frontier polyline crossing avoidance
+      for (let k = 0; k < frontierCoords.length - 1; k += 1) {
+        const p1 = frontierCoords[k]!;
+        const p2 = frontierCoords[k + 1]!;
+        if (segmentIntersectsBox(p1.cx, p1.cy, p2.cx, p2.cy, box)) {
+          penalty += 320;
+        }
+      }
+
+      // Prefer closer placement when collision-free
+      const dist = Math.hypot(x - target.cx, y - target.cy);
+      penalty += dist * 2.2;
+
+      if (!best || penalty < best.score) {
+        best = { score: penalty, x, y, anchor, box };
+      }
+    }
+
+    if (best) {
+      placedBoxes.push(best.box);
+      const leaderX =
+        best.anchor === 'start'
+          ? best.box.left - 2
+          : best.anchor === 'end'
+            ? best.box.right + 2
+            : (best.box.left + best.box.right) / 2;
+      const leaderY = best.y;
+      const needsLeader = Math.hypot(leaderX - target.cx, leaderY - target.cy) > 15;
+      placements.set(target.id, {
+        id: target.id,
+        text: target.label,
+        x: best.x,
+        y: best.y,
+        anchor: best.anchor,
+        box: best.box,
+        needsLeader,
+        leaderX,
+        leaderY,
       });
     }
-    return {
-      currentEditionId: current.editionId,
-      previousEditionId: null,
-      addedIds,
-      removedEntries: [],
-      byId,
-      changedCount: 0,
-      eloComparable: true,
-      indexComparable: true,
-    };
   }
 
-  const prevMap = new Map(previous.entries.map((entry) => [entry.id, entry]));
-  const currMap = new Map(current.entries.map((entry) => [entry.id, entry]));
-  const removedEntries = previous.entries.filter((entry) => !currMap.has(entry.id));
-
-  let changedCount = 0;
-
-  for (const curr of current.entries) {
-    const prev = prevMap.get(curr.id);
-    if (!prev) {
-      addedIds.add(curr.id);
-      byId.set(curr.id, {
-        id: curr.id,
-        name: curr.name,
-        provider: curr.provider,
-        isNew: true,
-        ttfaDeltaSec: null,
-        costDeltaUsd: null,
-        reasoningDelta: null,
-        agenticDelta: null,
-        indexDelta: null,
-        eloDelta: null,
-        comparabilityWarning: null,
-      });
-      continue;
-    }
-
-    const diffNum = (a: number | null, b: number | null, threshold = 0.005): number | null => {
-      if (a === null || b === null) return null;
-      const delta = Number((b - a).toFixed(3));
-      return Math.abs(delta) >= threshold ? delta : null;
-    };
-
-    const ttfaDeltaSec = diffNum(prev.metrics.ttfaSec, curr.metrics.ttfaSec);
-    const costDeltaUsd = diffNum(prev.metrics.costUsdPerHour, curr.metrics.costUsdPerHour);
-    const reasoningDelta = isPrecisionOnlyEdition ? null : diffNum(prev.metrics.reasoningBba, curr.metrics.reasoningBba, 0.15);
-    const agenticDelta = diffNum(prev.metrics.agenticTask, curr.metrics.agenticTask, 0.1);
-    const indexDelta = isRefitEdition ? null : diffNum(prev.metrics.compositeIndex, curr.metrics.compositeIndex, 0.1);
-    const eloDelta = isRefitEdition ? null : diffNum(prev.metrics.arenaElo, curr.metrics.arenaElo, 1);
-
-    const hasChange = [ttfaDeltaSec, costDeltaUsd, reasoningDelta, agenticDelta, indexDelta, eloDelta].some((v) => v !== null);
-    if (hasChange) changedCount += 1;
-
-    byId.set(curr.id, {
-      id: curr.id,
-      name: curr.name,
-      provider: curr.provider,
-      isNew: false,
-      ttfaDeltaSec,
-      costDeltaUsd,
-      reasoningDelta,
-      agenticDelta,
-      indexDelta,
-      eloDelta,
-      comparabilityWarning: isRefitEdition
-        ? 'AA v2.1 重拟合，综合分与 Elo 暂不做跨期涨跌结论'
-        : isPrecisionOnlyEdition
-          ? 'BBA 精度由整数细化为一位小数，不视作能力变动'
-          : null,
-    });
-  }
-
-  return {
-    currentEditionId: current.editionId,
-    previousEditionId: previous.editionId,
-    addedIds,
-    removedEntries,
-    byId,
-    changedCount,
-    eloComparable: !isRefitEdition,
-    indexComparable: !isRefitEdition,
-  };
+  return placements;
 }
 
 export function formatMetricValue(value: number | null, unit: '%' | 's' | '$/h' | 'Elo' | 'score'): string {
   if (value === null || !Number.isFinite(value)) return '—';
-  if (unit === '%') return `${value.toFixed(1)}%`;
-  if (unit === 's') return `${value.toFixed(2)}s`;
-  if (unit === '$/h') return `$${value.toFixed(2)}`;
-  if (unit === 'Elo') return `${Math.round(value)}`;
-  return value.toFixed(1);
+  const sign = value < 0 ? '-' : '';
+  const abs = Math.abs(value);
+  if (unit === '%') return `${sign}${abs.toFixed(1)}%`;
+  if (unit === 's') return `${sign}${abs.toFixed(2)}s`;
+  if (unit === '$/h') return `${sign}$${abs.toFixed(2)}`;
+  if (unit === 'Elo') return `${sign}${Math.round(abs)}`;
+  return `${sign}${abs.toFixed(1)}`;
+}
+
+export function formatSignedDelta(
+  value: number | null,
+  unit: string,
+  lowerIsBetter = false,
+): { text: string; tone: 'good' | 'bad' | 'neutral' } | null {
+  if (value === null || value === 0 || !Number.isFinite(value)) return null;
+  const sign = value > 0 ? '+' : '-';
+  const abs = Math.abs(value);
+  let text: string;
+  if (unit === '$/h') {
+    text = `${sign}$${abs.toFixed(2)}`;
+  } else if (unit === 's') {
+    text = `${sign}${abs.toFixed(2)}s`;
+  } else {
+    const numStr = Number.isInteger(abs) ? String(abs) : abs.toFixed(1);
+    text = `${sign}${numStr}${unit}`;
+  }
+  const isGood = lowerIsBetter ? value < 0 : value > 0;
+  return { text, tone: isGood ? 'good' : 'bad' };
 }

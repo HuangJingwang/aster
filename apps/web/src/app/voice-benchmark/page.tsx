@@ -5,6 +5,7 @@ import { buildPageMetadata, resolvePublicSiteUrl } from '@/lib/seo';
 import { loadSiteSettings } from '@/lib/settings-repository';
 import { loadVoiceBenchmarkDataset } from '@/lib/voice-benchmark-repository';
 
+import '../styles/voice-shared.css';
 import '../styles/voice-benchmark.css';
 import { VoiceBenchmarkApp } from './VoiceBenchmarkApp';
 

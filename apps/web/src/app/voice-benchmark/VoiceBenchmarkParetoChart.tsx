@@ -6,7 +6,10 @@ import { Check, Sparkles } from 'lucide-react';
 import {
   PARETO_PRESETS,
   computeParetoFrontier,
+  computeParetoLabelLayout,
   formatMetricValue,
+  getOptimalRegionHint,
+  type ParetoAxisKey,
   type ParetoPreset,
   type VoiceBenchmarkEntry,
 } from '@/lib/voice-benchmark';
@@ -17,9 +20,22 @@ interface VoiceBenchmarkParetoChartProps {
   onToggleCompare: (id: string) => void;
 }
 
-const CHART_WIDTH = 820;
-const CHART_HEIGHT = 380;
-const PAD = { top: 28, right: 36, bottom: 52, left: 68 };
+const CHART_WIDTH = 840;
+const CHART_HEIGHT = 400;
+const PAD = { top: 34, right: 34, bottom: 54, left: 68 };
+
+const SUPPLEMENTARY_METRICS: Array<{
+  key: ParetoAxisKey;
+  label: string;
+  unit: '%' | 's' | '$/h' | 'Elo' | 'score';
+}> = [
+  { key: 'compositeIndex', label: 'AA 综合指数', unit: 'score' },
+  { key: 'reasoningBba', label: 'BBA 推理', unit: '%' },
+  { key: 'ttfaSec', label: '首音 TTFA', unit: 's' },
+  { key: 'costUsdPerHour', label: '测试成本', unit: '$/h' },
+  { key: 'arenaElo', label: 'Arena Elo', unit: 'Elo' },
+  { key: 'agenticTask', label: '任务完成率', unit: '%' },
+];
 
 function formatAxisTick(value: number, unit: string): string {
   if (unit === '$/h') return `$${value.toFixed(value < 2 ? 1 : 0)}`;
@@ -35,6 +51,14 @@ function formatPointMetric(value: number, unit: string): string {
   if (unit === '%') return formatMetricValue(value, '%');
   if (unit === 'Elo') return formatMetricValue(value, 'Elo');
   return formatMetricValue(value, 'score');
+}
+
+function shortenModelName(name: string): string {
+  return name
+    .replace(/\s*\(Default Cascaded System\)/gi, '')
+    .replace(/\s*\([^)]*\)/g, '')
+    .replace(/Realtime\s+/i, '')
+    .trim();
 }
 
 export function VoiceBenchmarkParetoChart({
@@ -83,13 +107,14 @@ export function VoiceBenchmarkParetoChart({
   const toSvgX = (value: number) => PAD.left + ((value - xMin) / Math.max(xMax - xMin, 1e-6)) * plotW;
   const toSvgY = (value: number) => PAD.top + plotH - ((value - yMin) / Math.max(yMax - yMin, 1e-6)) * plotH;
 
-  const xTicks = useMemo(() => {
-    return Array.from({ length: 5 }, (_, i) => xMin + ((xMax - xMin) * i) / 4);
-  }, [xMin, xMax]);
-
-  const yTicks = useMemo(() => {
-    return Array.from({ length: 5 }, (_, i) => yMin + ((yMax - yMin) * i) / 4);
-  }, [yMin, yMax]);
+  const xTicks = useMemo(
+    () => Array.from({ length: 5 }, (_, i) => xMin + ((xMax - xMin) * i) / 4),
+    [xMin, xMax],
+  );
+  const yTicks = useMemo(
+    () => Array.from({ length: 5 }, (_, i) => yMin + ((yMax - yMin) * i) / 4),
+    [yMin, yMax],
+  );
 
   const frontierPath = useMemo(() => {
     if (pareto.frontier.length < 2) return '';
@@ -105,63 +130,64 @@ export function VoiceBenchmarkParetoChart({
     return pareto.frontier[0] ?? pareto.points[0] ?? null;
   }, [hoveredId, pareto]);
 
-  const labelOffsets = useMemo(() => {
-    const labeled = pareto.points
-      .filter((pt) => pt.isPareto || compareIds.includes(pt.entry.id) || activePoint?.entry.id === pt.entry.id)
-      .map((pt) => ({
+  const labelPlacements = useMemo(() => {
+    const allPoints = pareto.points.map((pt) => {
+      const isSelected = compareIds.includes(pt.entry.id);
+      const isHovered = activePoint?.entry.id === pt.entry.id;
+      return {
         id: pt.entry.id,
+        label: shortenModelName(pt.entry.name),
         cx: toSvgX(pt.x),
         cy: toSvgY(pt.y),
-        y: toSvgY(pt.y),
-      }))
-      .sort((a, b) => (a.cy !== b.cy ? a.cy - b.cy : a.cx - b.cx));
+        priority: isHovered ? 3 : isSelected ? 2 : pt.isPareto ? 1 : 0,
+        showLabel: pt.isPareto || isSelected || isHovered,
+      };
+    });
+    const frontierCoords = pareto.frontier.map((pt) => ({ cx: toSvgX(pt.x), cy: toSvgY(pt.y) }));
+    return computeParetoLabelLayout(allPoints, frontierCoords, {
+      left: PAD.left + 6,
+      right: CHART_WIDTH - PAD.right - 6,
+      top: PAD.top + 6,
+      bottom: CHART_HEIGHT - PAD.bottom - 6,
+    });
+  }, [pareto, compareIds, activePoint, xMin, xMax, yMin, yMax, plotW, plotH]);
 
-    for (let i = 1; i < labeled.length; i += 1) {
-      const curr = labeled[i]!;
-      for (let j = 0; j < i; j += 1) {
-        const prev = labeled[j]!;
-        if (Math.abs(curr.cx - prev.cx) < 130 && Math.abs(curr.y - prev.y) < 17) {
-          curr.y = prev.y + 18;
-        }
-      }
-      curr.y = Math.min(CHART_HEIGHT - PAD.bottom - 8, Math.max(PAD.top + 12, curr.y));
-    }
+  const optimalCornerLabel = getOptimalRegionHint(preset);
 
-    return new Map(labeled.map((item) => [item.id, item.y]));
-  }, [pareto.points, compareIds, activePoint, xMin, xMax, yMin, yMax, plotW, plotH]);
-
-  const optimalCornerLabel =
-    preset.xDirection === 'lower' && preset.yDirection === 'lower'
-      ? '↙ 最优区域：更快且更省'
-      : '↖ 最优区域：更强且更快/更省';
+  const extraInspectorMetrics = useMemo(() => {
+    const usedKeys = new Set<ParetoAxisKey>([preset.xKey, preset.yKey]);
+    return SUPPLEMENTARY_METRICS.filter((item) => !usedKeys.has(item.key)).slice(0, 2);
+  }, [preset.xKey, preset.yKey]);
 
   return (
     <section className="vb-pareto-card" aria-labelledby="vb-pareto-title">
       <div className="vb-pareto-header">
         <div>
-          <p className="vb-kicker">
+          <p className="vb-kicker v-kicker">
             <Sparkles size={14} aria-hidden="true" />
             帕累托前沿包络 · PARETO FRONTIER
           </p>
           <h2 id="vb-pareto-title">多目标权衡散点图</h2>
           <p className="vb-pareto-insight">{preset.insight}</p>
         </div>
-        <div className="vb-axis-switcher" role="tablist" aria-label="切换帕累托坐标轴">
-          {PARETO_PRESETS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              role="tab"
-              aria-selected={preset.id === item.id}
-              className={preset.id === item.id ? 'is-active' : undefined}
-              onClick={() => {
-                setPresetId(item.id);
-                setHoveredId(null);
-              }}
-            >
-              {item.label}
-            </button>
-          ))}
+        <div className="vb-axis-switcher" role="group" aria-label="切换帕累托坐标轴">
+          {PARETO_PRESETS.map((item) => {
+            const active = preset.id === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={active}
+                className={active ? 'is-active' : undefined}
+                onClick={() => {
+                  setPresetId(item.id);
+                  setHoveredId(null);
+                }}
+              >
+                {item.label}
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -173,138 +199,149 @@ export function VoiceBenchmarkParetoChart({
       ) : (
         <div className="vb-pareto-stage">
           <div className="vb-pareto-canvas-wrap">
-            <svg
-              className="vb-pareto-svg"
-              viewBox={`0 0 ${CHART_WIDTH} ${CHART_HEIGHT}`}
-              role="img"
-              aria-label={`${preset.label} 帕累托前沿散点图，共 ${pareto.points.length} 个有效模型，其中 ${pareto.frontier.length} 个位于前沿`}
-            >
-              {/* Grid lines */}
-              {yTicks.map((tick, idx) => {
-                const y = toSvgY(tick);
-                return (
-                  <g key={`y-${idx}`}>
-                    <line x1={PAD.left} y1={y} x2={CHART_WIDTH - PAD.right} y2={y} className="vb-grid-line" />
-                    <text x={PAD.left - 10} y={y + 4} textAnchor="end" className="vb-axis-tick">
-                      {formatAxisTick(tick, preset.yUnit)}
-                    </text>
-                  </g>
-                );
-              })}
-
-              {xTicks.map((tick, idx) => {
-                const x = toSvgX(tick);
-                return (
-                  <g key={`x-${idx}`}>
-                    <line x1={x} y1={PAD.top} x2={x} y2={CHART_HEIGHT - PAD.bottom} className="vb-grid-line" />
-                    <text x={x} y={CHART_HEIGHT - PAD.bottom + 20} textAnchor="middle" className="vb-axis-tick">
-                      {formatAxisTick(tick, preset.xUnit)}
-                    </text>
-                  </g>
-                );
-              })}
-
-              {/* Axis titles */}
-              <text
-                x={PAD.left + plotW / 2}
-                y={CHART_HEIGHT - 12}
-                textAnchor="middle"
-                className="vb-axis-label"
+            <p className="vb-mobile-scroll-hint">提示：小屏可左右滑动查看完整散点图并点击节点</p>
+            <div className="vb-pareto-scroll">
+              <svg
+                className="vb-pareto-svg"
+                viewBox={`0 0 ${CHART_WIDTH} ${CHART_HEIGHT}`}
+                role="group"
+                aria-label={`${preset.label} 帕累托前沿散点图，共 ${pareto.points.length} 个有效模型，其中 ${pareto.frontier.length} 个位于前沿`}
               >
-                {preset.xLabel}
-              </text>
-              <text
-                x={18}
-                y={PAD.top + plotH / 2}
-                textAnchor="middle"
-                transform={`rotate(-90 18 ${PAD.top + plotH / 2})`}
-                className="vb-axis-label"
-              >
-                {preset.yLabel}
-              </text>
-
-              {/* Optimal direction hint cleanly placed inside top padding outside data region */}
-              <text
-                x={CHART_WIDTH - PAD.right}
-                y={16}
-                textAnchor="end"
-                className="vb-optimal-hint"
-              >
-                {optimalCornerLabel}
-              </text>
-
-              {/* Pareto Envelope Line */}
-              {frontierPath && (
-                <path d={frontierPath} className="vb-pareto-line" fill="none" />
-              )}
-
-              {/* Data points */}
-              {pareto.points.map((pt) => {
-                const cx = toSvgX(pt.x);
-                const cy = toSvgY(pt.y);
-                const isSelected = compareIds.includes(pt.entry.id);
-                const isHovered = activePoint?.entry.id === pt.entry.id;
-                const radius = pt.isPareto ? 7 : 5;
-                const labelOnLeft = cx > CHART_WIDTH - 190;
-                const labelY = labelOffsets.get(pt.entry.id) ?? cy;
-                const showLabel = pt.isPareto || isHovered || isSelected;
-
-                return (
-                  <g
-                    key={pt.entry.id}
-                    className={`vb-point${pt.isPareto ? ' is-pareto' : ''}${isSelected ? ' is-selected' : ''}${isHovered ? ' is-hovered' : ''}`}
-                    tabIndex={0}
-                    role="button"
-                    aria-label={`${pt.entry.name}，${preset.xLabel} ${formatPointMetric(pt.x, preset.xUnit)}，${preset.yLabel} ${formatPointMetric(pt.y, preset.yUnit)}${pt.isPareto ? '，帕累托最优' : ''}。点击加入或移出对比`}
-                    onMouseEnter={() => setHoveredId(pt.entry.id)}
-                    onFocus={() => setHoveredId(pt.entry.id)}
-                    onClick={() => onToggleCompare(pt.entry.id)}
-                    onKeyDown={(event) => {
-                      if (event.key === 'Enter' || event.key === ' ') {
-                        event.preventDefault();
-                        onToggleCompare(pt.entry.id);
-                      }
-                    }}
-                  >
-                    {(pt.isPareto || isSelected || isHovered) && (
-                      <circle cx={cx} cy={cy} r={radius + 5} className="vb-point-halo" />
-                    )}
-                    <circle
-                      cx={cx}
-                      cy={cy}
-                      r={radius}
-                      className={`vb-point-dot vb-point-dot--${pt.entry.deployment}`}
-                    />
-                    {showLabel && Math.abs(labelY - cy) > 5 && (
-                      <line
-                        x1={cx}
-                        y1={cy}
-                        x2={labelOnLeft ? cx - 10 : cx + 10}
-                        y2={labelY}
-                        className="vb-grid-line"
-                      />
-                    )}
-                    {showLabel && (
-                      <text
-                        x={labelOnLeft ? cx - 12 : cx + 12}
-                        y={labelY + 4}
-                        textAnchor={labelOnLeft ? 'end' : 'start'}
-                        className="vb-point-label"
-                      >
-                        {pt.entry.name.replace(/\s*\([^)]*\)/g, '')}
+                {yTicks.map((tick, idx) => {
+                  const y = toSvgY(tick);
+                  return (
+                    <g key={`y-${idx}`}>
+                      <line x1={PAD.left} y1={y} x2={CHART_WIDTH - PAD.right} y2={y} className="vb-grid-line" />
+                      <text x={PAD.left - 10} y={y + 4} textAnchor="end" className="vb-axis-tick">
+                        {formatAxisTick(tick, preset.yUnit)}
                       </text>
-                    )}
-                  </g>
-                );
-              })}
-            </svg>
+                    </g>
+                  );
+                })}
+
+                {xTicks.map((tick, idx) => {
+                  const x = toSvgX(tick);
+                  return (
+                    <g key={`x-${idx}`}>
+                      <line x1={x} y1={PAD.top} x2={x} y2={CHART_HEIGHT - PAD.bottom} className="vb-grid-line" />
+                      <text x={x} y={CHART_HEIGHT - PAD.bottom + 20} textAnchor="middle" className="vb-axis-tick">
+                        {formatAxisTick(tick, preset.xUnit)}
+                      </text>
+                    </g>
+                  );
+                })}
+
+                <text x={PAD.left + plotW / 2} y={CHART_HEIGHT - 12} textAnchor="middle" className="vb-axis-label">
+                  {preset.xLabel}
+                </text>
+                <text
+                  x={18}
+                  y={PAD.top + plotH / 2}
+                  textAnchor="middle"
+                  transform={`rotate(-90 18 ${PAD.top + plotH / 2})`}
+                  className="vb-axis-label"
+                >
+                  {preset.yLabel}
+                </text>
+
+                <text x={CHART_WIDTH - PAD.right} y={20} textAnchor="end" className="vb-optimal-hint">
+                  {optimalCornerLabel}
+                </text>
+
+                {frontierPath && <path d={frontierPath} className="vb-pareto-line" fill="none" />}
+
+                {/* Points first, labels layered above so labels are never occluded by dots */}
+                {pareto.points.map((pt) => {
+                  const cx = toSvgX(pt.x);
+                  const cy = toSvgY(pt.y);
+                  const isSelected = compareIds.includes(pt.entry.id);
+                  const isHovered = activePoint?.entry.id === pt.entry.id;
+                  const radius = pt.isPareto ? 7 : 5;
+
+                  return (
+                    <g
+                      key={pt.entry.id}
+                      className={`vb-point${pt.isPareto ? ' is-pareto' : ''}${isSelected ? ' is-selected' : ''}${isHovered ? ' is-hovered' : ''}`}
+                      tabIndex={0}
+                      role="button"
+                      aria-pressed={isSelected}
+                      aria-label={`${pt.entry.name}，${preset.xLabel} ${formatPointMetric(pt.x, preset.xUnit)}，${preset.yLabel} ${formatPointMetric(pt.y, preset.yUnit)}${pt.isPareto ? '，帕累托最优' : ''}。点击加入或移出对比`}
+                      onMouseEnter={() => setHoveredId(pt.entry.id)}
+                      onFocus={() => setHoveredId(pt.entry.id)}
+                      onClick={() => onToggleCompare(pt.entry.id)}
+                      onKeyDown={(event) => {
+                        if (event.key === 'Enter' || event.key === ' ') {
+                          event.preventDefault();
+                          onToggleCompare(pt.entry.id);
+                        }
+                      }}
+                    >
+                      {(pt.isPareto || isSelected || isHovered) && (
+                        <circle cx={cx} cy={cy} r={radius + 5} className="vb-point-halo" />
+                      )}
+                      <circle
+                        cx={cx}
+                        cy={cy}
+                        r={radius}
+                        className={`vb-point-dot vb-point-dot--${pt.entry.deployment}`}
+                      />
+                    </g>
+                  );
+                })}
+
+                <g className="vb-point-labels" aria-hidden="true">
+                  {pareto.points.map((pt) => {
+                    const placement = labelPlacements.get(pt.entry.id);
+                    if (!placement) return null;
+                    const cx = toSvgX(pt.x);
+                    const cy = toSvgY(pt.y);
+                    return (
+                      <g key={`lbl-${pt.entry.id}`}>
+                        {placement.needsLeader && (
+                          <line
+                            x1={cx}
+                            y1={cy}
+                            x2={placement.leaderX}
+                            y2={placement.leaderY}
+                            className="vb-leader-line"
+                          />
+                        )}
+                        <text
+                          x={placement.x}
+                          y={placement.y + 4}
+                          textAnchor={placement.anchor}
+                          className="vb-point-label"
+                        >
+                          {placement.text}
+                        </text>
+                      </g>
+                    );
+                  })}
+                </g>
+              </svg>
+            </div>
 
             <div className="vb-pareto-legend" aria-label="散点图图例">
-              <span><i className="vb-dot vb-dot--pareto" />帕累托前沿模型</span>
-              <span><i className="vb-dot vb-dot--closed" />商业闭源 API</span>
-              <span><i className="vb-dot vb-dot--managed" />级联/托管 Agent</span>
-              <span><i className="vb-dot vb-dot--open" />开源/开放权重</span>
-              <span><i className="vb-dot vb-dot--selected" />已选中对比</span>
+              <span>
+                <i className="vb-dot vb-dot--pareto" />
+                帕累托前沿模型
+              </span>
+              <span>
+                <i className="vb-dot vb-dot--closed" />
+                商业闭源 API
+              </span>
+              <span>
+                <i className="vb-dot vb-dot--managed" />
+                级联/托管 Agent
+              </span>
+              <span>
+                <i className="vb-dot vb-dot--open" />
+                开源/开放权重
+              </span>
+              <span>
+                <i className="vb-dot vb-dot--selected" />
+                已选中对比
+              </span>
             </div>
           </div>
 
@@ -325,14 +362,12 @@ export function VoiceBenchmarkParetoChart({
                     <dt>{preset.yLabel.replace(/（.*）/, '')}</dt>
                     <dd>{formatPointMetric(activePoint.y, preset.yUnit)}</dd>
                   </div>
-                  <div>
-                    <dt>AA 综合指数</dt>
-                    <dd>{formatMetricValue(activePoint.entry.metrics.compositeIndex, 'score')}</dd>
-                  </div>
-                  <div>
-                    <dt>BBA 推理</dt>
-                    <dd>{formatMetricValue(activePoint.entry.metrics.reasoningBba, '%')}</dd>
-                  </div>
+                  {extraInspectorMetrics.map((metric) => (
+                    <div key={metric.key}>
+                      <dt>{metric.label}</dt>
+                      <dd>{formatMetricValue(activePoint.entry.metrics[metric.key], metric.unit)}</dd>
+                    </div>
+                  ))}
                 </dl>
                 {activePoint.entry.highlights[0] && (
                   <p className="vb-inspector-note">{activePoint.entry.highlights[0]}</p>
