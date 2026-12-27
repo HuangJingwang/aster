@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { Activity, BookOpenText, FolderGit2, House, Search, type LucideIcon } from 'lucide-react';
+import { BookOpenText, FolderGit2, House, LibraryBig, Search, type LucideIcon } from 'lucide-react';
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from 'framer-motion';
 import { useRef } from 'react';
 
@@ -8,7 +8,7 @@ const destinations = [
   { href: '/', label: '首页', icon: House },
   { href: '/posts', label: '文章', icon: BookOpenText },
   { href: '/projects', label: '项目', icon: FolderGit2 },
-  { href: '/voice-benchmark', label: '语音基准', icon: Activity },
+  { href: '/moments', label: '推荐分享', icon: LibraryBig },
   { href: '/search', label: '搜索', icon: Search },
 ];
 

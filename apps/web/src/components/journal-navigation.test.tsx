@@ -37,7 +37,7 @@ test('home and reader routes share five link destinations and keyboard navigatio
   await render();
   const dock = host.querySelector('nav[aria-label="快捷导航"]')!;
   const links = [...dock.querySelectorAll<HTMLAnchorElement>('a')];
-  expect(links.map(link => link.getAttribute('href'))).toEqual(['/', '/posts', '/projects', '/voice-benchmark', '/search']);
+  expect(links.map(link => link.getAttribute('href'))).toEqual(['/', '/posts', '/projects', '/moments', '/search']);
   expect(links[0]!.getAttribute('aria-current')).toBe('page');
   links[0]!.focus();
   await act(async () => links[0]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })));
@@ -60,17 +60,17 @@ test('all public routes retain the mobile-only shortcut navigation', async () =>
   }
 });
 
-test('primary navigation and directory menu expose voice-benchmark and voice-lab with active state and desktop dedup class', async () => {
+test('primary navigation stays quiet and directory menu exposes voice-benchmark and voice-lab with active state', async () => {
   location.pathname = '/voice-benchmark';
   await render();
-  expect(host.querySelector('.editorial-primary-nav a[href="/voice-benchmark"]')?.getAttribute('aria-current')).toBe('page');
-  expect(host.querySelector('.editorial-primary-nav a[href="/voice-lab"]')).not.toBeNull();
+  expect(host.querySelector('.editorial-primary-nav a[href="/posts"]')).not.toBeNull();
+  expect(host.querySelector('.editorial-primary-nav a[href="/projects"]')).not.toBeNull();
+  expect(host.querySelector('.editorial-primary-nav a[href="/moments"]')).not.toBeNull();
+  expect(host.querySelector('.editorial-primary-nav a[href="/about"]')).not.toBeNull();
   const dirBench = host.querySelector('.editorial-directory nav a[href="/voice-benchmark"]');
   const dirLab = host.querySelector('.editorial-directory nav a[href="/voice-lab"]');
-  expect(dirBench).not.toBeNull();
+  expect(dirBench?.getAttribute('aria-current')).toBe('page');
   expect(dirLab).not.toBeNull();
-  expect(dirBench?.classList.contains('editorial-directory__mobile-only')).toBe(true);
-  expect(dirLab?.classList.contains('editorial-directory__mobile-only')).toBe(true);
 });
 
 test('Cmd+K opens the global command palette and Esc closes it', async () => {

@@ -96,9 +96,9 @@ test('project-agentic-self-heal-harness ships a local SVG cover and concise 4-ta
   expect(existsSync(join(process.cwd(), 'public', voiceLab!.coverImageUrl!.replace(/^\//, '')))).toBe(true);
 });
 
-test('homepage uses unified Bento craft stage without legacy flex-collapse rules', () => {
+test('homepage uses a quiet writer-first single column without dashboard cards or flex-collapse rules', () => {
   const css = readFileSync(join(process.cwd(), 'src/app/styles/home-features.css'), 'utf8');
-  expect(css).toContain('.home-bento-grid');
-  expect(css).toContain('.home-writing-list');
+  expect(css).toContain('.home-writing-index');
+  expect(css).toContain('.home-works-grid');
   expect(css).not.toMatch(/flex:\s*1\s+1\s+0/);
 });

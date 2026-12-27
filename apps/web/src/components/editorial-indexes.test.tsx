@@ -50,6 +50,6 @@ test('desktop navigation exposes active destinations and omits closed guestbook'
     expect(doc.querySelector(`header a[href="${href}"]`)).not.toBeNull();
   }
   expect(doc.querySelector('header a[href="/guestbook"]')).toBeNull();
-  expect(doc.querySelectorAll('.editorial-directory nav a')).toHaveLength(10);
+  expect(doc.querySelectorAll('.editorial-directory nav a')).toHaveLength(9);
   expect(doc.querySelector('.editorial-primary-nav a[href="/posts"]')?.getAttribute('aria-current')).toBe('page');
 });

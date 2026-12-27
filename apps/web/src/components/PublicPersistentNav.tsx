@@ -59,13 +59,12 @@ export function PublicPersistentNav({
     { href: '/', label: '首页' },
     { href: '/posts', label: '文章' },
     { href: '/projects', label: '项目' },
+    { href: '/moments', label: '推荐分享' },
+    { href: '/about', label: '关于' },
+  ];
+  const secondary: Array<{ href: string; label: string }> = [
     { href: '/voice-benchmark', label: '语音基准' },
     { href: '/voice-lab', label: '架构沙箱' },
-  ];
-  const secondary: Array<{ href: string; label: string; mobileOnly?: boolean }> = [
-    { href: '/voice-benchmark', label: '语音基准', mobileOnly: true },
-    { href: '/voice-lab', label: '架构沙箱', mobileOnly: true },
-    { href: '/moments', label: '推荐分享' },
     { href: '/search', label: '站内搜索' },
     { href: '/notes', label: '笔记' },
     { href: '/series', label: '专题' },
@@ -80,24 +79,22 @@ export function PublicPersistentNav({
     <div className="journal-chrome">
       <a className="journal-skip" href="#main-content">跳到页面内容</a>
       <header className="editorial-header">
-        <Link aria-label={`${title} · Aster.H · 返回首页`} className="editorial-brand" href="/"><Asterisk size={28} aria-hidden="true" /><span>{title}</span></Link>
+        <Link aria-label={`${title} · Aster.H · 返回首页`} className="editorial-brand" href="/"><Asterisk size={24} aria-hidden="true" /><span>{title}</span></Link>
         <nav className="editorial-primary-nav" aria-label="主导航">{primary.map(item => <Link key={item.href} href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</Link>)}</nav>
         <div className="editorial-header__tools">
-          <button
-            type="button"
-            className="editorial-cmdk-trigger"
-            aria-label="打开命令面板与快速搜索（快捷键 Command+K）"
-            onClick={() => setPaletteOpen(true)}
-          >
-            <Search size={14} aria-hidden="true" />
-            <span>搜索</span>
-            <kbd>⌘K</kbd>
-          </button>
           <details className="editorial-directory" ref={directory} onKeyDown={event => { if (event.key === 'Escape' && directory.current) { directory.current.open = false; directory.current.querySelector('summary')?.focus(); } }}>
             <summary>更多 <span className="editorial-directory__icon" aria-hidden="true">＋</span></summary>
-            <nav aria-label="更多栏目">{secondary.map(item => <Link key={item.href} href={item.href} className={item.mobileOnly ? 'editorial-directory__mobile-only' : undefined} aria-current={isActive(item.href) ? 'page' : undefined} onClick={() => { if (directory.current) directory.current.open = false; }}>{item.label}</Link>)}</nav>
+            <nav aria-label="更多栏目">{secondary.map(item => <Link key={item.href} href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} onClick={() => { if (directory.current) directory.current.open = false; }}>{item.label}</Link>)}</nav>
           </details>
-          <Link href="/about" aria-current={isActive('/about') ? 'page' : undefined}>关于</Link>
+          <button
+            type="button"
+            className="editorial-cmdk-icon"
+            title="快速搜索与跳转 (⌘K)"
+            aria-label="打开快速搜索与命令面板（快捷键 Command+K）"
+            onClick={() => setPaletteOpen(true)}
+          >
+            <Search size={17} aria-hidden="true" />
+          </button>
           <ThemeToggle />
         </div>
       </header>
