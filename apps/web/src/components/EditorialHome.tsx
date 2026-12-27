@@ -61,7 +61,7 @@ function buildFeaturedWorks(benchmarkSummary: HomeBenchmarkSummary, wikiCardCoun
       href: '/voice-lab',
       title: 'Mina / Voice Agent 推演沙箱',
       note: '6 节点交互手记',
-      description: '把实时语音助手的前后台解耦、抢话停播与幂等重放，做成可步进的交互沙箱。',
+      description: '把实时语音助手的前后台解耦、抢话停播与幂等重放，做成步进沙箱。',
       emblemSrc: '/images/projects/voice-lab-avatar.svg',
       emblemAlt: 'Mina Voice Agent 推演沙箱图标',
     },
