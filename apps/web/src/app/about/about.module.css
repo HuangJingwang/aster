@@ -21,7 +21,48 @@
 :global(:root[data-theme]) :global(.journal-shell) .page :global(.about-social__link) { padding: 12px 18px; gap: 10px; font-size: 14px; font-weight: 500; background: transparent; }
 .page :global(.about-social__icon) { width: 20px; height: 20px; }
 :global(:root[data-theme='summer-day']) .page :global(.about-social__icon--github) { filter: brightness(0); }
-:global(:root[data-theme]) :global(.journal-shell) .page :global(.about-note) { display: grid; grid-template-columns: .9fr 1.2fr; gap: 84px; padding: 60px 0; border-bottom: 0; }
+.lyric {
+  margin: 0;
+  padding: 40px 0 44px;
+  border-top: 1px solid var(--journal-line);
+  border-bottom: 1px solid var(--journal-line);
+}
+.lyricQuote {
+  margin: 0;
+  padding-left: 24px;
+  border-left: 2px solid var(--journal-accent);
+  font: 400 clamp(20px, 2.2vw, 24px)/2 var(--journal-editorial);
+  letter-spacing: .04em;
+  color: var(--journal-ink);
+}
+.lyricQuote p {
+  margin: 0;
+}
+.lyricCredit {
+  margin: 18px 0 0;
+  padding-left: 26px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--journal-muted);
+}
+.handwrittenLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--journal-accent);
+  transition: color .2s;
+}
+.handwrittenLink svg {
+  transition: transform .2s;
+}
+.handwrittenLink:hover svg,
+.handwrittenLink:focus-visible svg {
+  transform: translate(2px, -2px);
+}
+:global(:root[data-theme]) :global(.journal-shell) .page :global(.about-note) { display: grid; grid-template-columns: .9fr 1.2fr; gap: 84px; padding: 56px 0; border-top: 0; border-bottom: 0; }
 .page h2 { color: var(--journal-ink); font: 400 clamp(28px, 2.6vw, 36px)/1.4 var(--journal-editorial); letter-spacing: .025em; margin: 0 0 22px; }
 .sectionIntro p, .buildCopy p { color: var(--journal-muted); font-size: 16px; font-weight: 400; line-height: 2; margin: 0; text-wrap: pretty; }
 :global(:root[data-theme]) :global(.journal-shell) .page :global(.about-note__list) { margin: 0; gap: 0; }
@@ -29,18 +70,6 @@
 :global(:root[data-theme]) :global(.journal-shell) .page :global(.about-note__item-icon) { background: none; border: 0; width: 40px; height: 40px; }
 :global(:root[data-theme]) :global(.journal-shell) .page :global(.about-note__item strong) { font-size: 19px; font-weight: 500; letter-spacing: -.025em; }
 :global(:root[data-theme]) :global(.journal-shell) .page :global(.about-note__item p) { font-size: 14px; font-weight: 400; line-height: 1.85; }
-.practice { display: grid; grid-template-columns: .9fr 1.2fr; gap: 84px; padding: 52px 0; border-top: 1px solid var(--journal-line); }
-.practiceList { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
-.practiceItem { border-top: 1px solid var(--journal-line); }
-.practiceItem:first-child { border-top: 0; }
-.practiceLink { display: grid; grid-template-columns: minmax(0, 1fr) 22px; gap: 4px 16px; align-items: start; padding: 20px 8px; color: var(--journal-ink); text-decoration: none; transition: color .2s; }
-.practiceLink:hover { color: var(--journal-accent); }
-.practiceKicker { grid-column: 1; font: 600 11px/1.4 var(--journal-mono); letter-spacing: .08em; color: var(--journal-accent); }
-.practiceLink strong { grid-column: 1; font-size: 18px; font-weight: 500; letter-spacing: -.02em; color: var(--journal-ink); }
-.practiceLink:hover strong { color: var(--journal-accent); }
-.practiceLink p { grid-column: 1; margin: 4px 0 0; font-size: 14px; font-weight: 400; line-height: 1.8; color: var(--journal-muted); }
-.practiceArrow { grid-column: 2; grid-row: 1 / 4; align-self: center; color: var(--journal-muted); transition: transform .2s, color .2s; }
-.practiceLink:hover .practiceArrow, .practiceLink:focus-visible .practiceArrow { color: var(--journal-accent); transform: translate(2px, -2px); }
 .build { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 74px; padding: 42px; margin-top: 18px; border-radius: 20px; background: var(--journal-wash); border: 1px solid var(--journal-line); }
 .buildCopy p { font-size: 14px; }
 .build h2 { font-size: 29px; }
@@ -61,13 +90,15 @@
   .lead { font-size: 16px; margin-top: 18px; }
   .portrait { width: 260px; max-width: 100%; justify-self: center; }
   :global(:root[data-theme]) :global(.journal-shell) .page :global(.about-social) { margin-top: 22px; }
+  .lyric { padding: 28px 0 30px; }
+  .lyricQuote { padding-left: 16px; font-size: 19px; line-height: 1.95; }
+  .lyricCredit { padding-left: 18px; margin-top: 14px; }
   :global(:root[data-theme]) :global(.journal-shell) .page :global(.about-note) { grid-template-columns: 1fr; gap: 20px; padding: 36px 0; }
   .page h2 { margin-bottom: 16px; }
   :global(:root[data-theme]) :global(.journal-shell) .page :global(.about-content-link) { padding: 22px 0; gap: 12px; }
-  .practice { grid-template-columns: 1fr; gap: 20px; padding: 36px 0; }
-  .practiceLink { padding: 18px 0; }
   .build { grid-template-columns: 1fr; padding: 26px 22px; gap: 30px; margin-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .guestbook svg { transition: none; transform: none; }
+  .guestbook svg,
+  .handwrittenLink svg { transition: none; transform: none; }
 }

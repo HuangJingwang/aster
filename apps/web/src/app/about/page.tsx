@@ -12,48 +12,28 @@ const contentSections = [
   {
     title: '文章与笔记',
     href: '/posts',
-    description: '技术问题、学习笔记，还有做完一件事之后的复盘。',
+    description: '踩过的坑、技术记录，还有偶尔想留下的念头。',
     Icon: BookOpen,
   },
   {
     title: '推荐分享',
     href: '/moments',
-    description: '收集值得再打开的网站、开源项目和学习资料。',
+    description: '收集一些会反复打开的网站、工具和资料。',
     Icon: StickyNote,
   },
   {
     title: '个人项目',
     href: '/projects',
-    description: '记录做过的项目，也留下实现过程中的选择和问题。',
+    description: '做过的小东西，有的为解决实际问题，有的单纯觉得好玩。',
     Icon: FolderGit2,
   },
 ] as const;
 
-const recentWorks = [
-  {
-    kicker: 'VOICE BENCHMARK',
-    title: '中文 Voice AI 评测基准站',
-    href: '/voice-benchmark',
-    summary: '持续追踪 67 款实时语音模型、5 期跨月演变与延迟 × 成本最优边界。',
-  },
-  {
-    kicker: 'VOICE LAB',
-    title: 'Mina / Voice Agent 推演沙箱',
-    href: '/voice-lab',
-    summary: '把前后台双循环、50ms 抢话停播与 Write-Once 幂等重放做成可交互状态机手记。',
-  },
-  {
-    kicker: 'SELF-HEAL HARNESS',
-    title: 'Agentic Self-Heal Harness',
-    href: '/projects/agentic-self-heal-harness',
-    summary: '零核心依赖 Agent 自愈底座：Git Worktree 隔离、四层防循环熔断与 OTel 追踪。',
-  },
-  {
-    kicker: 'PERSONAL LLM WIKI',
-    title: 'Personal OKF / LLM Wiki',
-    href: '/projects/personal-llm-wiki',
-    summary: '离线编译型个人知识引擎：OKF 0.2 双向卡片、FTS5 + PPR 多跳检索与 llms.txt。',
-  },
+const lyricLines = [
+  '去向同样地方的人很多',
+  '而走在角落的人却只有我',
+  '我只想静静离开独自徘徊',
+  '在这陌生却最自由的时刻',
 ] as const;
 
 const stackItems = [
@@ -96,7 +76,7 @@ export default async function AboutPage() {
           <ReaderReveal className={styles.intro}>
             <p className={styles.eyebrow}>关于本站</p>
             <h1><span>你好，我是</span>Aster.H<span className={styles.period}>.</span></h1>
-            <p className={styles.lead}>工程师，近期专注实时语音系统、Coding Agent 工程护栏与本地优先知识工具。这里是 Aster，放写过的文章、做过的项目，也留一点日常。</p>
+            <p className={styles.lead}>平时写代码，下班和朋友打游戏。这里放我写过的文章、做过的小项目，也留一点自己真正想说的话。</p>
             {settings.profile.socialLinks.length > 0 ? (
               <nav className="about-social" aria-label="社交链接">
                 {settings.profile.socialLinks.map((link) => {
@@ -126,10 +106,25 @@ export default async function AboutPage() {
           </div>
         </section>
 
+        <ReaderReveal>
+          <figure className={styles.lyric} aria-label="喜欢的歌词">
+            <blockquote className={styles.lyricQuote}>
+              {lyricLines.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+            </blockquote>
+            <figcaption className={styles.lyricCredit}>—— 赵雷《小行迹》</figcaption>
+          </figure>
+        </ReaderReveal>
+
         <section className="about-note" aria-labelledby="about-writing">
           <ReaderReveal className={styles.sectionIntro}>
             <h2 id="about-writing">写在这里</h2>
-            <p>Aster 是 Aster.H 的个人内容平台。文章、笔记和日常记录放在一起，方便慢慢整理，也方便以后回看。</p>
+            <p>站里 AI 参与的文章都加了标注，没标的都是我自己慢慢写出来的。</p>
+            <Link className={styles.handwrittenLink} href="/posts?authorship=human">
+              只看手写文章
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
           </ReaderReveal>
           <ul className="about-note__list" aria-label="站点内容">
             {contentSections.map(({ title, description, Icon, href }, index) => (
@@ -143,25 +138,6 @@ export default async function AboutPage() {
                     <p>{description}</p>
                   </div>
                   <ArrowUpRight className="about-content-link__arrow" size={22} aria-hidden="true" />
-                </Link>
-              </ReaderReveal>
-            ))}
-          </ul>
-        </section>
-
-        <section className={styles.practice} aria-labelledby="about-practice">
-          <ReaderReveal className={styles.sectionIntro}>
-            <h2 id="about-practice">近期代表实践</h2>
-            <p>把零散探索做成能跑、能测、能复用的公开工具与交互手记，围绕实时语音、Agent 确定性编排和个人知识编译三条主线持续迭代。</p>
-          </ReaderReveal>
-          <ul className={styles.practiceList} aria-label="近期代表实践">
-            {recentWorks.map((work, index) => (
-              <ReaderReveal as="li" className={styles.practiceItem} key={work.href} index={index}>
-                <Link className={styles.practiceLink} href={work.href}>
-                  <span className={styles.practiceKicker}>{work.kicker}</span>
-                  <strong>{work.title}</strong>
-                  <p>{work.summary}</p>
-                  <ArrowUpRight className={styles.practiceArrow} size={18} aria-hidden="true" />
                 </Link>
               </ReaderReveal>
             ))}
