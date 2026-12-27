@@ -43,7 +43,7 @@ describe('recommended share page', () => {
     const data = readSource('src/lib/recommended-shares.ts');
 
     expect(page).toContain("title: '推荐分享'");
-    expect(page).toContain("description: '收藏常用工具、开源项目、学习资料，也放几样平时喜欢的歌、剧和游戏。'");
+    expect(page).toContain("description: '收藏常用工具、开源项目、学习资料，也放一点平时喜欢的歌。'");
     expect(page).toContain('<RecommendedShareGrid resources={recommendedShares} />');
     expect(page).not.toContain('loadSiteContent');
     expect(page).not.toContain('<ContentCard');
@@ -77,8 +77,6 @@ describe('recommended share page', () => {
       '小林面试笔记',
       'Agent知识库这些年：从Rag到OKF0.2',
       '赵雷《署前街少年》',
-      '《权力的游戏》',
-      '《英雄联盟》',
     ]);
     expect(recommendedShares.map((resource) => [resource.name, resource.avatarSrc, resource.avatarAlt])).toEqual([
       ['Superpowers', '/images/recommended-shares/superpowers-avatar.jpg', 'Superpowers GitHub 项目图标'],
@@ -111,8 +109,6 @@ describe('recommended share page', () => {
       ['小林面试笔记', '/images/recommended-shares/xiaolinnote-logo.png', '小林面试笔记图标'],
       ['Agent知识库这些年：从Rag到OKF0.2', undefined, undefined],
       ['赵雷《署前街少年》', undefined, undefined],
-      ['《权力的游戏》', undefined, undefined],
-      ['《英雄联盟》', undefined, undefined],
     ]);
     expect(
       recommendedShares

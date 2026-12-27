@@ -56,16 +56,16 @@ describe('editorial home preserves content boundaries', () => {
 
 describe('recommendation directory', () => {
   test('preserves recommendations and differentiates websites, open source, reposted articles, and favorites', () => {
-    expect(filterRecommendations(recommendedShares, '', '全部', 'all')).toHaveLength(24);
+    expect(filterRecommendations(recommendedShares, '', '全部', 'all')).toHaveLength(22);
     expect(recommendedShares.filter(item => getRecommendationKind(item) === 'website')).toHaveLength(6);
     expect(filterRecommendations(recommendedShares, '', '全部', 'opensource')).toHaveLength(14);
     expect(filterRecommendations(recommendedShares, '', '全部', 'article').map(item => item.name)).toEqual(['Agent知识库这些年：从Rag到OKF0.2']);
-    expect(filterRecommendations(recommendedShares, '', '全部', 'favorite').map(item => item.name)).toEqual(['赵雷《署前街少年》', '《权力的游戏》', '《英雄联盟》']);
+    expect(filterRecommendations(recommendedShares, '', '全部', 'favorite').map(item => item.name)).toEqual(['赵雷《署前街少年》']);
   });
   test('combines kind, category and case-insensitive search without mutating the source', () => {
     expect(filterRecommendations(recommendedShares, ' REACT ', '前端审美', 'website').map(item => item.name)).toContain('React Bits');
     expect(filterRecommendations(recommendedShares, 'react', '全部', 'opensource')).toEqual([]);
     expect(filterRecommendations(recommendedShares, '不存在的资源', '全部', 'all')).toEqual([]);
-    expect(recommendedShares).toHaveLength(24);
+    expect(recommendedShares).toHaveLength(22);
   });
 });

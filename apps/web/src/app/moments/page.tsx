@@ -8,7 +8,7 @@ import { recommendedShares } from '@/lib/recommended-shares';
 export function generateMetadata() {
   return loadPublicPageMetadata({
     title: '推荐分享',
-    description: '收藏常用工具、开源项目、学习资料，也放几样平时喜欢的歌、剧和游戏。',
+    description: '收藏常用工具、开源项目、学习资料，也放一点平时喜欢的歌。',
     path: '/moments',
   });
 }
@@ -20,7 +20,7 @@ export default function MomentsPage() {
         <ReaderReveal className="share-page__heading">
           <p className="eyebrow">资源与爱好</p>
           <h1>推荐分享</h1>
-          <p>收藏常用工具、开源项目、学习资料，也放几样平时喜欢的歌、剧和游戏。</p>
+          <p>收藏常用工具、开源项目、学习资料，也放一点平时喜欢的歌。</p>
         </ReaderReveal>
         <RecommendedShareGrid resources={recommendedShares} />
       </main>

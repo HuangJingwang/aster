@@ -12,7 +12,7 @@ import { WorkMacroVisual, type WorkMacroSlug } from './WorkMacroVisual';
 
 function buildHomeEntries(hasNotes: boolean) {
   return [
-    { href: '/moments', label: '推荐分享', description: '收藏的工具、网站，还有喜欢的歌和剧', icon: Bookmark },
+    { href: '/moments', label: '推荐分享', description: '收藏的工具、网站，还有喜欢的歌', icon: Bookmark },
     hasNotes
       ? { href: '/notes', label: '笔记', description: '零散想法与顺手记下的片段', icon: Layers }
       : { href: '/series', label: '专题', description: '按主题连贯读完一个长期系列', icon: Layers },

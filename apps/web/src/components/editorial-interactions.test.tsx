@@ -41,7 +41,7 @@ test('resource type filters update real links and the shareable URL, and popstat
 
   const favorite = [...host.querySelectorAll<HTMLButtonElement>('.resource-kind-filter button')].find(button => button.textContent === '日常爱好')!;
   await act(async () => favorite.click());
-  expect(host.querySelectorAll('.resource-card')).toHaveLength(3);
+  expect(host.querySelectorAll('.resource-card')).toHaveLength(1);
   expect(window.location.search).toBe('?kind=favorite');
 });
 test('an empty search can be cleared to restore all recommendations', async () => {
