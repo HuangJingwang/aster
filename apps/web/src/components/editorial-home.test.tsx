@@ -99,17 +99,23 @@ test('flagship projects ship verified OG preview assets and concise 4-tag stack'
   expect(existsSync(join(process.cwd(), 'public', voiceLab!.coverImageUrl!.replace(/^\//, '')))).toBe(true);
 });
 
-test('homepage renders editorial 2D article covers and Linear-style Macro UI project visuals', () => {
+test('homepage renders warm living two-column stream, daily fragments, and light craft project cards', () => {
   const css = readFileSync(join(process.cwd(), 'src/app/styles/home-features.css'), 'utf8');
-  expect(css).toContain('.home-writing-spread');
+  expect(css).toContain('.home-living-layout');
   expect(css).toContain('.home-writing-index');
   expect(css).toContain('.home-works-grid');
+  expect(css).toContain('.home-daily-rail');
   expect(css).not.toMatch(/flex:\s*1\s+1\s+0/);
-  const html = renderToStaticMarkup(<EditorialHome articles={[{ id: 'a1', slug: 'a1', title: 'Test', type: 'post', status: 'published', visibility: 'public', publishedAt: '2026-12-27' }]} projects={[]} />);
-  expect(html).toContain('work-macro--benchmark');
-  expect(html).toContain('work-macro--lab');
-  expect(html).toContain('work-macro--harness');
-  expect(html).toContain('work-macro--wiki');
+  const html = renderToStaticMarkup(
+    <EditorialHome
+      articles={[{ id: 'a1', slug: 'a1', title: 'Test', type: 'post', status: 'published', visibility: 'public', publishedAt: '2026-12-27' }]}
+      projects={[]}
+    />,
+  );
+  expect(html).toContain('home-daily-rail');
+  expect(html).toContain('赵雷《署前街少年》');
+  expect(html).toContain('home-work-tile');
+  expect(html).toContain('/projects/qq-fish');
   for (const cover of [
     'images/personal-llm-wiki-design/cover.svg',
     'images/agentic-self-heal-harness-design/cover.svg',

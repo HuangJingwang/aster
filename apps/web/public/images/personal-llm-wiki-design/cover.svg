@@ -1,112 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" fill="none" role="img" aria-label="个人知识编译引擎：深青绿版画底色上散落卡片穿过几何拱门汇聚为金色知识星图">
-  <defs>
-    <filter id="riso-grain" x="0%" y="0%" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" seed="11" result="noise"/>
-      <feColorMatrix type="saturate" values="0" in="noise" result="mono"/>
-      <feComponentTransfer in="mono" result="soft">
-        <feFuncA type="linear" slope="0.06"/>
-      </feComponentTransfer>
-      <feBlend mode="overlay" in="SourceGraphic" in2="soft"/>
-    </filter>
-    <radialGradient id="wiki-glow" cx="68%" cy="50%" r="44%">
-      <stop offset="0%" stop-color="#255A56" stop-opacity="0.72"/>
-      <stop offset="100%" stop-color="#112E2D" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="arch-cream" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#F6F0E4"/>
-      <stop offset="100%" stop-color="#E7DEC9"/>
-    </linearGradient>
-    <linearGradient id="ochre-band" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#EBB253"/>
-      <stop offset="100%" stop-color="#D4882E"/>
-    </linearGradient>
-  </defs>
-
-  <!-- Deep forest-teal editorial print backdrop -->
-  <rect width="960" height="600" fill="#112E2D"/>
-  <rect width="960" height="600" fill="url(#wiki-glow)"/>
-
-  <!-- Subtle architectural drafting hairlines -->
-  <g stroke="#F4EFE6" stroke-opacity="0.075" stroke-width="1">
-    <path d="M96 0V600M240 0V600M384 0V600M528 0V600M672 0V600M816 0V600"/>
-    <path d="M0 120H960M0 240H960M0 360H960M0 480H960"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" fill="none" role="img" aria-label="个人知识编译引擎插图：纸页散落卡片经细墨线汇聚为轻量知识图谱">
+  <!-- Soft warm book-page paper background (zero heavy color block) -->
+  <rect width="640" height="400" fill="#FAF8F3"/>
+  <!-- Whisper-light notebook dot grid -->
+  <g fill="#2C3540" fill-opacity="0.09">
+    <circle cx="80" cy="70" r="1.5"/><circle cx="160" cy="70" r="1.5"/><circle cx="240" cy="70" r="1.5"/><circle cx="320" cy="70" r="1.5"/><circle cx="400" cy="70" r="1.5"/><circle cx="480" cy="70" r="1.5"/><circle cx="560" cy="70" r="1.5"/>
+    <circle cx="80" cy="150" r="1.5"/><circle cx="160" cy="150" r="1.5"/><circle cx="240" cy="150" r="1.5"/><circle cx="320" cy="150" r="1.5"/><circle cx="400" cy="150" r="1.5"/><circle cx="480" cy="150" r="1.5"/><circle cx="560" cy="150" r="1.5"/>
+    <circle cx="80" cy="230" r="1.5"/><circle cx="160" cy="230" r="1.5"/><circle cx="240" cy="230" r="1.5"/><circle cx="320" cy="230" r="1.5"/><circle cx="400" cy="230" r="1.5"/><circle cx="480" cy="230" r="1.5"/><circle cx="560" cy="230" r="1.5"/>
+    <circle cx="80" cy="310" r="1.5"/><circle cx="160" cy="310" r="1.5"/><circle cx="240" cy="310" r="1.5"/><circle cx="320" cy="310" r="1.5"/><circle cx="400" cy="310" r="1.5"/><circle cx="480" cy="310" r="1.5"/><circle cx="560" cy="310" r="1.5"/>
   </g>
 
-  <!-- Left zone: scattered archival note fragments drifting toward the compiler arch -->
-  <g transform="translate(88, 128) rotate(-8)">
-    <rect width="128" height="72" rx="6" fill="#F4EFE6" fill-opacity="0.92"/>
-    <rect x="16" y="18" width="54" height="6" rx="3" fill="#112E2D" fill-opacity="0.32"/>
-    <rect x="16" y="34" width="90" height="5" rx="2.5" fill="#112E2D" fill-opacity="0.18"/>
-    <rect x="16" y="48" width="68" height="5" rx="2.5" fill="#112E2D" fill-opacity="0.14"/>
-  </g>
-  <g transform="translate(116, 256) rotate(4)">
-    <rect width="136" height="74" rx="6" fill="url(#ochre-band)"/>
-    <rect x="18" y="20" width="64" height="6" rx="3" fill="#112E2D" fill-opacity="0.4"/>
-    <rect x="18" y="36" width="96" height="5" rx="2.5" fill="#112E2D" fill-opacity="0.22"/>
-    <rect x="18" y="50" width="58" height="5" rx="2.5" fill="#112E2D" fill-opacity="0.16"/>
-  </g>
-  <g transform="translate(92, 396) rotate(-5)">
-    <rect width="124" height="68" rx="6" fill="#D56241"/>
-    <rect x="16" y="18" width="56" height="6" rx="3" fill="#F6F0E4" fill-opacity="0.72"/>
-    <rect x="16" y="34" width="84" height="5" rx="2.5" fill="#F6F0E4" fill-opacity="0.42"/>
-    <rect x="16" y="47" width="62" height="5" rx="2.5" fill="#F6F0E4" fill-opacity="0.28"/>
-  </g>
-
-  <!-- Flowing compilation trajectories converging through the geometric arch -->
-  <g fill="none" stroke-linecap="round">
-    <path d="M214 166 C296 166 322 252 404 286" stroke="#F4EFE6" stroke-opacity="0.55" stroke-width="2.2" stroke-dasharray="5 7"/>
-    <path d="M250 296 C312 296 344 300 404 300" stroke="#EBB253" stroke-opacity="0.88" stroke-width="2.8"/>
-    <path d="M216 426 C298 426 324 348 404 314" stroke="#E07250" stroke-opacity="0.78" stroke-width="2.2" stroke-dasharray="5 7"/>
-  </g>
-
-  <!-- Center Anthropic-style modernist offset geometric arch / compiler prism -->
-  <g>
-    <path d="M356 492 V264 A118 118 0 0 1 474 146 H490 V492 Z" fill="#1E4B48"/>
-    <path d="M388 492 V276 A92 92 0 0 1 480 184 V492 Z" fill="url(#arch-cream)"/>
-    <path d="M480 184 A92 92 0 0 1 572 276 V492 H480 Z" fill="#183F3D" stroke="#F4EFE6" stroke-opacity="0.22" stroke-width="1.5"/>
-    <!-- Vertical axis registration line -->
-    <line x1="480" y1="86" x2="480" y2="528" stroke="#EBB253" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="4 6"/>
-  </g>
-
-  <!-- Right zone: harmonic compiled knowledge constellation -->
-  <g transform="translate(664, 300)">
-    <!-- Outer concentric editorial arcs -->
-    <circle r="196" stroke="#F4EFE6" stroke-opacity="0.14" stroke-width="1.5"/>
-    <circle r="136" stroke="#EBB253" stroke-opacity="0.34" stroke-width="1.5" stroke-dasharray="6 8"/>
-    <circle r="76" stroke="#F4EFE6" stroke-opacity="0.24" stroke-width="1.5"/>
-    <!-- Offset Bauhaus half-circle accent -->
-    <path d="M0 -136 A136 136 0 0 1 136 0 H0 Z" fill="#EBB253" fill-opacity="0.12"/>
-    <path d="M0 136 A136 136 0 0 1 -136 0 H0 Z" fill="#D56241" fill-opacity="0.14"/>
-
-    <!-- Bidirectional graph chords -->
-    <g stroke-width="2.2" stroke-linecap="round">
-      <line x1="0" y1="0" x2="-96" y2="-96" stroke="#F4EFE6" stroke-opacity="0.72"/>
-      <line x1="0" y1="0" x2="118" y2="-68" stroke="#EBB253"/>
-      <line x1="0" y1="0" x2="128" y2="52" stroke="#F4EFE6" stroke-opacity="0.68"/>
-      <line x1="0" y1="0" x2="-34" y2="132" stroke="#E07250"/>
-      <line x1="0" y1="0" x2="-142" y2="12" stroke="#62B6AA"/>
-      <line x1="-96" y1="-96" x2="118" y2="-68" stroke="#F4EFE6" stroke-opacity="0.32" stroke-dasharray="4 6"/>
-      <line x1="118" y1="-68" x2="128" y2="52" stroke="#EBB253" stroke-opacity="0.5"/>
-      <line x1="128" y1="52" x2="-34" y2="132" stroke="#F4EFE6" stroke-opacity="0.32" stroke-dasharray="4 6"/>
-      <line x1="-34" y1="132" x2="-142" y2="12" stroke="#62B6AA" stroke-opacity="0.55"/>
+  <!-- Left: three delicate loose index cards -->
+  <g stroke="#2B3440" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(88, 98) rotate(-6)">
+      <rect width="98" height="58" rx="8" fill="#FFFFFF"/>
+      <line x1="16" y1="20" x2="54" y2="20" stroke="#4F6D9A" stroke-width="2.2"/>
+      <line x1="16" y1="33" x2="76" y2="33" stroke-opacity="0.35"/>
+      <line x1="16" y1="43" x2="62" y2="43" stroke-opacity="0.25"/>
     </g>
-
-    <!-- Nodes: central compiled hub + typed satellite nodes -->
-    <circle cx="0" cy="0" r="28" fill="#F4EFE6"/>
-    <circle cx="0" cy="0" r="11" fill="#112E2D"/>
-    <circle cx="-96" cy="-96" r="16" fill="#EBB253"/>
-    <circle cx="118" cy="-68" r="20" fill="#F4EFE6"/>
-    <circle cx="118" cy="-68" r="8" fill="#D56241"/>
-    <circle cx="128" cy="52" r="14" fill="#62B6AA"/>
-    <circle cx="-34" cy="132" r="18" fill="#D56241"/>
-    <circle cx="-142" cy="12" r="13" fill="#F4EFE6" stroke="#112E2D" stroke-width="4"/>
+    <g transform="translate(106, 178) rotate(3)">
+      <rect width="102" height="58" rx="8" fill="#FFFBF2"/>
+      <line x1="16" y1="20" x2="60" y2="20" stroke="#C86A4B" stroke-width="2.2"/>
+      <line x1="16" y1="33" x2="80" y2="33" stroke-opacity="0.35"/>
+      <line x1="16" y1="43" x2="58" y2="43" stroke-opacity="0.25"/>
+    </g>
+    <g transform="translate(92, 260) rotate(-3)">
+      <rect width="96" height="54" rx="8" fill="#FFFFFF"/>
+      <line x1="16" y1="19" x2="50" y2="19" stroke="#3F7E6A" stroke-width="2.2"/>
+      <line x1="16" y1="32" x2="72" y2="32" stroke-opacity="0.35"/>
+    </g>
   </g>
 
-  <!-- Minimal corner registration ticks (editorial print aesthetic, zero text) -->
-  <g stroke="#F4EFE6" stroke-opacity="0.32" stroke-width="1.5">
-    <path d="M36 46V36H46M924 46V36H914M36 554V564H46M924 554V564H914"/>
+  <!-- Gentle dashed linking curves into knowledge graph -->
+  <g stroke-width="1.8" stroke-linecap="round" fill="none">
+    <path d="M192 126 C252 126 276 176 346 196" stroke="#4F6D9A" stroke-opacity="0.6" stroke-dasharray="4 6"/>
+    <path d="M210 208 C264 208 292 204 346 204" stroke="#2B3440" stroke-opacity="0.55"/>
+    <path d="M192 286 C254 286 278 228 346 212" stroke="#3F7E6A" stroke-opacity="0.6" stroke-dasharray="4 6"/>
   </g>
 
-  <!-- Subtle print grain overlay -->
-  <rect width="960" height="600" fill="transparent" filter="url(#riso-grain)"/>
+  <!-- Right: light airy bidirectional knowledge graph on paper -->
+  <g transform="translate(432, 204)">
+    <circle r="118" stroke="#2B3440" stroke-opacity="0.1" stroke-width="1.4"/>
+    <circle r="72" stroke="#4F6D9A" stroke-opacity="0.2" stroke-width="1.3" stroke-dasharray="4 6"/>
+    <g stroke="#2B3440" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round">
+      <line x1="0" y1="0" x2="-62" y2="-66"/>
+      <line x1="0" y1="0" x2="78" y2="-48"/>
+      <line x1="0" y1="0" x2="88" y2="38"/>
+      <line x1="0" y1="0" x2="-24" y2="86"/>
+      <line x1="-62" y1="-66" x2="78" y2="-48" stroke-dasharray="3 5" stroke-opacity="0.32"/>
+      <line x1="78" y1="-48" x2="88" y2="38" stroke-dasharray="3 5" stroke-opacity="0.32"/>
+      <line x1="88" y1="38" x2="-24" y2="86" stroke-dasharray="3 5" stroke-opacity="0.32"/>
+    </g>
+    <!-- Delicate ink-outlined nodes with soft muted spot fills -->
+    <circle cx="0" cy="0" r="22" fill="#FFFFFF" stroke="#2B3440" stroke-width="2.4"/>
+    <circle cx="0" cy="0" r="7" fill="#4F6D9A"/>
+    <circle cx="-62" cy="-66" r="12" fill="#F2E2CE" stroke="#C86A4B" stroke-width="2"/>
+    <circle cx="78" cy="-48" r="14" fill="#E3EEF9" stroke="#4F6D9A" stroke-width="2"/>
+    <circle cx="88" cy="38" r="11" fill="#E0F1EB" stroke="#3F7E6A" stroke-width="2"/>
+    <circle cx="-24" cy="86" r="13" fill="#FFFFFF" stroke="#2B3440" stroke-width="2"/>
+    <circle cx="-24" cy="86" r="4" fill="#C86A4B"/>
+  </g>
 </svg>

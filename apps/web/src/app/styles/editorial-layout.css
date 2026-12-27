@@ -27,6 +27,9 @@
 :root[data-theme] .journal-shell .writing-collection .posts-archive-item:not(:has(img)) { grid-template-columns: 64px minmax(0, 1fr); grid-template-areas: 'date title' 'date excerpt' 'date tags'; }
 :root[data-theme] .journal-shell .posts-archive-item__cover-preview { background: var(--journal-surface); border: 1px solid var(--journal-line); }
 :root[data-theme='summer-night'] .journal-shell .writing-collection .posts-archive-item__cover-preview img[src*="/images/voice-ai-and-voice-agents-primer/"][src$=".svg"],
+:root[data-theme='summer-night'] .journal-shell img[src*="/images/personal-llm-wiki-design/"][src$=".svg"],
+:root[data-theme='summer-night'] .journal-shell img[src*="/images/agentic-self-heal-harness-design/"][src$=".svg"],
+:root[data-theme='summer-night'] .journal-shell img[src*="/images/mina-agent-architecture/"][src$=".svg"],
 :root[data-theme='summer-night'] .journal-shell img[src*="/images/projects/"][src$=".svg"] {
   filter: invert(.89) hue-rotate(180deg) saturate(.95) contrast(.96);
 }
