@@ -12,7 +12,7 @@ import { WorkMacroVisual, type WorkMacroSlug } from './WorkMacroVisual';
 
 function buildHomeEntries(hasNotes: boolean) {
   return [
-    { href: '/moments', label: '推荐分享', description: '挑出来的工具、网站与开源项目', icon: Bookmark },
+    { href: '/moments', label: '推荐分享', description: '收藏的工具、网站，还有喜欢的歌和剧', icon: Bookmark },
     hasNotes
       ? { href: '/notes', label: '笔记', description: '零散想法与顺手记下的片段', icon: Layers }
       : { href: '/series', label: '专题', description: '按主题连贯读完一个长期系列', icon: Layers },
@@ -94,7 +94,7 @@ export function EditorialHome({
         <div className="editorial-hero__intro">
           <p>你好，我是 Aster.H。</p>
           <p>
-            写代码，也认真把做过的事记下来。这段时间主要在折腾实时语音交互、Coding Agent 的工程边界，顺手也做点自己天天用得上的小作品。
+            平时写代码，下班和朋友打游戏。这里记下做过的事，也留一点自己真正想说的话。
           </p>
           <div className="editorial-hero__actions">
             <Link className="editorial-action" href="/posts">开始阅读 <ArrowRight size={16} aria-hidden="true" /></Link>
@@ -122,9 +122,12 @@ export function EditorialHome({
       <div className="home-section-head">
         <div className="home-section-head__copy">
           <h2 id="latest-title">最近写作</h2>
-          <p>工程实践、系统拆解与双周观察</p>
+          <p>写过的文章，有技术，也有随想</p>
         </div>
-        <Link href="/posts">全部文章 <ArrowUpRight size={15} aria-hidden="true" /></Link>
+        <div className="home-section-head__links">
+          {leadArticle ? <Link href="/posts?authorship=human">只看手写</Link> : null}
+          <Link href="/posts">全部文章 <ArrowUpRight size={15} aria-hidden="true" /></Link>
+        </div>
       </div>
 
       {leadArticle ? (
@@ -145,7 +148,7 @@ export function EditorialHome({
       <div className="home-section-head">
         <div className="home-section-head__copy">
           <h2 id="projects-title">做的几个作品</h2>
-          <p>能直接点开体验的评测榜、推演沙箱与开源小件</p>
+          <p>顺手做出来的一些小东西</p>
         </div>
         <Link href="/projects">全部项目 <ArrowUpRight size={15} aria-hidden="true" /></Link>
       </div>

@@ -43,7 +43,7 @@ describe('recommended share page', () => {
     const data = readSource('src/lib/recommended-shares.ts');
 
     expect(page).toContain("title: '推荐分享'");
-    expect(page).toContain("description: '收藏常用工具、灵感网站、组件库和学习资源。'");
+    expect(page).toContain("description: '收藏常用工具、开源项目、学习资料，也放几样平时喜欢的歌、剧和游戏。'");
     expect(page).toContain('<RecommendedShareGrid resources={recommendedShares} />');
     expect(page).not.toContain('loadSiteContent');
     expect(page).not.toContain('<ContentCard');
@@ -53,7 +53,7 @@ describe('recommended share page', () => {
     expect(grid).toContain('没有找到相关资源');
     expect(grid).toContain('RecommendationCard');
 
-    expect(categoryOrder).toEqual(['全部', '开源项目', 'AI Coding', '前端审美', '工程流程', 'AI 学习', '技术社区']);
+    expect(categoryOrder).toEqual(['全部', '日常爱好', '开源项目', 'AI Coding', '前端审美', '工程流程', 'AI 学习', '技术社区']);
     expect(recommendedShares.map((resource) => resource.name)).toEqual([
       'Superpowers',
       'Matt Pocock Skills',
@@ -76,6 +76,9 @@ describe('recommended share page', () => {
       'LINUX DO',
       '小林面试笔记',
       'Agent知识库这些年：从Rag到OKF0.2',
+      '赵雷《署前街少年》',
+      '《权力的游戏》',
+      '《英雄联盟》',
     ]);
     expect(recommendedShares.map((resource) => [resource.name, resource.avatarSrc, resource.avatarAlt])).toEqual([
       ['Superpowers', '/images/recommended-shares/superpowers-avatar.jpg', 'Superpowers GitHub 项目图标'],
@@ -107,6 +110,9 @@ describe('recommended share page', () => {
       ['LINUX DO', '/images/recommended-shares/linux-do-logo.svg', 'LINUX DO 网站图标'],
       ['小林面试笔记', '/images/recommended-shares/xiaolinnote-logo.png', '小林面试笔记图标'],
       ['Agent知识库这些年：从Rag到OKF0.2', undefined, undefined],
+      ['赵雷《署前街少年》', undefined, undefined],
+      ['《权力的游戏》', undefined, undefined],
+      ['《英雄联盟》', undefined, undefined],
     ]);
     expect(
       recommendedShares
@@ -342,8 +348,10 @@ describe('recommended share page', () => {
     const grid = readSource('src/components/RecommendedShareGrid.tsx');
 
     expect(card).toContain("article: '转载文章'");
+    expect(card).toContain("favorite: '日常爱好'");
     expect(card).toContain('resource.attribution');
     expect(grid).toContain("{ value: 'article', label: '转载文章' }");
+    expect(grid).toContain("{ value: 'favorite', label: '日常爱好' }");
   });
 
   test('styles the share page with separate light and dark themes from the YYsuni reference layout', () => {

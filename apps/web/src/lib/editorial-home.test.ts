@@ -14,6 +14,29 @@ describe('editorial home preserves content boundaries', () => {
     expect(items).toHaveLength(13);
     expect(model.articles.some(item => ['draft', 'private'].includes(item.id))).toBe(false);
   });
+  test('reserves a slot in the homepage writing spread for the latest hand-written article when top five are all AI-labeled', () => {
+    const aiPosts: SiteContentItem[] = Array.from({ length: 5 }, (_, index) => ({
+      id: `ai-${index}`,
+      slug: `ai-${index}`,
+      title: `AI 文章 ${index}`,
+      type: 'post',
+      status: 'published',
+      visibility: 'public',
+      authorship: 'ai-generated',
+      publishedAt: `2026-12-2${index}`,
+    }));
+    const humanPost: SiteContentItem = {
+      id: 'human-1',
+      slug: 'human-1',
+      title: '手写随笔',
+      type: 'post',
+      status: 'published',
+      visibility: 'public',
+      publishedAt: '2026-06-14',
+    };
+    const model = selectEditorialHome([...aiPosts, humanPost]);
+    expect(model.articles.map(item => item.id)).toEqual(['ai-4', 'ai-3', 'ai-2', 'ai-1', 'human-1']);
+  });
   test('empty collections remain empty', () => expect(selectEditorialHome([])).toEqual({ articles: [], projects: [], hasNotes: false }));
   test('treats video articles as ordinary articles, with no separate feature', () => {
     const video: SiteContentItem = { id: 'moment-mina-meeting-video', slug: 'mina-meeting-video', title: 'Mina 会议视频', type: 'post', status: 'published', visibility: 'public', publishedAt: '2026-11-12' };
@@ -32,16 +55,17 @@ describe('editorial home preserves content boundaries', () => {
 });
 
 describe('recommendation directory', () => {
-  test('preserves recommendations and differentiates websites, open source, and reposted articles', () => {
-    expect(filterRecommendations(recommendedShares, '', '全部', 'all')).toHaveLength(21);
+  test('preserves recommendations and differentiates websites, open source, reposted articles, and favorites', () => {
+    expect(filterRecommendations(recommendedShares, '', '全部', 'all')).toHaveLength(24);
     expect(recommendedShares.filter(item => getRecommendationKind(item) === 'website')).toHaveLength(6);
     expect(filterRecommendations(recommendedShares, '', '全部', 'opensource')).toHaveLength(14);
     expect(filterRecommendations(recommendedShares, '', '全部', 'article').map(item => item.name)).toEqual(['Agent知识库这些年：从Rag到OKF0.2']);
+    expect(filterRecommendations(recommendedShares, '', '全部', 'favorite').map(item => item.name)).toEqual(['赵雷《署前街少年》', '《权力的游戏》', '《英雄联盟》']);
   });
   test('combines kind, category and case-insensitive search without mutating the source', () => {
     expect(filterRecommendations(recommendedShares, ' REACT ', '前端审美', 'website').map(item => item.name)).toContain('React Bits');
     expect(filterRecommendations(recommendedShares, 'react', '全部', 'opensource')).toEqual([]);
     expect(filterRecommendations(recommendedShares, '不存在的资源', '全部', 'all')).toEqual([]);
-    expect(recommendedShares).toHaveLength(21);
+    expect(recommendedShares).toHaveLength(24);
   });
 });

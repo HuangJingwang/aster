@@ -1,4 +1,4 @@
-export type RecommendedShareKind = 'website' | 'opensource' | 'article';
+export type RecommendedShareKind = 'website' | 'opensource' | 'article' | 'favorite';
 
 export interface RecommendedShare {
   name: string;
@@ -14,7 +14,7 @@ export interface RecommendedShare {
   attribution?: string;
 }
 
-export const categoryOrder = ['全部', '开源项目', 'AI Coding', '前端审美', '工程流程', 'AI 学习', '技术社区'];
+export const categoryOrder = ['全部', '日常爱好', '开源项目', 'AI Coding', '前端审美', '工程流程', 'AI 学习', '技术社区'];
 
 export function getRecommendedShareStars(githubStars: number) {
   if (githubStars >= 10000) {
@@ -243,6 +243,36 @@ export const recommendedShares: RecommendedShare[] = [
     tags: ['AI 学习', '工程流程'],
     kind: 'article',
     attribution: '转载自抖音，原作者：波与粒子皆存',
+    stars: 5,
+  },
+  {
+    name: '赵雷《署前街少年》',
+    url: 'https://music.apple.com/us/album/%E5%B0%8F%E8%A1%8C%E8%BF%B9/1722409787?i=1722409795',
+    logo: '雷',
+    description: '平时常听的一张专辑，尤其是《小行迹》。',
+    tags: ['日常爱好'],
+    kind: 'favorite',
+    attribution: '专辑 · 包含《小行迹》《我记得》等',
+    stars: 5,
+  },
+  {
+    name: '《权力的游戏》',
+    url: 'https://www.imdb.com/title/tt0944947/',
+    logo: '权',
+    description: '刷过不止一遍的剧，连写 Shell 笔记的时候都在顺手安利。',
+    tags: ['日常爱好'],
+    kind: 'favorite',
+    attribution: '剧集 · HBO',
+    stars: 5,
+  },
+  {
+    name: '《英雄联盟》',
+    url: 'https://lol.qq.com/',
+    logo: 'LOL',
+    description: '下班最常和朋友一起玩的游戏。其实玩什么都可以，主要是和朋友在一起。',
+    tags: ['日常爱好'],
+    kind: 'favorite',
+    attribution: '游戏 · 和朋友开黑',
     stars: 5,
   },
 ];

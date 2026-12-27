@@ -5,7 +5,7 @@ import { ContentArchiveActions, ContentArchiveMarkup } from '@/components/Conten
 import { SiteShell } from '@/components/SiteShell';
 import { WritingCollectionFeature } from '@/components/WritingCollectionFeature';
 import { SortableContentArchive, type SortableArchiveGroup } from '@/components/SortableContentArchive';
-import { getContentHref, getContentTaxonomyLinkGroups, type SiteContentItem } from '@/lib/content';
+import { getContentHref, getContentTaxonomyLinkGroups, isAiAuthorship, type SiteContentItem } from '@/lib/content';
 import { getContentCover } from '@/lib/content-cover';
 import { loadPublicPageMetadata } from '@/lib/page-metadata';
 import { loadSiteContent } from '@/lib/public-content';
@@ -29,8 +29,7 @@ export default async function PostsPage() {
     ? [{ year: '热门', headingLabel: '按热度排序', items: popularPosts.map(toArchiveItem) }]
     : [];
   const spotlightPost =
-    latestPosts.find((post) => post.slug === 'voice-model-comparison-20261227') ??
-    latestPosts[1] ??
+    latestPosts.find((post) => !isAiAuthorship(post.authorship)) ??
     latestPosts[0];
   const hasNotes = publicNotes.length > 0;
 

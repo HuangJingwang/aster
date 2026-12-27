@@ -11,6 +11,7 @@ const recommendationKindLabels = {
   website: '网站',
   opensource: '开源项目',
   article: '转载文章',
+  favorite: '日常爱好',
 } as const;
 
 export function RecommendationCard({ resource, animated = false, index = 0 }: { resource: RecommendedShare; animated?: boolean; index?: number }) {

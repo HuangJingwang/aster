@@ -16,7 +16,7 @@ beforeEach(() => {
 afterEach(async () => { await act(async () => root.unmount()); host.remove(); vi.unstubAllGlobals(); });
 test('resource type filters update real links and the shareable URL, and popstate restores them', async () => {
   await act(async () => root.render(<RecommendedShareGrid resources={recommendedShares} />));
-  expect(host.querySelectorAll('.resource-card')).toHaveLength(21);
+  expect(host.querySelectorAll('.resource-card')).toHaveLength(recommendedShares.length);
   const website = [...host.querySelectorAll<HTMLButtonElement>('.resource-kind-filter button')].find(button => button.textContent === '网站')!;
   await act(async () => website.click());
   expect(host.querySelectorAll('.resource-card')).toHaveLength(6);
@@ -38,12 +38,17 @@ test('resource type filters update real links and the shareable URL, and popstat
   expect(host.querySelectorAll('.resource-card')).toHaveLength(1);
   expect(host.querySelector('.resource-card')?.getAttribute('href')).toBe('https://www.douyin.com/article/7679728760388311921');
   expect(window.location.search).toBe('?kind=article');
+
+  const favorite = [...host.querySelectorAll<HTMLButtonElement>('.resource-kind-filter button')].find(button => button.textContent === '日常爱好')!;
+  await act(async () => favorite.click());
+  expect(host.querySelectorAll('.resource-card')).toHaveLength(3);
+  expect(window.location.search).toBe('?kind=favorite');
 });
 test('an empty search can be cleared to restore all recommendations', async () => {
   window.history.replaceState(null, '', '/moments?q=nonexistent-resource');
   await act(async () => root.render(<RecommendedShareGrid resources={recommendedShares} />));
   expect(host.querySelectorAll('.resource-card')).toHaveLength(0);
   await act(async () => host.querySelector<HTMLButtonElement>('.editorial-empty button')!.click());
-  expect(host.querySelectorAll('.resource-card')).toHaveLength(21);
+  expect(host.querySelectorAll('.resource-card')).toHaveLength(recommendedShares.length);
   expect(window.location.search).toBe('');
 });

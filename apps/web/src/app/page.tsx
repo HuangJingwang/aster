@@ -12,7 +12,7 @@ import './styles/home-features.css';
 
 export const metadata: Metadata = {
   title: 'Aster · Aster.H 的个人博客',
-  description: '文章、推荐分享与个人项目。Aster.H 的个人内容平台。',
+  description: '平时写代码，下班和朋友打游戏。Aster.H 的文章、小项目与推荐分享。',
   alternates: { canonical: '/' },
   robots: { index: true, follow: true },
 };
