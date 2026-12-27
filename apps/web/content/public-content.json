@@ -1,5 +1,50 @@
 [
   {
+    "id": "project-agentic-self-heal-harness",
+    "title": "Agentic Self-Heal Harness",
+    "type": "project",
+    "status": "published",
+    "visibility": "public",
+    "publishedAt": "2026-12-27",
+    "updatedAt": "2026-12-27",
+    "summary": "零第三方核心依赖的 Agentic 工程自愈框架：将确定性验证、不可变脱敏证据归档、故障指纹归因、隔离 Git Worktree 修复与 4 层防循环熔断账本收口成可复用闭环。",
+    "bodyMarkdown": "把工程自愈从「出了报错就让 AI 直接改主分支」变成可审计、可回滚、防烧 Token 的确定性流水线。\n\n## 为什么做这个框架\n\n让 Coding Agent 自动修 Bug 并不难，真正难的是**在无人值守场景下控制爆炸半径**：同一条脆弱测试反复失败时会不会无限重试烧光额度？Agent 会不会直接污染 `main` 分支，或者靠删断言把单测“修绿”？修复结束后人工怎么快速看清证据与 Diff？\n\n`agentic-self-heal-harness` 把这套实践抽离成零核心依赖的 Python 3 框架，任何仓库都可以接进自己的验证命令与 Agent 适配器。\n\n## 六阶段闭环设计\n\n1. **Verifier（可插拔验证器）**：内置 `ShellCheck`、`HttpCheck`、`ContractCheck` 与 `LogPatternCheck`，统一捕获退出码、耗时与输出。\n2. **EvidenceStore（不可变证据归档）**：每次运行落盘 `manifest.json`、`checks.json`、`artifacts/` 与 `summary.md`，并在落盘前自动脱敏密钥、Token 与本机路径。\n3. **TriageEngine（确定性指纹与归因）**：对错误输出去除时间戳与行号抖动后生成稳定指纹，区分 `code_bug`、`contract_drift`、`flaky_env`、`config_error` 与 `design_escalation`。\n4. **HealLedger + 4 层 CircuitBreaker（防死循环熔断）**：基于追加式 `events.jsonl` 实时推导 4 层门禁——单指纹重试上限、冷却窗口、全局预算上限与修复后复发升级，触发熔断后直接转 `circuit_broken` / `needs_decision` 停止烧额度。\n5. **WorktreeIsolator（隔离分支与安全护栏）**：每个工单在独立 `git worktree` 与 `autofix/<ticket-id>` 分支执行，强制校验改动文件数、行数上限、禁止路径与禁止净删断言，且绝不触碰主分支。\n6. **AgentDispatcher（多 Agent 适配协议）**：原生提供 Antigravity `ConversationService`、Codex CLI、Claude Code CLI、通用 Shell 命令与离线确定性 Demo 5 种适配器。\n\n## 快速体验\n\n```bash\ngit clone https://github.com/HuangJingwang/agentic-self-heal-harness.git\ncd agentic-self-heal-harness\n\n# 跑完双场景真实 Git Worktree 闭环 Demo（自动修复 + 顽固故障触发熔断）\nPYTHONPATH=src python3 -m self_heal_harness demo run\n\n# 启动零依赖 Studio Web 控制台，在浏览器一键注入故障体验全链路\nPYTHONPATH=src python3 -m self_heal_harness serve --port 8792 --demo-mode\n```\n\n## 仓库与版本\n\n- GitHub 仓库：[HuangJingwang/agentic-self-heal-harness](https://github.com/HuangJingwang/agentic-self-heal-harness)\n- 首个开源版本：`v0.1.0`（MIT License，Python 3.9–3.12 零第三方核心依赖，附 48 项单测与全仓脱敏审计 CI）\n",
+    "sourceType": "original",
+    "slug": "agentic-self-heal-harness",
+    "featured": true,
+    "categories": [
+      "个人项目",
+      "人工智能",
+      "工程效率"
+    ],
+    "tags": [
+      "Agent",
+      "Self-Healing",
+      "Git Worktree",
+      "Python",
+      "开源框架"
+    ],
+    "series": [
+      "Project Archive"
+    ],
+    "project": {
+      "status": "active",
+      "links": {
+        "repository": "https://github.com/HuangJingwang/agentic-self-heal-harness"
+      },
+      "stack": [
+        "Python 3",
+        "Git Worktree",
+        "Zero-Dependency Web UI",
+        "Circuit Breaker",
+        "MIT"
+      ],
+      "startedAt": "2026-12-27"
+    },
+    "viewCount": 0,
+    "likeCount": 0
+  },
+  {
     "id": "video-collector-architecture",
     "title": "AI 会议探索-让 Mina 看懂共享屏幕，定时截个图不就行了？",
     "type": "post",
