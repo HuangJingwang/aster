@@ -5,7 +5,6 @@ import { ArrowUpRight, PenLine } from 'lucide-react';
 import { getContentHref, type SiteContentItem } from '@/lib/content';
 import { getContentCover } from '@/lib/content-cover';
 import { formatArchiveDate } from '@/lib/archive-date';
-import '@fontsource/lxgw-wenkai-tc/400.css';
 
 export function WritingCollectionFeature({ item, kind }: { item?: SiteContentItem; kind: 'posts' | 'notes' }) {
   if (!item) {

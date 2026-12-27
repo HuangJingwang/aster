@@ -1,7 +1,7 @@
 /* Collection entrances only; article readers and the homepage keep their layouts. */
 :root[data-theme] .journal-shell .page-main.writing-collection {
   --writing-paper: var(--journal-surface);
-  --writing-display: 'LXGW WenKai TC', 'PingFang SC', sans-serif;
+  --writing-display: 'Manrope', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
   width: min(1160px, calc(100% - 64px));
   padding-top: 22px;
 }

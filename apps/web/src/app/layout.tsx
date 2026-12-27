@@ -9,7 +9,6 @@ import { loadSiteContent } from '@/lib/public-content';
 import { buildSiteMetadata, resolvePublicSiteUrl } from '@/lib/seo';
 import { loadSiteSettings } from '@/lib/settings-repository';
 import { getThemeInitScript } from '@/lib/site-theme';
-import '@fontsource/lxgw-wenkai-tc/400.css';
 import './styles/base.css';
 import './styles/public.css';
 import './styles/content.css';

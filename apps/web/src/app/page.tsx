@@ -11,7 +11,6 @@ import { loadSiteSettings } from '@/lib/settings-repository';
 import { loadRepositoryStudyDashboard } from '@/lib/study-repository';
 import { formatEditionSpan } from '@/lib/voice-benchmark';
 import { loadVoiceBenchmarkDataset } from '@/lib/voice-benchmark-repository';
-import '@fontsource/lxgw-wenkai-tc/400.css';
 import './styles/home-features.css';
 
 export const metadata: Metadata = {
