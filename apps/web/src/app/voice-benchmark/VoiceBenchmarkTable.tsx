@@ -140,60 +140,7 @@ export function VoiceBenchmarkTable({
             const count = trackCounts[t];
             const isEmpty = t !== 'all' && count === 0;
             const active = track === t;
-            const handleExportCsv = () => {
-    const headers = ['model', 'provider', 'track', 'deployment', 'compositeIndex', 'reasoningBba', 'agenticTask', 'ttfaSec', 'interruptStopSec', 'costUsdPerHour', 'arenaElo'];
-    const escCsv = (val: unknown) => {
-      const s = val === null || val === undefined ? '' : String(val);
-      return /[",\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;
-    };
-    const lines = [
-      headers.join(','),
-      ...filteredEntries.map((e) =>
-        [
-          e.name,
-          e.provider,
-          e.track,
-          e.deployment,
-          e.metrics.compositeIndex,
-          e.metrics.reasoningBba,
-          e.metrics.agenticTask,
-          e.metrics.ttfaSec,
-          e.metrics.interruptStopSec,
-          e.metrics.costUsdPerHour,
-          e.metrics.arenaElo,
-        ]
-          .map(escCsv)
-          .join(','),
-      ),
-    ];
-    const blob = new Blob([lines.join('\n') + '\n'], { type: 'text/csv;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `voice-benchmark-${currentEdition.editionId}-filtered.csv`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-  };
-
-  const renderSortHeader = (key: BenchmarkSortKey, label: string, lowerBetter = false) => {
-    const active = sortKey === key;
-    return (
-      <th className="vb-num" aria-sort={active ? (lowerBetter ? 'ascending' : 'descending') : 'none'}>
-        <button
-          type="button"
-          className={`vb-sort-th${active ? ' is-active' : ''}`}
-          onClick={() => onChangeSortKey(key)}
-        >
-          <span>{label}</span>
-          {active ? (lowerBetter ? <ArrowUp size={12} aria-hidden="true" /> : <ArrowDown size={12} aria-hidden="true" />) : null}
-        </button>
-      </th>
-    );
-  };
-
-  return (
+            return (
               <button
                 key={t}
                 type="button"

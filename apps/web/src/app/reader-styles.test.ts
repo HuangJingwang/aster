@@ -12,7 +12,7 @@ test('desktop reading outline stays inside the article instead of covering the f
   expect(sidebar).toContain('position: sticky;');
   expect(sidebar).toContain('align-self: start;');
   expect(sidebar).not.toContain('position: fixed;');
-  expect(sidebar).toContain('max-height: calc(100svh - 152px);');
+  expect(sidebar).toContain('max-height: calc(100svh - 128px);');
   expect(grid).toContain('display: grid;');
   expect(grid).toContain('grid-template-columns: minmax(0, 1fr) 220px;');
   expect(grid).toContain('width: calc(100% + 268px);');

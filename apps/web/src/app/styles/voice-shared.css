@@ -10,24 +10,24 @@
 }
 
 .v-hero {
-  padding: 6px 0 34px;
+  padding: 2px 0 20px;
   border-bottom: 1px solid var(--journal-line);
   min-width: 0;
   max-width: 100%;
 }
 .v-hero h1 {
-  margin: 10px 0 14px;
-  font: 400 clamp(30px, 4.2vw, 52px) / 1.24 var(--journal-editorial);
-  letter-spacing: 0.025em;
+  margin: 6px 0 8px;
+  font: 400 clamp(26px, 3.3vw, 40px) / 1.22 var(--journal-editorial);
+  letter-spacing: 0.02em;
   color: var(--journal-ink);
-  text-wrap: balance;
+  text-wrap: pretty;
   overflow-wrap: break-word;
 }
 .v-hero__lead {
   margin: 0;
-  max-width: 66ch;
-  font-size: 15px;
-  line-height: 1.9;
+  max-width: 68ch;
+  font-size: 14px;
+  line-height: 1.75;
   color: var(--journal-muted);
   overflow-wrap: break-word;
 }

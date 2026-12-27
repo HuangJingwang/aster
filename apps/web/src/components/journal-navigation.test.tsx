@@ -6,8 +6,11 @@ import { afterEach, beforeEach, expect, test, vi } from 'vitest';
 
 import { PublicPersistentNav } from './PublicPersistentNav';
 
-const location = vi.hoisted(() => ({ pathname: '/posts/a-story' }));
-vi.mock('next/navigation', () => ({ usePathname: () => location.pathname }));
+const location = vi.hoisted(() => ({ pathname: '/posts/a-story', push: vi.fn() }));
+vi.mock('next/navigation', () => ({
+  usePathname: () => location.pathname,
+  useRouter: () => ({ push: location.push }),
+}));
 let host: HTMLDivElement;
 let root: Root;
 beforeEach(() => {
@@ -34,7 +37,7 @@ test('home and reader routes share five link destinations and keyboard navigatio
   await render();
   const dock = host.querySelector('nav[aria-label="快捷导航"]')!;
   const links = [...dock.querySelectorAll<HTMLAnchorElement>('a')];
-  expect(links.map(link => link.getAttribute('href'))).toEqual(['/', '/posts', '/projects', '/moments', '/search']);
+  expect(links.map(link => link.getAttribute('href'))).toEqual(['/', '/posts', '/projects', '/voice-benchmark', '/search']);
   expect(links[0]!.getAttribute('aria-current')).toBe('page');
   links[0]!.focus();
   await act(async () => links[0]!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true })));
@@ -68,4 +71,16 @@ test('primary navigation and directory menu expose voice-benchmark and voice-lab
   expect(dirLab).not.toBeNull();
   expect(dirBench?.classList.contains('editorial-directory__mobile-only')).toBe(true);
   expect(dirLab?.classList.contains('editorial-directory__mobile-only')).toBe(true);
+});
+
+test('Cmd+K opens the global command palette and Esc closes it', async () => {
+  location.pathname = '/';
+  await render();
+  expect(host.querySelector('[role="dialog"]')).toBeNull();
+  await act(async () => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', metaKey: true, bubbles: true })));
+  expect(host.querySelector('[role="dialog"]')).not.toBeNull();
+  await act(async () => {
+    host.querySelector('[role="dialog"]')?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  });
+  expect(host.querySelector('[role="dialog"]')).toBeNull();
 });

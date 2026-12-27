@@ -57,7 +57,7 @@
      grid column, so it scrolls away before the footer enters its space. */
   :root[data-theme] .journal-shell .page-main.narrow:has(.reader-page.detail-shell--with-toc) { width: min(968px, calc(100% - 64px)); padding-right: 268px; animation: none; }
   :root[data-theme] .journal-shell .reader-page.detail-shell--with-toc .journal-article-grid { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 48px; width: calc(100% + 268px); }
-  :root[data-theme] .journal-shell .reader-page.detail-shell--with-toc .detail-sidebar { position: sticky; top: 120px; align-self: start; display: flex; flex-direction: column; width: 220px; max-height: calc(100svh - 152px); overflow: hidden; }
+  :root[data-theme] .journal-shell .reader-page.detail-shell--with-toc .detail-sidebar { position: sticky; top: 96px; align-self: start; display: flex; flex-direction: column; width: 220px; max-height: calc(100svh - 128px); overflow: hidden; }
   :root[data-theme] .journal-shell .reader-page .journal-mobile-toc { display: none; }
   :root[data-theme] .journal-shell .reader-page .journal-reading-label { flex-shrink: 0; margin-bottom: 18px; font: 12px/1.5 var(--reader-font); color: var(--reader-muted); }
   :root[data-theme] .journal-shell .reader-page .detail-sidebar .detail-toc { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--reader-line) transparent; padding: 0 8px 28px 0; border: 0; -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 28px), transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 28px), transparent 100%); }
@@ -108,13 +108,17 @@ img[src*="/images/voice-ai-and-voice-agents-primer/"][src$=".svg"] { background:
 :root[data-theme] .journal-shell .reader-page .detail .detail__body img[src="/images/voice-ai-and-voice-agents-primer/figure-0100-horizontal.svg"] { max-width: 180px; }
 :root[data-theme] .journal-shell .reader-page .detail .detail__body img[src="/images/voice-ai-and-voice-agents-primer/reachy-mini-line-drawing.png"] { max-width: 320px; }
 :root[data-theme] .journal-shell .reader-page .detail .detail__body p:has(> img) + p:has(> em:only-child) { font-size: 13px; line-height: 1.75; color: var(--reader-muted); text-align: center; margin: 12px 0 28px; }
-:root[data-theme] .journal-shell .reader-page .reader-article-details { margin-top: 32px; padding: 12px 0; border-top: 1px solid var(--reader-line); }
+:root[data-theme] .journal-shell .reader-page .reader-article-footer-bar { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; margin-top: 32px; padding-top: 14px; border-top: 1px solid var(--reader-line); }
+:root[data-theme] .journal-shell .reader-page .reader-article-details { margin-top: 0; padding: 0; border-top: 0; flex: 1; min-width: 200px; }
 :root[data-theme] .journal-shell .reader-page .reader-article-details summary { cursor: pointer; color: var(--reader-muted); font-size: 13px; min-height: 44px; padding: 10px 0; }
+:root[data-theme] .journal-shell .reader-page .reader-share-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; margin-top: 4px; padding: 0 13px; border: 1px solid var(--reader-line); border-radius: 999px; background: transparent; color: var(--reader-muted); font: 12px/1 var(--reader-font); cursor: pointer; white-space: nowrap; transition: border-color .18s, color .18s; }
+:root[data-theme] .journal-shell .reader-page .reader-share-btn:hover,
+:root[data-theme] .journal-shell .reader-page .reader-share-btn.is-copied { border-color: var(--reader-link); color: var(--reader-link); }
 :root[data-theme] .journal-shell .reader-page .journal-article-taxonomy { margin-top: 8px; padding: 0; border: 0; }
 :root[data-theme] .journal-shell .reader-page .adjacent-content { margin-top: 28px; padding-top: 24px; }
 :root[data-theme] .journal-shell .reader-page .adjacent-content__empty { background: transparent; border-style: dashed; opacity: .72; display: flex; align-items: center; }
-:root[data-theme] .journal-shell .reader-page .reader-cover { width: min(100%, 420px); margin: 24px 0 0; }
-:root[data-theme] .journal-shell .reader-page .reader-cover img { display: block; width: 100%; height: auto; max-height: 280px; object-fit: contain; object-position: left center; border-radius: 5px; }
+:root[data-theme] .journal-shell .reader-page .reader-cover { width: min(100%, 440px); margin: 22px 0 0; border: 1px solid var(--reader-line); border-radius: 10px; overflow: hidden; background: var(--reader-soft); }
+:root[data-theme] .journal-shell .reader-page .reader-cover img { display: block; width: 100%; height: auto; max-height: 300px; object-fit: cover; border-radius: 0; }
 :root[data-theme] .journal-shell:has(.reader-page) .journal-footer { max-width: 920px; margin-inline: auto; padding-inline: 24px; }
 @media (max-width: 760px) {
   :root[data-theme] .journal-shell:has(.reader-page) .page-main.narrow { width: calc(100% - 46px); padding-top: 30px; }
@@ -125,6 +129,9 @@ img[src*="/images/voice-ai-and-voice-agents-primer/"][src$=".svg"] { background:
   :root[data-theme] .journal-shell .reader-page .detail .detail__body :is(h1,h2) { font-size: 22px; }
   :root[data-theme] .journal-shell .reader-page .detail .detail__body h3 { font-size: 18px; }
   :root[data-theme] .journal-shell .reader-page .detail .detail__body blockquote { font-size: 15px; padding-left: 16px; }
+  :root[data-theme] .journal-shell .reader-page .detail .detail__body table { -webkit-overflow-scrolling: touch; }
+  :root[data-theme] .journal-shell .reader-page .detail .detail__body :is(th,td) { min-width: 136px; padding: 10px 12px; font-size: 13px; }
+  :root[data-theme] .journal-shell .reader-page .detail .detail__body :is(th:last-child,td:last-child) { min-width: 220px; }
 }
 @media (pointer: coarse) {
   :root[data-theme] .journal-shell .reader-page .markdown-code-block__copy { min-height: 44px; padding-inline: 8px; }

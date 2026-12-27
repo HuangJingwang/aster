@@ -24,7 +24,7 @@
 
 .vb-app {
   display: grid;
-  gap: 44px;
+  gap: 26px;
   min-width: 0;
   max-width: 100%;
 }
@@ -99,8 +99,8 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 20px 20px 20px 20px;
+  gap: 4px;
+  padding: 14px 18px;
   border: 0;
   border-right: 1px solid var(--journal-line);
   border-radius: 0;
@@ -130,20 +130,48 @@
 .vb-notice-banner {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 14px;
-  padding: 14px 18px;
+  gap: 10px 16px;
+  padding: 10px 14px;
   border: 0;
   border-left: 2px solid var(--journal-signal);
   border-radius: 0;
   background: var(--vb-ink-soft);
 }
-.vb-notice-banner__main { display: flex; align-items: flex-start; gap: 11px; flex: 1; min-width: 240px; }
-.vb-notice-icon { flex-shrink: 0; margin-top: 2px; color: var(--journal-signal); }
-.vb-notice-banner__main strong { display: block; font-size: 13px; color: var(--journal-ink); margin-bottom: 4px; }
-.vb-notice-banner__main p { margin: 0; font-size: 13px; line-height: 1.75; color: var(--journal-muted); }
-.vb-notice-suppressed { margin-top: 6px !important; font: 500 11.5px/1.5 var(--journal-mono); color: var(--journal-ink) !important; }
+.vb-notice-details { flex: 1; min-width: 260px; }
+.vb-notice-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 13px;
+  color: var(--journal-ink);
+}
+.vb-notice-summary::-webkit-details-marker { display: none; }
+.vb-notice-icon { flex-shrink: 0; color: var(--journal-signal); }
+.vb-notice-pill {
+  padding: 1px 8px;
+  border: 1px solid var(--journal-line);
+  border-radius: 999px;
+  font: 500 11px/1.4 var(--journal-mono);
+  color: var(--journal-muted);
+}
+.vb-notice-expand {
+  font: 500 11.5px var(--journal-mono);
+  color: var(--journal-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.vb-notice-details[open] .vb-notice-expand { opacity: 0.65; }
+.vb-notice-body {
+  margin: 10px 0 2px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--journal-muted);
+}
 .vb-diff-toggle-btn {
   display: inline-flex;
   align-items: center;
@@ -465,7 +493,7 @@
 }
 .vb-track-tabs button span { font: 10.5px var(--journal-mono); opacity: 0.78; }
 .vb-track-tabs button.is-active { border-color: var(--journal-ink); background: var(--journal-ink); color: var(--journal-bg); }
-.vb-track-tabs button.is-empty, .vb-track-tabs button:disabled { opacity: 0.38; cursor: not-allowed; border-style: dashed; }
+.vb-track-tabs button.is-empty, .vb-track-tabs button:disabled { opacity: 0.56; cursor: not-allowed; border-style: dashed; }
 
 .vb-filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
 .vb-search-box {
@@ -652,7 +680,7 @@
   border-bottom: 1px solid var(--journal-line);
   white-space: nowrap;
 }
-.vb-table tbody td { padding: 14px 12px; border-bottom: 1px solid var(--journal-line); vertical-align: top; }
+.vb-table tbody td { padding: 10px 12px; border-bottom: 1px solid var(--journal-line); vertical-align: top; }
 .vb-table tbody tr:last-child td { border-bottom: 0; }
 .vb-table tbody tr.vb-row:hover { background: var(--vb-ink-soft); }
 .vb-row.is-compared { background: var(--vb-signal-soft); }
@@ -665,16 +693,17 @@
 .vb-delta--bad { color: var(--journal-signal); }
 
 .vb-check-btn {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   display: grid;
   place-items: center;
-  border: 1px solid var(--journal-line);
+  border: 1.5px solid color-mix(in srgb, var(--journal-muted) 65%, transparent);
   border-radius: 4px;
-  background: transparent;
+  background: var(--journal-surface);
   color: var(--journal-bg);
   cursor: pointer;
 }
+.vb-check-btn:hover { border-color: var(--journal-ink); }
 .vb-check-btn.is-checked { border-color: var(--journal-ink); background: var(--journal-ink); }
 .vb-model-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
 .vb-model-title strong { font-size: 14px; font-weight: 600; color: var(--journal-ink); }

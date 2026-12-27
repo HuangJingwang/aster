@@ -18,6 +18,7 @@ import { ViewTracker } from './ViewTracker';
 import { XMindPreviewEnhancer } from './XMindPreviewEnhancer';
 import { ArticleImageLightbox } from './ArticleImageLightbox';
 import { ArticleReadingGuide } from './ArticleReadingGuide';
+import { ArticleShareButton } from './ArticleShareButton';
 
 function isCommentTargetType(type: SiteContentItem['type']): type is CommentTargetType {
   return type === 'post' || type === 'note' || type === 'project';
@@ -39,7 +40,7 @@ export async function ContentDetail({ item, adjacent }: { item: SiteContentItem;
     ? await loadApprovedComments(item.type, item.id)
     : [];
   const { anchored: anchoredComments, regular: regularComments } = splitAnchoredComments(approvedComments);
-  const collection = item.type === 'project' ? { href: '/projects', label: '项目记录' } : item.type === 'note' ? { href: '/notes', label: '笔记' } : item.type === 'moment' ? { href: '/moments', label: '日常' } : { href: '/posts', label: '文章' };
+  const collection = item.type === 'project' ? { href: '/projects', label: '项目记录' } : item.type === 'note' ? { href: '/notes', label: '笔记' } : item.type === 'moment' ? { href: '/moments', label: '推荐分享' } : { href: '/posts', label: '文章' };
   const commentSection = interactionsEnabled && isCommentTargetType(item.type) && canShowComments(item) ? (
     <section className="detail-comments" aria-label="评论" id="comments">
       <h2>评论</h2>
@@ -99,7 +100,8 @@ export async function ContentDetail({ item, adjacent }: { item: SiteContentItem;
             ) : null}
           </div>
         </div>
-        {(item.series?.length || taxonomyGroups.length) ? <details className="reader-article-details"><summary>系列、分类与标签</summary><div className="journal-article-taxonomy">
+        <div className="reader-article-footer-bar">
+          {(item.series?.length || taxonomyGroups.length) ? <details className="reader-article-details"><summary>系列、分类与标签</summary><div className="journal-article-taxonomy">
         {item.series && item.series.length > 0 ? (
           <div className="detail-taxonomy" aria-label="所属系列">
             <span>系列</span>
@@ -121,7 +123,9 @@ export async function ContentDetail({ item, adjacent }: { item: SiteContentItem;
           </div>
         ))}
         </div>
-        </details> : null}
+        </details> : <span />}
+          <ArticleShareButton />
+        </div>
         {adjacent ? (
           <nav className="adjacent-content" aria-label="相邻内容">
             {adjacent.previous ? (

@@ -50,7 +50,7 @@ describe('site shell helpers', () => {
     const shellSource = readFileSync(join(process.cwd(), 'src/components/SiteShell.tsx'), 'utf8');
 
     expect(rootLayoutSource).toContain("import { PublicPersistentNav } from '@/components/PublicPersistentNav';");
-    expect(rootLayoutSource).toContain('<PublicPersistentNav title={settings.profile.title} navItems={navItems} />');
+    expect(rootLayoutSource).toContain('<PublicPersistentNav title={settings.profile.title} navItems={navItems} commandEntries={commandEntries} />');
     expect(persistentNavSource).toContain('EditorialDock');
     expect(persistentNavSource).toContain('pathname={pathname}');
     expect(persistentNavSource).not.toContain("pathname === '/'");

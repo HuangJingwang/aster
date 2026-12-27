@@ -19,13 +19,20 @@ export function ArticleReadingGuide({ headings }: { headings: MarkdownHeading[] 
     function update() {
       frame = 0;
       const bounds = body?.getBoundingClientRect();
+      const docHeight = document.documentElement?.scrollHeight ?? 0;
+      const atDocumentBottom =
+        window.scrollY > 0 &&
+        docHeight > window.innerHeight &&
+        window.scrollY + window.innerHeight >= docHeight - 6;
       if (bounds) {
-        const fraction = Math.min(1, Math.max(0, (120 - bounds.top) / Math.max(1, bounds.height - window.innerHeight + 200)));
+        const rawFraction = Math.min(1, Math.max(0, (120 - bounds.top) / Math.max(1, bounds.height - window.innerHeight + 200)));
+        const fraction = atDocumentBottom ? 1 : rawFraction;
         setPercent(Math.round(fraction * 100));
         if (progress.current) progress.current.style.transform = `scaleX(${fraction})`;
       }
       let active = headings[0]?.slug ?? '';
       elements.forEach((element, index) => { if (element && element.getBoundingClientRect().top <= 155) active = headings[index]!.slug; });
+      if (atDocumentBottom && headings.length > 0) active = headings[headings.length - 1]!.slug;
       setCurrent(active);
     }
     function schedule() { if (!frame) frame = requestAnimationFrame(update); }

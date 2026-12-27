@@ -17,7 +17,7 @@ import { loadSiteContent } from '@/lib/public-content';
 export function generateMetadata() {
   return loadPublicPageMetadata({
     title: '搜索',
-    description: '搜索已发布的文章、日常和项目。',
+    description: '搜索已发布的文章、推荐分享和项目。',
     path: '/search',
   });
 }
@@ -44,7 +44,7 @@ export default async function SearchPage({
         <div className="page-title">
           <p className="eyebrow">站内搜索</p>
           <h1>搜索</h1>
-          <p>搜索已发布的文章、日常和项目。</p>
+          <p>搜索已发布的文章、推荐分享和项目。</p>
         </div>
         <form className="search-form" action="/search" role="search" aria-label="站内搜索">
           <input name="q" type="search" enterKeyHint="search" defaultValue={query} placeholder="输入关键词" aria-label="搜索关键词" />
@@ -108,7 +108,7 @@ export default async function SearchPage({
 const searchScopes: Array<{ label: string; value: SearchContentKind }> = [
   { label: '全部', value: 'all' },
   { label: '文章', value: 'article' },
-  { label: '日常', value: 'moment' },
+  { label: '推荐分享', value: 'moment' },
   { label: '项目', value: 'project' },
 ];
 

@@ -37,7 +37,7 @@ export function RecommendationCard({ resource, animated = false, index = 0 }: { 
     {resource.attribution && <span className="resource-card__attribution">{resource.attribution}</span>}
     <span className="resource-card__description">{resource.description}</span>
     <span className="resource-card__tags">{resource.tags.filter(tag => tag !== '开源项目').map(tag => <span key={tag}>{tag}</span>)}</span>
-    <span className="resource-card__rating">推荐等级 {resource.stars}/5{resource.githubStars != null && <span>GitHub ★ {Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(resource.githubStars)}（缓存）</span>}</span>
+    <span className="resource-card__rating">推荐等级 {resource.stars}/5{resource.githubStars != null && <span>GitHub ★ {Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(resource.githubStars)}</span>}</span>
     <span className="sr-only">（在新标签页打开）</span>
   </motion.a>;
 }

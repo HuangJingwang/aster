@@ -96,10 +96,9 @@ test('project-agentic-self-heal-harness ships a local SVG cover and concise 4-ta
   expect(existsSync(join(process.cwd(), 'public', voiceLab!.coverImageUrl!.replace(/^\//, '')))).toBe(true);
 });
 
-test('mobile homepage project cards never collapse via zero flex-basis and zero min-height', () => {
+test('homepage uses unified Bento craft stage without legacy flex-collapse rules', () => {
   const css = readFileSync(join(process.cwd(), 'src/app/styles/home-features.css'), 'utf8');
-  expect(css).not.toMatch(/\.home-feature-project\s*\{[^}]*flex:\s*1\s+1\s+0/);
-  const mobileBlock = css.slice(css.indexOf('@media (max-width: 767px)'));
-  expect(mobileBlock).toMatch(/\.home-feature-project\s*\{[^}]*flex:\s*0\s+0\s+auto/);
-  expect(mobileBlock).toMatch(/\.home-feature-project\s*\{[^}]*min-height:\s*auto/);
+  expect(css).toContain('.home-bento-grid');
+  expect(css).toContain('.home-writing-list');
+  expect(css).not.toMatch(/flex:\s*1\s+1\s+0/);
 });

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 import { EditorialImage } from '@/components/EditorialImage';
 
 import { SiteShell } from '@/components/SiteShell';
@@ -17,18 +18,95 @@ export function generateMetadata() {
   });
 }
 
+const DISPLAY_LINK_LABELS: Record<string, string> = {
+  Website: '官方网站',
+  GitHub: 'GitHub',
+  Demo: '在线体验',
+  Article: '深度文章',
+};
+
+const FLAGSHIP_PROJECT_SLUGS = new Set([
+  'voice-ai-benchmark',
+  'voice-agent-lab',
+  'agentic-self-heal-harness',
+  'personal-llm-wiki',
+]);
+
 export default async function ProjectsPage() {
   const projects = await loadSiteContent('project');
+  const featured = projects.filter((item) => FLAGSHIP_PROJECT_SLUGS.has(item.slug ?? ''));
+  const others = projects.filter((item) => !FLAGSHIP_PROJECT_SLUGS.has(item.slug ?? ''));
+  const showcaseList = featured.length > 0 ? featured : projects;
 
   return (
     <SiteShell>
       <main className="page-main projects-page">
-        <ReaderReveal className="page-title-row"><div className="page-title"><p className="eyebrow">项目记录</p><h1>个人项目</h1><p>把想法做出来，再把过程留下来。</p></div></ReaderReveal>
-        <div className="projects-page__grid">
-          {projects.map((item, index) => (
-            <ReaderReveal key={item.id} index={index}><ProjectShowcaseCard item={item} /></ReaderReveal>
-          ))}
-        </div>
+        <ReaderReveal className="page-title-row">
+          <div className="page-title">
+            <p className="eyebrow">项目记录</p>
+            <h1>个人项目</h1>
+            <p>把想法做出来，再把过程留下来。</p>
+          </div>
+        </ReaderReveal>
+
+        <section className="projects-section" aria-labelledby="projects-featured-title">
+          <div className="projects-section__head">
+            <h2 id="projects-featured-title">精选代表作</h2>
+            <span>{showcaseList.length} 项主力开源与交互作品</span>
+          </div>
+          <div className="projects-page__grid">
+            {showcaseList.map((item, index) => (
+              <ReaderReveal key={item.id} index={index}><ProjectShowcaseCard item={item} /></ReaderReveal>
+            ))}
+          </div>
+        </section>
+
+        {others.length > 0 && (
+          <section className="projects-archive-section" aria-labelledby="projects-others-title">
+            <div className="projects-section__head">
+              <h2 id="projects-others-title">更多实践与早期项目</h2>
+              <span>{others.length} 项历史与工具探索</span>
+            </div>
+            <ul className="projects-compact-list">
+              {others.map((item) => {
+                const href = getContentHref(item);
+                const tags = getProjectTags(item).slice(0, 3);
+                const links = getProjectLinks(item);
+                const year = new Date(item.publishedAt).getFullYear();
+                return (
+                  <li key={item.id} className="projects-compact-row">
+                    <div className="projects-compact-row__main">
+                      <div className="projects-compact-row__title">
+                        <Link href={href}>{item.title}</Link>
+                        <time dateTime={item.publishedAt}>{Number.isFinite(year) ? year : 'NOW'}</time>
+                      </div>
+                      {item.summary ? <p>{item.summary}</p> : null}
+                      {tags.length > 0 ? (
+                        <div className="projects-compact-row__tags">
+                          {tags.map((tag) => <span key={tag}>{tag}</span>)}
+                        </div>
+                      ) : null}
+                    </div>
+                    <div className="projects-compact-row__actions">
+                      <Link href={href}>详情 <ArrowUpRight size={13} aria-hidden="true" /></Link>
+                      {links.slice(0, 2).map((link) => (
+                        <Link
+                          key={`${item.id}-${link.label}`}
+                          href={link.href}
+                          rel={link.external ? 'noopener noreferrer' : undefined}
+                          target={link.external ? '_blank' : undefined}
+                        >
+                          {DISPLAY_LINK_LABELS[link.label] ?? link.label}
+                          {link.external ? <ArrowUpRight size={13} aria-hidden="true" /> : null}
+                        </Link>
+                      ))}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
       </main>
     </SiteShell>
   );
@@ -39,6 +117,7 @@ function ProjectShowcaseCard({ item }: { item: SiteContentItem }) {
   const cover = getProjectVisual(item);
   const projectTags = getProjectTags(item);
   const projectLinks = getProjectLinks(item);
+  const hasDemo = projectLinks.some((link) => link.label === 'Demo');
   const year = new Date(item.publishedAt).getFullYear();
 
   return (
@@ -67,17 +146,33 @@ function ProjectShowcaseCard({ item }: { item: SiteContentItem }) {
           {item.summary && <p className="project-showcase-card__description">{item.summary}</p>}
 
           <div className="project-showcase-card__links">
-            <Link href={href}>项目详情</Link>
-            {projectLinks.map((link) => (
-              <Link
-                key={`${link.label}-${link.href}`}
-                href={link.href}
-                rel={link.external ? 'noopener noreferrer' : undefined}
-                target={link.external ? '_blank' : undefined}
-              >
-                {link.label}
-              </Link>
-            ))}
+            {projectLinks
+              .filter((link) => link.label === 'Demo')
+              .map((link) => (
+                <Link
+                  key={`${link.label}-${link.href}`}
+                  className="project-link--primary"
+                  href={link.href}
+                  rel={link.external ? 'noopener noreferrer' : undefined}
+                  target={link.external ? '_blank' : undefined}
+                >
+                  {DISPLAY_LINK_LABELS[link.label] ?? link.label}
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </Link>
+              ))}
+            <Link className={hasDemo ? undefined : 'project-link--primary'} href={href}>项目详情</Link>
+            {projectLinks
+              .filter((link) => link.label !== 'Demo')
+              .map((link) => (
+                <Link
+                  key={`${link.label}-${link.href}`}
+                  href={link.href}
+                  rel={link.external ? 'noopener noreferrer' : undefined}
+                  target={link.external ? '_blank' : undefined}
+                >
+                  {DISPLAY_LINK_LABELS[link.label] ?? link.label}
+                </Link>
+              ))}
           </div>
         </div>
       </div>

@@ -2,7 +2,7 @@
 :root[data-theme] .journal-shell .page-main.writing-collection {
   --writing-paper: var(--journal-surface);
   --writing-display: 'LXGW WenKai TC', 'PingFang SC', sans-serif;
-  width: min(1080px, calc(100% - 96px));
+  width: min(1160px, calc(100% - 64px));
   padding-top: 22px;
 }
 :root[data-theme='summer-day'] .journal-shell .page-main.writing-collection { --writing-paper: #ffffff; }
@@ -57,7 +57,7 @@
 .writing-collection .archive-topics a[aria-current='page'] { color: var(--journal-accent); background: color-mix(in srgb, var(--journal-accent) 10%, transparent); }
 .writing-collection .archive-topics a:focus-visible { outline-offset: 0; }
 .writing-collection .archive-more-topics { position: relative; flex-shrink: 0; }
-.writing-collection .archive-more-topics select { min-width: 148px; height: 38px; padding: 0 12px; border: 1px solid var(--journal-line); border-radius: 6px; font: inherit; font-size: 13px; color: var(--journal-ink); background: var(--writing-paper); cursor: pointer; text-overflow: ellipsis; }
+.writing-collection .archive-more-topics select { min-width: 148px; min-height: 38px; padding: 7px 26px 7px 12px; line-height: 1.4; border: 1px solid var(--journal-line); border-radius: 6px; font: inherit; font-size: 13px; color: var(--journal-ink); background: var(--writing-paper); cursor: pointer; text-overflow: ellipsis; }
 .writing-collection .archive-more-topics option { color: var(--journal-ink); background: var(--writing-paper); }
 .writing-collection .archive-toolbar__results { display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 34px; margin-top: 10px; color: var(--journal-muted); font-size: 12px; }
 .writing-collection .archive-toolbar__results p { margin: 0; overflow-wrap: anywhere; }

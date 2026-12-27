@@ -1,6 +1,6 @@
 /* Manrope for the name, expressive lettering for fixed titles, native CJK for reading. */
 :global(:root[data-theme]) :global(.journal-shell) .page:global(.about-page) {
-  max-width: 1120px;
+  max-width: 1160px;
   font-family: var(--font-nav);
   font-weight: 400;
   padding-top: 38px;

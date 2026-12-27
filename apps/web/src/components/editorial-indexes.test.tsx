@@ -7,7 +7,7 @@ import SeriesPage from '@/app/series/page';
 import SearchPage from '@/app/search/page';
 import { PublicPersistentNav } from './PublicPersistentNav';
 
-vi.mock('next/navigation', () => ({ usePathname: () => '/posts/example' }));
+vi.mock('next/navigation', () => ({ usePathname: () => '/posts/example', useRouter: () => ({ push: vi.fn() }) }));
 vi.mock('./SiteShell', () => ({ SiteShell: ({ children }: { children: React.ReactNode }) => children }));
 vi.mock('./ThemeToggle', () => ({ ThemeToggle: () => null }));
 vi.mock('./EditorialDock', () => ({ EditorialDock: () => null }));
@@ -50,6 +50,6 @@ test('desktop navigation exposes active destinations and omits closed guestbook'
     expect(doc.querySelector(`header a[href="${href}"]`)).not.toBeNull();
   }
   expect(doc.querySelector('header a[href="/guestbook"]')).toBeNull();
-  expect(doc.querySelectorAll('.editorial-directory nav a')).toHaveLength(8);
+  expect(doc.querySelectorAll('.editorial-directory nav a')).toHaveLength(10);
   expect(doc.querySelector('.editorial-primary-nav a[href="/posts"]')?.getAttribute('aria-current')).toBe('page');
 });

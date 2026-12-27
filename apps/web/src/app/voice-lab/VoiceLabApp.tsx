@@ -404,6 +404,61 @@ export function VoiceLabApp() {
             selectedNodeId={selectedNodeId}
             onSelectNode={(nodeId) => dispatch({ type: 'SELECT_NODE', nodeId })}
           />
+          <section className="vl-paradigm-bar vl-paradigm-bar--inline" aria-label="架构范式与基准模型推演配置">
+            <div className="vl-paradigm-group">
+              <span className="vl-paradigm-label">架构范式</span>
+              <div className="vl-paradigm-pills" role="group" aria-label="切换语音 Agent 架构范式">
+                {VOICE_ARCH_PARADIGMS.map((p) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    aria-pressed={paradigmId === p.id}
+                    className={paradigmId === p.id ? 'is-active' : undefined}
+                    onClick={() => dispatch({ type: 'SET_PARADIGM', paradigmId: p.id })}
+                  >
+                    {p.label.split(' (')[0]}
+                    <small>{p.badge}</small>
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="vl-paradigm-controls">
+              <label className="vl-paradigm-select">
+                <span>基准模型延迟</span>
+                <select
+                  value={modelProfileId}
+                  onChange={(e) => dispatch({ type: 'SET_MODEL_PROFILE', modelProfileId: e.target.value })}
+                >
+                  {VOICE_MODEL_PROFILES.map((m) => (
+                    <option key={m.id} value={m.id}>
+                      {m.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <div className="vl-eagerness-group" role="group" aria-label="轮次检测与抢跑生成策略">
+                <span>Smart Turn：</span>
+                {([
+                  ['conservative', '稳健停顿'],
+                  ['balanced', '语义均衡'],
+                  ['preemptive', '抢跑生成 (-95ms)'],
+                ] as const).map(([id, label]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-pressed={turnEagerness === id}
+                    className={turnEagerness === id ? 'is-active' : undefined}
+                    onClick={() => dispatch({ type: 'SET_TURN_EAGERNESS', turnEagerness: id })}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <p className="vl-paradigm-note">
+              <b>{activeParadigm.label}</b>：{activeParadigm.summary} · {activeParadigm.tradeoff}（{activeModel.note}）
+            </p>
+          </section>
         </div>
 
         <VoiceLabInspector
@@ -415,62 +470,6 @@ export function VoiceLabApp() {
       </section>
 
       <VoiceLabMetrics metrics={projectedMetrics} />
-
-      <section className="vl-paradigm-bar" aria-label="架构范式与基准模型推演配置">
-        <div className="vl-paradigm-group">
-          <span className="vl-paradigm-label">架构范式</span>
-          <div className="vl-paradigm-pills" role="group" aria-label="切换语音 Agent 架构范式">
-            {VOICE_ARCH_PARADIGMS.map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                aria-pressed={paradigmId === p.id}
-                className={paradigmId === p.id ? 'is-active' : undefined}
-                onClick={() => dispatch({ type: 'SET_PARADIGM', paradigmId: p.id })}
-              >
-                {p.label.split(' (')[0]}
-                <small>{p.badge}</small>
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className="vl-paradigm-controls">
-          <label className="vl-paradigm-select">
-            <span>基准模型延迟</span>
-            <select
-              value={modelProfileId}
-              onChange={(e) => dispatch({ type: 'SET_MODEL_PROFILE', modelProfileId: e.target.value })}
-            >
-              {VOICE_MODEL_PROFILES.map((m) => (
-                <option key={m.id} value={m.id}>
-                  {m.label}
-                </option>
-              ))}
-            </select>
-          </label>
-          <div className="vl-eagerness-group" role="group" aria-label="轮次检测与抢跑生成策略">
-            <span>Smart Turn：</span>
-            {([
-              ['conservative', '稳健停顿'],
-              ['balanced', '语义均衡'],
-              ['preemptive', '抢跑生成 (-95ms)'],
-            ] as const).map(([id, label]) => (
-              <button
-                key={id}
-                type="button"
-                aria-pressed={turnEagerness === id}
-                className={turnEagerness === id ? 'is-active' : undefined}
-                onClick={() => dispatch({ type: 'SET_TURN_EAGERNESS', turnEagerness: id })}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-        </div>
-        <p className="vl-paradigm-note">
-          <b>{activeParadigm.label}</b>：{activeParadigm.summary} · {activeParadigm.tradeoff}（{activeModel.note}）
-        </p>
-      </section>
 
       <VoiceLabWaterfall
         steps={sim.steps}

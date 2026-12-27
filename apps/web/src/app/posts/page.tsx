@@ -25,7 +25,13 @@ export default async function PostsPage() {
     loadSiteContent('note', 'latest'),
   ]);
   const latestGroups = groupPostsByYear(latestPosts);
-  const popularGroups = groupPostsByYear(popularPosts);
+  const popularGroups: SortableArchiveGroup[] = popularPosts.length
+    ? [{ year: '热门', headingLabel: '按热度排序', items: popularPosts.map(toArchiveItem) }]
+    : [];
+  const spotlightPost =
+    latestPosts.find((post) => post.slug === 'voice-model-comparison-20261227') ??
+    latestPosts[1] ??
+    latestPosts[0];
   const hasNotes = publicNotes.length > 0;
 
   return (
@@ -41,7 +47,7 @@ export default async function PostsPage() {
               {hasNotes ? <a href="/notes">随手笔记 ↗</a> : <a href="/series">按专题浏览 ↗</a>}
             </div>
           </div>
-          <WritingCollectionFeature item={latestPosts[0]} kind="posts" />
+          <WritingCollectionFeature item={spotlightPost} kind="posts" />
         </header>
         <section id="writing-list" className="writing-index" aria-labelledby="writing-list-title">
         <div className="writing-index__heading"><h2 id="writing-list-title">全部文章</h2><p>{latestPosts.length} 篇公开文章 <span>· 持续更新</span></p></div>
@@ -92,7 +98,15 @@ function groupPostsByYear(posts: SiteContentItem[]): SortableArchiveGroup[] {
 
 function toArchiveItem(item: SiteContentItem): SortableArchiveGroup['items'][number] {
   const cover = getContentCover(item);
-  const taxonomyItems = getContentTaxonomyLinkGroups(item).flatMap((taxonomyGroup) => taxonomyGroup.items);
+  const seenLabels = new Set<string>();
+  const taxonomyItems = getContentTaxonomyLinkGroups(item)
+    .flatMap((taxonomyGroup) => taxonomyGroup.items)
+    .filter((entry) => {
+      const key = entry.label.trim().toLowerCase();
+      if (!key || seenLabels.has(key)) return false;
+      seenLabels.add(key);
+      return true;
+    });
 
   return {
     id: item.id,

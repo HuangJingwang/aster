@@ -27,15 +27,16 @@ export function VoiceLabMetrics({ metrics }: { metrics: SimMetrics }) {
         </span>
       </article>
 
-      <article className="vl-metric-card vl-metric-card--guard">
+      <article className={`vl-metric-card vl-metric-card--guard${metrics.eventsProcessed === 0 ? ' is-idle' : ''}`}>
         <span className="vl-metric-card__label">
           <ShieldCheck size={14} aria-hidden="true" />
           工具重复写入（红线 = 0）
         </span>
         <strong className="vl-metric-card__value">{metrics.duplicateWrites}</strong>
         <span className="vl-metric-card__sub">
-          有效写入 {metrics.logicalWrites} 次
-          {metrics.activeOperationKey ? ` · 当前键 ${metrics.activeOperationKey}` : ''}
+          {metrics.eventsProcessed === 0
+            ? '等待执行步骤后实时核验'
+            : `有效写入 ${metrics.logicalWrites} 次${metrics.activeOperationKey ? ` · 当前键 ${metrics.activeOperationKey}` : ''}`}
         </span>
       </article>
 

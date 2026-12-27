@@ -82,7 +82,7 @@ export function VoiceBenchmarkHero({
           </div>
 
           <div className="vb-edition-links">
-            <Link className="vb-primary-link" href={`/posts/${currentEdition.articleSlug}`}>
+            <Link className="vb-secondary-link" href={`/posts/${currentEdition.articleSlug}`}>
               阅读本期深度长文
               <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
@@ -128,19 +128,19 @@ export function VoiceBenchmarkHero({
       </section>
 
       <section className="vb-notice-banner" aria-label="口径与双期差异说明">
-        <div className="vb-notice-banner__main">
-          <AlertTriangle size={18} aria-hidden="true" className="vb-notice-icon" />
-          <div>
+        <details className="vb-notice-details">
+          <summary className="vb-notice-summary">
+            <AlertTriangle size={15} aria-hidden="true" className="vb-notice-icon" />
             <strong>本期口径与对比边界（{currentEdition.periodLabel}）</strong>
-            <p>{currentEdition.comparabilityNotice}</p>
             {blockedDimensions.length > 0 && (
-              <p className="vb-notice-suppressed">
-                已自动屏蔽跨期涨跌：
-                {blockedDimensions.map((key) => COMPARABLE_METRIC_LABELS[key]).join('、')}
-              </p>
+              <span className="vb-notice-pill">
+                屏蔽跨期：{blockedDimensions.map((key) => COMPARABLE_METRIC_LABELS[key]).join(' / ')}
+              </span>
             )}
-          </div>
-        </div>
+            <span className="vb-notice-expand">展开说明</span>
+          </summary>
+          <p className="vb-notice-body">{currentEdition.comparabilityNotice}</p>
+        </details>
         {previousEdition && (
           <button
             type="button"
@@ -149,7 +149,7 @@ export function VoiceBenchmarkHero({
             onClick={onToggleDiffDetails}
           >
             <GitCompareArrows size={15} aria-hidden="true" />
-            对比上期 Diff（+{editionDiff.addedIds.size} 新增 / {editionDiff.removedEntries.length} 移出 / {editionDiff.changedCount} 变动）
+            对比上期 Diff（+{editionDiff.addedIds.size} / -{editionDiff.removedEntries.length} / {editionDiff.changedCount} 变动）
             {showDiffDetails ? <ChevronUp size={14} aria-hidden="true" /> : <ChevronDown size={14} aria-hidden="true" />}
           </button>
         )}

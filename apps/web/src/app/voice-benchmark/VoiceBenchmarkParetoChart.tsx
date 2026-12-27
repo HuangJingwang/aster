@@ -273,7 +273,12 @@ export function VoiceBenchmarkParetoChart({
                   {preset.yLabel}
                 </text>
 
-                <text x={CHART_WIDTH - PAD.right} y={20} textAnchor="end" className="vb-optimal-hint">
+                <text
+                  x={preset.xDirection === 'lower' ? PAD.left : CHART_WIDTH - PAD.right}
+                  y={18}
+                  textAnchor={preset.xDirection === 'lower' ? 'start' : 'end'}
+                  className="vb-optimal-hint"
+                >
                   {optimalCornerLabel}
                 </text>
 
