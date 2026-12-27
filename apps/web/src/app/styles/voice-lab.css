@@ -1,6 +1,6 @@
-/* Mina / Voice Agent interactive architecture notebook
- * Designed as an authored editorial piece inside Aster's personal website:
- * open canvas, hairline chapters, architectural blueprint SVG, Tufte-style margin inspector.
+/* Mina / Voice Agent Interactive Architecture Studio
+ * Above-the-fold 6-node live topology + elevated inspector card,
+ * unified compact transport & fault deck, 6-lane waterfall & flight-recorder audit stream.
  */
 .voice-lab-page {
   --vl-accent-soft: var(--v-accent-soft);
@@ -14,9 +14,10 @@
   --vl-err-soft: var(--journal-danger-soft);
   --vl-buf: var(--journal-info);
   --vl-buf-soft: var(--journal-info-soft);
-  --vl-idle-stroke: rgb(226 232 240 / 0.2);
-  --vl-edge-idle: rgb(226 232 240 / 0.28);
-  --vl-sheet-grid: rgb(226 232 240 / 0.045);
+  --vl-idle-stroke: rgb(226 232 240 / 0.18);
+  --vl-edge-idle: rgb(226 232 240 / 0.24);
+  --vl-sheet-grid: rgb(226 232 240 / 0.05);
+  --vl-zone-fill: rgb(255 255 255 / 0.018);
 }
 :root[data-theme='summer-day'] .voice-lab-page {
   --vl-ok: var(--journal-ok);
@@ -27,14 +28,15 @@
   --vl-err-soft: var(--journal-danger-soft);
   --vl-buf: var(--journal-info);
   --vl-buf-soft: var(--journal-info-soft);
-  --vl-idle-stroke: rgb(15 23 42 / 0.16);
-  --vl-edge-idle: rgb(15 23 42 / 0.24);
-  --vl-sheet-grid: rgb(15 23 42 / 0.035);
+  --vl-idle-stroke: rgb(15 23 42 / 0.13);
+  --vl-edge-idle: rgb(15 23 42 / 0.22);
+  --vl-sheet-grid: rgb(15 23 42 / 0.04);
+  --vl-zone-fill: rgb(15 23 42 / 0.018);
 }
 
 .vl-app {
   display: grid;
-  gap: 14px;
+  gap: 16px;
   min-width: 0;
   max-width: 100%;
 }
@@ -43,130 +45,619 @@
   max-width: 100%;
 }
 
-/* Editorial Hero */
+/* Compact Studio Hero */
 .vl-hero {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 20px 32px;
+  gap: 14px 24px;
 }
-.vl-hero__links, .vl-transport, .vl-fault-buttons, .vl-log-filters, .vl-state-legend, .vl-payload-pills {
+.vl-hero__copy {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+.vl-hero__links, .vl-transport, .vl-transport__actions, .vl-transport__right, .vl-fault-buttons, .vl-log-filters, .vl-state-legend, .vl-payload-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 7px;
 }
-.vl-hero__links {
-  gap: 10px;
-}
+.vl-hero__links { gap: 8px; }
+
 .vl-card-head h2, .vl-waterfall-head h2, .vl-audit-head h2 {
   margin: 0;
-  font: 400 clamp(21px, 2.2vw, 27px) / 1.32 var(--journal-editorial);
-  letter-spacing: 0.015em;
+  font: 600 clamp(17px, 1.8vw, 20px) / 1.3 var(--journal-editorial);
+  letter-spacing: -0.015em;
   color: var(--journal-ink);
 }
 .vl-progress-text {
   font: 11.5px var(--journal-mono);
   color: var(--journal-muted);
-  letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 .vl-progress-text b {
   color: var(--journal-ink);
   font-weight: 600;
 }
 
-/* Chapter Strip (5 Scenarios) — open hairline editorial tabs instead of stacked SaaS cards */
+/* Unified Compact Studio Bar (Scenario Tabs + Transport + Faults + Single-Line Live Ticker) */
+.vl-studio-bar {
+  display: grid;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--journal-line);
+  border-radius: 16px;
+  background: var(--journal-surface);
+  box-shadow: var(--v-shadow-card);
+}
+
 .vl-preset-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0;
-  border-top: 1px solid var(--journal-line);
-  border-bottom: 1px solid var(--journal-line);
+  gap: 6px;
 }
 .vl-preset-card {
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 3px;
-  padding: 11px 14px 12px;
-  border: 0;
-  border-right: 1px solid var(--journal-line);
-  border-radius: 0;
-  background: transparent;
+  gap: 2px;
+  padding: 8px 11px;
+  border: 1px solid var(--journal-line);
+  border-radius: 10px;
+  background: var(--journal-bg);
   color: var(--journal-ink);
   text-align: left;
   cursor: pointer;
-  transition: background-color 0.2s, color 0.2s;
-}
-.vl-preset-card:last-child {
-  border-right: 0;
-}
-.vl-preset-card::before {
-  content: '';
-  position: absolute;
-  top: -1px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: transparent;
-  transition: background-color 0.2s;
+  transition: border-color 0.16s, background-color 0.16s, color 0.16s;
 }
 .vl-preset-card:hover {
-  background: var(--vl-ink-soft);
+  border-color: color-mix(in srgb, var(--journal-ink) 35%, var(--journal-line));
 }
 .vl-preset-card.is-active {
-  background: var(--journal-surface);
-}
-.vl-preset-card.is-active::before {
-  background: var(--journal-signal);
+  border-color: var(--journal-accent);
+  background: var(--vl-accent-soft);
 }
 .vl-preset-card__badge {
-  font: 500 10px/1.3 var(--journal-mono);
-  letter-spacing: 0.08em;
+  font: 600 9.5px/1.2 var(--journal-mono);
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--journal-muted);
 }
 .vl-preset-card.is-active .vl-preset-card__badge {
-  color: var(--journal-signal);
+  color: var(--journal-accent);
 }
 .vl-preset-card strong {
-  font: 500 14.5px/1.4 var(--journal-editorial);
+  font: 600 13px/1.35 var(--journal-editorial);
   color: var(--journal-ink);
-}
-.vl-preset-card p {
-  margin: 0;
-  font-size: 11.5px;
-  line-height: 1.5;
-  color: var(--journal-muted);
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 1;
+  white-space: nowrap;
   overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
-/* Unified Quiet Studio Controls — Paradigm + Transport + Subtle Faults without box-in-box clutter */
+.vl-control-deck {
+  display: grid;
+  gap: 9px;
+}
+.vl-transport {
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+.vl-transport__right {
+  align-items: center;
+  gap: 10px;
+}
+.vl-speed-group {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--journal-line);
+  border-radius: 999px;
+  background: var(--journal-bg);
+}
+.vl-speed-group button {
+  min-height: 26px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--journal-muted);
+  font: 500 11px var(--journal-mono);
+  cursor: pointer;
+  transition: background-color 0.16s, color 0.16s;
+}
+.vl-speed-group button.is-active {
+  background: var(--journal-ink);
+  color: var(--journal-bg);
+}
+
+.vl-fault-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--journal-line);
+}
+.vl-fault-bar__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: 600 11px var(--journal-mono);
+  color: var(--journal-muted);
+  white-space: nowrap;
+}
+.vl-fault-bar__label svg {
+  color: var(--journal-signal);
+}
+.vl-fault-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 27px;
+  padding: 0 10px;
+  border: 1px solid var(--journal-line);
+  border-radius: 999px;
+  background: var(--journal-bg);
+  color: var(--journal-muted);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.16s, background-color 0.16s, color 0.16s;
+}
+.vl-fault-btn:hover {
+  border-color: var(--journal-signal);
+  background: var(--vl-signal-soft);
+  color: var(--journal-ink);
+}
+
+/* Slim Single-Line Live Status Ticker */
+.vl-ticker {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 12px;
+  border: 1px solid var(--journal-line);
+  border-left: 3px solid var(--journal-accent);
+  border-radius: 9px;
+  background: var(--journal-bg);
+}
+.vl-ticker svg {
+  flex-shrink: 0;
+  color: var(--journal-accent);
+}
+.vl-ticker--interrupt {
+  border-left-color: var(--vl-err);
+  background: var(--vl-err-soft);
+}
+.vl-ticker--interrupt svg { color: var(--vl-err); }
+.vl-ticker--warning {
+  border-left-color: var(--vl-warn);
+  background: var(--vl-warn-soft);
+}
+.vl-ticker--warning svg { color: var(--vl-warn); }
+.vl-ticker--success, .vl-ticker--recovery {
+  border-left-color: var(--vl-ok);
+  background: var(--vl-ok-soft);
+}
+.vl-ticker--success svg, .vl-ticker--recovery svg { color: var(--vl-ok); }
+.vl-ticker__line {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--journal-muted);
+  min-width: 0;
+}
+.vl-ticker__line strong {
+  color: var(--journal-ink);
+  font-weight: 600;
+}
+
+/* Main Stage: 6-Node Topology + Elevated Studio Inspector (Above the Fold!) */
+.vl-stage-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.72fr) minmax(290px, 0.85fr);
+  gap: 16px;
+  align-items: stretch;
+}
+.vl-topology-card {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px;
+  border: 1px solid var(--journal-line);
+  border-radius: 16px;
+  background: var(--journal-surface);
+  box-shadow: var(--v-shadow-card);
+  min-width: 0;
+}
+.vl-card-head, .vl-waterfall-head, .vl-audit-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-bottom: 12px;
+}
+.vl-muted-hint {
+  font: 11px var(--journal-mono);
+  color: var(--journal-muted);
+}
+
+/* Topology Blueprint Canvas */
+.vl-topology-wrap {
+  display: grid;
+  gap: 10px;
+}
+.vl-topology-scroll, .vl-waterfall-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--journal-line);
+  border-radius: 12px;
+  background: var(--journal-bg);
+}
+.vl-topology-scroll {
+  background-image: radial-gradient(var(--vl-sheet-grid) 1.1px, transparent 1.1px);
+  background-size: 20px 20px;
+}
+.vl-topology-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.vl-zone-rect {
+  fill: var(--vl-zone-fill);
+  stroke: var(--vl-idle-stroke);
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+}
+.vl-zone-title {
+  fill: var(--journal-muted);
+  font: 600 10.5px var(--journal-mono);
+  letter-spacing: 0.06em;
+}
+.vl-arrow-fill { fill: var(--journal-muted); opacity: 0.65; }
+.vl-arrow-fill-active { fill: var(--journal-accent); }
+.vl-edge-path {
+  stroke: var(--vl-edge-idle);
+  stroke-width: 1.5;
+  transition: stroke 0.22s, stroke-width 0.22s;
+}
+.vl-edge.is-active .vl-edge-path {
+  stroke: var(--journal-accent);
+  stroke-width: 2.3;
+}
+.vl-edge-pulse {
+  stroke: var(--journal-signal);
+  stroke-width: 2.8;
+  stroke-dasharray: 8 18;
+  stroke-linecap: round;
+  animation: vl-flow 0.9s linear infinite;
+}
+@keyframes vl-flow { from { stroke-dashoffset: 52; } to { stroke-dashoffset: 0; } }
+.vl-edge-pill-bg {
+  fill: var(--journal-surface);
+  stroke: var(--vl-idle-stroke);
+  stroke-width: 1;
+}
+.vl-edge-pill.is-active .vl-edge-pill-bg {
+  fill: var(--journal-bg);
+  stroke: var(--journal-accent);
+}
+.vl-edge-label {
+  fill: var(--journal-muted);
+  font: 500 10px var(--journal-mono);
+}
+.vl-edge-pill.is-active .vl-edge-label {
+  fill: var(--journal-accent);
+  font-weight: 650;
+}
+
+/* Refined Studio Architecture Node Cards */
+.vl-node { cursor: pointer; }
+.vl-node-box {
+  fill: var(--journal-surface);
+  stroke: var(--vl-idle-stroke);
+  stroke-width: 1.3;
+  transition: stroke 0.2s, fill 0.2s;
+}
+.vl-node:hover .vl-node-box {
+  stroke: color-mix(in srgb, var(--journal-ink) 55%, var(--vl-idle-stroke));
+}
+.vl-node.is-selected .vl-node-box {
+  stroke: var(--journal-accent);
+  stroke-width: 2.2;
+}
+.vl-node-state-pill {
+  fill: var(--vl-ink-soft);
+}
+.vl-status-dot { fill: var(--journal-muted); opacity: 0.6; }
+
+.vl-node--active .vl-node-box {
+  stroke: var(--journal-accent);
+  fill: color-mix(in srgb, var(--journal-accent) 6%, var(--journal-surface));
+}
+.vl-node--active .vl-node-state-pill { fill: var(--vl-accent-soft); }
+.vl-node--active .vl-status-dot { fill: var(--journal-accent); opacity: 1; }
+
+.vl-node--buffering .vl-node-box {
+  stroke: var(--vl-buf);
+  fill: color-mix(in srgb, var(--vl-buf) 6%, var(--journal-surface));
+}
+.vl-node--buffering .vl-node-state-pill { fill: var(--vl-buf-soft); }
+.vl-node--buffering .vl-status-dot { fill: var(--vl-buf); opacity: 1; }
+
+.vl-node--retrying .vl-node-box {
+  stroke: var(--vl-warn);
+  fill: color-mix(in srgb, var(--vl-warn) 7%, var(--journal-surface));
+}
+.vl-node--retrying .vl-node-state-pill { fill: var(--vl-warn-soft); }
+.vl-node--retrying .vl-status-dot { fill: var(--vl-warn); opacity: 1; }
+
+.vl-node--interrupted .vl-node-box {
+  stroke: var(--vl-err);
+  fill: color-mix(in srgb, var(--vl-err) 8%, var(--journal-surface));
+}
+.vl-node--interrupted .vl-node-state-pill { fill: var(--vl-err-soft); }
+.vl-node--interrupted .vl-status-dot { fill: var(--vl-err); opacity: 1; }
+
+.vl-node--recovered .vl-node-box {
+  stroke: var(--vl-ok);
+  fill: color-mix(in srgb, var(--vl-ok) 7%, var(--journal-surface));
+}
+.vl-node--recovered .vl-node-state-pill { fill: var(--vl-ok-soft); }
+.vl-node--recovered .vl-status-dot { fill: var(--vl-ok); opacity: 1; }
+
+.vl-node-state-text {
+  fill: var(--journal-muted);
+  font: 600 10px var(--journal-mono);
+}
+.vl-node--active .vl-node-state-text { fill: var(--journal-accent); }
+.vl-node--buffering .vl-node-state-text { fill: var(--vl-buf); }
+.vl-node--retrying .vl-node-state-text { fill: var(--vl-warn); }
+.vl-node--interrupted .vl-node-state-text { fill: var(--vl-err); }
+.vl-node--recovered .vl-node-state-text { fill: var(--vl-ok); }
+
+.vl-node-code {
+  fill: var(--journal-muted);
+  font: 500 10px var(--journal-mono);
+  opacity: 0.72;
+}
+.vl-node-title {
+  fill: var(--journal-ink);
+  font: 600 14.5px var(--journal-editorial);
+}
+.vl-node-sub {
+  fill: var(--journal-muted);
+  font-size: 11px;
+}
+.vl-node-hint {
+  fill: var(--journal-accent);
+  font: 600 10px var(--journal-mono);
+}
+
+.vl-legend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font: 11px var(--journal-mono);
+  color: var(--journal-muted);
+}
+.vl-legend-chip i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--journal-muted);
+  opacity: 0.6;
+}
+.vl-legend-chip--active i { background: var(--journal-accent); opacity: 1; }
+.vl-legend-chip--buffering i { background: var(--vl-buf); opacity: 1; }
+.vl-legend-chip--retrying i { background: var(--vl-warn); opacity: 1; }
+.vl-legend-chip--interrupted i { background: var(--vl-err); opacity: 1; }
+.vl-legend-chip--recovered i { background: var(--vl-ok); opacity: 1; }
+
+/* Elevated Studio Node Inspector Card */
+.vl-inspector-card {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 18px 20px;
+  border: 1px solid var(--journal-line);
+  border-radius: 16px;
+  background: var(--journal-surface);
+  box-shadow: var(--v-shadow-card);
+  min-width: 0;
+}
+.vl-inspector-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.vl-state-pill {
+  padding: 2px 9px;
+  border: 1px solid var(--journal-line);
+  border-radius: 999px;
+  font: 600 10.5px var(--journal-mono);
+  background: var(--journal-bg);
+  color: var(--journal-muted);
+}
+.vl-state-pill--active { border-color: var(--journal-accent); color: var(--journal-accent); background: var(--vl-accent-soft); }
+.vl-state-pill--buffering { border-color: var(--vl-buf); color: var(--vl-buf); background: var(--vl-buf-soft); }
+.vl-state-pill--retrying { border-color: var(--vl-warn); color: var(--vl-warn); background: var(--vl-warn-soft); }
+.vl-state-pill--interrupted { border-color: var(--vl-err); color: var(--vl-err); background: var(--vl-err-soft); }
+.vl-state-pill--recovered { border-color: var(--vl-ok); color: var(--vl-ok); background: var(--vl-ok-soft); }
+.vl-inspector-card h3 {
+  margin: 0;
+  font: 600 18px/1.35 var(--journal-editorial);
+  color: var(--journal-ink);
+}
+.vl-inspector-subtitle {
+  margin: -6px 0 0;
+  font: 11px/1.5 var(--journal-mono);
+  color: var(--journal-muted);
+}
+.vl-inspector-step-box {
+  padding: 10px 12px;
+  border: 1px solid var(--journal-line);
+  border-left: 3px solid var(--journal-accent);
+  border-radius: 10px;
+  background: var(--journal-bg);
+  display: grid;
+  gap: 3px;
+}
+.vl-inspector-step-time {
+  font: 600 10.5px var(--journal-mono);
+  color: var(--journal-accent);
+}
+.vl-inspector-step-box strong {
+  font-size: 12.5px;
+  color: var(--journal-ink);
+  line-height: 1.4;
+}
+.vl-inspector-step-box p {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--journal-muted);
+}
+.vl-inspector-desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--journal-muted);
+}
+.vl-inspector-block {
+  padding-top: 9px;
+  border-top: 1px dashed var(--journal-line);
+}
+.vl-inspector-block h4 {
+  margin: 0 0 6px;
+  font: 600 10.5px var(--journal-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--journal-muted);
+}
+.vl-inspector-block ul {
+  margin: 0;
+  padding-left: 16px;
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--journal-muted);
+}
+.vl-payload-pills span {
+  padding: 3px 8px;
+  border: 1px solid var(--journal-line);
+  border-radius: 6px;
+  background: var(--journal-bg);
+  font: 10.5px var(--journal-mono);
+  color: var(--journal-muted);
+}
+.vl-payload-pills b {
+  color: var(--journal-ink);
+  font-weight: 600;
+}
+.vl-inspector-article-link {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--journal-line);
+  border-radius: 10px;
+  background: var(--journal-bg);
+  color: var(--journal-ink);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  transition: color 0.16s, border-color 0.16s, background-color 0.16s;
+}
+.vl-inspector-article-link:hover {
+  color: var(--journal-accent);
+  border-color: var(--journal-accent);
+  background: var(--vl-accent-soft);
+}
+
+/* 5-Card Live Telemetry Metrics Strip */
+.vl-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+.vl-metric-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 13px 15px;
+  border: 1px solid var(--journal-line);
+  border-radius: 12px;
+  background: var(--journal-surface);
+  min-width: 0;
+}
+.vl-metric-card--guard {
+  border-color: color-mix(in srgb, var(--vl-ok) 45%, var(--journal-line));
+  background: color-mix(in srgb, var(--vl-ok) 5%, var(--journal-surface));
+}
+.vl-metric-card--guard.is-idle {
+  border-color: var(--journal-line);
+  background: var(--journal-surface);
+}
+.vl-metric-card__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font: 500 11px/1.35 var(--journal-mono);
+  color: var(--journal-muted);
+}
+.vl-metric-card--guard .vl-metric-card__label {
+  color: var(--vl-ok);
+  font-weight: 600;
+}
+.vl-metric-card__value {
+  font: 650 22px/1.18 var(--journal-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--journal-ink);
+}
+.vl-metric-card--guard .vl-metric-card__value {
+  color: var(--vl-ok);
+}
+.vl-metric-card--guard.is-idle .vl-metric-card__label,
+.vl-metric-card--guard.is-idle .vl-metric-card__value {
+  color: var(--journal-muted);
+}
+.vl-metric-card__sub {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--journal-muted);
+}
+
+/* Architecture Paradigm & Model Projection Bar */
 .vl-paradigm-bar {
   display: grid;
-  gap: 12px;
-  padding: 0 0 22px;
-  border-bottom: 1px solid var(--journal-line);
-  background: transparent;
+  gap: 10px;
+  padding: 14px 18px;
+  border: 1px solid var(--journal-line);
+  border-radius: 14px;
+  background: var(--journal-surface);
 }
-.vl-paradigm-bar--inline {
-  margin-top: 16px;
-  padding: 14px 0 0;
-  border-top: 1px solid var(--journal-line);
-  border-bottom: 0;
+.vl-paradigm-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
 }
 .vl-paradigm-group {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 14px;
+  gap: 8px 10px;
 }
 .vl-paradigm-label {
-  font: 500 11px var(--journal-mono);
+  font: 600 10.5px var(--journal-mono);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--journal-muted);
@@ -181,17 +672,17 @@
 .vl-paradigm-pills button, .vl-eagerness-group button {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 30px;
+  gap: 5px;
+  min-height: 29px;
   padding: 0 11px;
   border: 1px solid var(--journal-line);
   border-radius: 999px;
-  background: transparent;
+  background: var(--journal-bg);
   color: var(--journal-muted);
   font: inherit;
   font-size: 12px;
   cursor: pointer;
-  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+  transition: border-color 0.16s, background-color 0.16s, color 0.16s;
 }
 .vl-paradigm-pills button:hover, .vl-eagerness-group button:hover {
   border-color: var(--journal-ink);
@@ -211,29 +702,31 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 20px;
+  gap: 10px 16px;
   font-size: 12px;
   color: var(--journal-muted);
 }
 .vl-paradigm-select {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
 }
 .vl-paradigm-select select {
-  min-height: 30px;
+  min-height: 29px;
   padding: 0 10px;
   border: 1px solid var(--journal-line);
-  border-radius: 6px;
-  background: transparent;
+  border-radius: 8px;
+  background: var(--journal-bg);
   color: var(--journal-ink);
   font: inherit;
   font-size: 12px;
 }
 .vl-paradigm-note {
   margin: 0;
-  font-size: 12.5px;
-  line-height: 1.75;
+  padding-top: 8px;
+  border-top: 1px dashed var(--journal-line);
+  font-size: 12px;
+  line-height: 1.65;
   color: var(--journal-muted);
 }
 .vl-paradigm-note b {
@@ -241,512 +734,20 @@
   font-weight: 600;
 }
 
-/* Open Editorial Playback & Fault Ribbon */
-.vl-control-deck {
-  display: grid;
-  gap: 16px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-}
-.vl-transport {
-  align-items: center;
-}
-.vl-speed-group {
-  margin-left: auto;
-  display: inline-flex;
-  padding: 2px;
+/* 6-Lane Parallel Waterfall Card */
+.vl-waterfall-card, .vl-audit-card {
+  padding: 18px 20px;
   border: 1px solid var(--journal-line);
-  border-radius: 999px;
-  background: transparent;
-}
-.vl-speed-group button {
-  min-height: 28px;
-  padding: 0 11px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--journal-muted);
-  font: 500 11.5px var(--journal-mono);
-  cursor: pointer;
-  transition: background-color 0.2s, color 0.2s;
-}
-.vl-speed-group button.is-active {
-  background: var(--journal-ink);
-  color: var(--journal-bg);
-}
-.vl-fault-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 10px;
-  padding: 12px 0;
-  border-top: 1px dashed var(--journal-line);
-  border-bottom: 1px dashed var(--journal-line);
-}
-.vl-fault-bar__label {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font: 500 11.5px var(--journal-mono);
-  color: var(--journal-muted);
-}
-.vl-fault-bar__label svg {
-  color: var(--journal-signal);
-}
-.vl-fault-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 30px;
-  padding: 0 11px;
-  border: 1px solid var(--journal-line);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--journal-ink);
-  font: inherit;
-  font-size: 12px;
-  font-weight: 450;
-  cursor: pointer;
-  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
-}
-.vl-fault-btn::before {
-  content: '';
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--journal-signal);
-  opacity: 0.72;
-}
-.vl-fault-btn:hover {
-  border-color: var(--journal-signal);
-  background: var(--vl-signal-soft);
-  color: var(--journal-ink);
-}
-
-/* Editorial Callout Ticker (Book Pull-Quote style, not an alert banner) */
-.vl-ticker {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 12px 16px;
-  border: 0;
-  border-left: 2px solid var(--journal-ink);
-  border-radius: 0;
-  background: var(--vl-ink-soft);
-}
-.vl-ticker svg {
-  flex-shrink: 0;
-  margin-top: 3px;
-  color: var(--journal-ink);
-  opacity: 0.72;
-}
-.vl-ticker--interrupt {
-  border-left-color: var(--vl-err);
-  background: var(--vl-err-soft);
-}
-.vl-ticker--interrupt svg { color: var(--vl-err); opacity: 1; }
-.vl-ticker--warning {
-  border-left-color: var(--vl-warn);
-  background: var(--vl-warn-soft);
-}
-.vl-ticker--warning svg { color: var(--vl-warn); opacity: 1; }
-.vl-ticker--success, .vl-ticker--recovery {
-  border-left-color: var(--vl-ok);
-  background: var(--vl-ok-soft);
-}
-.vl-ticker--success svg, .vl-ticker--recovery svg { color: var(--vl-ok); opacity: 1; }
-.vl-ticker strong {
-  display: block;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--journal-ink);
-  margin-bottom: 3px;
-}
-.vl-ticker p {
-  margin: 0;
-  font-size: 12.5px;
-  line-height: 1.7;
-  color: var(--journal-muted);
-}
-
-/* Editorial Spec Ledger (Replaces 5 boxed Grafana KPI widgets!) */
-.vl-metrics-grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0;
-  border-top: 1px solid var(--journal-line);
-  border-bottom: 1px solid var(--journal-line);
-  background: transparent;
-}
-.vl-metric-card {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 18px 18px 18px 0;
-  padding-left: 18px;
-  border: 0;
-  border-right: 1px solid var(--journal-line);
-  border-radius: 0;
-  background: transparent;
-}
-.vl-metric-card:first-child {
-  padding-left: 0;
-}
-.vl-metric-card:last-child {
-  border-right: 0;
-}
-.vl-metric-card--guard {
-  background: transparent;
-}
-.vl-metric-card__label {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font: 500 11px/1.4 var(--journal-mono);
-  color: var(--journal-muted);
-}
-.vl-metric-card--guard .vl-metric-card__label {
-  color: var(--vl-ok);
-  font-weight: 600;
-}
-.vl-metric-card__value {
-  font: 400 26px/1.15 Georgia, var(--journal-editorial);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
-  color: var(--journal-ink);
-}
-.vl-metric-card--guard .vl-metric-card__value {
-  color: var(--vl-ok);
-}
-.vl-metric-card--guard.is-idle .vl-metric-card__label,
-.vl-metric-card--guard.is-idle .vl-metric-card__value {
-  color: var(--journal-muted);
-}
-.vl-metric-card__sub {
-  font-size: 11.5px;
-  line-height: 1.5;
-  color: var(--journal-muted);
-}
-
-/* Figure + Tufte Margin Inspector (Open editorial layout — NO double-wrapped cards!) */
-.vl-stage-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.65fr) minmax(280px, 0.85fr);
-  gap: 32px;
-  align-items: start;
-}
-.vl-topology-card, .vl-waterfall-card, .vl-audit-card {
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  min-width: 0;
-}
-.vl-waterfall-card, .vl-audit-card, .vl-reading-section {
-  padding-top: 32px;
-  border-top: 1px solid var(--journal-line);
-}
-.vl-card-head, .vl-waterfall-head, .vl-audit-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px 16px;
-  margin-bottom: 16px;
-}
-.vl-muted-hint {
-  font: 11.5px var(--journal-mono);
-  color: var(--journal-muted);
-}
-
-/* Drafting Blueprint Sheet for the Topology SVG */
-.vl-topology-wrap {
-  display: grid;
-  gap: 12px;
-}
-.vl-topology-scroll, .vl-waterfall-scroll {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  border: 1px solid var(--journal-line);
-  border-radius: 6px;
+  border-radius: 16px;
   background: var(--journal-surface);
-}
-.vl-topology-scroll {
-  background-image: radial-gradient(var(--vl-sheet-grid) 1px, transparent 1px);
-  background-size: 18px 18px;
-}
-.vl-topology-svg {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-.vl-zone-rect {
-  fill: transparent;
-  stroke: var(--vl-idle-stroke);
-  stroke-width: 0.9;
-  stroke-dasharray: 2 5;
-}
-.vl-zone-title {
-  fill: var(--journal-muted);
-  font: 500 10.5px var(--journal-mono);
-  letter-spacing: 0.08em;
-}
-.vl-arrow-fill { fill: var(--journal-muted); opacity: 0.7; }
-.vl-arrow-fill-active { fill: var(--journal-ink); }
-.vl-edge-path {
-  stroke: var(--vl-edge-idle);
-  stroke-width: 1.35;
-  transition: stroke 0.25s, stroke-width 0.25s;
-}
-.vl-edge.is-active .vl-edge-path {
-  stroke: var(--journal-ink);
-  stroke-width: 2;
-}
-.vl-edge-pulse {
-  stroke: var(--journal-signal);
-  stroke-width: 2.4;
-  stroke-dasharray: 7 18;
-  animation: vl-flow 0.95s linear infinite;
-}
-@keyframes vl-flow { from { stroke-dashoffset: 50; } to { stroke-dashoffset: 0; } }
-.vl-edge-pill-bg {
-  fill: var(--journal-surface);
-  stroke: var(--vl-idle-stroke);
-  stroke-width: 0.9;
-}
-.vl-edge-pill.is-active .vl-edge-pill-bg {
-  fill: var(--journal-bg);
-  stroke: var(--journal-ink);
-}
-.vl-edge-label {
-  fill: var(--journal-muted);
-  font: 10px var(--journal-mono);
-}
-.vl-edge-pill.is-active .vl-edge-label {
-  fill: var(--journal-ink);
-  font-weight: 650;
-}
-
-/* Crisp Editorial Architectural Node Boxes (restrained ink + surgical top bar) */
-.vl-node { cursor: pointer; }
-.vl-node-box {
-  fill: var(--journal-bg);
-  stroke: var(--vl-idle-stroke);
-  stroke-width: 1.2;
-  transition: stroke 0.22s, fill 0.22s;
-}
-.vl-node:hover .vl-node-box {
-  stroke: var(--journal-ink);
-}
-.vl-node.is-selected .vl-node-box {
-  stroke: var(--journal-ink);
-  stroke-width: 2;
-  fill: var(--journal-surface);
-}
-.vl-node-accent-bar { fill: var(--vl-idle-stroke); }
-.vl-status-dot { fill: var(--journal-muted); opacity: 0.55; }
-.vl-node--active .vl-node-box {
-  stroke: var(--journal-ink);
-  fill: var(--journal-surface);
-}
-.vl-node--active .vl-node-accent-bar, .vl-node--active .vl-status-dot {
-  fill: var(--journal-ink);
-  opacity: 1;
-}
-.vl-node--buffering .vl-node-box { stroke: var(--vl-buf); }
-.vl-node--buffering .vl-node-accent-bar, .vl-node--buffering .vl-status-dot { fill: var(--vl-buf); opacity: 1; }
-.vl-node--retrying .vl-node-box {
-  stroke: var(--vl-warn);
-  fill: color-mix(in srgb, var(--vl-warn) 6%, var(--journal-bg));
-}
-.vl-node--retrying .vl-node-accent-bar, .vl-node--retrying .vl-status-dot { fill: var(--vl-warn); opacity: 1; }
-.vl-node--interrupted .vl-node-box {
-  stroke: var(--vl-err);
-  fill: color-mix(in srgb, var(--vl-err) 7%, var(--journal-bg));
-}
-.vl-node--interrupted .vl-node-accent-bar, .vl-node--interrupted .vl-status-dot { fill: var(--vl-err); opacity: 1; }
-.vl-node--recovered .vl-node-box {
-  stroke: var(--vl-ok);
-  fill: color-mix(in srgb, var(--vl-ok) 6%, var(--journal-bg));
-}
-.vl-node--recovered .vl-node-accent-bar, .vl-node--recovered .vl-status-dot { fill: var(--vl-ok); opacity: 1; }
-.vl-node-state-text {
-  fill: var(--journal-muted);
-  font: 500 10.5px var(--journal-mono);
-}
-.vl-node--active .vl-node-state-text,
-.vl-node--interrupted .vl-node-state-text,
-.vl-node--recovered .vl-node-state-text {
-  fill: var(--journal-ink);
-}
-.vl-node-code {
-  fill: var(--journal-muted);
-  font: 10px var(--journal-mono);
-  opacity: 0.78;
-}
-.vl-node-title {
-  fill: var(--journal-ink);
-  font: 500 14.5px var(--journal-editorial);
-}
-.vl-node-sub {
-  fill: var(--journal-muted);
-  font-size: 11px;
-}
-.vl-node-hint {
-  fill: var(--journal-signal);
-  font: 500 10px var(--journal-mono);
-}
-
-.vl-legend-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font: 11.5px var(--journal-mono);
-  color: var(--journal-muted);
-}
-.vl-legend-chip i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--journal-muted);
-  opacity: 0.6;
-}
-.vl-legend-chip--active i { background: var(--journal-ink); opacity: 1; }
-.vl-legend-chip--buffering i { background: var(--vl-buf); opacity: 1; }
-.vl-legend-chip--retrying i { background: var(--vl-warn); opacity: 1; }
-.vl-legend-chip--interrupted i { background: var(--vl-err); opacity: 1; }
-.vl-legend-chip--recovered i { background: var(--vl-ok); opacity: 1; }
-
-/* Tufte-Style Margin Note Inspector (Open border-left annotation, NOT a white SaaS card) */
-.vl-inspector-card {
-  display: flex;
-  flex-direction: column;
-  gap: 13px;
-  padding: 2px 0 6px 26px;
-  border: 0;
-  border-left: 1px solid var(--journal-line);
-  border-radius: 0;
-  background: transparent;
   min-width: 0;
 }
-.vl-inspector-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-.vl-state-pill {
-  padding: 2px 9px;
+.vl-clock-pill {
+  padding: 3px 10px;
   border: 1px solid var(--journal-line);
   border-radius: 999px;
-  font: 500 10.5px var(--journal-mono);
-  background: transparent;
-  color: var(--journal-muted);
-}
-.vl-state-pill--active { border-color: var(--journal-ink); color: var(--journal-ink); }
-.vl-state-pill--buffering { border-color: var(--vl-buf); color: var(--vl-buf); }
-.vl-state-pill--retrying { border-color: var(--vl-warn); color: var(--vl-warn); }
-.vl-state-pill--interrupted { border-color: var(--vl-err); color: var(--vl-err); background: var(--vl-err-soft); }
-.vl-state-pill--recovered { border-color: var(--vl-ok); color: var(--vl-ok); background: var(--vl-ok-soft); }
-.vl-inspector-card h3 {
-  margin: 0;
-  font: 400 22px/1.35 var(--journal-editorial);
-  color: var(--journal-ink);
-}
-.vl-inspector-subtitle {
-  margin: -6px 0 0;
-  font: 11.5px/1.5 var(--journal-mono);
-  color: var(--journal-muted);
-}
-.vl-inspector-step-box {
-  padding: 10px 14px;
-  border: 0;
-  border-left: 2px solid var(--journal-signal);
-  border-radius: 0;
-  background: var(--vl-ink-soft);
-  display: grid;
-  gap: 4px;
-}
-.vl-inspector-step-time {
-  font: 500 10.5px var(--journal-mono);
-  color: var(--journal-signal);
-}
-.vl-inspector-step-box strong {
-  font-size: 13px;
-  color: var(--journal-ink);
-  line-height: 1.45;
-}
-.vl-inspector-step-box p {
-  margin: 0;
-  font-size: 12px;
-  line-height: 1.65;
-  color: var(--journal-muted);
-}
-.vl-inspector-desc {
-  margin: 0;
-  font-size: 13.5px;
-  line-height: 1.85;
-  color: var(--journal-muted);
-}
-.vl-inspector-block {
-  padding-top: 10px;
-  border-top: 1px dashed var(--journal-line);
-}
-.vl-inspector-block h4 {
-  margin: 0 0 8px;
-  font: 500 11px var(--journal-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--journal-muted);
-}
-.vl-inspector-block ul {
-  margin: 0;
-  padding-left: 16px;
-  display: grid;
-  gap: 6px;
-  font-size: 12.5px;
-  line-height: 1.75;
-  color: var(--journal-muted);
-}
-.vl-payload-pills span {
-  padding: 3px 8px;
-  border: 1px solid var(--journal-line);
-  border-radius: 4px;
-  background: transparent;
-  font: 11px var(--journal-mono);
-  color: var(--journal-muted);
-}
-.vl-payload-pills b {
-  color: var(--journal-ink);
-  font-weight: 500;
-}
-.vl-inspector-article-link {
-  margin-top: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 12px 0;
-  border: 0;
-  border-top: 1px solid var(--journal-line);
-  border-bottom: 1px solid var(--journal-line);
-  border-radius: 0;
-  background: transparent;
-  color: var(--journal-ink);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.5;
-  transition: color 0.2s, border-color 0.2s;
-}
-.vl-inspector-article-link:hover {
-  color: var(--journal-signal);
-  border-color: var(--journal-signal);
-}
-
-/* 6-Lane Waterfall — Clean Technical Print Timeline */
-.vl-clock-pill {
-  font: 12px var(--journal-mono);
+  background: var(--journal-bg);
+  font: 11.5px var(--journal-mono);
   color: var(--journal-muted);
 }
 .vl-clock-pill b {
@@ -761,20 +762,20 @@
 }
 .vl-wf-row:last-child { border-bottom: 0; }
 .vl-wf-ruler {
-  background: var(--vl-ink-soft);
+  background: var(--journal-raised);
   min-height: 32px;
 }
 .vl-wf-lane-label {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 10px 14px;
+  padding: 9px 14px;
   border-right: 1px solid var(--journal-line);
   font-size: 12px;
 }
-.vl-wf-lane-label strong { color: var(--journal-ink); font-weight: 550; }
+.vl-wf-lane-label strong { color: var(--journal-ink); font-weight: 600; }
 .vl-wf-lane-label span { font: 10px var(--journal-mono); color: var(--journal-muted); }
-.vl-wf-track { position: relative; min-height: 50px; }
+.vl-wf-track { position: relative; min-height: 48px; }
 .vl-wf-ruler .vl-wf-track { min-height: 32px; }
 .vl-wf-tick {
   position: absolute;
@@ -790,9 +791,9 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 1.5px;
+  width: 2px;
   background: var(--journal-signal);
-  opacity: 0.8;
+  opacity: 0.85;
   pointer-events: none;
   z-index: 2;
 }
@@ -801,7 +802,7 @@
   height: 30px;
   padding: 0 8px;
   border: 1px solid transparent;
-  border-radius: 3px;
+  border-radius: 6px;
   font: 500 11px/1 var(--journal-mono);
   text-align: left;
   overflow: hidden;
@@ -809,21 +810,22 @@
   white-space: nowrap;
   cursor: pointer;
   z-index: 3;
-  transition: background-color 0.2s, border-color 0.2s;
+  transition: background-color 0.16s, border-color 0.16s;
 }
 .vl-wf-bar.is-pending {
   border-style: dashed;
-  background: var(--journal-bg);
+  background: var(--journal-surface);
   color: var(--journal-muted);
+  opacity: 0.72;
 }
 .vl-wf-bar.is-done { border-style: solid; }
 .vl-wf-bar.is-current, .vl-wf-bar.is-selected {
-  outline: 1.5px solid var(--journal-ink);
+  outline: 2px solid var(--journal-accent);
   outline-offset: 1px;
 }
 .vl-wf-bar--info.is-done {
-  background: var(--vl-ink-soft);
-  border-color: var(--journal-ink);
+  background: var(--vl-accent-soft);
+  border-color: var(--journal-accent);
   color: var(--journal-ink);
 }
 .vl-wf-bar--info.is-pending { border-color: var(--vl-idle-stroke); }
@@ -852,22 +854,22 @@
   border-color: color-mix(in srgb, var(--vl-err) 50%, var(--journal-line));
 }
 .vl-waterfall-caption {
-  margin: 12px 0 0;
-  font-size: 12.5px;
-  line-height: 1.8;
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.7;
   color: var(--journal-muted);
 }
 
-/* Lab Flight-Recorder Audit Stream — Open editorial rows, zero nested cards */
+/* Event Audit Stream */
 .vl-log-filters button {
-  min-height: 30px;
-  padding: 0 11px;
+  min-height: 29px;
+  padding: 0 10px;
   border: 1px solid var(--journal-line);
   border-radius: 999px;
-  background: transparent;
+  background: var(--journal-bg);
   color: var(--journal-muted);
   font: inherit;
-  font-size: 12px;
+  font-size: 11.5px;
   cursor: pointer;
 }
 .vl-log-filters button.is-active {
@@ -878,19 +880,18 @@
 }
 .vl-audit-empty {
   margin: 0;
-  padding: 20px 0;
+  padding: 18px 0;
   font-size: 13px;
   color: var(--journal-muted);
 }
 .vl-audit-list {
   margin: 0;
-  padding: 0 6px 0 0;
+  padding: 0;
   list-style: none;
   display: grid;
-  gap: 0;
-  max-height: 360px;
+  gap: 6px;
+  max-height: 320px;
   overflow-y: auto;
-  border-top: 1px solid var(--journal-line);
 }
 .vl-audit-item {
   display: block;
@@ -898,31 +899,31 @@
   text-align: left;
   font: inherit;
   color: var(--journal-ink);
-  padding: 14px 14px 14px 16px;
-  border: 0;
-  border-bottom: 1px solid var(--journal-line);
-  border-left: 2px solid transparent;
-  border-radius: 0;
-  background: transparent;
+  padding: 11px 14px;
+  border: 1px solid var(--journal-line);
+  border-left: 3px solid transparent;
+  border-radius: 10px;
+  background: var(--journal-bg);
   cursor: pointer;
-  transition: background-color 0.18s, border-left-color 0.18s;
+  transition: background-color 0.16s, border-color 0.16s;
 }
 .vl-audit-item:hover {
-  background: var(--vl-ink-soft);
+  border-color: color-mix(in srgb, var(--journal-ink) 30%, var(--journal-line));
 }
 .vl-audit-item--interrupt { border-left-color: var(--vl-err); }
 .vl-audit-item--warning { border-left-color: var(--vl-warn); }
 .vl-audit-item--success, .vl-audit-item--recovery { border-left-color: var(--vl-ok); }
 .vl-audit-item.is-selected {
-  background: var(--journal-surface);
-  border-left-color: var(--journal-ink);
+  border-color: var(--journal-accent);
+  border-left-color: var(--journal-accent);
+  background: var(--vl-accent-soft);
 }
 .vl-audit-item__meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 5px;
+  gap: 7px;
+  margin-bottom: 4px;
   font: 11px var(--journal-mono);
   color: var(--journal-muted);
 }
@@ -938,72 +939,66 @@
 }
 .vl-audit-item strong {
   display: block;
-  font-size: 14px;
-  font-weight: 550;
-  margin-bottom: 4px;
+  font-size: 13.5px;
+  font-weight: 600;
+  margin-bottom: 3px;
 }
 .vl-audit-item p {
   margin: 0;
-  font-size: 12.5px;
-  line-height: 1.75;
+  font-size: 12px;
+  line-height: 1.65;
   color: var(--journal-muted);
 }
 
-/* Further Reading — Matches Aster's own .home-feature-article craft */
+/* Further Reading */
+.vl-reading-section {
+  padding-top: 12px;
+}
 .vl-reading-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: 14px;
 }
 .vl-reading-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 20px 22px 18px;
+  gap: 7px;
+  padding: 18px 20px;
   border: 1px solid var(--journal-line);
-  border-radius: 5px;
+  border-radius: 14px;
   background: var(--journal-surface);
   color: var(--journal-ink);
-  transition: border-color 0.2s, transform 0.2s;
-}
-.vl-reading-card::before {
-  content: '';
-  position: absolute;
-  top: -1px;
-  left: 22px;
-  width: 28px;
-  height: 3px;
-  background: var(--journal-signal);
+  transition: border-color 0.18s, transform 0.18s;
 }
 .vl-reading-card:hover {
-  border-color: var(--journal-ink);
+  border-color: var(--journal-accent);
   transform: translateY(-2px);
 }
 .vl-reading-card__kicker {
-  font: 500 10.5px var(--journal-mono);
+  font: 600 10.5px var(--journal-mono);
   letter-spacing: 0.06em;
-  color: var(--journal-signal);
+  color: var(--journal-accent);
 }
 .vl-reading-card h3 {
   margin: 0;
-  font: 400 19px/1.45 var(--journal-editorial);
+  font: 600 16.5px/1.4 var(--journal-editorial);
   color: var(--journal-ink);
 }
 .vl-reading-card p {
   margin: 0;
-  font-size: 13px;
-  line-height: 1.75;
+  font-size: 12.5px;
+  line-height: 1.7;
   color: var(--journal-muted);
 }
 .vl-reading-card__cta {
   margin-top: auto;
   padding-top: 10px;
-  border-top: 1px solid var(--journal-line);
+  border-top: 1px dashed var(--journal-line);
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--journal-ink);
   font-weight: 500;
 }
@@ -1011,26 +1006,16 @@
 /* Responsive */
 @media (max-width: 1120px) {
   .vl-preset-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .vl-preset-card { border-bottom: 1px solid var(--journal-line); }
   .vl-metrics-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .vl-metric-card { border-bottom: 1px solid var(--journal-line); }
-  .vl-stage-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .vl-inspector-card {
-    padding: 22px 0 0;
-    border-left: 0;
-    border-top: 1px solid var(--journal-line);
-  }
+  .vl-stage-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 }
 @media (max-width: 767px) {
-  .vl-app { gap: 28px; }
+  .vl-app { gap: 16px; }
+  .vl-studio-bar, .vl-topology-card, .vl-inspector-card, .vl-waterfall-card, .vl-audit-card { padding: 14px; border-radius: 14px; }
   .vl-preset-grid, .vl-reading-grid { grid-template-columns: minmax(0, 1fr); }
-  .vl-preset-card { border-right: 0; padding: 14px 12px; }
-  .vl-metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .vl-metric-card { padding: 14px 12px; }
-  .vl-metric-card:first-child { padding-left: 12px; }
-  .vl-metric-card:nth-child(2n) { border-right: 0; }
-  .vl-metric-card:last-child { grid-column: 1 / -1; border-right: 0; border-bottom: 0; }
-  .vl-speed-group { margin-left: 0; }
+  .vl-metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .vl-metric-card { padding: 11px 12px; }
+  .vl-metric-card:last-child { grid-column: 1 / -1; }
   .vl-topology-svg { min-width: 720px; }
   .vl-wf-row { grid-template-columns: 116px minmax(0, 1fr); }
   .vl-wf-lane-label { padding: 8px 10px; font-size: 11px; }

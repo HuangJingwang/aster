@@ -21,8 +21,8 @@ interface VoiceBenchmarkParetoChartProps {
 }
 
 const CHART_WIDTH = 840;
-const CHART_HEIGHT = 400;
-const PAD = { top: 34, right: 34, bottom: 54, left: 68 };
+const CHART_HEIGHT = 348;
+const PAD = { top: 30, right: 32, bottom: 48, left: 64 };
 
 const SUPPLEMENTARY_METRICS: Array<{
   key: ParetoAxisKey;
@@ -69,7 +69,7 @@ export function VoiceBenchmarkParetoChart({
   const [presetId, setPresetId] = useState<ParetoPreset['id']>('latency-vs-cost');
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [pinnedId, setPinnedId] = useState<string | null>(null);
-  const [logX, setLogX] = useState(false);
+  const [logX, setLogX] = useState(true);
 
   const preset: ParetoPreset = useMemo(
     () => PARETO_PRESETS.find((item) => item.id === presetId) ?? PARETO_PRESETS[0]!,
@@ -236,6 +236,25 @@ export function VoiceBenchmarkParetoChart({
                 role="group"
                 aria-label={`${preset.label} 性价比对比散点图，共 ${pareto.points.length} 个有效模型，其中 ${pareto.frontier.length} 个位于最优边界`}
               >
+                <defs>
+                  <radialGradient
+                    id="vb-optimal-glow"
+                    cx={preset.xDirection === 'lower' ? '8%' : '92%'}
+                    cy={preset.yDirection === 'lower' ? '92%' : '8%'}
+                    r="56%"
+                  >
+                    <stop offset="0%" className="vb-optimal-glow-start" />
+                    <stop offset="100%" className="vb-optimal-glow-end" />
+                  </radialGradient>
+                </defs>
+                <rect
+                  x={PAD.left}
+                  y={PAD.top}
+                  width={plotW}
+                  height={plotH}
+                  rx="8"
+                  fill="url(#vb-optimal-glow)"
+                />
                 {yTicks.map((tick, idx) => {
                   const y = toSvgY(tick);
                   return (
@@ -282,7 +301,12 @@ export function VoiceBenchmarkParetoChart({
                   {optimalCornerLabel}
                 </text>
 
-                {frontierPath && <path d={frontierPath} className="vb-pareto-line" fill="none" />}
+                {frontierPath && (
+                  <>
+                    <path d={frontierPath} className="vb-pareto-line-glow" fill="none" />
+                    <path d={frontierPath} className="vb-pareto-line" fill="none" />
+                  </>
+                )}
 
                 {/* Points first, labels layered above so labels are never occluded by dots */}
                 {pareto.points.map((pt) => {

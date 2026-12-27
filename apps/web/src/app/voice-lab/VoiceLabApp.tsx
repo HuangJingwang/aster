@@ -89,12 +89,15 @@ type VoiceLabAction =
   | { type: 'SET_TURN_EAGERNESS'; turnEagerness: TurnEagernessId };
 
 function createInitialUiState(): VoiceLabUiState {
+  const baseSim = createSimState('normal-turn');
+  const liveSim = replaySimToIndex(baseSim, Math.min(5, Math.max(0, baseSim.steps.length - 1)));
+  const lastStep = liveSim.steps[liveSim.stepIndex - 1] ?? null;
   return {
-    sim: createSimState('normal-turn'),
+    sim: liveSim,
     isPlaying: false,
     speed: 1,
-    selectedNodeId: 'foreground-loop',
-    selectedStepId: null,
+    selectedNodeId: lastStep?.nodeId ?? 'foreground-loop',
+    selectedStepId: lastStep?.id ?? null,
     logFilter: 'all',
     paradigmId: 'hybrid-dual',
     modelProfileId: 'mina-local',
@@ -105,13 +108,15 @@ function createInitialUiState(): VoiceLabUiState {
 function voiceLabReducer(state: VoiceLabUiState, action: VoiceLabAction): VoiceLabUiState {
   switch (action.type) {
     case 'SELECT_PRESET': {
-      const nextSim = createSimState(action.presetId);
+      const baseSim = createSimState(action.presetId);
+      const nextSim = replaySimToIndex(baseSim, Math.min(2, Math.max(0, baseSim.steps.length - 1)));
+      const lastStep = nextSim.steps[nextSim.stepIndex - 1] ?? null;
       return {
         ...state,
         sim: nextSim,
         isPlaying: false,
-        selectedNodeId: nextSim.steps[0]?.nodeId ?? 'foreground-loop',
-        selectedStepId: null,
+        selectedNodeId: lastStep?.nodeId ?? nextSim.steps[0]?.nodeId ?? 'foreground-loop',
+        selectedStepId: lastStep?.id ?? null,
         logFilter: 'all',
       };
     }
@@ -320,37 +325,26 @@ export function VoiceLabApp() {
   return (
     <div className="vl-app">
       <header className="vl-hero v-hero">
-        <div>
+        <div className="vl-hero__copy">
           <p className="eyebrow">MINA / VOICE AGENT · 交互式状态机沙箱</p>
           <h1>Voice Agent 架构推演实验室</h1>
           <p className="vl-hero__lead v-hero__lead">
-            把 Mina 会议助手的真实工程设计做成可步进、可注入故障的确定性状态机：直观看清前后台解耦、&lt;50ms 抢话停播、Write-Once 幂等重放与 L1/L2 共享屏幕去重漏斗。
+            把 Mina 会议助手的真实工程链路做成可步进、可随时注入故障的状态机：直观演练前后台解耦、&lt;50ms 抢话停播与 Write-Once 幂等收口。
           </p>
         </div>
         <div className="vl-hero__links">
           <Link className="vl-link-btn" href="/voice-benchmark">
-            查看 Voice AI 评测活榜单
-            <ArrowUpRight size={15} aria-hidden="true" />
+            Voice AI 评测榜单
+            <ArrowUpRight size={14} aria-hidden="true" />
           </Link>
           <Link className="vl-link-btn vl-link-btn--ghost" href="/posts/mina-agent-architecture">
-            阅读 Mina 架构原文
-            <ArrowUpRight size={15} aria-hidden="true" />
+            Mina 架构原文
+            <ArrowUpRight size={14} aria-hidden="true" />
           </Link>
         </div>
       </header>
 
-      <section className="vl-presets" aria-labelledby="vl-presets-title">
-        <div className="vl-section-head v-section-head">
-          <div>
-            <p className="vl-kicker v-kicker">5 大经典工程剧本 · DETERMINISTIC PRESETS</p>
-            <h2 id="vl-presets-title">选择场景一键推演</h2>
-          </div>
-          <span className="vl-progress-text">
-            进度：<b>{sim.stepIndex}</b> / {sim.steps.length} 步
-            {sim.faultCount > 0 ? ` · 已实时注入 ${sim.faultCount} 次故障` : ''}
-          </span>
-        </div>
-
+      <section className="vl-studio-bar" aria-label="剧本选择与仿真控制台">
         <div className="vl-preset-grid" role="group" aria-label="预设推演剧本">
           {SIM_PRESETS.map((preset) => {
             const active = sim.presetId === preset.id;
@@ -359,35 +353,38 @@ export function VoiceLabApp() {
                 key={preset.id}
                 type="button"
                 aria-pressed={active}
+                title={preset.summary}
                 className={`vl-preset-card${active ? ' is-active' : ''}`}
                 onClick={() => dispatch({ type: 'SELECT_PRESET', presetId: preset.id })}
               >
                 <span className="vl-preset-card__badge">{preset.badge}</span>
                 <strong>{preset.title}</strong>
-                <p>{preset.summary}</p>
               </button>
             );
           })}
         </div>
-      </section>
 
-      <VoiceLabControlDeck
-        isPlaying={isPlaying}
-        completed={sim.completed}
-        canStepBack={sim.stepIndex > 0}
-        speed={speed}
-        currentPreset={currentPreset}
-        latestExecutedStep={displayTickerStep}
-        isInspectingStep={Boolean(selectedStep && selectedStep.id !== latestExecutedStep?.id)}
-        hasQueuedAtomicFollowup={hasQueuedAtomicFollowup}
-        onTogglePlay={() => dispatch({ type: 'TOGGLE_PLAY' })}
-        onStepBack={() => dispatch({ type: 'STEP_BACK' })}
-        onStep={() => dispatch({ type: 'MANUAL_STEP' })}
-        onRunAll={() => dispatch({ type: 'RUN_ALL' })}
-        onReset={() => dispatch({ type: 'RESET' })}
-        onChangeSpeed={(nextSpeed) => dispatch({ type: 'SET_SPEED', speed: nextSpeed })}
-        onInjectFault={(faultId) => dispatch({ type: 'INJECT_FAULT', faultId })}
-      />
+        <VoiceLabControlDeck
+          isPlaying={isPlaying}
+          completed={sim.completed}
+          canStepBack={sim.stepIndex > 0}
+          stepIndex={sim.stepIndex}
+          totalSteps={sim.steps.length}
+          faultCount={sim.faultCount}
+          speed={speed}
+          currentPreset={currentPreset}
+          latestExecutedStep={displayTickerStep}
+          isInspectingStep={Boolean(selectedStep && selectedStep.id !== latestExecutedStep?.id)}
+          hasQueuedAtomicFollowup={hasQueuedAtomicFollowup}
+          onTogglePlay={() => dispatch({ type: 'TOGGLE_PLAY' })}
+          onStepBack={() => dispatch({ type: 'STEP_BACK' })}
+          onStep={() => dispatch({ type: 'MANUAL_STEP' })}
+          onRunAll={() => dispatch({ type: 'RUN_ALL' })}
+          onReset={() => dispatch({ type: 'RESET' })}
+          onChangeSpeed={(nextSpeed) => dispatch({ type: 'SET_SPEED', speed: nextSpeed })}
+          onInjectFault={(faultId) => dispatch({ type: 'INJECT_FAULT', faultId })}
+        />
+      </section>
 
       <section className="vl-stage-grid" aria-label="实时架构拓扑与节点原理解析">
         <div className="vl-topology-card">
@@ -396,7 +393,7 @@ export function VoiceLabApp() {
               <p className="vl-kicker v-kicker">FIGURE 01 · 实时状态流转</p>
               <h2>六模块交互拓扑图</h2>
             </div>
-            <span className="vl-muted-hint">点击节点查看旁注 · Space / ← / → / R</span>
+            <span className="vl-muted-hint">点击任意节点检视原理 · Space / ← / → / R</span>
           </div>
           <VoiceLabTopologySvg
             nodeStates={sim.nodeStates}
@@ -404,61 +401,6 @@ export function VoiceLabApp() {
             selectedNodeId={selectedNodeId}
             onSelectNode={(nodeId) => dispatch({ type: 'SELECT_NODE', nodeId })}
           />
-          <section className="vl-paradigm-bar vl-paradigm-bar--inline" aria-label="架构范式与基准模型推演配置">
-            <div className="vl-paradigm-group">
-              <span className="vl-paradigm-label">架构范式</span>
-              <div className="vl-paradigm-pills" role="group" aria-label="切换语音 Agent 架构范式">
-                {VOICE_ARCH_PARADIGMS.map((p) => (
-                  <button
-                    key={p.id}
-                    type="button"
-                    aria-pressed={paradigmId === p.id}
-                    className={paradigmId === p.id ? 'is-active' : undefined}
-                    onClick={() => dispatch({ type: 'SET_PARADIGM', paradigmId: p.id })}
-                  >
-                    {p.label.split(' (')[0]}
-                    <small>{p.badge}</small>
-                  </button>
-                ))}
-              </div>
-            </div>
-            <div className="vl-paradigm-controls">
-              <label className="vl-paradigm-select">
-                <span>基准模型延迟</span>
-                <select
-                  value={modelProfileId}
-                  onChange={(e) => dispatch({ type: 'SET_MODEL_PROFILE', modelProfileId: e.target.value })}
-                >
-                  {VOICE_MODEL_PROFILES.map((m) => (
-                    <option key={m.id} value={m.id}>
-                      {m.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <div className="vl-eagerness-group" role="group" aria-label="轮次检测与抢跑生成策略">
-                <span>Smart Turn：</span>
-                {([
-                  ['conservative', '稳健停顿'],
-                  ['balanced', '语义均衡'],
-                  ['preemptive', '抢跑生成 (-95ms)'],
-                ] as const).map(([id, label]) => (
-                  <button
-                    key={id}
-                    type="button"
-                    aria-pressed={turnEagerness === id}
-                    className={turnEagerness === id ? 'is-active' : undefined}
-                    onClick={() => dispatch({ type: 'SET_TURN_EAGERNESS', turnEagerness: id })}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <p className="vl-paradigm-note">
-              <b>{activeParadigm.label}</b>：{activeParadigm.summary} · {activeParadigm.tradeoff}（{activeModel.note}）
-            </p>
-          </section>
         </div>
 
         <VoiceLabInspector
@@ -470,6 +412,64 @@ export function VoiceLabApp() {
       </section>
 
       <VoiceLabMetrics metrics={projectedMetrics} />
+
+      <section className="vl-paradigm-bar" aria-label="架构范式与基准模型推演配置">
+        <div className="vl-paradigm-row">
+          <div className="vl-paradigm-group">
+            <span className="vl-paradigm-label">架构范式</span>
+            <div className="vl-paradigm-pills" role="group" aria-label="切换语音 Agent 架构范式">
+              {VOICE_ARCH_PARADIGMS.map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  aria-pressed={paradigmId === p.id}
+                  className={paradigmId === p.id ? 'is-active' : undefined}
+                  onClick={() => dispatch({ type: 'SET_PARADIGM', paradigmId: p.id })}
+                >
+                  {p.label.split(' (')[0]}
+                  <small>{p.badge}</small>
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="vl-paradigm-controls">
+            <label className="vl-paradigm-select">
+              <span>基准模型延迟</span>
+              <select
+                value={modelProfileId}
+                onChange={(e) => dispatch({ type: 'SET_MODEL_PROFILE', modelProfileId: e.target.value })}
+              >
+                {VOICE_MODEL_PROFILES.map((m) => (
+                  <option key={m.id} value={m.id}>
+                    {m.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <div className="vl-eagerness-group" role="group" aria-label="轮次检测与抢跑生成策略">
+              <span>Smart Turn：</span>
+              {([
+                ['conservative', '稳健停顿'],
+                ['balanced', '语义均衡'],
+                ['preemptive', '抢跑生成 (-95ms)'],
+              ] as const).map(([id, label]) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={turnEagerness === id}
+                  className={turnEagerness === id ? 'is-active' : undefined}
+                  onClick={() => dispatch({ type: 'SET_TURN_EAGERNESS', turnEagerness: id })}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+        <p className="vl-paradigm-note">
+          <b>{activeParadigm.label}</b>：{activeParadigm.summary} · {activeParadigm.tradeoff}（{activeModel.note}）
+        </p>
+      </section>
 
       <VoiceLabWaterfall
         steps={sim.steps}

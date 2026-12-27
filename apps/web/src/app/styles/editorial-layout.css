@@ -48,8 +48,11 @@
 :root[data-theme] .journal-shell .project-showcase-card__header { grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); gap: 36px; align-items: start; }
 :root[data-theme] .journal-shell .project-showcase-card__header:not(:has(img, .work-macro-visual)) { grid-template-columns: minmax(0, 1fr); }
 :root[data-theme] .journal-shell .project-showcase-card__intro { padding: 0; display: flex; flex-direction: column; min-width: 0; }
-:root[data-theme] .journal-shell .project-showcase-card__thumbnail { aspect-ratio: 16 / 10; background: var(--journal-surface); border: 1px solid var(--journal-line); border-radius: 10px; overflow: hidden; }
-:root[data-theme] .journal-shell .project-showcase-card__thumbnail img { object-fit: cover; padding: 0; background: transparent; }
+:root[data-theme] .journal-shell .project-showcase-card__thumbnail { aspect-ratio: 3 / 2; background: var(--journal-surface); border: 1px solid var(--journal-line); border-radius: 14px; overflow: hidden; box-shadow: 0 12px 30px rgb(15 23 42 / .06); }
+:root[data-theme='summer-night'] .journal-shell .project-showcase-card__thumbnail { box-shadow: 0 16px 38px rgb(0 0 0 / .36); }
+:root[data-theme] .journal-shell .project-showcase-card__thumbnail .reader-project-media { position: relative; width: 100%; height: 100%; }
+:root[data-theme] .journal-shell .project-showcase-card__thumbnail img { object-fit: cover; object-position: center; padding: 0; background: transparent; transition: transform .36s ease, filter .24s ease; }
+:root[data-theme='summer-night'] .journal-shell .project-showcase-card__thumbnail img[src$='-cover.jpg'] { filter: brightness(.9) contrast(1.04); }
 :root[data-theme] .journal-shell .project-showcase-card__thumbnail img[src$='.svg'] { object-fit: contain; padding: 32px; }
 :root[data-theme] .journal-shell .project-showcase-card__thumbnail:has(img[src$='whale-portrait.png']) { background: radial-gradient(circle at 50% 42%, rgb(74 144 226 / .2), var(--journal-raised) 74%); }
 :root[data-theme] .journal-shell .project-showcase-card__thumbnail img[src$='whale-portrait.png'] { object-fit: contain; padding: 14px; border-radius: 12px; }

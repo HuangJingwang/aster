@@ -77,7 +77,7 @@ test('flagship projects ship verified OG preview assets and concise 4-tag stack'
   }>;
   const harness = items.find((item) => item.id === 'project-agentic-self-heal-harness');
   expect(harness).toBeDefined();
-  expect(harness?.coverImageUrl).toBe('/images/projects/agentic-self-heal-harness-studio.png');
+  expect(harness?.coverImageUrl).toBe('/images/projects/agentic-self-heal-harness-cover.jpg');
   expect(harness?.coverAltText?.length).toBeGreaterThan(5);
   expect(existsSync(join(process.cwd(), 'public', harness!.coverImageUrl!.replace(/^\//, '')))).toBe(true);
   expect(harness?.project?.stack).toEqual(['Python 3', 'Git Worktree', 'Circuit Breaker', 'Web Studio']);
@@ -91,11 +91,11 @@ test('flagship projects ship verified OG preview assets and concise 4-tag stack'
   expect(items.find((item) => item.id === 'project-personal-llm-wiki')).toBeUndefined();
 
   const voiceBench = items.find((item) => item.id === 'project-voice-benchmark');
-  expect(voiceBench?.coverImageUrl).toBe('/images/projects/voice-benchmark-preview.png');
+  expect(voiceBench?.coverImageUrl).toBe('/images/projects/voice-benchmark-cover.jpg');
   expect(existsSync(join(process.cwd(), 'public', voiceBench!.coverImageUrl!.replace(/^\//, '')))).toBe(true);
 
   const voiceLab = items.find((item) => item.id === 'project-voice-lab');
-  expect(voiceLab?.coverImageUrl).toBe('/images/projects/voice-lab-notebook.png');
+  expect(voiceLab?.coverImageUrl).toBe('/images/projects/voice-lab-cover.jpg');
   expect(existsSync(join(process.cwd(), 'public', voiceLab!.coverImageUrl!.replace(/^\//, '')))).toBe(true);
 });
 
@@ -133,14 +133,10 @@ test('homepage renders marketing landing-page hero, interactive showcase stage, 
   expect(html).toContain('/projects/qq-fish');
   expect(html.indexOf('id="projects"')).toBeLessThan(html.indexOf('id="latest"'));
   for (const cover of [
-    'images/projects/voice-benchmark-avatar.svg',
-    'images/projects/voice-lab-avatar.svg',
-    'images/projects/personal-llm-wiki-avatar.svg',
-    'images/projects/agentic-self-heal-harness-avatar.svg',
-    'images/projects/voice-benchmark-preview.png',
-    'images/projects/voice-lab-notebook.png',
-    'images/projects/personal-llm-wiki-workbench.png',
-    'images/projects/agentic-self-heal-harness-studio.png',
+    'images/projects/voice-benchmark-cover.jpg',
+    'images/projects/voice-lab-cover.jpg',
+    'images/projects/personal-llm-wiki-cover.jpg',
+    'images/projects/agentic-self-heal-harness-cover.jpg',
     'images/recommended-shares/zhao-lei-shuqianjie-shaonian.jpg',
   ]) {
     expect(existsSync(join(process.cwd(), 'public', cover))).toBe(true);

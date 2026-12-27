@@ -129,8 +129,8 @@
     "series": [
       "Project Archive"
     ],
-    "coverImageUrl": "/images/projects/voice-benchmark-preview.png",
-    "coverAltText": "中文 Voice AI 评测基准站速度与成本权衡散点图界面",
+    "coverImageUrl": "/images/projects/voice-benchmark-cover.jpg",
+    "coverAltText": "中文 Voice AI 评测基准站工业设计雕塑封面：速度与成本最优折中曲线",
     "project": {
       "status": "active",
       "links": {
@@ -177,8 +177,8 @@
     "series": [
       "Project Archive"
     ],
-    "coverImageUrl": "/images/projects/voice-lab-notebook.png",
-    "coverAltText": "Mina Voice Agent 六模块交互拓扑与状态机推演界面",
+    "coverImageUrl": "/images/projects/voice-lab-cover.jpg",
+    "coverAltText": "Mina Voice Agent 推演沙箱工业设计雕塑封面：前后台双循环硬件滑轨模型",
     "project": {
       "status": "active",
       "links": {
@@ -225,8 +225,8 @@
     "series": [
       "Project Archive"
     ],
-    "coverImageUrl": "/images/projects/agentic-self-heal-harness-studio.png",
-    "coverAltText": "Agentic Self-Heal Harness Studio 30 次验证健康时间线与四层熔断控制台",
+    "coverImageUrl": "/images/projects/agentic-self-heal-harness-cover.jpg",
+    "coverAltText": "Agentic Self-Heal Harness 工业设计雕塑封面：隔离导轨与安全熔断机械护栏",
     "project": {
       "status": "active",
       "links": {

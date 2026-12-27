@@ -202,7 +202,7 @@ export function GlobalMusicDock() {
         </section>
       ) : null}
 
-      <div className={`music-dock__pill${isPlaying ? ' is-playing' : ''}`}>
+      <div className={`music-dock__pill${isPlaying ? ' is-playing' : ''}${!isPlaying && !dockOpen ? ' is-compact' : ''}`}>
         <button
           type="button"
           className="music-dock__pill-main"

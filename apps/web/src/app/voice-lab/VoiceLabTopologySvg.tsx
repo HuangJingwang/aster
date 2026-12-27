@@ -145,14 +145,14 @@ export function VoiceLabTopologySvg({
 
           {/* Architectural column backdrops */}
           <g className="vl-zones" aria-hidden="true">
-            <rect x="16" y="16" width="300" height="432" rx="4" className="vl-zone-rect" />
-            <text x="32" y="39" className="vl-zone-title">01 / 多路实时输入流</text>
+            <rect x="16" y="14" width="300" height="436" rx="14" className="vl-zone-rect" />
+            <text x="32" y="38" className="vl-zone-title">01 · 多路实时输入流</text>
 
-            <rect x="410" y="16" width="300" height="432" rx="4" className="vl-zone-rect" />
-            <text x="426" y="39" className="vl-zone-title">02 / 前后台解耦核心</text>
+            <rect x="410" y="14" width="300" height="436" rx="14" className="vl-zone-rect" />
+            <text x="426" y="38" className="vl-zone-title">02 · 前后台解耦核心</text>
 
-            <rect x="804" y="16" width="300" height="432" rx="4" className="vl-zone-rect" />
-            <text x="820" y="39" className="vl-zone-title">03 / 幂等写入与可控输出</text>
+            <rect x="804" y="14" width="300" height="436" rx="14" className="vl-zone-rect" />
+            <text x="820" y="38" className="vl-zone-title">03 · 幂等写入与可控输出</text>
           </g>
 
           {/* Directed edges with animated pulse */}
@@ -194,29 +194,29 @@ export function VoiceLabTopologySvg({
                     }
                   }}
                 >
-                  <rect x="0" y="0" width={NODE_W} height={NODE_H} rx="4" className="vl-node-box" />
-                  <rect x="16" y="0" width="36" height="2.5" rx="1" className="vl-node-accent-bar" />
-                  <circle cx="20" cy="23" r="4" className="vl-status-dot" />
-                  <text x="31" y="27" className="vl-node-state-text">
+                  <rect x="0" y="0" width={NODE_W} height={NODE_H} rx="12" className="vl-node-box" />
+                  <rect x="14" y="12" width="76" height="22" rx="11" className="vl-node-state-pill" />
+                  <circle cx="25" cy="23" r="3.5" className="vl-status-dot" />
+                  <text x="34" y="26.5" className="vl-node-state-text">
                     {STATE_LABELS[state]}
                   </text>
                   <text x={NODE_W - 14} y="27" textAnchor="end" className="vl-node-code">
                     {node.shortLabel}
                   </text>
-                  <text x="16" y="56" className="vl-node-title">
+                  <text x="16" y="59" className="vl-node-title">
                     {node.title.replace(/（.*）/, '')}
                   </text>
-                  <text x="16" y="78" className="vl-node-sub">
+                  <text x="16" y="80" className="vl-node-sub">
                     {subLine1}
                   </text>
                   {subLine2 && (
-                    <text x="16" y="96" className="vl-node-sub">
+                    <text x="16" y="97" className="vl-node-sub">
                       {subLine2}
                     </text>
                   )}
                   {isSelected && (
                     <text x="16" y="116" className="vl-node-hint">
-                      ● 当前检视节点
+                      ● 当前检视
                     </text>
                   )}
                 </g>
@@ -235,7 +235,7 @@ export function VoiceLabTopologySvg({
                     y={geom.ly - 10}
                     width={pillW}
                     height={20}
-                    rx={3}
+                    rx={10}
                     className="vl-edge-pill-bg"
                   />
                   <text x={geom.lx} y={geom.ly + 3.5} textAnchor="middle" className="vl-edge-label">

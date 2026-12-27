@@ -1,7 +1,7 @@
 'use client';
 
-import { Fragment } from 'react';
-import { ArrowDown, ArrowUp, Check, Download, ExternalLink, Search, Sparkles } from 'lucide-react';
+import { Fragment, useState } from 'react';
+import { ArrowDown, ArrowUp, Check, ChevronDown, ChevronUp, Download, ExternalLink, Search, Sparkles } from 'lucide-react';
 
 import {
   formatMetricValue,
@@ -70,6 +70,8 @@ export function VoiceBenchmarkTable({
   onToggleExpandRow,
   onResetFilters,
 }: VoiceBenchmarkTableProps) {
+  const [tableExpanded, setTableExpanded] = useState(false);
+
   const handleExportCsv = () => {
     const headers = ['model', 'provider', 'track', 'deployment', 'compositeIndex', 'reasoningBba', 'agenticTask', 'ttfaSec', 'interruptStopSec', 'costUsdPerHour', 'arenaElo'];
     const escCsv = (val: unknown) => {
@@ -236,7 +238,8 @@ export function VoiceBenchmarkTable({
           </button>
         </div>
       ) : (
-        <div className="vb-table-wrap">
+        <div className="vb-table-shell">
+        <div className={`vb-table-wrap${!tableExpanded && filteredEntries.length > 14 ? ' is-clamped' : ''}`}>
           <table className="vb-table">
             <thead>
               <tr>
@@ -261,60 +264,7 @@ export function VoiceBenchmarkTable({
                 const costDelta = formatSignedDelta(diff?.costDeltaUsd ?? null, '$/h', true);
                 const eloDelta = formatSignedDelta(diff?.eloDelta ?? null, '', false);
 
-                const handleExportCsv = () => {
-    const headers = ['model', 'provider', 'track', 'deployment', 'compositeIndex', 'reasoningBba', 'agenticTask', 'ttfaSec', 'interruptStopSec', 'costUsdPerHour', 'arenaElo'];
-    const escCsv = (val: unknown) => {
-      const s = val === null || val === undefined ? '' : String(val);
-      return /[",\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;
-    };
-    const lines = [
-      headers.join(','),
-      ...filteredEntries.map((e) =>
-        [
-          e.name,
-          e.provider,
-          e.track,
-          e.deployment,
-          e.metrics.compositeIndex,
-          e.metrics.reasoningBba,
-          e.metrics.agenticTask,
-          e.metrics.ttfaSec,
-          e.metrics.interruptStopSec,
-          e.metrics.costUsdPerHour,
-          e.metrics.arenaElo,
-        ]
-          .map(escCsv)
-          .join(','),
-      ),
-    ];
-    const blob = new Blob([lines.join('\n') + '\n'], { type: 'text/csv;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `voice-benchmark-${currentEdition.editionId}-filtered.csv`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-  };
-
-  const renderSortHeader = (key: BenchmarkSortKey, label: string, lowerBetter = false) => {
-    const active = sortKey === key;
-    return (
-      <th className="vb-num" aria-sort={active ? (lowerBetter ? 'ascending' : 'descending') : 'none'}>
-        <button
-          type="button"
-          className={`vb-sort-th${active ? ' is-active' : ''}`}
-          onClick={() => onChangeSortKey(key)}
-        >
-          <span>{label}</span>
-          {active ? (lowerBetter ? <ArrowUp size={12} aria-hidden="true" /> : <ArrowDown size={12} aria-hidden="true" />) : null}
-        </button>
-      </th>
-    );
-  };
-
-  return (
+                return (
                   <Fragment key={entry.id}>
                     <tr className={`vb-row${isCompared ? ' is-compared' : ''}${isExpanded ? ' is-expanded' : ''}`}>
                       <td className="vb-col-check" data-label="对比">
@@ -469,6 +419,30 @@ export function VoiceBenchmarkTable({
               })}
             </tbody>
           </table>
+        </div>
+        {filteredEntries.length > 14 && (
+          <div className="vb-table-footer">
+            <span>
+              共 {filteredEntries.length} 条记录
+              {tableExpanded ? '（已全高展开）' : ' · 表内可上下滚动浏览'}
+            </span>
+            <button
+              type="button"
+              className="vb-ghost-btn"
+              onClick={() => setTableExpanded((v) => !v)}
+            >
+              {tableExpanded ? (
+                <>
+                  收起为紧凑滚动视口 <ChevronUp size={14} aria-hidden="true" />
+                </>
+              ) : (
+                <>
+                  展开完整列表高度 <ChevronDown size={14} aria-hidden="true" />
+                </>
+              )}
+            </button>
+          </div>
+        )}
         </div>
       )}
     </section>

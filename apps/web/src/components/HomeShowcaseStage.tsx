@@ -113,27 +113,22 @@ export function HomeShowcaseStage({ works }: { works: HomeShowcaseWork[] }) {
           className="home-showcase__window"
           aria-label={`进入体验：${activeWork.title}`}
         >
-          <div className="home-showcase__window-bar" aria-hidden="true">
-            <span className="home-showcase__dots">
-              <i />
-              <i />
-              <i />
-            </span>
-            <span className="home-showcase__url">{activeWork.displayUrl}</span>
-            <span className="home-showcase__window-go">
-              <ArrowUpRight size={13} />
-            </span>
-          </div>
           <div className="home-showcase__window-body">
             <EditorialImage
               key={activeWork.id}
               src={activeWork.previewSrc}
               alt={activeWork.previewAlt}
-              width="1280"
-              height="800"
+              width="1248"
+              height="832"
               loading="eager"
               decoding="async"
             />
+          </div>
+          <div className="home-showcase__window-bar" aria-hidden="true">
+            <span className="home-showcase__url">{activeWork.displayUrl}</span>
+            <span className="home-showcase__window-go">
+              进入体验 <ArrowUpRight size={13} />
+            </span>
           </div>
         </Link>
       </div>

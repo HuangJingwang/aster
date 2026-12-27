@@ -233,6 +233,12 @@ export function VoiceBenchmarkApp({ dataset }: { dataset: VoiceBenchmarkDataset 
         onToggleDiffDetails={() => setShowDiffDetails((v) => !v)}
       />
 
+      <VoiceBenchmarkParetoChart
+        entries={filteredEntries}
+        compareIds={compareIds}
+        onToggleCompare={handleToggleCompare}
+      />
+
       {/* Scenario Recommendation Chips */}
       <section className="vb-scenario-section" aria-labelledby="vb-scenario-heading">
         <div className="vb-section-head v-section-head">
@@ -312,12 +318,6 @@ export function VoiceBenchmarkApp({ dataset }: { dataset: VoiceBenchmarkDataset 
           </div>
         )}
       </section>
-
-      <VoiceBenchmarkParetoChart
-        entries={filteredEntries}
-        compareIds={compareIds}
-        onToggleCompare={handleToggleCompare}
-      />
 
       <VoiceBenchmarkTable
         currentEdition={currentEdition}
