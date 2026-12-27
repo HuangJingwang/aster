@@ -15,6 +15,7 @@ test('about introduces the owner while retaining content and social destinations
   expect(source()).toContain('HeroCharacter');
   expect(source()).toContain('aria-label={`${link.label}（在新标签页打开）`}');
   expect(source()).toContain('赵雷《小行迹》');
+  expect(source()).toContain('AboutLyricTicket');
   expect(source()).toContain('/posts?authorship=human');
 });
 

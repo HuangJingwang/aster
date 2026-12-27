@@ -2,6 +2,7 @@ import { ArrowUpRight, Atom, BookOpen, Braces, Code2, FileText, FolderGit2, GitB
 import Link from 'next/link';
 
 import { SiteShell } from '@/components/SiteShell';
+import { AboutLyricTicket } from '@/components/AboutLyricTicket';
 import { loadPublicPageMetadata } from '@/lib/page-metadata';
 import { loadSiteSettings } from '@/lib/settings-repository';
 import { HeroCharacter } from '@/components/EditorialMotion';
@@ -107,14 +108,7 @@ export default async function AboutPage() {
         </section>
 
         <ReaderReveal>
-          <figure className={styles.lyric} aria-label="喜欢的歌词">
-            <blockquote className={styles.lyricQuote}>
-              {lyricLines.map((line) => (
-                <p key={line}>{line}</p>
-              ))}
-            </blockquote>
-            <figcaption className={styles.lyricCredit}>—— 赵雷《小行迹》</figcaption>
-          </figure>
+          <AboutLyricTicket lines={lyricLines} credit="—— 赵雷《小行迹》" />
         </ReaderReveal>
 
         <section className="about-note" aria-labelledby="about-writing">
