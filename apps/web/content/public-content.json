@@ -26,8 +26,8 @@
     "series": [
       "AI Agent 工程实践"
     ],
-    "coverImageUrl": "/images/personal-llm-wiki-design/cover.svg",
-    "coverAltText": "COMPILED WIKI：从多源笔记到 OKF 0.2 双向知识图谱、FTS5+PPR 混合检索与 llms.txt 的编译示意图",
+    "coverImageUrl": "/images/personal-llm-wiki-design/cover.jpg",
+    "coverAltText": "COMPILED WIKI · OKF 0.2 GRAPH：暖白微粒纸底上手作棉纸卡片与洞石隔片引出钴蓝和陶土纸带，交织成哑光陶瓷球状知识星图",
     "allowComments": true,
     "viewCount": 0,
     "likeCount": 0
@@ -59,8 +59,8 @@
     "series": [
       "AI Agent 工程实践"
     ],
-    "coverImageUrl": "/images/agentic-self-heal-harness-design/cover.svg",
-    "coverAltText": "SELF-HEAL LOOP：受保护主分支与隔离 Worktree 自愈闭环、四层熔断门禁示意图",
+    "coverImageUrl": "/images/agentic-self-heal-harness-design/cover.jpg",
+    "coverAltText": "SELF-HEAL LOOP · WORKTREE BREAKER：暖白纸底上粗砺深岩主干旁伸出钴蓝陶瓷受控闭环，穿过陶土熔断拱门与青灰核验圆环后回归",
     "allowComments": true,
     "viewCount": 0,
     "likeCount": 0
@@ -340,6 +340,8 @@
       "Voice Agent"
     ],
     "series": [],
+    "coverImageUrl": "/images/mina-agent-architecture/cover.jpg",
+    "coverAltText": "MINA AGENT · CONTROLLED FLOW：钴蓝、陶土与深蓝三道染纸输入流穿过象牙白陶瓷棱镜，在右侧理顺输出为两张秩序折页卡片",
     "viewCount": 0,
     "likeCount": 0,
     "allowComments": true,

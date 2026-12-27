@@ -107,6 +107,9 @@ test('homepage renders a visual magazine writing spread and framed project galle
     'images/projects/voice-lab-notebook.png',
     'images/projects/agentic-self-heal-harness-studio.png',
     'images/projects/personal-llm-wiki-workbench.png',
+    'images/personal-llm-wiki-design/cover.jpg',
+    'images/agentic-self-heal-harness-design/cover.jpg',
+    'images/mina-agent-architecture/cover.jpg',
   ]) {
     expect(existsSync(join(process.cwd(), 'public', preview))).toBe(true);
   }
