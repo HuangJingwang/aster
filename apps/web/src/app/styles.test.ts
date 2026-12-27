@@ -29,10 +29,6 @@ function readStyleBlock(css: string, selector: string) {
   );
 }
 
-function readCssDeclaration(block: string, property: string) {
-  return block.match(new RegExp(`${property}:\\s*(?<value>[^;]+);`))?.groups?.value?.trim() ?? '';
-}
-
 function readMediaRule(source: string, mediaQuery: string, selector: string) {
   const needle = `@media ${mediaQuery} {`;
   let searchFrom = 0;
@@ -78,10 +74,6 @@ function readMediaRule(source: string, mediaQuery: string, selector: string) {
   }
 
   return matchedBody;
-}
-
-function parsePxTrackList(value: string) {
-  return [...value.matchAll(/(-?\d+(?:\.\d+)?)px/g)].map((match) => Number(match[1]));
 }
 
 describe('global styles', () => {

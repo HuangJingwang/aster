@@ -22,7 +22,7 @@
 
 /* A missing or failed cover leaves no empty media slot or spare grid column. */
 :root[data-theme] .journal-shell :is(.content-card__cover,.posts-archive-item__cover-preview,.reader-cover,.home-feature-project-cover):not(:has(img)),
-:root[data-theme] .journal-shell .project-showcase-card__thumbnail:not(:has(img, .work-macro-visual)) { display: none; }
+:root[data-theme] .journal-shell .project-showcase-card__thumbnail:not(:has(img)) { display: none; }
 :root[data-theme] .journal-shell .writing-paper__entry:not(:has(img)) { grid-template-columns: minmax(0, 1fr); }
 :root[data-theme] .journal-shell .writing-collection .posts-archive-item:not(:has(img)) { grid-template-columns: 64px minmax(0, 1fr); grid-template-areas: 'date title' 'date excerpt' 'date tags'; }
 :root[data-theme] .journal-shell .posts-archive-item__cover-preview { background: var(--journal-surface); border: 1px solid var(--journal-line); }
@@ -46,7 +46,7 @@
 :root[data-theme] .journal-shell .projects-page .project-showcase-card { padding: 36px 0; border: 0; border-top: 1px solid var(--journal-line); border-radius: 0; box-shadow: none; background: transparent; }
 :root[data-theme] .journal-shell .projects-page .project-showcase-card:hover { transform: none; box-shadow: none; }
 :root[data-theme] .journal-shell .project-showcase-card__header { grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); gap: 36px; align-items: start; }
-:root[data-theme] .journal-shell .project-showcase-card__header:not(:has(img, .work-macro-visual)) { grid-template-columns: minmax(0, 1fr); }
+:root[data-theme] .journal-shell .project-showcase-card__header:not(:has(img)) { grid-template-columns: minmax(0, 1fr); }
 :root[data-theme] .journal-shell .project-showcase-card__intro { padding: 0; display: flex; flex-direction: column; min-width: 0; }
 :root[data-theme] .journal-shell .project-showcase-card__thumbnail { aspect-ratio: 3 / 2; background: var(--journal-surface); border: 1px solid var(--journal-line); border-radius: 14px; overflow: hidden; box-shadow: 0 12px 30px rgb(15 23 42 / .06); }
 :root[data-theme='summer-night'] .journal-shell .project-showcase-card__thumbnail { box-shadow: 0 16px 38px rgb(0 0 0 / .36); }

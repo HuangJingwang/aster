@@ -16,7 +16,7 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
-import { DEFAULT_MUSIC_COVER, formatTrackTime } from '@/lib/music-playlist';
+import { AUDIO_FILE_ACCEPT, DEFAULT_MUSIC_COVER, formatTrackTime } from '@/lib/music-playlist';
 import { EditorialImage } from './EditorialImage';
 import { useMusicPlayer } from './MusicPlayerProvider';
 
@@ -266,7 +266,7 @@ export function GlobalMusicDock() {
       <input
         ref={fileInputRef}
         type="file"
-        accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac"
+        accept={AUDIO_FILE_ACCEPT}
         multiple
         hidden
         onChange={(event) => {

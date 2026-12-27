@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { Disc3, FolderUp, Pause, Play } from 'lucide-react';
+import { AUDIO_FILE_ACCEPT, FAVORITE_ALBUM_DEFAULTS } from '@/lib/music-playlist';
 import { EditorialImage } from './EditorialImage';
 import { useMusicPlayer } from './MusicPlayerProvider';
 import styles from '@/app/about/about.module.css';
@@ -17,10 +18,10 @@ const BARCODE_WEIGHTS = [2, 1, 3, 1, 1, 2, 1, 3, 2, 1, 1, 2, 3, 1, 2, 1, 1, 3, 1
 export function AboutLyricTicket({
   lines,
   credit,
-  albumName = '署前街少年',
-  trackName = '小行迹',
-  artistName = '赵雷',
-  coverSrc = '/images/recommended-shares/zhao-lei-shuqianjie-shaonian.jpg',
+  albumName = FAVORITE_ALBUM_DEFAULTS.album,
+  trackName = FAVORITE_ALBUM_DEFAULTS.trackName,
+  artistName = FAVORITE_ALBUM_DEFAULTS.artist,
+  coverSrc = FAVORITE_ALBUM_DEFAULTS.coverSrc,
 }: {
   lines: readonly string[];
   credit: string;
@@ -208,7 +209,7 @@ export function AboutLyricTicket({
       <input
         ref={fileInputRef}
         type="file"
-        accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac"
+        accept={AUDIO_FILE_ACCEPT}
         multiple
         hidden
         onChange={(event) => {

@@ -12,7 +12,9 @@ import {
 } from 'react';
 import {
   DEFAULT_MUSIC_COVER,
+  isSupportedAudioFile,
   loadMusicPlaylist,
+  parseBrowserAudioFilename,
   type MusicTrack,
 } from '@/lib/music-playlist';
 
@@ -62,22 +64,6 @@ const defaultContext: MusicPlayerContextValue = {
 
 const MusicPlayerContext = createContext<MusicPlayerContextValue>(defaultContext);
 
-function parseBrowserAudioFilename(filename: string): { title: string; artist: string } {
-  const withoutExt = filename.replace(/\.[^.]+$/, '').trim();
-  const cleaned = withoutExt.replace(/^\d+\s*[.\-_、]\s*/, '').trim();
-  const parts = cleaned.split(/\s+[-–—]\s+/);
-  if (parts.length >= 2 && parts[0]?.trim() && parts[1]?.trim()) {
-    return {
-      artist: parts[0].trim(),
-      title: parts.slice(1).join(' - ').trim(),
-    };
-  }
-  return {
-    title: cleaned || '本地音频',
-    artist: '本地试听',
-  };
-}
-
 export function MusicPlayerProvider({
   initialTracks,
   children,
@@ -95,8 +81,11 @@ export function MusicPlayerProvider({
   const [dockOpen, setDockOpen] = useState(false);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const tracksRef = useRef<MusicTrack[]>(initialTracks);
   const objectUrlsRef = useRef<string[]>([]);
   const shouldAutoplayRef = useRef(false);
+
+  tracksRef.current = tracks;
 
   const activeTrack = tracks[activeIndex] ?? tracks[0] ?? null;
   const hasPlayableTracks = useMemo(
@@ -160,16 +149,14 @@ export function MusicPlayerProvider({
   }, [isMuted]);
 
   const selectIndexAndPlay = useCallback((nextIndex: number) => {
-    setTracks((currentTracks) => {
-      if (currentTracks.length === 0) return currentTracks;
-      const bounded = ((nextIndex % currentTracks.length) + currentTracks.length) % currentTracks.length;
-      const target = currentTracks[bounded];
-      setActiveIndex(bounded);
-      if (target?.audioSrc) {
-        shouldAutoplayRef.current = true;
-      }
-      return currentTracks;
-    });
+    const currentTracks = tracksRef.current;
+    if (currentTracks.length === 0) return;
+    const bounded = ((nextIndex % currentTracks.length) + currentTracks.length) % currentTracks.length;
+    const target = currentTracks[bounded];
+    if (target?.audioSrc) {
+      shouldAutoplayRef.current = true;
+    }
+    setActiveIndex(bounded);
   }, []);
 
   const nextTrack = useCallback(() => {
@@ -245,9 +232,7 @@ export function MusicPlayerProvider({
   }, []);
 
   const addLocalFiles = useCallback((fileList: FileList | File[]) => {
-    const files = Array.from(fileList).filter((file) =>
-      file.type.startsWith('audio/') || /\.(mp3|m4a|wav|ogg|flac|aac)$/i.test(file.name),
-    );
+    const files = Array.from(fileList).filter(isSupportedAudioFile);
     if (files.length === 0) {
       setErrorMessage('请选择 MP3、M4A、WAV、OGG 或 FLAC 音频文件。');
       return;
@@ -269,14 +254,12 @@ export function MusicPlayerProvider({
       };
     });
 
-    setTracks((prev) => {
-      const realExisting = prev.filter((track) => Boolean(track.audioSrc));
-      const nextList = [...realExisting, ...addedTracks];
-      const targetIdx = realExisting.length;
-      shouldAutoplayRef.current = true;
-      setActiveIndex(targetIdx);
-      return nextList;
-    });
+    const realExisting = tracksRef.current.filter((track) => Boolean(track.audioSrc));
+    const nextList = [...realExisting, ...addedTracks];
+    tracksRef.current = nextList;
+    shouldAutoplayRef.current = true;
+    setTracks(nextList);
+    setActiveIndex(realExisting.length);
     setErrorMessage(null);
   }, []);
 

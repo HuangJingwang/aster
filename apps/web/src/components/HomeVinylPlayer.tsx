@@ -13,23 +13,16 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
-import { formatTrackTime } from '@/lib/music-playlist';
+import { AUDIO_FILE_ACCEPT, FAVORITE_ALBUM_DEFAULTS, formatTrackTime } from '@/lib/music-playlist';
 import { EditorialImage } from './EditorialImage';
 import { useMusicPlayer } from './MusicPlayerProvider';
 
-const lyricLines = [
-  '去向同样地方的人很多',
-  '而走在角落的人却只有我',
-  '我只想静静离开独自徘徊',
-  '在这陌生却最自由的时刻',
-] as const;
-
 export function HomeVinylPlayer({
-  fallbackName = '赵雷《署前街少年》',
-  fallbackDesc = '平时常听的一张专辑，尤其是《小行迹》。',
-  fallbackAttr = '专辑 · 包含《小行迹》《我记得》等',
-  fallbackCover = '/images/recommended-shares/zhao-lei-shuqianjie-shaonian.jpg',
-  fallbackCoverAlt = '赵雷《署前街少年》专辑封面',
+  fallbackName = FAVORITE_ALBUM_DEFAULTS.name,
+  fallbackDesc = FAVORITE_ALBUM_DEFAULTS.description,
+  fallbackAttr = FAVORITE_ALBUM_DEFAULTS.attribution,
+  fallbackCover = FAVORITE_ALBUM_DEFAULTS.coverSrc,
+  fallbackCoverAlt = FAVORITE_ALBUM_DEFAULTS.coverAlt,
 }: {
   fallbackName?: string;
   fallbackDesc?: string;
@@ -222,7 +215,7 @@ export function HomeVinylPlayer({
       <input
         ref={fileInputRef}
         type="file"
-        accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac"
+        accept={AUDIO_FILE_ACCEPT}
         multiple
         hidden
         onChange={(event) => {
@@ -235,11 +228,11 @@ export function HomeVinylPlayer({
 
       <figure className="home-lyric-card" aria-label="喜欢的歌词">
         <blockquote>
-          {lyricLines.map((line) => (
+          {FAVORITE_ALBUM_DEFAULTS.lyrics.map((line) => (
             <p key={line}>{line}</p>
           ))}
         </blockquote>
-        <figcaption>—— 赵雷《小行迹》</figcaption>
+        <figcaption>{FAVORITE_ALBUM_DEFAULTS.credit}</figcaption>
       </figure>
     </article>
   );

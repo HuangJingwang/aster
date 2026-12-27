@@ -597,26 +597,8 @@ export function AdminContentForm({ mode, initialValue }: AdminContentFormProps) 
   );
 }
 
-function dedupeAssets(assets: StoredAsset[]): StoredAsset[] {
-  const seen = new Set<string>();
-  const result: StoredAsset[] = [];
-
-  for (const asset of assets) {
-    const key = asset.id || asset.storageKey;
-
-    if (!key || seen.has(key)) {
-      continue;
-    }
-
-    seen.add(key);
-    result.push(asset);
-  }
-
-  return result;
-}
-
 function formatAssetOptionLabel(asset: StoredAsset): string {
   const label = asset.altText || asset.storageKey.split('/').filter(Boolean).at(-1) || asset.publicUrl;
 
-  return `${label} 路 ${asset.usage}`;
+  return `${label} · ${asset.usage}`;
 }

@@ -352,7 +352,6 @@ describe('recommended share page', () => {
 
   test('styles the share page with separate light and dark themes from the YYsuni reference layout', () => {
     const css = readGlobalStyles();
-    const grid = readSource('src/components/RecommendedShareGrid.tsx');
     const responsiveCss = readSource('src/app/styles/responsive.css');
     const editorialCss = readSource('src/app/styles/editorial.css');
 

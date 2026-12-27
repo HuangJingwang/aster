@@ -1,7 +1,13 @@
 // @vitest-environment jsdom
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, test, vi } from 'vitest';
-import { formatTrackTime, loadMusicPlaylist } from '@/lib/music-playlist';
+import {
+  FAVORITE_ALBUM_DEFAULTS,
+  formatTrackTime,
+  isSupportedAudioFile,
+  loadMusicPlaylist,
+  parseBrowserAudioFilename,
+} from '@/lib/music-playlist';
 import { GlobalMusicDock } from './GlobalMusicDock';
 import { HomeVinylPlayer } from './HomeVinylPlayer';
 import { MusicPlayerProvider } from './MusicPlayerProvider';
@@ -10,10 +16,22 @@ const mockPathname = vi.hoisted(() => vi.fn(() => '/'));
 vi.mock('next/navigation', () => ({ usePathname: () => mockPathname() }));
 
 describe('global vinyl music player', () => {
-  test('formats track durations cleanly and loads static playlist entries', () => {
+  test('formats track durations cleanly and parses local browser audio filenames', () => {
     expect(formatTrackTime(0)).toBe('00:00');
     expect(formatTrackTime(65)).toBe('01:05');
     expect(formatTrackTime(263.8)).toBe('04:23');
+
+    expect(parseBrowserAudioFilename('01. 赵雷 - 小行迹.mp3')).toEqual({
+      artist: '赵雷',
+      title: '小行迹',
+    });
+    expect(parseBrowserAudioFilename('深夜随想.m4a')).toEqual({
+      artist: '本地试听',
+      title: '深夜随想',
+    });
+    expect(isSupportedAudioFile({ name: 'song.MP3', type: '' })).toBe(true);
+    expect(isSupportedAudioFile({ name: 'notes.txt', type: 'text/plain' })).toBe(false);
+    expect(FAVORITE_ALBUM_DEFAULTS.lyrics).toHaveLength(4);
 
     const playlist = loadMusicPlaylist();
     expect(playlist.tracks.length).toBeGreaterThanOrEqual(1);

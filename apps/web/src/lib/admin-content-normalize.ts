@@ -1,4 +1,4 @@
-import type { ContentAuthorship, ContentSourceType, ContentStatus, ContentType, ContentVisibility, ProjectLinks, ProjectMetadata, ProjectStatus } from '@starry-summer/shared';
+import type { ContentSourceType, ContentStatus, ContentType, ContentVisibility, ProjectLinks, ProjectMetadata, ProjectStatus } from '@starry-summer/shared';
 
 import { normalizeContentAuthorship, type SiteContentItem } from './content';
 import type { AdminContentApiRecord, AdminContentFilters, AdminContentPayload, AdminContentSearchParams } from './admin-content-types';

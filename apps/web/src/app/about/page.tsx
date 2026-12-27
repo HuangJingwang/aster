@@ -3,6 +3,7 @@ import Link from 'next/link';
 
 import { SiteShell } from '@/components/SiteShell';
 import { AboutLyricTicket } from '@/components/AboutLyricTicket';
+import { FAVORITE_ALBUM_DEFAULTS } from '@/lib/music-playlist';
 import { loadPublicPageMetadata } from '@/lib/page-metadata';
 import { loadSiteSettings } from '@/lib/settings-repository';
 import { HeroCharacter } from '@/components/EditorialMotion';
@@ -28,13 +29,6 @@ const contentSections = [
     description: '做过的小东西，有的为解决实际问题，有的单纯觉得好玩。',
     Icon: FolderGit2,
   },
-] as const;
-
-const lyricLines = [
-  '去向同样地方的人很多',
-  '而走在角落的人却只有我',
-  '我只想静静离开独自徘徊',
-  '在这陌生却最自由的时刻',
 ] as const;
 
 const stackItems = [
@@ -108,7 +102,7 @@ export default async function AboutPage() {
         </section>
 
         <ReaderReveal>
-          <AboutLyricTicket lines={lyricLines} credit="—— 赵雷《小行迹》" />
+          <AboutLyricTicket lines={FAVORITE_ALBUM_DEFAULTS.lyrics} credit="—— 赵雷《小行迹》" />
         </ReaderReveal>
 
         <section className="about-note" aria-labelledby="about-writing">

@@ -786,19 +786,6 @@
 }
 .home-vinyl-card__top a:hover { color: var(--journal-accent); }
 
-.home-vinyl-feature {
-  display: grid;
-  grid-template-columns: 126px minmax(0, 1fr) 18px;
-  align-items: center;
-  gap: 18px;
-  padding: 10px 12px;
-  margin: 0 -12px;
-  border-radius: 14px;
-  color: var(--journal-ink);
-  transition: background-color .18s;
-}
-.home-vinyl-feature:hover { background: var(--journal-wash); }
-
 /* Peeking Vinyl Sleeve */
 .home-vinyl-sleeve {
   position: relative;
@@ -817,9 +804,6 @@
     radial-gradient(circle at 50% 50%, #d95d39 0 11%, #1b1e23 12% 16%, #2a2f38 17% 46%, #171a1f 47% 72%, #242932 73% 100%);
   box-shadow: 0 8px 18px rgb(15 23 42 / .2);
   transition: transform .42s cubic-bezier(.2, .75, .2, 1);
-}
-.home-vinyl-feature:hover .home-vinyl-disc {
-  transform: translateX(8px) rotate(36deg);
 }
 .home-music-cover {
   position: relative;
@@ -842,9 +826,6 @@
   height: 100%;
   object-fit: cover;
 }
-.home-vinyl-feature:hover .home-music-cover {
-  transform: scale(1.02);
-}
 .home-music-copy {
   display: flex;
   flex-direction: column;
@@ -864,14 +845,6 @@
   font-style: normal;
   font-size: 12px;
   color: color-mix(in srgb, var(--journal-muted) 84%, transparent);
-}
-.home-music-arrow {
-  color: var(--journal-muted);
-  transition: transform .2s, color .2s;
-}
-.home-vinyl-feature:hover .home-music-arrow {
-  color: var(--journal-accent);
-  transform: translate(2px, -2px);
 }
 
 .home-lyric-card {
@@ -1238,7 +1211,6 @@
 .home-proof-strip a:focus-visible,
 .home-showcase__tab-open:focus-visible,
 .home-showcase__window:focus-visible,
-.home-vinyl-feature:focus-visible,
 .home-story-panel--fish:focus-visible,
 .home-writing-row:focus-visible,
 .home-explore-link:focus-visible,
@@ -1294,12 +1266,6 @@
   .home-showcase__tabs { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .home-showcase__stage { padding: 18px; border-radius: 16px; }
   .home-vinyl-card { padding: 18px; }
-  .home-vinyl-feature {
-    grid-template-columns: 88px minmax(0, 1fr) 14px;
-    gap: 12px;
-    margin: 0 -6px;
-    padding: 8px 6px;
-  }
   .home-vinyl-sleeve { width: 88px; height: 74px; }
   .home-vinyl-disc { width: 68px; height: 68px; top: 3px; }
   .home-music-cover { width: 74px; height: 74px; border-radius: 10px; }
@@ -1326,7 +1292,6 @@
   .home-showcase__window,
   .home-vinyl-disc,
   .home-music-cover,
-  .home-music-arrow,
   .home-story-panel--fish,
   .home-fish-feature__arrow,
   .home-writing-row,

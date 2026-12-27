@@ -46,15 +46,6 @@ interface Starship {
   trailLength: number;
 }
 
-interface FeaturedStarship {
-  x: number;
-  y: number;
-  scale: number;
-  speed: number;
-  phase: number;
-  drift: number;
-}
-
 const MAX_SHIP_SCREEN_RATIO = 0.045;
 const ENGINE_PARTICLES = 6;
 const SHOOTING_STAR_INTERVAL_FRAMES = 520;
@@ -105,15 +96,6 @@ const createExplorationFleet = (width: number, height: number): Starship[] => {
   const ship = fleet[Math.floor(Math.random() * fleet.length)];
   return ship ? [ship] : [];
 };
-
-const createFeaturedStarship = (width: number, height: number): FeaturedStarship => ({
-  drift: randomBetween(4, 9),
-  phase: randomBetween(0, Math.PI * 2),
-  scale: width < 640 ? randomBetween(0.24, 0.3) : randomBetween(0.32, 0.38),
-  speed: randomBetween(0.2, 0.34),
-  x: -120,
-  y: height * randomBetween(0.22, 0.36),
-});
 
 export function StarrySkyCanvas({ className = '', showFleet = true, active = true }: { className?: string; showFleet?: boolean; active?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -335,207 +317,7 @@ export function StarrySkyCanvas({ className = '', showFleet = true, active = tru
       context.stroke();
     };
 
-    const drawFeaturedStarship = (ship: FeaturedStarship, width: number, height: number) => {
-      const t = time * 0.018;
-      const driftY = Math.sin(time * 0.012 + ship.phase) * ship.drift;
-
-      context.save();
-      context.translate(ship.x, ship.y + driftY);
-      context.scale(ship.scale, ship.scale);
-
-      const drawPlasmaExhaust = (tx: number, ty: number, baseW: number, length: number) => {
-        const currentLength = length + Math.sin(t * 1.7 + tx) * 3;
-        const halo = context.createLinearGradient(tx - currentLength, ty, tx, ty);
-        halo.addColorStop(0, 'rgba(34, 211, 238, 0)');
-        halo.addColorStop(0.55, 'rgba(56, 189, 248, 0.12)');
-        halo.addColorStop(0.88, 'rgba(129, 140, 248, 0.36)');
-        halo.addColorStop(1, 'rgba(255, 255, 255, 0.78)');
-        context.fillStyle = halo;
-        context.beginPath();
-        context.moveTo(tx, ty - baseW * 1.45);
-        context.lineTo(tx - currentLength, ty);
-        context.lineTo(tx, ty + baseW * 1.45);
-        context.closePath();
-        context.fill();
-
-        const core = context.createLinearGradient(tx - currentLength * 0.68, ty, tx, ty);
-        core.addColorStop(0, 'rgba(129, 140, 248, 0)');
-        core.addColorStop(0.52, 'rgba(34, 211, 238, 0.62)');
-        core.addColorStop(1, '#ffffff');
-        context.fillStyle = core;
-        context.beginPath();
-        context.moveTo(tx, ty - baseW * 0.8);
-        context.lineTo(tx - currentLength * 0.68, ty);
-        context.lineTo(tx, ty + baseW * 0.8);
-        context.closePath();
-        context.fill();
-      };
-
-      const drawNacelle = (ny: number) => {
-        const nacelle = context.createLinearGradient(-42, ny, 20, ny);
-        nacelle.addColorStop(0, '#070c20');
-        nacelle.addColorStop(0.48, '#152458');
-        nacelle.addColorStop(1, '#24356f');
-        context.fillStyle = nacelle;
-        context.strokeStyle = 'rgba(129, 140, 248, 0.54)';
-        context.lineWidth = 0.85;
-        context.beginPath();
-        context.moveTo(-42, ny - 3);
-        context.lineTo(-30, ny - 6);
-        context.lineTo(12, ny - 3);
-        context.lineTo(20, ny);
-        context.lineTo(12, ny + 3);
-        context.lineTo(-30, ny + 6);
-        context.lineTo(-42, ny + 3);
-        context.closePath();
-        context.fill();
-        context.stroke();
-
-        context.strokeStyle = 'rgba(34, 211, 238, 0.78)';
-        context.lineWidth = 0.65;
-        context.beginPath();
-        context.moveTo(-22, ny - 2);
-        context.lineTo(-6, ny - 2);
-        context.moveTo(-22, ny + 2);
-        context.lineTo(-6, ny + 2);
-        context.stroke();
-      };
-
-      drawPlasmaExhaust(-50, 0, 4.2, 62);
-      drawPlasmaExhaust(-42, -10, 2.4, 40);
-      drawPlasmaExhaust(-42, 10, 2.4, 40);
-      drawNacelle(-16);
-      drawNacelle(16);
-
-      context.fillStyle = '#0c1334';
-      context.strokeStyle = 'rgba(129, 140, 248, 0.36)';
-      context.lineWidth = 0.85;
-      context.beginPath();
-      context.moveTo(-25, -12);
-      context.lineTo(-12, -21);
-      context.lineTo(8, -21);
-      context.lineTo(-2, -12);
-      context.moveTo(-25, 12);
-      context.lineTo(-12, 21);
-      context.lineTo(8, 21);
-      context.lineTo(-2, 12);
-      context.fill();
-      context.stroke();
-
-      const topHull = context.createLinearGradient(-48, -12, 86, 0);
-      topHull.addColorStop(0, '#0d1b3e');
-      topHull.addColorStop(0.38, '#1a2c5a');
-      topHull.addColorStop(0.78, '#314b8a');
-      topHull.addColorStop(1, '#c5d7fe');
-      context.fillStyle = topHull;
-      context.strokeStyle = 'rgba(147, 197, 253, 0.72)';
-      context.lineWidth = 0.95;
-      context.beginPath();
-      context.moveTo(85, 0);
-      context.lineTo(44, -5);
-      context.lineTo(18, -11);
-      context.lineTo(-25, -11);
-      context.lineTo(-48, -4);
-      context.lineTo(-48, 0);
-      context.closePath();
-      context.fill();
-      context.stroke();
-
-      const bottomHull = context.createLinearGradient(-48, 12, 85, 0);
-      bottomHull.addColorStop(0, '#050b1d');
-      bottomHull.addColorStop(0.5, '#0b1435');
-      bottomHull.addColorStop(1, '#182855');
-      context.fillStyle = bottomHull;
-      context.strokeStyle = 'rgba(99, 102, 241, 0.45)';
-      context.lineWidth = 0.9;
-      context.beginPath();
-      context.moveTo(85, 0);
-      context.lineTo(44, 5);
-      context.lineTo(18, 11);
-      context.lineTo(-25, 11);
-      context.lineTo(-48, 4);
-      context.lineTo(-48, 0);
-      context.closePath();
-      context.fill();
-      context.stroke();
-
-      context.fillStyle = 'rgba(30, 41, 89, 0.95)';
-      context.strokeStyle = 'rgba(165, 180, 252, 0.58)';
-      context.lineWidth = 0.55;
-      context.beginPath();
-      context.moveTo(65, 0);
-      context.lineTo(25, -3.8);
-      context.lineTo(2, -4.5);
-      context.lineTo(-35, -4.5);
-      context.lineTo(-35, 4.5);
-      context.lineTo(2, 4.5);
-      context.lineTo(25, 3.8);
-      context.closePath();
-      context.fill();
-      context.stroke();
-
-      context.strokeStyle = '#030712';
-      context.lineWidth = 1;
-      context.beginPath();
-      context.moveTo(-42, 0);
-      context.lineTo(60, 0);
-      context.stroke();
-
-      const tower = context.createLinearGradient(-22, -8, -6, -1);
-      tower.addColorStop(0, '#080c1d');
-      tower.addColorStop(0.6, '#152458');
-      tower.addColorStop(1, '#44bcff');
-      context.fillStyle = tower;
-      context.strokeStyle = 'rgba(56, 189, 248, 0.82)';
-      context.lineWidth = 0.8;
-      context.beginPath();
-      context.moveTo(-24, -2.5);
-      context.lineTo(-20, -9.5);
-      context.lineTo(-12, -9.5);
-      context.lineTo(-4, -2.5);
-      context.closePath();
-      context.fill();
-      context.stroke();
-
-      const ringPhase = t * 0.22;
-      context.save();
-      context.translate(10, 0);
-      context.strokeStyle = 'rgba(34, 211, 238, 0.5)';
-      context.lineWidth = 1.1;
-      context.beginPath();
-      context.ellipse(0, 0, 4.5, 7.5, Math.PI / 4, 0, Math.PI * 2);
-      context.stroke();
-      context.fillStyle = '#a78bfa';
-      context.beginPath();
-      context.arc(Math.cos(ringPhase) * 3.5, Math.sin(ringPhase) * 5.5, 1.15, 0, Math.PI * 2);
-      context.fill();
-      context.restore();
-
-      for (let index = 0; index < 5; index += 1) {
-        const px = -22 + index * 11;
-        context.fillStyle = 'rgba(254, 240, 138, 0.82)';
-        context.beginPath();
-        context.arc(px - 1, -6.5, 0.62, 0, Math.PI * 2);
-        context.fill();
-        context.fillStyle = 'rgba(34, 211, 238, 0.82)';
-        context.beginPath();
-        context.arc(px - 3, 6.5, 0.62, 0, Math.PI * 2);
-        context.fill();
-      }
-
-      context.strokeStyle = 'rgba(255, 255, 255, 0.86)';
-      context.lineWidth = 0.5;
-      context.beginPath();
-      context.moveTo(85, 0);
-      context.lineTo(112, 0);
-      context.stroke();
-
-      context.restore();
-      ship.x += ship.speed;
-      return ship.x <= width + 128;
-    };
-
-    const drawStarship = (ship: Starship, width: number, height: number) => {
+    const drawStarship = (ship: Starship, width: number) => {
       const shipHeight = ship.width * (ship.variant === 'voyager' ? 0.38 : 0.34);
       const driftY = Math.sin(time * 0.015 + ship.phase) * ship.drift;
       const liftAngle = ship.angle + Math.sin(time * 0.009 + ship.phase) * 0.035;
@@ -615,7 +397,7 @@ export function StarrySkyCanvas({ className = '', showFleet = true, active = tru
         }
 
         if (activeSmallStarship) {
-          const stillVisible = drawStarship(activeSmallStarship, width, height);
+          const stillVisible = drawStarship(activeSmallStarship, width);
           if (!stillVisible) {
             activeSmallStarship = null;
             nextShipAt = now + SHIP_APPEAR_INTERVAL_MS;

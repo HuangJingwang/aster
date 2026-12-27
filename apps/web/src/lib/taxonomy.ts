@@ -41,8 +41,6 @@ export interface TaxonomyRequest {
   init: RequestInit;
 }
 
-const taxonomyTypes: TaxonomyType[] = ['category', 'tag', 'series'];
-
 function normalizeSlug(value: string): string {
   return value
     .trim()
