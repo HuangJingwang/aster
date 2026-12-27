@@ -29,6 +29,33 @@ const contentSections = [
   },
 ] as const;
 
+const recentWorks = [
+  {
+    kicker: 'VOICE BENCHMARK',
+    title: '中文 Voice AI 评测基准站',
+    href: '/voice-benchmark',
+    summary: '持续追踪 67 款实时语音模型、5 期跨月演变与延迟 × 成本帕累托前沿。',
+  },
+  {
+    kicker: 'VOICE LAB',
+    title: 'Mina / Voice Agent 推演沙箱',
+    href: '/voice-lab',
+    summary: '把前后台双循环、50ms 抢话停播与 Write-Once 幂等重放做成可交互状态机手记。',
+  },
+  {
+    kicker: 'SELF-HEAL HARNESS',
+    title: 'Agentic Self-Heal Harness',
+    href: '/projects/agentic-self-heal-harness',
+    summary: '零核心依赖 Agent 自愈底座：Git Worktree 隔离、四层防循环熔断与 OTel 追踪。',
+  },
+  {
+    kicker: 'PERSONAL LLM WIKI',
+    title: 'Personal OKF / LLM Wiki',
+    href: '/projects/personal-llm-wiki',
+    summary: '离线编译型个人知识引擎：OKF 0.2 双向卡片、FTS5 + PPR 多跳检索与 llms.txt。',
+  },
+] as const;
+
 const stackItems = [
   { label: 'Next.js', Icon: Code2 },
   { label: 'React', Icon: Atom },
@@ -69,7 +96,7 @@ export default async function AboutPage() {
           <ReaderReveal className={styles.intro}>
             <p className={styles.eyebrow}>关于本站</p>
             <h1><span>你好，我是</span>Aster.H<span className={styles.period}>.</span></h1>
-            <p className={styles.lead}>这里是 Aster，记录技术、项目，也留一点日常。</p>
+            <p className={styles.lead}>工程师，近期专注实时语音系统、Coding Agent 工程护栏与本地优先知识工具。这里是 Aster，放写过的文章、做过的项目，也留一点日常。</p>
             {settings.profile.socialLinks.length > 0 ? (
               <nav className="about-social" aria-label="社交链接">
                 {settings.profile.socialLinks.map((link) => {
@@ -116,6 +143,25 @@ export default async function AboutPage() {
                     <p>{description}</p>
                   </div>
                   <ArrowUpRight className="about-content-link__arrow" size={22} aria-hidden="true" />
+                </Link>
+              </ReaderReveal>
+            ))}
+          </ul>
+        </section>
+
+        <section className={styles.practice} aria-labelledby="about-practice">
+          <ReaderReveal className={styles.sectionIntro}>
+            <h2 id="about-practice">近期代表实践</h2>
+            <p>把零散探索做成能跑、能测、能复用的公开工具与交互手记，围绕实时语音、Agent 确定性编排和个人知识编译三条主线持续迭代。</p>
+          </ReaderReveal>
+          <ul className={styles.practiceList} aria-label="近期代表实践">
+            {recentWorks.map((work, index) => (
+              <ReaderReveal as="li" className={styles.practiceItem} key={work.href} index={index}>
+                <Link className={styles.practiceLink} href={work.href}>
+                  <span className={styles.practiceKicker}>{work.kicker}</span>
+                  <strong>{work.title}</strong>
+                  <p>{work.summary}</p>
+                  <ArrowUpRight className={styles.practiceArrow} size={18} aria-hidden="true" />
                 </Link>
               </ReaderReveal>
             ))}

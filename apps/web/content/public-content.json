@@ -1,5 +1,38 @@
 [
   {
+    "id": "post-personal-llm-wiki-design",
+    "title": "个人知识编译引擎 · 从散落笔记到离线图谱",
+    "type": "post",
+    "status": "published",
+    "visibility": "public",
+    "publishedAt": "2026-12-27",
+    "updatedAt": "2026-12-27",
+    "summary": "把散落的博客、工程复盘与随手记编译成离线知识库：OKF 0.2 人机分区卡片、七层脱敏、FTS5+PPR 多跳检索与 Agent 上下文包。",
+    "bodyMarkdown": "写博客、记笔记、做项目复盘这件事，坚持一两年之后几乎都会撞上同一个尴尬现场：**写过的东西明明都在硬盘和仓库里，真要排查一个似曾相识的线上问题、或者准备写下一篇深度长文时，却怎么也串不起来。**\n\n我之前也试过两条常见路线：\n\n1. **纯文件夹 + 全文搜索**：搜关键词能找到某篇文章，但找不到三个月前踩过的关联坑、当时放弃的备选方案，更不会自动提醒哪篇旧结论已经过时。\n2. **传统向量 RAG（切片 + Embedding + 向量库）**：每次提问都要临时切块、临时拼接，问答一关就烟消云散；更麻烦的是依赖外部 Embedding API 和重型服务，离线用不了，跨概念多跳关联也经常召回跑偏。\n\n换个视角看，**RAG 更像解释器，每次现读现拼；个人知识库更应该像编译器，在入库阶段就把消化、归类、双向链接和权衡决策提前编译成静态产物。** 这也是我做零第三方核心依赖项目 [`personal-llm-wiki`](https://github.com/HuangJingwang/personal-llm-wiki)（目前已发布 `v0.1.0`）的出发点。\n\n![Personal OKF / LLM Wiki 交互式知识图谱工作台](/images/projects/personal-llm-wiki-workbench.png)\n\n## 把个人知识当代码一样编译：OKF 0.2 与人机分区\n\n如果编译产物只是数据库里的黑盒记录，换个工具就全锁死了。所以我定了一条硬约束：**磁盘上的标准 Markdown 文件才是唯一真相源（一等公民），SQLite 只负责加速检索和审计状态。**\n\n在 `WikiCompiler` 里，来自个人博客、工程经验包、Git 提交主题（只读提交标题，绝不读业务源码）和 `inbox/*.md` 随手记的内容，都会按统一结构编译成三类卡片：\n\n| 卡片类型 | 落盘目录 | 解决什么问题 |\n| --- | --- | --- |\n| **概念卡片（Concept）** | `vault/concepts` | 沉淀长期技术概念的机制骨架、演进时间线与双向链接 |\n| **模式与反模式（Pattern）** | `vault/patterns` | 固化可复用的工程解法、踩坑根因、取舍代价与 PR 自查条目 |\n| **架构决策记录（ADR）** | `vault/decisions` | 记录当初为什么选 A 放弃 B、承担了什么代价以及何时需要重评 |\n\n自动化编译最怕一件事：**下次重新编译时，把我手写的个人批注和思考直接覆盖掉。** 为此每张卡片都做了显式的人机分区协议：\n\n- `<!-- AUTO:START --> ... <!-- AUTO:END -->`：由编译器按来源增量刷新，并附带精确到来源条目的 Provenance 溯源表；\n- `<!-- HUMAN:START --> ... <!-- HUMAN:END -->`：完全归人类所有，无论重编译多少次都原样保留；卡片头部还可以标 `locked: true`，把整张手写卡锁定为只读保护。\n\n## 七层脱敏防线：私密工程经验也能安全蒸馏\n\n日常最值钱的复盘往往夹杂着内网域名、临时 IP、Bearer Token、本机绝对路径或私有项目代号。如果每次都要靠人眼手工打码再整理，这套工具活不过两周。\n\n因此整个采集管线强制串在只读 + 7 层确定性 `Sanitizer` 之后：\n\n1. **硬拒绝危险文件**：`.env*`、私钥证书与业务源码路径在采集入口直接拦截，绝不读取内容；\n2. **内容哈希幂等去重**：每条来源在 SQLite 中记录 `content_hash`，未变更的文档跳过重算；\n3. **统一脱敏审计规则**：内网域名、RFC1918 私网 IP、凭据 Header、本机 `/Users/...` 路径全部在入库与编译前替换，并且 `wiki_cli.py lint` 会对整个 `vault/` 反向复扫，只要检出任意 1 条泄露、断链或磁盘缺页，健康门禁直接返回非零退出码。\n\n在我用自己博客的 **69 条真实公开文章与项目** 跑实测闭环时，一条命令完成了全量增量同步、自动拦截 5 处路径/示例敏感模式，编译出 **17 张概念卡、6 张工程模式卡、5 份 ADR 决策与 98 条双向链接**，最终脱敏泄露数和断链数均为 `0`。\n\n## 不装向量库，怎么做离线多跳检索？\n\n很多本地笔记工具搜不准，问题不在词频，而在**跨概念跳跃**：比如我记了一篇 `Write-Once 幂等重试`，另一篇写了 `前后台双循环`，两者靠 `[[wikilink]]` 彼此相连，但提问时只提到了其中一个词，纯全文检索往往漏掉另一跳。\n\n为了让整套引擎保持**纯 Python 3 标准库 + 内置 SQLite，零外部依赖、完全离线**，我把检索拆成两路再融合：\n\n1. **双语 SQLite FTS5 BM25 精确召回**：对中文构建 unigram/bigram 分词、对英文保留技术符号（如 `json_schema`、`write-once`），先命中直接相关的种子页面；\n2. **双向图谱个性化 PageRank（PPR）多跳扩散**：以 FTS5 命中的高分页面作为种子分布，在 `wiki_links` 双向邻接表上迭代游走，把 1 跳和 2 跳的关联概念、模式和 ADR 推到前排；\n3. **RRF（`k=60`）倒数排名融合**：把 BM25 词法相关度与图谱结构关联度无参数量纲对齐合并。\n\n同样在 69 条真实博客编译出的知识库上，执行 `wiki_cli.py ask \"Write-Once 前后台分离\"`，端到端检索加带引用综合回答只花了 **`6.7 ms`**，同时命中了 8 篇 FTS5 直连卡片与 2 篇 PPR 多跳关联卡片，全程断网零费用。\n\n## 同时服务人类和 AI Coding Agent\n\n今天写代码和写文章，已经不再只有人类自己在翻笔记——我们每天也在让 Codex、Claude Code 这类 Agent 读上下文。与其每次把十几篇零散 Markdown 粘贴进对话框，不如让知识库原生输出 Agent 友好的协议：\n\n- **`llms.txt`（`GET /api/llms.txt` / `wiki_cli.py llms-txt`）**：按概念、模式、决策与近期复盘生成结构化索引目录（实测 69 篇博客编译出的索引仅 `5.7 KB`），Agent 一眼就能定位该读哪几张卡；\n- **Token 预算上下文包（`GET /api/export/context-pack`）**：选中任意一张概念卡或领域，自动打包当前卡片 + 个人 `HUMAN` 批注 + 1 跳关联邻域，并在设定字数上限内裁掉冗余溯源表，一键复制即可喂给模型；\n- **三类高复利生成器**：自动比对近期工程主题与已发布博客，产出周度复盘、空白写作选题大纲和可勾选的 PR 前避坑自查清单。\n\n```bash\ngit clone https://github.com/HuangJingwang/personal-llm-wiki.git\ncd personal-llm-wiki\n\n# 一键增量同步 Aster 公开文章并完成编译、周报、选题与健康巡检\npython3 wiki_cli.py sync-blog /path/to/public-content.json --distill\n\n# 终端离线多跳问答 & 导出标准 llms.txt\npython3 wiki_cli.py ask \"Write-Once 前后台分离\"\npython3 wiki_cli.py llms-txt --out data/llms.txt\n\n# 启动暖纸编辑台 Web 工作台（含图谱、⌘K 检索与在线 Lint）\npython3 wiki_cli.py serve --port 8790\n```\n\n## 边界与它不打算解决什么\n\n这套工具刻意保持克制，明确**不做**三件事：\n\n1. **不替代团队协作文档库**：它面向单人长期知识复利，强调本地离线、Git 可追踪与零运维成本，不做多人实时协同编辑和细粒度权限审批。\n2. **不把源仓库源码整库塞进知识库**：只读文章、笔记和 Git 提交主题，绝不把业务代码当知识卡片到处复制，避免越界泄露与噪音膨胀。\n3. **不强绑定大模型**：离线确定性编译是基座，OpenAI-compatible LLM 深度润色只是带 SQLite 缓存和脱敏出站的可选增强层；断网或没配 Key 时照样完整运转。\n\n---\n\n到这里，我最近围绕 AI 工程落地的四个个人实践项目也串成了一条完整线索：\n\n- **[Personal OKF / LLM Wiki](/projects/personal-llm-wiki)**：本文拆解的离线知识编译引擎（[GitHub 仓库](https://github.com/HuangJingwang/personal-llm-wiki)，`v0.1.0`，零核心依赖）。\n- **[Agentic Self-Heal Harness](/projects/agentic-self-heal-harness)**：把 Coding Agent 自动修 Bug 装进确定性护栏的自愈框架（[架构深挖](/posts/agentic-self-heal-harness-design) · [GitHub `v0.2.0`](https://github.com/HuangJingwang/agentic-self-heal-harness)）。\n- **[Mina / Voice Agent 架构推演实验室](/voice-lab)**：实时语音助手前后台双循环、`<50ms` 抢话停播与 Write-Once 幂等重放的交互式架构手记。\n- **[中文 Voice AI 评测基准站](/voice-benchmark)**：持续追踪 67 款语音模型延迟 × 成本帕累托前沿与 TCO 估算的评测活榜单。\n\n如果你也有一堆写过却串不起来的博客和踩坑笔记，欢迎把仓库拉下来跑一遍 `sync-blog` 或 `distill`，看看自己的知识图谱长什么样。",
+    "sourceType": "original",
+    "slug": "personal-llm-wiki-design",
+    "featured": true,
+    "categories": [
+      "人工智能",
+      "知识管理"
+    ],
+    "tags": [
+      "LLM Wiki",
+      "OKF 0.2",
+      "SQLite FTS5",
+      "知识图谱",
+      "llms.txt"
+    ],
+    "series": [
+      "AI Agent 工程实践"
+    ],
+    "coverImageUrl": "/images/personal-llm-wiki-design/cover.svg",
+    "coverAltText": "COMPILED WIKI：从多源笔记到 OKF 0.2 双向知识图谱、FTS5+PPR 混合检索与 llms.txt 的编译示意图",
+    "allowComments": true,
+    "viewCount": 0,
+    "likeCount": 0
+  },
+  {
     "id": "post-agentic-self-heal-harness-design",
     "title": "Agent 自愈框架设计 · 从盲目重试到可控闭环",
     "type": "post",
@@ -217,7 +250,7 @@
     "publishedAt": "2026-12-27",
     "updatedAt": "2026-12-27",
     "summary": "离线优先的编译型个人知识引擎：零第三方核心依赖，自动把博客、工程复盘与随笔脱敏蒸馏为双向链接 Markdown、混合图谱检索（FTS5 + PPR/RRF）与 Agent 可读上下文包。",
-    "bodyMarkdown": "把散落在博客、随手记与日常演进里的零散思考，编译成人类与 AI 都能秒级检索、持续复利的个人知识库。\n\n![Personal OKF / LLM Wiki 交互式知识图谱工作台](/images/projects/personal-llm-wiki-workbench.png)\n\n## 核心设计理念\n\n传统检索每次提问都在临时切块、临时拼接，知识无法沉淀；编译型个人 Wiki 把「消化、归类、建立双向链接与记录权衡决策」前置到入库阶段，让结构化 Markdown 成为长期复利的一等公民。\n\n## 关键工程能力\n\n1. **只读增量采集与 7 层强脱敏**：多源采集与内容哈希幂等去重，自动拦截敏感凭证、内网域名与本机隐私路径，所有编译产物经统一脱敏审计复核（0 泄露）。\n2. **人机分区协议与原子编译**：通过 `AUTO` / `HUMAN` 区块与 `locked` 标记保护人工批注绝不被重编译覆盖，支持工作台内联编辑与 `⌘S` 原子落盘。\n3. **混合检索与多跳图谱联想**：结合中英文 SQLite FTS5 BM25 精确检索与基于双向链接的个性化 PageRank 多跳扩散融合（RRF），同时支持全局 `⌘K` 命令面板与离线可用的「问知识库」带引用综合问答。\n4. **高复利工坊与 Agent 上下文导出**：一键产出周度复盘、空白写作选题大纲、可勾选导出的 PR 避坑清单，以及可直接喂给 AI 编程助手的 `llms.txt` 与含一跳邻域的 Token 预算上下文包。\n\n## 快速体验\n\n```bash\ngit clone https://github.com/HuangJingwang/personal-llm-wiki.git\ncd personal-llm-wiki\npython3 wiki_cli.py distill --days 7\npython3 wiki_cli.py serve --port 8790\n```\n\n## 仓库与验证\n\n- GitHub 仓库：[HuangJingwang/personal-llm-wiki](https://github.com/HuangJingwang/personal-llm-wiki)\n- 零第三方核心依赖（纯 Python 3 标准库 + SQLite FTS5），附 27 项自动化测试与 Wiki Lint 健康评分巡检。\n",
+    "bodyMarkdown": "把散落在博客、随手记与日常演进里的零散思考，编译成人类与 AI 都能秒级检索、持续复利的个人知识库。\n\n![Personal OKF / LLM Wiki 交互式知识图谱工作台](/images/projects/personal-llm-wiki-workbench.png)\n\n## 核心设计理念\n\n传统检索每次提问都在临时切块、临时拼接，知识无法沉淀；编译型个人 Wiki 把「消化、归类、建立双向链接与记录权衡决策」前置到入库阶段，让结构化 Markdown 成为长期复利的一等公民。\n\n## 关键工程能力\n\n1. **只读增量采集与 7 层强脱敏**：多源采集与内容哈希幂等去重，自动拦截敏感凭证、内网域名与本机隐私路径，所有编译产物经统一脱敏审计复核（0 泄露）。\n2. **人机分区协议与原子编译**：通过 `AUTO` / `HUMAN` 区块与 `locked` 标记保护人工批注绝不被重编译覆盖，支持工作台内联编辑与 `⌘S` 原子落盘。\n3. **混合检索与多跳图谱联想**：结合中英文 SQLite FTS5 BM25 精确检索与基于双向链接的个性化 PageRank 多跳扩散融合（RRF），同时支持全局 `⌘K` 命令面板与离线可用的「问知识库」带引用综合问答。\n4. **高复利工坊与 Agent 上下文导出**：一键产出周度复盘、空白写作选题大纲、可勾选导出的 PR 避坑清单，以及可直接喂给 AI 编程助手的 `llms.txt` 与含一跳邻域的 Token 预算上下文包。\n\n## 快速体验\n\n```bash\ngit clone https://github.com/HuangJingwang/personal-llm-wiki.git\ncd personal-llm-wiki\npython3 wiki_cli.py sync-blog /path/to/public-content.json --distill\npython3 wiki_cli.py ask \"Write-Once 前后台分离\"\npython3 wiki_cli.py serve --port 8790\n```\n\n## 仓库与验证\n\n- GitHub 仓库：[HuangJingwang/personal-llm-wiki](https://github.com/HuangJingwang/personal-llm-wiki)（`v0.1.0`，MIT License）\n- 架构深度拆解：[个人知识编译引擎 · 从散落笔记到离线图谱](/posts/personal-llm-wiki-design)\n- 零第三方核心依赖（纯 Python 3 标准库 + SQLite FTS5），附 28 项自动化测试与 Wiki Lint 健康评分巡检。\n",
     "sourceType": "original",
     "slug": "personal-llm-wiki",
     "featured": true,
@@ -238,7 +271,8 @@
     "project": {
       "status": "active",
       "links": {
-        "repository": "https://github.com/HuangJingwang/personal-llm-wiki"
+        "repository": "https://github.com/HuangJingwang/personal-llm-wiki",
+        "article": "/posts/personal-llm-wiki-design"
       },
       "stack": [
         "Python 3",

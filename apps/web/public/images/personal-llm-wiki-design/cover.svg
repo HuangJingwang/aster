@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" width="300" height="220" fill="none">
+  <rect width="300" height="220" fill="#F5F2EA"/>
+  <!-- Subtle editorial drafting grid -->
+  <g stroke="#E4DFD4" stroke-width="1">
+    <path d="M24 64H276M24 104H276M24 144H276M24 184H276"/>
+    <path d="M72 56V196M136 56V196M200 56V196M264 56V196"/>
+  </g>
+  <!-- Top editorial kicker matching site art direction -->
+  <text x="24" y="34" fill="#1F242C" font-family="'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">COMPILED WIKI</text>
+  <text x="24" y="49" fill="#7D766B" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, monospace" font-size="8.5" letter-spacing="0.8">OKF 0.2 · FTS5 + PPR</text>
+  <!-- Left raw sources stack (blogs, notes, git themes) -->
+  <rect x="28" y="80" width="46" height="16" rx="3" fill="#FFFDF8" stroke="#9A9285" stroke-width="2"/>
+  <rect x="28" y="106" width="46" height="16" rx="3" fill="#FFFDF8" stroke="#9A9285" stroke-width="2"/>
+  <rect x="28" y="132" width="46" height="16" rx="3" fill="#FFFDF8" stroke="#9A9285" stroke-width="2"/>
+  <line x1="36" y1="88" x2="62" y2="88" stroke="#7D766B" stroke-width="2" stroke-linecap="round"/>
+  <line x1="36" y1="114" x2="58" y2="114" stroke="#7D766B" stroke-width="2" stroke-linecap="round"/>
+  <line x1="36" y1="140" x2="64" y2="140" stroke="#7D766B" stroke-width="2" stroke-linecap="round"/>
+  <!-- Compilation pipeline lines converging into graph hub -->
+  <path d="M74 88 H96 L112 114" stroke="#2D56C8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M74 114 H140" stroke="#2D56C8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M74 140 H96 L112 114" stroke="#2D56C8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M132 108 L142 114 L132 120" stroke="#2D56C8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Multi-hop bidirectional knowledge graph -->
+  <g stroke-width="2.4" stroke-linecap="round">
+    <line x1="176" y1="114" x2="216" y2="82" stroke="#1E293B"/>
+    <line x1="176" y1="114" x2="250" y2="114" stroke="#2D56C8"/>
+    <line x1="176" y1="114" x2="216" y2="150" stroke="#C8532F"/>
+    <line x1="216" y1="82" x2="250" y2="114" stroke="#267D73" stroke-dasharray="3 4"/>
+    <line x1="216" y1="150" x2="250" y2="114" stroke="#267D73" stroke-dasharray="3 4"/>
+  </g>
+  <!-- Graph nodes: central hub, concept, pattern, ADR -->
+  <circle cx="176" cy="114" r="14" fill="#FFFDF8" stroke="#1E293B" stroke-width="4"/>
+  <circle cx="176" cy="114" r="4.5" fill="#2D56C8"/>
+  <circle cx="216" cy="82" r="9" fill="#FFFDF8" stroke="#2D56C8" stroke-width="3.5"/>
+  <circle cx="250" cy="114" r="10" fill="#FFFDF8" stroke="#267D73" stroke-width="3.5"/>
+  <circle cx="216" cy="150" r="9" fill="#FFFDF8" stroke="#C8532F" stroke-width="3.5"/>
+  <!-- Bottom minimal legend -->
+  <text x="28" y="176" fill="#5A554D" font-family="'SF Mono', ui-monospace, monospace" font-size="8.5" font-weight="600">SOURCES</text>
+  <text x="158" y="176" fill="#2D56C8" font-family="'SF Mono', ui-monospace, monospace" font-size="8.5" font-weight="600">GRAPH · LLMS.TXT</text>
+</svg>
