@@ -33,7 +33,7 @@
 .home-feature-issue { flex-shrink: 0; color: var(--journal-muted); }
 .home-feature-issue b { font: 400 24px/1 Georgia, serif; color: var(--journal-signal); }
 .home-feature-title-row { display: grid; grid-template-columns: minmax(0, 1fr); justify-content: start; gap: 18px; align-items: center; margin: 17px 0 13px; }
-.home-feature-title-row h3 { max-width: none; margin: 0; font: 400 28px/1.5 'LXGW WenKai TC', 'Songti SC', STSong, serif; letter-spacing: .1px; overflow-wrap: anywhere; text-wrap: balance; }
+.home-feature-title-row h3 { max-width: none; margin: 0; font: 400 28px/1.5 'LXGW WenKai TC', 'Songti SC', STSong, serif; letter-spacing: .1px; overflow-wrap: break-word; text-wrap: pretty; }
 .home-feature-title-row--text { grid-template-columns: minmax(0, 1fr); }
 .home-feature-title-row--text h3 { max-width: none; }
 .home-feature-title-row--with-cover { grid-template-columns: minmax(0, 1fr) 150px; justify-content: stretch; gap: 20px; }

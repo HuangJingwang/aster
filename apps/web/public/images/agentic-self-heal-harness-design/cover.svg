@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" width="300" height="220" fill="none">
+  <rect width="300" height="220" fill="#F5F2EA"/>
+  <!-- Subtle editorial grid -->
+  <g stroke="#E4DFD4" stroke-width="1">
+    <path d="M24 64H276M24 104H276M24 144H276M24 184H276"/>
+    <path d="M72 56V196M136 56V196M200 56V196M264 56V196"/>
+  </g>
+  <!-- Top editorial kicker matching site art direction -->
+  <text x="24" y="34" fill="#1F242C" font-family="'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="700" letter-spacing="1.2">SELF-HEAL LOOP</text>
+  <text x="24" y="49" fill="#7D766B" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, monospace" font-size="8.5" letter-spacing="0.8">WORKTREE · 4-LAYER GATE</text>
+  <!-- Protected main branch -->
+  <line x1="72" y1="80" x2="72" y2="184" stroke="#1E293B" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="72" cy="80" r="8" fill="#F5F2EA" stroke="#1E293B" stroke-width="4.5"/>
+  <circle cx="72" cy="184" r="8" fill="#F5F2EA" stroke="#1E293B" stroke-width="4.5"/>
+  <text x="41" y="135" fill="#5A554D" font-family="'SF Mono', ui-monospace, monospace" font-size="9" font-weight="600">main</text>
+  <!-- Isolated worktree autofix loop -->
+  <path d="M72 164 C72 146 90 144 114 144 H196 C220 144 236 130 236 112 C236 94 220 80 196 80 H102" stroke="#2D56C8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Return arrow to review gate -->
+  <path d="M111 72 L97 80 L111 88" stroke="#267D73" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Circuit breaker terracotta barrier card -->
+  <rect x="134" y="128" width="52" height="30" rx="5" fill="#FFFDF8" stroke="#C8532F" stroke-width="3"/>
+  <path d="M148 143 H156 L160 136 L165 150 L169 143 H174" stroke="#C8532F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Verification / Approval teal node -->
+  <circle cx="236" cy="112" r="14" fill="#FFFDF8" stroke="#267D73" stroke-width="3.5"/>
+  <path d="M230 112 L234.5 116.5 L243 107.5" stroke="#267D73" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Branch split point -->
+  <circle cx="72" cy="164" r="6" fill="#2D56C8"/>
+  <!-- Bottom minimal legend -->
+  <text x="132" y="176" fill="#9E482D" font-family="'SF Mono', ui-monospace, monospace" font-size="8.5" font-weight="600">BREAKER</text>
+  <text x="211" y="176" fill="#267D73" font-family="'SF Mono', ui-monospace, monospace" font-size="8.5" font-weight="600">REVIEW</text>
+</svg>

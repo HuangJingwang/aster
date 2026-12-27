@@ -1,12 +1,12 @@
 ---
-title: 让 Coding Agent 自动修 Bug 不难，难的是不让它烧光额度、删掉断言、改坏主分支
-summary: 拆解无人值守 Agent 自动修复最容易翻车的四个现场——死循环烧额度、测试作弊、工作区污染与无效重试，以及我如何用零依赖 Python 框架把验证、归因、隔离分支、四层熔断与人工审批收口成确定性闭环。
+title: Agent 自愈框架设计 · 从盲目重试到可控闭环
+summary: 把无人值守 Agent 自动修 Bug 做成确定性闭环：噪声归一化、四层熔断、Git Worktree 隔离、反测试作弊守卫与 Studio 审批收口。
 tags: [AI Agent, Self-Healing, Git Worktree, 工程效率, 开源项目]
 publishedAt: 2026-12-27
 canonical: https://www.asterh.me/posts/agentic-self-heal-harness-design
 ---
 
-# 让 Coding Agent 自动修 Bug 不难，难的是不让它烧光额度、删掉断言、改坏主分支
+# Agent 自愈框架设计 · 从盲目重试到可控闭环
 
 把报错日志丢给 Coding Agent，让它改两行代码把单测跑绿，这件事今天已经不难了。真正让人不敢把“自动修复”接进日常研发流水线的，是下面这四个在真实工程里一定会撞上的现场：
 
