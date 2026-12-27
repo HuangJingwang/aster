@@ -21,7 +21,7 @@ export function VoiceLabAuditLog({
     <section className="vl-audit-card" aria-labelledby="vl-audit-title">
       <div className="vl-audit-head">
         <div>
-          <p className="vl-kicker v-kicker">EVENT AUDIT LOG · 状态转换审计流</p>
+          <p className="v-story-tag">状态流转记录</p>
           <h2 id="vl-audit-title">实时事件追踪（{filteredLogs.length}）</h2>
         </div>
         <div className="vl-log-filters" role="group" aria-label="按模块过滤审计日志">

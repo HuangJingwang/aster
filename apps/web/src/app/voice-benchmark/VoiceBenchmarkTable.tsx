@@ -129,9 +129,9 @@ export function VoiceBenchmarkTable({
     <section className="vb-board-section" aria-labelledby="vb-board-title">
       <div className="vb-section-head v-section-head">
         <div>
-          <p className="vb-kicker v-kicker">结构化全量榜单 · {currentEdition.editionId}</p>
+          <p className="v-story-tag">完整实测活表 · {currentEdition.editionId}</p>
           <h2 id="vb-board-title">
-            模型实测明细
+            全部模型明细
             <span className="vb-count-pill">
               {filteredEntries.length} / {currentEdition.entries.length}
             </span>

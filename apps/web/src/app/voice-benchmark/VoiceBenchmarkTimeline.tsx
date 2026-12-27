@@ -24,8 +24,8 @@ export function VoiceBenchmarkTimeline({
       <section className="vb-timeline-section" aria-labelledby="vb-timeline-title">
         <div className="vb-section-head v-section-head">
           <div>
-            <p className="vb-kicker v-kicker">历期演进雷达 · {spanLabel}</p>
-            <h2 id="vb-timeline-title">双周模型演进时间轴（最新期在前）</h2>
+            <p className="v-story-tag">历期观察足迹 · {spanLabel}</p>
+            <h2 id="vb-timeline-title">双周模型演进时间轴</h2>
           </div>
         </div>
         <div className="vb-timeline-grid">

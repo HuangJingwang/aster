@@ -26,7 +26,7 @@ export function VoiceLabInspector({ selectedNode, runtimeState, payload, selecte
   return (
     <aside className="vl-inspector-card" aria-label="节点原理检视面板">
       <div className="vl-inspector-head">
-        <span className="vl-kicker v-kicker">NODE INSPECTOR</span>
+        <span className="v-story-tag">当前选中模块</span>
         <span className={`vl-state-pill vl-state-pill--${effectiveState}`}>{STATE_LABELS[effectiveState]}</span>
       </div>
       <h3>{selectedNode.title}</h3>

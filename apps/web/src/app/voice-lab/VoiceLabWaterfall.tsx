@@ -82,7 +82,7 @@ export function VoiceLabWaterfall({
     <section className="vl-waterfall-card" aria-labelledby="vl-waterfall-title">
       <div className="vl-waterfall-head">
         <div>
-          <p className="vl-kicker v-kicker">MILLISECOND WATERFALL · 六泳道并行时间轴</p>
+          <p className="v-story-tag">毫秒级并行时间轴</p>
           <h2 id="vl-waterfall-title">前后台解耦瀑布图</h2>
         </div>
         <span className="vl-clock-pill">

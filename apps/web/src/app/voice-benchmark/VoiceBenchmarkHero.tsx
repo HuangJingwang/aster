@@ -53,28 +53,32 @@ export function VoiceBenchmarkHero({
   return (
     <>
       <header className="vb-hero v-hero">
-        <div className="vb-hero__top">
-          <div className="vb-hero__copy">
-            <p className="eyebrow">VOICE AI BENCHMARK · 双周活榜单</p>
-            <h1>中文 Voice AI 评测基准站</h1>
-            <p className="vb-hero__lead v-hero__lead">
-              基于公开第三方评测（Artificial Analysis / Speech Agent Arena）与论文基准结构化对齐，缺失指标统一留空显示「—」，绝不编造跑分。
-            </p>
-          </div>
-          <div className="vb-edition-links">
-            <Link className="vb-secondary-link" href={`/posts/${currentEdition.articleSlug}`}>
-              本期深度长文
-              <ArrowUpRight size={14} aria-hidden="true" />
-            </Link>
-            <Link className="vb-secondary-link" href="/voice-lab">
-              Mina 沙箱
-              <ArrowUpRight size={14} aria-hidden="true" />
-            </Link>
-            <a className="vb-secondary-link" href={`${currentEdition.downloadsBasePath}/speech-to-speech.csv`} download>
-              <Download size={14} aria-hidden="true" />
-              原始 CSV
-            </a>
-          </div>
+        <p className="v-story-tag">语音模型观察手记 · {currentEdition.periodLabel}</p>
+        <h1>中文 Voice AI 评测基准站</h1>
+        <p className="vb-hero__lead v-hero__lead">
+          每隔两周顺手测一次市面上的语音模型，参数太多记不住，干脆画成一张能直接戳着看的图——越靠左下越快越省，没测到的指标统一留空「—」，绝不编造。
+        </p>
+
+        {/* Quiet inline typographic facts — NO corporate KPI cards */}
+        <div className="vb-story-stats" aria-label="本期关键指标">
+          <span className="vb-story-stat">
+            收录 <b>{kpiStats.totalCount}</b> 款
+            {previousEdition ? <small>（较上期 +{kpiStats.addedCount}）</small> : null}
+          </span>
+          <i aria-hidden="true" />
+          <span className="vb-story-stat">
+            最优折中 <b>{kpiStats.paretoCount}</b> 款
+          </span>
+          <i aria-hidden="true" />
+          <span className="vb-story-stat">
+            最快首音 <b>{kpiStats.fastest ? formatMetricValue(kpiStats.fastest.metrics.ttfaSec, 's') : '—'}</b>
+            {kpiStats.fastest ? <small>（{kpiStats.fastest.name}）</small> : null}
+          </span>
+          <i aria-hidden="true" />
+          <span className="vb-story-stat">
+            综合最高 <b>{kpiStats.topIndex ? formatMetricValue(kpiStats.topIndex.metrics.compositeIndex, 'score') : '—'}</b>
+            {kpiStats.topIndex ? <small>（{kpiStats.topIndex.name}）</small> : null}
+          </span>
         </div>
 
         <div className="vb-edition-bar">
@@ -86,6 +90,7 @@ export function VoiceBenchmarkHero({
                   key={ed.editionId}
                   type="button"
                   aria-pressed={active}
+                  title={ed.periodLabel}
                   className={active ? 'is-active' : undefined}
                   onClick={() => onSelectEdition(ed.editionId)}
                 >
@@ -96,75 +101,47 @@ export function VoiceBenchmarkHero({
             })}
           </div>
 
-          <div className="vb-edition-tools">
+          <div className="vb-edition-links">
+            <Link className="vb-inline-link" href={`/posts/${currentEdition.articleSlug}`}>
+              读本期长文
+              <ArrowUpRight size={13} aria-hidden="true" />
+            </Link>
+            <Link className="vb-inline-link" href="/voice-lab">
+              Mina 沙箱
+              <ArrowUpRight size={13} aria-hidden="true" />
+            </Link>
+            <a className="vb-inline-link" href={`${currentEdition.downloadsBasePath}/speech-to-speech.csv`} download>
+              <Download size={13} aria-hidden="true" />
+              CSV
+            </a>
             {previousEdition && (
               <button
                 type="button"
-                className={`vb-diff-toggle-btn${showDiffDetails ? ' is-open' : ''}`}
+                className={`vb-inline-link vb-diff-toggle-btn${showDiffDetails ? ' is-open' : ''}`}
                 aria-expanded={showDiffDetails}
                 onClick={onToggleDiffDetails}
               >
-                <GitCompareArrows size={14} aria-hidden="true" />
-                对比上期 Diff（+{editionDiff.addedIds.size} / -{editionDiff.removedEntries.length} / {editionDiff.changedCount} 变动）
-                {showDiffDetails ? <ChevronUp size={13} aria-hidden="true" /> : <ChevronDown size={13} aria-hidden="true" />}
+                <GitCompareArrows size={13} aria-hidden="true" />
+                对比上期（+{editionDiff.addedIds.size}/-{editionDiff.removedEntries.length}）
+                {showDiffDetails ? <ChevronUp size={12} aria-hidden="true" /> : <ChevronDown size={12} aria-hidden="true" />}
               </button>
             )}
           </div>
         </div>
-      </header>
 
-      <section className="vb-kpi-grid" aria-label="本期关键指标">
-        <article className="vb-kpi-card">
-          <span className="vb-kpi-card__label">本期收录配置</span>
-          <div className="vb-kpi-card__row">
-            <strong className="vb-kpi-card__value">{kpiStats.totalCount}</strong>
-            <span className="vb-kpi-card__meta">
-              {previousEdition ? `较上期 +${kpiStats.addedCount}` : '首期全量'}
-            </span>
-          </div>
-        </article>
-        <article className="vb-kpi-card">
-          <span className="vb-kpi-card__label">延迟 × 成本最优选</span>
-          <div className="vb-kpi-card__row">
-            <strong className="vb-kpi-card__value">{kpiStats.paretoCount} 款</strong>
-            <span className="vb-kpi-card__meta">Pareto 最优边界</span>
-          </div>
-        </article>
-        <article className="vb-kpi-card">
-          <span className="vb-kpi-card__label">AA 最快首音 TTFA</span>
-          <div className="vb-kpi-card__row">
-            <strong className="vb-kpi-card__value">
-              {kpiStats.fastest ? formatMetricValue(kpiStats.fastest.metrics.ttfaSec, 's') : '—'}
-            </strong>
-            <span className="vb-kpi-card__meta">{kpiStats.fastest?.name ?? '暂无数据'}</span>
-          </div>
-        </article>
-        <article className="vb-kpi-card">
-          <span className="vb-kpi-card__label">AA 综合指数领跑</span>
-          <div className="vb-kpi-card__row">
-            <strong className="vb-kpi-card__value">
-              {kpiStats.topIndex ? formatMetricValue(kpiStats.topIndex.metrics.compositeIndex, 'score') : '—'}
-            </strong>
-            <span className="vb-kpi-card__meta">{kpiStats.topIndex?.name ?? '暂无数据'}</span>
-          </div>
-        </article>
-      </section>
-
-      <section className="vb-notice-banner" aria-label="口径与双期差异说明">
         <details className="vb-notice-details">
           <summary className="vb-notice-summary">
-            <AlertTriangle size={13} aria-hidden="true" className="vb-notice-icon" />
-            <span>本期口径说明（{currentEdition.periodLabel}）</span>
+            <AlertTriangle size={12} aria-hidden="true" className="vb-notice-icon" />
+            <span>口径与跨期边界</span>
             {blockedDimensions.length > 0 && (
               <span className="vb-notice-pill">
-                屏蔽跨期：{blockedDimensions.map((key) => COMPARABLE_METRIC_LABELS[key]).join(' / ')}
+                跨期不直比：{blockedDimensions.map((key) => COMPARABLE_METRIC_LABELS[key]).join(' / ')}
               </span>
             )}
-            <span className="vb-notice-expand">查看边界</span>
           </summary>
           <p className="vb-notice-body">{currentEdition.comparabilityNotice}</p>
         </details>
-      </section>
+      </header>
 
       {showDiffDetails && previousEdition && (
         <section className="vb-diff-drawer" aria-label="双期变更详情">

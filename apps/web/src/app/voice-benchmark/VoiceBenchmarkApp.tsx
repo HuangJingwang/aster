@@ -243,13 +243,13 @@ export function VoiceBenchmarkApp({ dataset }: { dataset: VoiceBenchmarkDataset 
       <section className="vb-scenario-section" aria-labelledby="vb-scenario-heading">
         <div className="vb-section-head v-section-head">
           <div>
-            <p className="vb-kicker v-kicker">选型场景一键 PRESETS</p>
-            <h2 id="vb-scenario-heading">按业务目标筛选推荐</h2>
+            <p className="v-story-tag">按场景挑模型</p>
+            <h2 id="vb-scenario-heading">你有明确的落地场景吗？</h2>
           </div>
           <div className="vb-section-actions">
             <button type="button" className="vb-ghost-btn" onClick={handleCopyShareLink}>
               {copiedLink ? <Check size={14} aria-hidden="true" /> : <Link2 size={14} aria-hidden="true" />}
-              {copiedLink ? '已复制链接' : '复制视图链接'}
+              {copiedLink ? '已复制链接' : '分享当前视角'}
             </button>
             <button type="button" className="vb-ghost-btn" onClick={handleQuickCompareTop3}>
               <GitCompareArrows size={14} aria-hidden="true" />

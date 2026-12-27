@@ -67,35 +67,52 @@ export function VoiceLabControlDeck({
 }: VoiceLabControlDeckProps) {
   return (
     <div className="vl-control-deck" aria-label="仿真控制台与实时故障注入">
+      {/* Live film-subtitle narration right beneath the diagram */}
+      <div className={`vl-ticker vl-ticker--${latestExecutedStep?.severity ?? 'info'}`} aria-live="polite">
+        <Activity size={14} aria-hidden="true" />
+        <p className="vl-ticker__line">
+          <strong>
+            {isInspectingStep ? '【回看】' : ''}
+            {latestExecutedStep
+              ? `+${latestExecutedStep.atMs} ms · ${latestExecutedStep.title}`
+              : `准备就绪：${currentPreset.title}`}
+            {hasQueuedAtomicFollowup ? '（下一拍自动恢复）' : ''}
+          </strong>
+          <span className="vl-ticker__sep" aria-hidden="true"> — </span>
+          <span>{latestExecutedStep ? latestExecutedStep.detail : currentPreset.learningGoal}</span>
+        </p>
+      </div>
+
+      {/* Slim, whisper-quiet media scrubber bar */}
       <div className="vl-transport">
         <div className="vl-transport__actions">
           <button type="button" className="vl-btn vl-btn--primary" onClick={onTogglePlay}>
-            {isPlaying ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
-            {isPlaying ? '暂停' : completed ? '重播' : '播放剧本'}
+            {isPlaying ? <Pause size={13} aria-hidden="true" /> : <Play size={13} aria-hidden="true" />}
+            {isPlaying ? '暂停' : completed ? '重播' : '播放'}
           </button>
           {onStepBack && (
             <button type="button" className="vl-btn" onClick={onStepBack} disabled={!canStepBack} title="回退一步 (←)">
-              <StepBack size={14} aria-hidden="true" />
+              <StepBack size={13} aria-hidden="true" />
               上一步
             </button>
           )}
           <button type="button" className="vl-btn" onClick={onStep} disabled={completed} title="单步推进 (→)">
-            <StepForward size={14} aria-hidden="true" />
-            单步推进
+            <StepForward size={13} aria-hidden="true" />
+            下一步
           </button>
           <button type="button" className="vl-btn" onClick={onRunAll} disabled={completed}>
-            <FastForward size={14} aria-hidden="true" />
+            <FastForward size={13} aria-hidden="true" />
             直达终态
           </button>
           <button type="button" className="vl-btn" onClick={onReset}>
-            <RotateCcw size={14} aria-hidden="true" />
+            <RotateCcw size={13} aria-hidden="true" />
             重置
           </button>
         </div>
 
         <div className="vl-transport__right">
           <span className="vl-progress-text">
-            进度 <b>{stepIndex}</b>/{totalSteps} 步
+            第 <b>{stepIndex}</b>/{totalSteps} 步
             {faultCount > 0 ? ` · 已实时注入 ${faultCount} 次故障` : ''}
           </span>
           <div className="vl-speed-group" role="group" aria-label="播放倍速">
@@ -114,10 +131,11 @@ export function VoiceLabControlDeck({
         </div>
       </div>
 
+      {/* Playful poke-it-and-see-what-happens strip */}
       <div className="vl-fault-bar">
         <span className="vl-fault-bar__label">
           <Zap size={13} aria-hidden="true" />
-          故障注入
+          给它制造点突发状况：
         </span>
         <div className="vl-fault-buttons">
           {FAULT_INJECTORS.map((fault) => (
@@ -132,21 +150,6 @@ export function VoiceLabControlDeck({
             </button>
           ))}
         </div>
-      </div>
-
-      <div className={`vl-ticker vl-ticker--${latestExecutedStep?.severity ?? 'info'}`} aria-live="polite">
-        <Activity size={15} aria-hidden="true" />
-        <p className="vl-ticker__line">
-          <strong>
-            {isInspectingStep ? '【历史检视】' : ''}
-            {latestExecutedStep
-              ? `+${latestExecutedStep.atMs} ms · ${latestExecutedStep.title}`
-              : `就绪：${currentPreset.title}`}
-            {hasQueuedAtomicFollowup ? '（下一拍将自动执行恢复动作）' : ''}
-          </strong>
-          <span className="vl-ticker__sep" aria-hidden="true"> — </span>
-          <span>{latestExecutedStep ? latestExecutedStep.detail : currentPreset.learningGoal}</span>
-        </p>
       </div>
     </div>
   );

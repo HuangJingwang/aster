@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Check, Sparkles } from 'lucide-react';
+import { Check } from 'lucide-react';
 
 import {
   PARETO_PRESETS,
@@ -180,11 +180,7 @@ export function VoiceBenchmarkParetoChart({
     <section className="vb-pareto-card" aria-labelledby="vb-pareto-title">
       <div className="vb-pareto-header">
         <div>
-          <p className="vb-kicker v-kicker">
-            <Sparkles size={14} aria-hidden="true" />
-            性价比最优边界 · TRADE-OFF FRONTIER
-          </p>
-          <h2 id="vb-pareto-title">多目标权衡散点图</h2>
+          <h2 id="vb-pareto-title">戳一下散点，看谁又快又划算</h2>
           <p className="vb-pareto-insight">{preset.insight}</p>
         </div>
         <div className="vb-axis-switcher" role="group" aria-label="切换对比坐标轴">
@@ -214,7 +210,7 @@ export function VoiceBenchmarkParetoChart({
               title="切换对数 X 轴以展开低延迟密集区"
               onClick={() => setLogX((v) => !v)}
             >
-              {activeLogX ? '对数 X 轴 ✓' : '展开密集区 (Log)'}
+              {activeLogX ? '对数展开' : '线性刻度'}
             </button>
           )}
         </div>

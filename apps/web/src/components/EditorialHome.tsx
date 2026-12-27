@@ -62,7 +62,7 @@ function buildShowcaseWorks(benchmarkSummary: HomeBenchmarkSummary, wikiCardCoun
       emblemSrc: '/images/projects/voice-benchmark-cover.jpg',
       emblemAlt: '中文 Voice AI 评测基准站作品封面缩略图',
       previewSrc: '/images/projects/voice-benchmark-cover.jpg',
-      previewAlt: '中文 Voice AI 评测基准站工业设计雕塑封面：速度与成本最优折中曲线',
+      previewAlt: '中文 Voice AI 评测基准站夜空声波星轨插画封面',
     },
     {
       id: 'voice-lab',
@@ -82,7 +82,7 @@ function buildShowcaseWorks(benchmarkSummary: HomeBenchmarkSummary, wikiCardCoun
       emblemSrc: '/images/projects/voice-lab-cover.jpg',
       emblemAlt: 'Mina Voice Agent 推演沙箱作品封面缩略图',
       previewSrc: '/images/projects/voice-lab-cover.jpg',
-      previewAlt: 'Mina Voice Agent 推演沙箱工业设计雕塑封面：前后台双循环硬件滑轨模型',
+      previewAlt: 'Mina Voice Agent 推演沙箱双轨麦克风与后台卡片插画封面',
     },
     {
       id: 'personal-wiki',
@@ -102,7 +102,7 @@ function buildShowcaseWorks(benchmarkSummary: HomeBenchmarkSummary, wikiCardCoun
       emblemSrc: '/images/projects/personal-llm-wiki-cover.jpg',
       emblemAlt: '个人知识库作品封面缩略图',
       previewSrc: '/images/projects/personal-llm-wiki-cover.jpg',
-      previewAlt: '编译型个人知识库工业设计雕塑封面：木石索引卡片盒与知识关系节点模型',
+      previewAlt: '编译型个人知识库深夜书房暖灯与星图卡片水彩插画封面',
     },
     {
       id: 'self-heal-harness',
@@ -122,7 +122,7 @@ function buildShowcaseWorks(benchmarkSummary: HomeBenchmarkSummary, wikiCardCoun
       emblemSrc: '/images/projects/agentic-self-heal-harness-cover.jpg',
       emblemAlt: 'Agentic Self-Heal Harness 作品封面缩略图',
       previewSrc: '/images/projects/agentic-self-heal-harness-cover.jpg',
-      previewAlt: 'Agentic Self-Heal Harness 工业设计雕塑封面：隔离导轨与安全熔断机械护栏',
+      previewAlt: 'Agentic Self-Heal Harness 玻璃隔离舱机械臂与四层断路闸门插画封面',
     },
   ];
 }
