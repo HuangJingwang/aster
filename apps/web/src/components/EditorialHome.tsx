@@ -339,8 +339,8 @@ export function EditorialHome({
       <section className="home-closing-band" aria-labelledby="closing-cta-title">
         <div className="home-closing-band__copy">
           <p className="home-chapter__eyebrow">GUESTBOOK · 留个脚印</p>
-          <h2 id="closing-cta-title">逛到这儿了，留句话或者点个赞再走？</h2>
-          <p>聊技术、推一首你单曲循环的歌，或者顺手打个招呼都行。</p>
+          <h2 id="closing-cta-title">抓到一个逛到底的朋友！</h2>
+          <p>留个脚印，或者点颗心当暗号。</p>
         </div>
         <div className="home-closing-band__actions">
           <Link className="home-btn home-btn--primary" href="/guestbook">

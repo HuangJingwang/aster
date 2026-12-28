@@ -6,6 +6,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Aster Closing Art';
+  src: url('/fonts/kuaile-closing.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Personal Brand Marketing / Landing Page Homepage
  * Warm editorial craft (DIYgod warmth × modern product landing-page pacing).
  * Strict aesthetic discipline:
@@ -1258,8 +1266,9 @@
 }
 .home-closing-band__copy h2 {
   margin: 0 0 8px;
-  font: 640 clamp(21px, 2.1vw, 26px)/1.32 var(--journal-editorial);
-  letter-spacing: -.02em;
+  font: 400 clamp(24px, 2.45vw, 31px)/1.32 'Aster Closing Art', var(--journal-editorial);
+  letter-spacing: .02em;
+  font-synthesis: none;
   color: var(--journal-ink);
 }
 .home-closing-band__copy p:not(.home-chapter__eyebrow) {
