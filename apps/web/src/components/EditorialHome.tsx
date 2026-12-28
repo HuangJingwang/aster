@@ -4,7 +4,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   Feather,
-  Play,
   Sparkles,
 } from 'lucide-react';
 import type { SiteContentItem } from '@/lib/content-types';
@@ -79,9 +78,7 @@ export function EditorialHome({
                   我是 Aster.H<span className="editorial-period">.</span>
                 </span>
                 <span className="home-hero-statement">
-                  <span className="home-hero-statement__zh">
-                    很高兴认识你<span className="home-hero-statement__comma">，</span>
-                  </span>
+                  <span className="home-hero-statement__zh">很高兴认识你，</span>
                   <span className="home-hero-statement__en">Nice to meet you.</span>
                 </span>
               </span>
@@ -89,31 +86,16 @@ export function EditorialHome({
 
             <div className="editorial-hero__intro">
               {motto ? (
-                <figure className="home-hero-lyric">
-                  <blockquote className="home-hero-lyric__line">“{motto}”</blockquote>
-                  <figcaption>
-                    <a
-                      className="home-hero-lyric__track"
-                      href="#music-player"
-                      aria-label="跳转到常听歌单：赵雷《小行迹》"
-                    >
-                      <span className="home-hero-lyric__cover" aria-hidden="true">
-                        <EditorialImage
-                          src={musicCover}
-                          alt=""
-                          width="18"
-                          height="18"
-                          loading="eager"
-                          decoding="async"
-                        />
-                      </span>
-                      <span className="home-hero-lyric__meta">赵雷 · 《小行迹》</span>
-                      <span className="home-hero-lyric__play" aria-hidden="true">
-                        <Play size={8} fill="currentColor" />
-                      </span>
-                    </a>
-                  </figcaption>
-                </figure>
+                <p className="home-hero-motto">
+                  “{motto}”
+                  <a
+                    className="home-hero-motto__ref"
+                    href="#music-player"
+                    aria-label="跳转到常听歌单：赵雷《小行迹》"
+                  >
+                    — 《小行迹》
+                  </a>
+                </p>
               ) : null}
 
               <div className="home-hero-cta">
@@ -121,10 +103,11 @@ export function EditorialHome({
                   看看我做的作品
                   <ArrowDown size={15} aria-hidden="true" />
                 </a>
-                <Link className="home-btn home-btn--outline" href="/posts">
+                <Link className="home-hero-read-link" href="/posts">
                   开始阅读
                   <ArrowRight size={15} aria-hidden="true" />
                 </Link>
+                <span className="home-hero-cta__sep" aria-hidden="true" />
                 <Link className="editorial-text-link" href="/about">关于我</Link>
                 {socialLinks.length > 0 && (
                   <nav className="editorial-social" aria-label="社交主页">
