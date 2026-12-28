@@ -123,7 +123,14 @@ test('homepage renders marketing landing-page hero, interactive showcase stage, 
     />,
   );
   expect(html).toContain('home-landing-hero');
+  expect(html).toContain('很高兴认识你');
+  expect(html).toContain('Nice to meet you.');
   expect(html).toContain('home-showcase__stage');
+  for (const fontFile of ['fonts/zcool-xiaowei-greeting.woff2', 'fonts/averia-greeting.woff2']) {
+    const filePath = join(process.cwd(), 'public', fontFile);
+    expect(existsSync(filePath)).toBe(true);
+    expect(readFileSync(filePath).subarray(0, 4).toString()).toBe('wOF2');
+  }
   expect(html).toContain('home-vinyl-sleeve');
   expect(html).toContain('赵雷《署前街少年》');
   expect(html).toContain('/images/recommended-shares/zhao-lei-shuqianjie-shaonian.jpg');

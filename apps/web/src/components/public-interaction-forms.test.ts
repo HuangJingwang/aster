@@ -244,11 +244,11 @@ describe('public interaction forms', () => {
     expect(bodyField).toContain('id={counterId}');
   });
 
-  test('keeps the guestbook form out of the disabled public guestbook route', () => {
+  test('keeps the legacy guestbook form out of the Giscus-powered public guestbook route', () => {
     const guestbookForm = readFileSync(join(process.cwd(), 'src/components/GuestbookForm.tsx'), 'utf8');
     const guestbookPage = readFileSync(join(process.cwd(), 'src/app/guestbook/page.tsx'), 'utf8');
 
-    expect(guestbookPage).toContain('留言功能已关闭');
+    expect(guestbookPage).toContain('GiscusDiscussion');
     expect(guestbookPage).not.toContain('loadReaderSession');
     expect(guestbookPage).not.toContain('<GuestbookForm reader={readerSession.authenticated ? readerSession : null} />');
     expect(guestbookForm).toContain("import { PublicGitHubLoginGate } from '@/components/PublicGitHubLoginGate';");
@@ -303,23 +303,18 @@ describe('public interaction forms', () => {
     }
   });
 
-  test('keeps public guestbook disabled without exposing guestbook entry points', () => {
+  test('serves public guestbook via Giscus without re-exposing legacy admin moderation routes', () => {
     const guestbookPage = readFileSync(join(process.cwd(), 'src/app/guestbook/page.tsx'), 'utf8');
     const navigation = readFileSync(join(process.cwd(), 'src/lib/navigation.ts'), 'utf8');
     const adminOverview = readFileSync(join(process.cwd(), 'src/app/admin/page.tsx'), 'utf8');
-    const aboutPage = readFileSync(join(process.cwd(), 'src/app/about/page.tsx'), 'utf8');
 
-    expect(guestbookPage).toContain('留言功能已关闭');
-    expect(guestbookPage).toContain('className="page-main guestbook-page guestbook-page--disabled"');
+    expect(guestbookPage).toContain('GiscusDiscussion');
+    expect(guestbookPage).toContain('className="page-main narrow guestbook-page guestbook-page--giscus"');
     expect(guestbookPage).not.toContain('notFound();');
-    expect(guestbookPage).not.toContain('用 GitHub 登录后留一句话，发布后会直接显示在这里。');
-    expect(guestbookPage).not.toContain("description: '读者留言和站点交流，需要 GitHub 登录后发布。'");
     expect(guestbookPage).not.toContain('审核队列');
     expect(guestbookPage).not.toContain('审核通过');
     expect(navigation).not.toContain("href: '/admin/guestbook'");
-    expect(navigation).not.toContain("{ href: '/guestbook', label: '留言' }");
     expect(navigation).not.toContain('留言审核');
     expect(adminOverview).not.toContain("'/admin/guestbook'");
-    expect(aboutPage).not.toContain('href="/guestbook"');
   });
 });

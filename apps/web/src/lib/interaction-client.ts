@@ -65,8 +65,95 @@ export interface PublicInteractionRequestOptions {
   interactionBaseUrl?: string;
 }
 
+export const DEFAULT_LIKES_WORKER_URL = 'https://aster-interactions.asterh.workers.dev';
+
 function getDefaultPublicInteractionBaseUrl(): string {
   return process.env.NEXT_PUBLIC_INTERACTION_BASE_URL ?? '';
+}
+
+function getLikesWorkerBaseUrl(options: PublicInteractionRequestOptions = {}): string {
+  return (
+    options.interactionBaseUrl ??
+    process.env.NEXT_PUBLIC_LIKES_WORKER_URL ??
+    process.env.NEXT_PUBLIC_INTERACTION_BASE_URL ??
+    DEFAULT_LIKES_WORKER_URL
+  )
+    .trim()
+    .replace(/\/$/, '');
+}
+
+export interface LikeApiPayload {
+  count: number;
+  clicksToday: number;
+  remainingToday: number;
+  rateLimited: boolean;
+}
+
+export function buildPublicLikeGetRequest(
+  targetType: string,
+  targetId: string,
+  options: PublicInteractionRequestOptions = {},
+): InteractionRequest | null {
+  const baseUrl = getLikesWorkerBaseUrl(options);
+  if (!baseUrl) {
+    return null;
+  }
+
+  return {
+    url: `${baseUrl}/likes/${encodeURIComponent(targetType)}/${encodeURIComponent(targetId)}`,
+    init: {
+      method: 'GET',
+      headers: { accept: 'application/json' },
+    },
+  };
+}
+
+export function buildPublicLikePostRequest(
+  targetType: string,
+  targetId: string,
+  options: PublicInteractionRequestOptions = {},
+): InteractionRequest | null {
+  const baseUrl = getLikesWorkerBaseUrl(options);
+  if (!baseUrl) {
+    return null;
+  }
+
+  return {
+    url: `${baseUrl}/likes/${encodeURIComponent(targetType)}/${encodeURIComponent(targetId)}`,
+    init: {
+      method: 'POST',
+      headers: jsonHeaders,
+    },
+  };
+}
+
+export function parseLikeResponseText(raw: string): LikeApiPayload | null {
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+
+  if (/^\d+$/.test(trimmed)) {
+    return {
+      count: Number(trimmed),
+      clicksToday: 1,
+      remainingToday: 0,
+      rateLimited: false,
+    };
+  }
+
+  try {
+    const data = JSON.parse(trimmed) as Partial<LikeApiPayload>;
+    if (typeof data.count !== 'number' || !Number.isFinite(data.count)) {
+      return null;
+    }
+    return {
+      count: Math.max(0, Math.floor(data.count)),
+      clicksToday: typeof data.clicksToday === 'number' ? Math.max(0, Math.floor(data.clicksToday)) : 0,
+      remainingToday: typeof data.remainingToday === 'number' ? Math.max(0, Math.floor(data.remainingToday)) : 0,
+      rateLimited: Boolean(data.rateLimited),
+    };
+  } catch {
+    return null;
+  }
 }
 
 function buildPublicInteractionUrl(path: string, options: PublicInteractionRequestOptions = {}): string | null {

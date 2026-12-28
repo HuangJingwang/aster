@@ -1,0 +1,15 @@
+name = "aster-interactions"
+main = "src/index.ts"
+compatibility_date = "2025-12-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://www.asterh.me,https://asterh.me,http://127.0.0.1:3010,http://localhost:3000"
+MAX_DAILY_LIKES = "5"
+
+# D1 database created in APAC (aster-interactions-db)
+# Schema applied with:
+#   npx wrangler d1 execute aster-interactions-db --remote --file=./schema.sql
+[[d1_databases]]
+binding = "DB"
+database_name = "aster-interactions-db"
+database_id = "2ec6e3d5-935c-4930-a511-62e7ae00baee"

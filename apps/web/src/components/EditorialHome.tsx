@@ -20,6 +20,7 @@ import { HeroCharacter } from './EditorialMotion';
 import { HomeLiveGreeting } from './HomeLiveGreeting';
 import { HomeShowcaseStage } from './HomeShowcaseStage';
 import { HomeVinylPlayer } from './HomeVinylPlayer';
+import { SiteLikePill } from './SiteLikePill';
 
 export type { HomeBenchmarkSummary };
 
@@ -28,7 +29,7 @@ export function EditorialHome({
   projects,
   moments = [],
   motto = '去向同样地方的人很多，而走在角落的人却只有我。',
-  tagline = '平时写后端和 AI，下班和朋友打游戏。',
+  tagline: _tagline = '平时写后端和 AI，下班和朋友打游戏。',
   favoriteShare,
   curatedShares = [],
   totalShareCount = 22,
@@ -78,7 +79,10 @@ export function EditorialHome({
                   我是 Aster.H<span className="editorial-period">.</span>
                 </span>
                 <span className="home-hero-statement">
-                  {tagline}
+                  <span className="home-hero-statement__zh">
+                    很高兴认识你<span className="home-hero-statement__comma">，</span>
+                  </span>
+                  <span className="home-hero-statement__en">Nice to meet you.</span>
                 </span>
               </span>
             </h1>
@@ -342,7 +346,7 @@ export function EditorialHome({
 
         {articles.length > 0 ? (
           <ul className="home-writing-index">
-            {articles.map((item) => <CompactArticleRow key={item.id} item={item} />)}
+            {articles.map((item, idx) => <CompactArticleRow key={item.id} item={item} index={idx + 1} />)}
           </ul>
         ) : (
           <p className="editorial-empty">还没有公开文章。</p>
@@ -352,24 +356,19 @@ export function EditorialHome({
       {/* Chapter 5: Honest Personal Closing Band + Quiet Exploration Strip */}
       <section className="home-closing-band" aria-labelledby="closing-cta-title">
         <div className="home-closing-band__copy">
-          <p className="home-chapter__eyebrow">ABOUT · 认识一下</p>
-          <h2 id="closing-cta-title">逛到这儿了，去关于页看看歌词票根？</h2>
-          <p>那边有我最喜欢的《小行迹》年度听歌纪念票，也写了这个小站是怎么一点点搭起来的。</p>
+          <p className="home-chapter__eyebrow">GUESTBOOK · 留个脚印</p>
+          <h2 id="closing-cta-title">逛到这儿了，留句话或者点个赞再走？</h2>
+          <p>聊技术、推一首你单曲循环的歌，或者顺手吐槽两句都行，留言板直接连着 GitHub Discussions。</p>
         </div>
         <div className="home-closing-band__actions">
-          <Link className="home-btn home-btn--primary" href="/about">
-            去关于页看看
+          <Link className="home-btn home-btn--primary" href="/guestbook">
+            去留言板坐坐
             <ArrowRight size={15} aria-hidden="true" />
           </Link>
-          <a
-            className="home-btn home-btn--outline"
-            href="https://github.com/HuangJingwang"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub
-            <ArrowUpRight size={15} aria-hidden="true" />
-          </a>
+          <SiteLikePill targetType="site" targetId="home" label="给小站点个赞" />
+          <Link className="home-btn home-btn--outline" href="/about">
+            关于我
+          </Link>
         </div>
       </section>
 
@@ -394,8 +393,9 @@ export function EditorialHome({
   );
 }
 
-function CompactArticleRow({ item }: { item: SiteContentItem }) {
+function CompactArticleRow({ item, index }: { item: SiteContentItem; index: number }) {
   const heading = getHomeArticleHeading(item);
+  const dateText = item.publishedAt.slice(0, 10).replaceAll('-', '.');
   return (
     <li>
       <Link
@@ -403,16 +403,26 @@ function CompactArticleRow({ item }: { item: SiteContentItem }) {
         href={getContentHref(item)}
         aria-label={item.title}
       >
-        <time className="home-writing-row__date" dateTime={item.publishedAt}>
-          {item.publishedAt.slice(0, 10).replaceAll('-', '.')}
-        </time>
+        <span className="home-writing-row__meta">
+          <span className="home-writing-row__num" aria-hidden="true">
+            {String(index).padStart(2, '0')}
+          </span>
+          <time className="home-writing-row__date" dateTime={item.publishedAt}>
+            {dateText}
+          </time>
+        </span>
         <span className="home-writing-row__main">
-          <h3>{heading.title}</h3>
-          {heading.issue ? <span className="home-article-issue">#{heading.issue}</span> : null}
+          <span className="home-writing-row__title-line">
+            <h3>{heading.title}</h3>
+            {heading.issue ? <span className="home-article-issue">#{heading.issue}</span> : null}
+          </span>
+          {item.summary ? <span className="home-writing-row__excerpt">{item.summary}</span> : null}
         </span>
         <span className="home-writing-row__tail">
           <AuthorshipBadge authorship={item.authorship} sourceType={item.sourceType} size="sm" />
-          <ArrowUpRight size={14} className="home-writing-row__arrow" aria-hidden="true" />
+          <span className="home-writing-row__arrow-circle" aria-hidden="true">
+            <ArrowUpRight size={14} className="home-writing-row__arrow" />
+          </span>
         </span>
       </Link>
     </li>

@@ -12,8 +12,10 @@ import { loadReaderSession } from '@/lib/reader-auth';
 import { splitAnchoredComments } from '@/lib/selection-comments';
 import { CodeCopyEnhancer } from './CodeCopyEnhancer';
 import { CommentForm } from './CommentForm';
+import { GiscusDiscussion } from './GiscusDiscussion';
 import { InlineCommentLayer } from './InlineCommentLayer';
 import { LikeButton } from './LikeButton';
+import { SiteLikePill } from './SiteLikePill';
 import { ViewTracker } from './ViewTracker';
 import { XMindPreviewEnhancer } from './XMindPreviewEnhancer';
 import { ArticleImageLightbox } from './ArticleImageLightbox';
@@ -43,17 +45,27 @@ export async function ContentDetail({ item, adjacent }: { item: SiteContentItem;
     : [];
   const { anchored: anchoredComments, regular: regularComments } = splitAnchoredComments(approvedComments);
   const collection = item.type === 'project' ? { href: '/projects', label: '项目记录' } : item.type === 'note' ? { href: '/notes', label: '笔记' } : item.type === 'moment' ? { href: '/moments', label: '推荐分享' } : { href: '/posts', label: '文章' };
-  const commentSection = interactionsEnabled && isCommentTargetType(item.type) && canShowComments(item) ? (
-    <section className="detail-comments" aria-label="评论" id="comments">
-      <h2>评论</h2>
-      <CommentList comments={regularComments} />
-      <CommentForm
-        targetType={item.type}
-        targetId={item.id}
-        reader={readerSession.authenticated ? readerSession : null}
-        loginNextPath={`${getContentHref(item)}#comments`}
-      />
-    </section>
+  const commentSection = isCommentTargetType(item.type) && canShowComments(item) ? (
+    interactionsEnabled ? (
+      <section className="detail-comments" aria-label="评论" id="comments">
+        <h2>评论</h2>
+        <CommentList comments={regularComments} />
+        <CommentForm
+          targetType={item.type}
+          targetId={item.id}
+          reader={readerSession.authenticated ? readerSession : null}
+          loginNextPath={`${getContentHref(item)}#comments`}
+        />
+      </section>
+    ) : (
+      <section className="detail-comments detail-comments--giscus" aria-label="评论与讨论" id="comments">
+        <div className="detail-comments__head">
+          <h2>评论与讨论</h2>
+          <p>登录 GitHub 即可留言，也支持直接在下方点表情互动。</p>
+        </div>
+        <GiscusDiscussion mapping="pathname" label={`${item.title} 评论区`} />
+      </section>
+    )
   ) : null;
 
   return (
@@ -133,7 +145,15 @@ export async function ContentDetail({ item, adjacent }: { item: SiteContentItem;
         ))}
         </div>
         </details> : <span />}
-          <ArticleShareButton />
+          <div className="reader-article-actions">
+            <SiteLikePill
+              targetType={item.type}
+              targetId={item.slug || item.id}
+              label="喜欢这篇"
+              initialCount={item.likeCount ?? 0}
+            />
+            <ArticleShareButton />
+          </div>
         </div>
         {adjacent ? (
           <nav className="adjacent-content" aria-label="相邻内容">

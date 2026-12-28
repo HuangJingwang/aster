@@ -61,9 +61,11 @@ export function PublicPersistentNav({
     { href: '/wiki', label: '知识库' },
     { href: '/projects', label: '项目' },
     { href: '/moments', label: '推荐分享' },
+    { href: '/guestbook', label: '留言板' },
     { href: '/about', label: '关于' },
   ];
-  const secondary: Array<{ href: string; label: string }> = [
+  const secondary: Array<{ href: string; label: string; mobileOnly?: boolean }> = [
+    { href: '/guestbook', label: '留言板', mobileOnly: true },
     { href: '/voice-benchmark', label: '语音基准' },
     { href: '/voice-lab', label: '架构沙箱' },
     { href: '/search', label: '站内搜索' },
@@ -85,7 +87,7 @@ export function PublicPersistentNav({
         <div className="editorial-header__tools">
           <details className="editorial-directory" ref={directory} onKeyDown={event => { if (event.key === 'Escape' && directory.current) { directory.current.open = false; directory.current.querySelector('summary')?.focus(); } }}>
             <summary>更多 <span className="editorial-directory__icon" aria-hidden="true">＋</span></summary>
-            <nav aria-label="更多栏目">{secondary.map(item => <Link key={item.href} href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} onClick={() => { if (directory.current) directory.current.open = false; }}>{item.label}</Link>)}</nav>
+            <nav aria-label="更多栏目">{secondary.map(item => <Link key={`${item.href}-${item.mobileOnly ? 'm' : 'd'}`} className={item.mobileOnly ? 'editorial-directory__mobile-only' : undefined} href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} onClick={() => { if (directory.current) directory.current.open = false; }}>{item.label}</Link>)}</nav>
           </details>
           <button
             type="button"

@@ -44,12 +44,11 @@ test('search entrance offers real tags and recent articles before a query', asyn
   expect(html).toContain('最近发布');
 });
 
-test('desktop navigation exposes active destinations and omits closed guestbook', () => {
+test('desktop navigation exposes active destinations including guestbook', () => {
   const doc = new DOMParser().parseFromString(renderToStaticMarkup(<PublicPersistentNav title="Aster" navItems={[]} />), 'text/html');
-  for (const href of ['/posts', '/projects', '/voice-benchmark', '/voice-lab', '/moments', '/search', '/notes', '/series', '/tags', '/categories', '/archives', '/leetcode']) {
+  for (const href of ['/posts', '/projects', '/guestbook', '/voice-benchmark', '/voice-lab', '/moments', '/search', '/notes', '/series', '/tags', '/categories', '/archives', '/leetcode']) {
     expect(doc.querySelector(`header a[href="${href}"]`)).not.toBeNull();
   }
-  expect(doc.querySelector('header a[href="/guestbook"]')).toBeNull();
-  expect(doc.querySelectorAll('.editorial-directory nav a')).toHaveLength(9);
+  expect(doc.querySelectorAll('.editorial-directory nav a')).toHaveLength(10);
   expect(doc.querySelector('.editorial-primary-nav a[href="/posts"]')?.getAttribute('aria-current')).toBe('page');
 });

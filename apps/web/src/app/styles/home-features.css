@@ -1,3 +1,19 @@
+@font-face {
+  font-family: 'Aster Greeting ZH';
+  src: url('/fonts/zcool-xiaowei-greeting.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Aster Greeting EN';
+  src: url('/fonts/averia-greeting.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Personal Brand Marketing / Landing Page Homepage
  * Warm editorial craft (DIYgod warmth × modern product landing-page pacing).
  * Strict aesthetic discipline:
@@ -204,12 +220,42 @@
   color: var(--journal-ink);
 }
 .home-hero-statement {
-  display: block;
-  margin-top: 10px;
-  font: 550 clamp(21px, 2.35vw, 29px)/1.36 var(--journal-editorial);
-  letter-spacing: -.018em;
-  color: color-mix(in srgb, var(--journal-ink) 62%, var(--journal-muted));
-  text-wrap: balance;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 4px;
+  margin-top: 12px;
+  font-weight: 400;
+  font-style: normal;
+  font-synthesis: none;
+}
+.home-hero-statement__zh {
+  font: 400 clamp(23px, 2.45vw, 30px)/1.36 'Aster Greeting ZH', var(--journal-editorial);
+  letter-spacing: .025em;
+  color: color-mix(in srgb, var(--journal-ink) 80%, var(--journal-muted));
+}
+.home-hero-statement__comma {
+  display: inline-block;
+  margin-left: -.24em;
+  margin-right: -.08em;
+  color: color-mix(in srgb, var(--journal-ink) 56%, var(--journal-muted));
+}
+.home-hero-statement__en {
+  font: 400 clamp(24px, 2.55vw, 31px)/1.28 'Aster Greeting EN', Georgia, serif;
+  letter-spacing: -.01em;
+  background: linear-gradient(105deg, #2563eb 0%, #4f46e5 56%, #d45c36 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+:root[data-theme='summer-night'] .home-hero-statement__zh {
+  color: color-mix(in srgb, var(--journal-ink) 84%, var(--journal-muted));
+}
+:root[data-theme='summer-night'] .home-hero-statement__en {
+  background: linear-gradient(105deg, #60a5fa 0%, #a5b4fc 56%, #f0a180 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .editorial-home--compact .editorial-hero__intro {
@@ -1100,10 +1146,10 @@
 }
 
 /* =====================================================================
- * Chapter 4: Quiet Single-Line Reading Directory (#latest)
+ * Chapter 4: Sculpted Editorial Reading Directory (#latest)
  * ===================================================================== */
 .home-chapter--writing {
-  padding: 54px 0 58px;
+  padding: 56px 0 60px;
 }
 .home-writing-index {
   list-style: none;
@@ -1115,23 +1161,69 @@
   border-bottom: 1px solid var(--journal-line);
 }
 .home-writing-row {
+  position: relative;
   display: grid;
-  grid-template-columns: 88px minmax(0, 1fr) auto;
+  grid-template-columns: 126px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 16px;
-  padding: 14px 10px;
-  margin: 0 -10px;
-  border-radius: 9px;
+  gap: 20px;
+  padding: 18px 14px;
+  margin: 0 -14px;
+  border-radius: 12px;
   color: var(--journal-ink);
-  transition: background-color .16s;
+  transition: background-color .18s ease;
 }
-.home-writing-row:hover { background: var(--journal-wash); }
+.home-writing-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 18px;
+  bottom: 18px;
+  width: 2.5px;
+  border-radius: 999px;
+  background: var(--journal-accent);
+  opacity: 0;
+  transform: scaleY(.5);
+  transition: opacity .2s ease, transform .2s ease;
+}
+.home-writing-row:hover {
+  background: color-mix(in srgb, var(--journal-surface) 88%, var(--journal-raised));
+}
+.home-writing-row:hover::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+.home-writing-row__meta {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.home-writing-row__num {
+  font: 600 12px/1 var(--journal-mono);
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--journal-muted) 64%, transparent);
+  transition: color .18s ease;
+}
+.home-writing-row:hover .home-writing-row__num {
+  color: var(--journal-accent);
+}
 .home-writing-row__date {
-  font: 12.5px/1.4 var(--journal-mono);
+  font: 450 12px/1.4 var(--journal-mono);
+  font-variant-numeric: tabular-nums;
   color: var(--journal-muted);
   white-space: nowrap;
 }
 .home-writing-row__main {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  transition: transform .22s cubic-bezier(.2, .8, .2, 1);
+}
+.home-writing-row:hover .home-writing-row__main {
+  transform: translateX(4px);
+}
+.home-writing-row__title-line {
   display: flex;
   align-items: baseline;
   gap: 8px;
@@ -1139,15 +1231,26 @@
 }
 .home-writing-row__main h3 {
   margin: 0;
-  font: 530 15.5px/1.45 var(--journal-editorial);
-  letter-spacing: -.008em;
+  font: 590 17.5px/1.38 var(--journal-editorial);
+  letter-spacing: -.018em;
   color: var(--journal-ink);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  transition: color .16s;
+  transition: color .18s ease;
 }
-.home-writing-row:hover .home-writing-row__main h3 { color: var(--journal-accent); }
+.home-writing-row:hover .home-writing-row__main h3 {
+  color: var(--journal-accent);
+}
+.home-writing-row__excerpt {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--journal-muted);
+  max-width: 66ch;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .home-article-issue {
   font: 600 12px/1.4 var(--journal-mono);
   color: var(--journal-signal);
@@ -1156,16 +1259,30 @@
 .home-writing-row__tail {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   flex-shrink: 0;
 }
-.home-writing-row__arrow {
+.home-writing-row__arrow-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--journal-line);
+  background: var(--journal-surface);
   color: var(--journal-muted);
-  transition: transform .2s, color .2s;
+  transition: border-color .18s ease, background-color .18s ease, color .18s ease, transform .2s ease;
+}
+.home-writing-row:hover .home-writing-row__arrow-circle {
+  border-color: var(--journal-ink);
+  background: var(--journal-ink);
+  color: var(--journal-bg);
+}
+.home-writing-row__arrow {
+  transition: transform .2s ease;
 }
 .home-writing-row:hover .home-writing-row__arrow {
-  color: var(--journal-accent);
-  transform: translate(2px, -2px);
+  transform: translate(1px, -1px);
 }
 
 /* =====================================================================
@@ -1307,7 +1424,9 @@
   .home-greeting-pill__slot { font-size: 12.5px; }
   .home-greeting-pill__detail { font-size: 12px; }
   .home-hero-greeting { font-size: 32px; }
-  .home-hero-statement { font-size: 18px; margin-top: 8px; }
+  .home-hero-statement { gap: 2px 4px; margin-top: 9px; }
+  .home-hero-statement__zh { font-size: 20px; }
+  .home-hero-statement__en { font-size: 21px; }
   .home-hero-lyric { padding: 2px 0 2px 12px; gap: 8px; }
   .home-hero-lyric__line { font-size: 14px; }
   .home-hero-cta { margin-top: 20px; gap: 10px; }
@@ -1333,14 +1452,18 @@
   .home-music-copy strong { font-size: 15px; }
   .home-writing-row {
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: 4px 10px;
-    padding: 12px 4px;
-    margin: 0 -4px;
+    gap: 6px 10px;
+    padding: 15px 6px;
+    margin: 0 -6px;
   }
-  .home-writing-row__date { grid-column: 1; grid-row: 1; font-size: 11.5px; }
-  .home-writing-row__main { grid-column: 1 / -1; grid-row: 2; }
-  .home-writing-row__main h3 { white-space: normal; font-size: 15px; }
-  .home-writing-row__tail { grid-column: 2; grid-row: 1; }
+  .home-writing-row::before { display: none; }
+  .home-writing-row__meta { grid-column: 1; grid-row: 1; gap: 8px; }
+  .home-writing-row__date { font-size: 11.5px; }
+  .home-writing-row__main { grid-column: 1 / -1; grid-row: 2; gap: 4px; }
+  .home-writing-row__main h3 { white-space: normal; font-size: 16px; }
+  .home-writing-row__excerpt { font-size: 12.5px; }
+  .home-writing-row__tail { grid-column: 2; grid-row: 1; gap: 8px; }
+  .home-writing-row__arrow-circle { width: 26px; height: 26px; }
   .home-closing-band { padding: 22px 20px; border-radius: 16px; margin-bottom: 28px; }
   .home-explore-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; }
   .home-explore-link { padding: 8px 4px; margin: 0; }
