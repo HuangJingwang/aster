@@ -7,7 +7,6 @@ import {
   FileText,
   GitBranch,
   Globe,
-  Hash,
   LayoutGrid,
   RotateCcw,
   Search,
@@ -168,10 +167,6 @@ export function RecommendedShareGrid({ resources }: { resources: RecommendedShar
 
           <div className="resource-toolbar__secondary">
             <div className="resource-topic-bar" role="group" aria-label="推荐主题">
-              <span className="resource-topic-bar__label" aria-hidden="true">
-                <Hash size={12} />
-                <span>主题</span>
-              </span>
               <div className="resource-topic-pills">
                 {availableTags.map(tag => {
                   const isSelected = filters.tag === tag;
