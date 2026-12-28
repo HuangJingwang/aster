@@ -4,7 +4,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   Feather,
-  Music2,
   Play,
   Sparkles,
 } from 'lucide-react';
@@ -86,18 +85,31 @@ export function EditorialHome({
 
             <div className="editorial-hero__intro">
               {motto ? (
-                <a className="home-hero-lyric" href="#music-player" aria-label="跳转到常听歌单：赵雷《小行迹》">
-                  <span className="home-hero-lyric__icon" aria-hidden="true">
-                    <Music2 size={14} />
-                  </span>
-                  <span className="home-hero-lyric__body">
-                    <span className="home-hero-lyric__line">{motto}</span>
-                    <span className="home-hero-lyric__meta">
-                      赵雷 · 《小行迹》
-                      <Play size={10} aria-hidden="true" />
-                    </span>
-                  </span>
-                </a>
+                <figure className="home-hero-lyric">
+                  <blockquote className="home-hero-lyric__line">“{motto}”</blockquote>
+                  <figcaption>
+                    <a
+                      className="home-hero-lyric__track"
+                      href="#music-player"
+                      aria-label="跳转到常听歌单：赵雷《小行迹》"
+                    >
+                      <span className="home-hero-lyric__cover" aria-hidden="true">
+                        <EditorialImage
+                          src={musicCover}
+                          alt=""
+                          width="18"
+                          height="18"
+                          loading="eager"
+                          decoding="async"
+                        />
+                      </span>
+                      <span className="home-hero-lyric__meta">赵雷 · 《小行迹》</span>
+                      <span className="home-hero-lyric__play" aria-hidden="true">
+                        <Play size={8} fill="currentColor" />
+                      </span>
+                    </a>
+                  </figcaption>
+                </figure>
               ) : null}
 
               <div className="home-hero-cta">

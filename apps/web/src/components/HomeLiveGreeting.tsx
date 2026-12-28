@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Coffee, MoonStar, Sun, SunMedium, Sunset } from 'lucide-react';
+import { Coffee, MoonStar, RefreshCw, Sun, SunMedium, Sunset } from 'lucide-react';
 import { getBeijingHour } from '@/lib/beijing-time';
 
 interface TimeSlot {
@@ -64,37 +64,42 @@ export function HomeLiveGreeting() {
   const isPreviewingOtherTime = manualOffset !== 0;
 
   return (
-    <span className="home-greeting-shell">
-      <button
-        type="button"
-        className={`home-greeting-pill home-greeting-pill--${activeSlot.id}`}
-        onClick={() => setManualOffset((prev) => (prev + 1) % TIME_SLOTS.length)}
-        title="按北京时间自动变化，点一下可以切着玩"
-        aria-label={`当前问候：${activeSlot.label}，点击切换其他时段问候`}
-      >
-        <Icon size={20} className="home-greeting-pill__icon" aria-hidden="true" />
+    <button
+      type="button"
+      className={`home-greeting-pill home-greeting-pill--${activeSlot.id}`}
+      onClick={() => setManualOffset((prev) => (prev + 1) % TIME_SLOTS.length)}
+      title="按北京时间自动更新，点一下可切换其他时段"
+      aria-label={`当前问候：${activeSlot.label}，${activeSlot.whisper}。点击切换其他时段问候`}
+    >
+      <span className="home-greeting-pill__lead">
+        <Icon size={14} className="home-greeting-pill__icon" aria-hidden="true" />
         <span className="home-greeting-pill__slot" suppressHydrationWarning>
           <AnimatePresence mode="wait" initial={false}>
             <motion.span
               key={activeSlot.id}
-              initial={reduced ? false : { y: 12, opacity: 0 }}
+              initial={reduced ? false : { y: 10, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
-              exit={reduced ? undefined : { y: -12, opacity: 0 }}
-              transition={{ duration: 0.2, ease: 'easeOut' }}
+              exit={reduced ? undefined : { y: -10, opacity: 0 }}
+              transition={{ duration: 0.18, ease: 'easeOut' }}
             >
               {activeSlot.label}
             </motion.span>
           </AnimatePresence>
         </span>
-      </button>
-      <span className="home-greeting-whisper" suppressHydrationWarning>
+      </span>
+
+      <span className="home-greeting-pill__divider" aria-hidden="true" />
+
+      <span className="home-greeting-pill__detail" suppressHydrationWarning>
         {clockText ? (
           <span className="home-greeting-clock">
-            {isPreviewingOtherTime ? '预览时段' : `北京 ${clockText}`}
+            {isPreviewingOtherTime ? '预览' : clockText}
           </span>
         ) : null}
-        <span>{activeSlot.whisper}</span>
+        <span className="home-greeting-whisper">{activeSlot.whisper}</span>
       </span>
-    </span>
+
+      <RefreshCw size={11} className="home-greeting-pill__cue" aria-hidden="true" />
+    </button>
   );
 }
