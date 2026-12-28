@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Check } from 'lucide-react';
 
 import { formatEditionSpan, type VoiceBenchmarkDataset } from '@/lib/voice-benchmark';
 
@@ -11,6 +11,17 @@ interface VoiceBenchmarkTimelineProps {
   onSelectEdition: (editionId: string) => void;
 }
 
+function splitHighlightLead(text: string): { lead: string; rest: string } | null {
+  const colonIndex = text.indexOf('：');
+  if (colonIndex > 0 && colonIndex <= 28) {
+    return {
+      lead: text.slice(0, colonIndex + 1),
+      rest: text.slice(colonIndex + 1).trim(),
+    };
+  }
+  return null;
+}
+
 export function VoiceBenchmarkTimeline({
   dataset,
   currentEditionId,
@@ -18,6 +29,7 @@ export function VoiceBenchmarkTimeline({
 }: VoiceBenchmarkTimelineProps) {
   const spanLabel = formatEditionSpan(dataset.editions, 'english');
   const latestFirstEditions = [...dataset.editions].reverse();
+  const totalEditions = dataset.editions.length;
 
   return (
     <>
@@ -27,34 +39,89 @@ export function VoiceBenchmarkTimeline({
             <p className="v-story-tag">历期观察足迹 · {spanLabel}</p>
             <h2 id="vb-timeline-title">双周模型演进时间轴</h2>
           </div>
+          <p className="vb-timeline-lead">
+            共 {totalEditions} 期双周快照，按时间倒序排列，随时切换上方榜单与散点图
+          </p>
         </div>
-        <div className="vb-timeline-grid">
-          {latestFirstEditions.map((ed) => {
+
+        <ol className="vb-timeline-list">
+          {latestFirstEditions.map((ed, idx) => {
             const isCurrent = ed.editionId === currentEditionId;
+            const editionNumber = totalEditions - idx;
+            const prevEdition = latestFirstEditions[idx + 1];
+            const entryDelta = prevEdition ? ed.entries.length - prevEdition.entries.length : null;
+
             return (
-              <article key={ed.editionId} className={`vb-timeline-card${isCurrent ? ' is-current' : ''}`}>
-                <div className="vb-timeline-card__head">
-                  <time dateTime={ed.publishedAt}>{ed.editionId}</time>
-                  <span>{ed.entries.length} 项配置</span>
+              <li
+                key={ed.editionId}
+                className={`vb-timeline-card${isCurrent ? ' is-current' : ''}`}
+              >
+                <div className="vb-timeline-card__rail">
+                  <span className="vb-timeline-node" aria-hidden="true" />
+                  <div className="vb-timeline-rail-meta">
+                    <div className="vb-timeline-rail-top">
+                      <time dateTime={ed.publishedAt}>{ed.editionId}</time>
+                      <span className="vb-timeline-seq">#{String(editionNumber).padStart(2, '0')}</span>
+                    </div>
+                    <h3>{ed.periodLabel}</h3>
+                    <div className="vb-timeline-counts">
+                      <span>{ed.entries.length} 项配置</span>
+                      {entryDelta !== null && entryDelta > 0 ? (
+                        <span className="vb-timeline-delta">+{entryDelta}</span>
+                      ) : null}
+                    </div>
+                  </div>
                 </div>
-                <h3>{ed.periodLabel}</h3>
-                <ul>
-                  {ed.summaryHighlights.map((highlight) => (
-                    <li key={highlight}>{highlight}</li>
-                  ))}
-                </ul>
-                <div className="vb-timeline-card__foot">
-                  <button type="button" className="vb-ghost-btn" onClick={() => onSelectEdition(ed.editionId)}>
-                    {isCurrent ? '当前查看中' : '切换到此期快照'}
-                  </button>
-                  <Link href={`/posts/${ed.articleSlug}`}>
-                    读原文 <ArrowUpRight size={13} aria-hidden="true" />
-                  </Link>
-                </div>
-              </article>
+
+                <article className="vb-timeline-card__body">
+                  <div className="vb-timeline-card__bar">
+                    <span className={`vb-timeline-status${isCurrent ? ' is-current' : ''}`}>
+                      {isCurrent ? '当前快照 · 本期要点' : '历史快照 · 本期要点'}
+                    </span>
+                    <div className="vb-timeline-card__actions">
+                      <button
+                        type="button"
+                        className={`vb-timeline-switch${isCurrent ? ' is-current' : ''}`}
+                        onClick={() => onSelectEdition(ed.editionId)}
+                        aria-pressed={isCurrent}
+                      >
+                        {isCurrent ? (
+                          <>
+                            <Check size={12} aria-hidden="true" />
+                            <span>当前查看中</span>
+                          </>
+                        ) : (
+                          <span>切换到此期</span>
+                        )}
+                      </button>
+                      <Link className="vb-timeline-article-link" href={`/posts/${ed.articleSlug}`}>
+                        读原文 <ArrowUpRight size={13} aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </div>
+
+                  <ul className="vb-timeline-points">
+                    {ed.summaryHighlights.map((highlight) => {
+                      const split = splitHighlightLead(highlight);
+                      return (
+                        <li key={highlight}>
+                          {split ? (
+                            <>
+                              <strong>{split.lead}</strong>
+                              {split.rest}
+                            </>
+                          ) : (
+                            highlight
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </article>
+              </li>
             );
           })}
-        </div>
+        </ol>
       </section>
 
       <section className="vb-methodology" aria-labelledby="vb-methodology-title">
