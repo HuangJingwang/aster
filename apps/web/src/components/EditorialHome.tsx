@@ -8,7 +8,7 @@ import {
 } from 'lucide-react';
 import type { SiteContentItem } from '@/lib/content-types';
 import { getHomeArticleHeading } from '@/lib/editorial-home';
-import { buildHomeEntries, buildShowcaseWorks, type HomeBenchmarkSummary } from '@/lib/home-showcase';
+import { buildShowcaseWorks, type HomeBenchmarkSummary } from '@/lib/home-showcase';
 import { FAVORITE_ALBUM_DEFAULTS } from '@/lib/music-playlist';
 import type { RecommendedShare } from '@/lib/recommended-shares';
 import type { SiteSocialLink } from '@/lib/settings';
@@ -35,7 +35,7 @@ export function EditorialHome({
   wikiCardCount = 35,
   studyDays = 20,
   socialLinks = [],
-  hasNotes = false,
+  hasNotes: _hasNotes = false,
   benchmarkSummary = { editionCount: 5, spanLabel: '2026.11–12' },
 }: {
   articles: SiteContentItem[];
@@ -52,7 +52,6 @@ export function EditorialHome({
   hasNotes?: boolean;
   benchmarkSummary?: HomeBenchmarkSummary;
 }) {
-  const homeEntries = buildHomeEntries(hasNotes);
   const showcaseWorks = buildShowcaseWorks(benchmarkSummary, wikiCardCount);
   const showWorks = projects.length > 0 || articles.length > 0;
   const latestMoment = moments[0];
@@ -336,12 +335,12 @@ export function EditorialHome({
         )}
       </section>
 
-      {/* Chapter 5: Honest Personal Closing Band + Quiet Exploration Strip */}
+      {/* Chapter 5: Clean Personal Closing Band */}
       <section className="home-closing-band" aria-labelledby="closing-cta-title">
         <div className="home-closing-band__copy">
           <p className="home-chapter__eyebrow">GUESTBOOK · 留个脚印</p>
           <h2 id="closing-cta-title">逛到这儿了，留句话或者点个赞再走？</h2>
-          <p>聊技术、推一首你单曲循环的歌，或者顺手吐槽两句都行，留言板直接连着 GitHub Discussions。</p>
+          <p>聊技术、推一首你单曲循环的歌，或者顺手打个招呼都行。</p>
         </div>
         <div className="home-closing-band__actions">
           <Link className="home-btn home-btn--primary" href="/guestbook">
@@ -349,29 +348,8 @@ export function EditorialHome({
             <ArrowRight size={15} aria-hidden="true" />
           </Link>
           <SiteLikePill targetType="site" targetId="home" label="给小站点个赞" />
-          <Link className="home-btn home-btn--outline" href="/about">
-            关于我
-          </Link>
         </div>
       </section>
-
-      <nav className="home-explore-strip" aria-label="更多栏目">
-        {homeEntries.map((entry) => {
-          const Icon = entry.icon;
-          return (
-            <Link key={entry.href} href={entry.href} className="home-explore-link">
-              <span className="home-explore-link__top">
-                <span className="home-explore-link__label">
-                  <Icon size={15} aria-hidden="true" />
-                  {entry.label}
-                </span>
-                <ArrowUpRight size={14} aria-hidden="true" />
-              </span>
-              <p>{entry.description}</p>
-            </Link>
-          );
-        })}
-      </nav>
     </main>
   );
 }

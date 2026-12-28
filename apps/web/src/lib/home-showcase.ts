@@ -1,28 +1,8 @@
-import { Archive, Bookmark, BookOpen, Code2, Layers, type LucideIcon } from 'lucide-react';
 import type { HomeShowcaseWork } from '@/components/HomeShowcaseStage';
 
 export interface HomeBenchmarkSummary {
   editionCount: number;
   spanLabel: string;
-}
-
-export interface HomeEntryItem {
-  href: string;
-  label: string;
-  description: string;
-  icon: LucideIcon;
-}
-
-export function buildHomeEntries(hasNotes: boolean): HomeEntryItem[] {
-  return [
-    { href: '/moments', label: '推荐分享', description: '常用工具、开源仓库和循环的歌', icon: Bookmark },
-    hasNotes
-      ? { href: '/notes', label: '笔记', description: '零碎想法和随手记的片段', icon: Layers }
-      : { href: '/series', label: '专题', description: '同一个坑连续写下来的系列', icon: Layers },
-    { href: '/wiki', label: '个人知识库', description: '离线整理的双向技术卡片', icon: BookOpen },
-    { href: '/leetcode', label: '刷题日记', description: '偶尔练手保持手感的解题记录', icon: Code2 },
-    { href: '/archives', label: '全部归档', description: '按时间倒着翻站里的全部内容', icon: Archive },
-  ];
 }
 
 export function buildShowcaseWorks(

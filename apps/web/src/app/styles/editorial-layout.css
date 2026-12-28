@@ -742,8 +742,8 @@
   align-items: center;
   justify-content: center;
   gap: 7px;
-  min-height: 40px;
-  padding: 0 16px;
+  min-height: 42px;
+  padding: 0 18px;
   border-radius: 999px;
   border: 1px solid var(--journal-line);
   background: var(--journal-surface);
@@ -755,18 +755,19 @@
 }
 .site-like-pill:hover {
   transform: translateY(-1px);
-  border-color: color-mix(in srgb, #e11d48 45%, var(--journal-line));
-  box-shadow: 0 6px 16px rgb(225 29 72 / .09);
+  border-color: color-mix(in srgb, var(--journal-ink) 32%, var(--journal-line));
+  background: var(--journal-raised);
+  box-shadow: 0 6px 16px rgb(15 23 42 / .06);
 }
 .site-like-pill.is-liked {
-  border-color: color-mix(in srgb, #e11d48 42%, var(--journal-line));
-  background: color-mix(in srgb, #e11d48 8%, var(--journal-surface));
-  color: #be123c;
+  border-color: color-mix(in srgb, var(--journal-ink) 28%, var(--journal-line));
+  background: var(--journal-surface);
+  color: var(--journal-ink);
 }
 :root[data-theme='summer-night'] .site-like-pill.is-liked {
-  border-color: color-mix(in srgb, #fb7185 45%, var(--journal-line));
-  background: color-mix(in srgb, #fb7185 12%, var(--journal-surface));
-  color: #fda4af;
+  border-color: color-mix(in srgb, var(--journal-ink) 28%, var(--journal-line));
+  background: var(--journal-surface);
+  color: var(--journal-ink);
 }
 .site-like-pill:focus-visible {
   outline: 2px solid var(--journal-accent);

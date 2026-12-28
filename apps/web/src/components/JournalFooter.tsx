@@ -57,11 +57,10 @@ export function JournalFooter() {
         <SiteRuntimeCounter />
       </span>
       <nav aria-label="页脚导航">
+        <Link className="journal-footer__home-only" href="/archives">归档</Link>
+        <Link className="journal-footer__home-only" href="/series">专题</Link>
         <Link className="journal-footer__home-only" href="/categories">分类</Link>
         <Link className="journal-footer__home-only" href="/tags">标签</Link>
-        <Link className="journal-footer__home-only" href="/search">搜索</Link>
-        <Link href="/guestbook">留言板</Link>
-        <Link href="/about">关于</Link>
         <a href="https://github.com/HuangJingwang" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="/rss.xml">RSS ↗</a>
       </nav>
