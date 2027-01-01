@@ -53,7 +53,7 @@ test('admin routes never receive the public redesign controls', async () => {
 });
 
 test('all public routes retain the mobile-only shortcut navigation', async () => {
-  for (const pathname of ['/', '/posts', '/posts/story', '/wiki', '/notes/note', '/projects', '/projects/project', '/voice-benchmark', '/voice-lab', '/moments', '/moments/moment', '/about', '/tags/example']) {
+  for (const pathname of ['/', '/posts', '/posts/story', '/wiki', '/notes/note', '/projects', '/projects/project', '/voice-benchmark', '/voice-lab', '/guitar', '/moments', '/moments/moment', '/about', '/tags/example']) {
     location.pathname = pathname;
     await render();
     expect(host.querySelectorAll('.editorial-dock a')).toHaveLength(5);
@@ -70,8 +70,10 @@ test('primary navigation stays quiet and directory menu exposes voice-benchmark 
   expect(host.querySelector('.editorial-primary-nav a[href="/about"]')).not.toBeNull();
   const dirBench = host.querySelector('.editorial-directory nav a[href="/voice-benchmark"]');
   const dirLab = host.querySelector('.editorial-directory nav a[href="/voice-lab"]');
+  const dirGuitar = host.querySelector('.editorial-directory nav a[href="/guitar"]');
   expect(dirBench?.getAttribute('aria-current')).toBe('page');
   expect(dirLab).not.toBeNull();
+  expect(dirGuitar).not.toBeNull();
 });
 
 test('Cmd+K opens the global command palette and Esc closes it', async () => {

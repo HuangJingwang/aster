@@ -28,6 +28,7 @@ const footerGroups = [
       { href: '/guestbook', label: '留言板' },
       { href: '/voice-benchmark', label: '语音基准' },
       { href: '/voice-lab', label: '架构沙箱' },
+      { href: '/guitar', label: '吉他练习' },
       { href: '/search', label: '搜索' },
       { href: '/notes', label: '笔记' },
       { href: '/about', label: '关于' },

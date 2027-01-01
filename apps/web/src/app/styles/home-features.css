@@ -985,17 +985,45 @@
   color: var(--journal-muted);
 }
 
-.home-story-panel--fish {
+.home-story-play-pair {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) 16px;
-  align-items: center;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
+}
+
+.home-story-panel--fish,
+.home-story-panel--guitar {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 15px;
+  align-items: center;
+  gap: 12px;
   transition: transform .2s ease, border-color .2s ease, background-color .18s ease;
 }
-.home-story-panel--fish:hover {
+.home-story-panel--fish:hover,
+.home-story-panel--guitar:hover {
   transform: translateY(-1px);
   border-color: color-mix(in srgb, var(--journal-accent) 40%, var(--journal-line));
   background: color-mix(in srgb, var(--journal-surface) 92%, var(--journal-raised));
+}
+.home-guitar-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  border: 1px dashed color-mix(in srgb, var(--journal-signal) 42%, var(--journal-line));
+  background: color-mix(in srgb, #fbf5ea 76%, var(--journal-surface));
+  color: var(--journal-signal);
+  transition: transform .25s ease;
+}
+:root[data-theme='summer-night'] .home-guitar-badge {
+  background: color-mix(in srgb, var(--journal-signal) 10%, var(--journal-surface));
+}
+.home-guitar-badge__hole {
+  fill: color-mix(in srgb, var(--journal-signal) 14%, transparent);
+}
+.home-story-panel--guitar:hover .home-guitar-badge {
+  transform: rotate(-6deg);
 }
 .home-fish-badge {
   width: 44px;
@@ -1036,7 +1064,8 @@
   color: var(--journal-muted);
   transition: transform .2s, color .2s;
 }
-.home-story-panel--fish:hover .home-fish-feature__arrow {
+.home-story-panel--fish:hover .home-fish-feature__arrow,
+.home-story-panel--guitar:hover .home-fish-feature__arrow {
   color: var(--journal-accent);
   transform: translate(2px, -2px);
 }
@@ -1301,6 +1330,7 @@
 .home-showcase__tab-open:focus-visible,
 .home-showcase__window:focus-visible,
 .home-story-panel--fish:focus-visible,
+.home-story-panel--guitar:focus-visible,
 .home-writing-row:focus-visible,
 .editorial-text-link:focus-visible {
   outline: 2px solid var(--journal-accent);
@@ -1357,6 +1387,7 @@
   .home-showcase__tabs { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .home-showcase__stage { padding: 18px; border-radius: 16px; }
   .home-vinyl-card { padding: 18px; }
+  .home-story-play-pair { grid-template-columns: 1fr; gap: 12px; }
   .home-vinyl-sleeve { width: 88px; height: 74px; }
   .home-vinyl-disc { width: 68px; height: 68px; top: 3px; }
   .home-music-cover { width: 74px; height: 74px; border-radius: 10px; }
@@ -1386,6 +1417,8 @@
   .home-vinyl-disc,
   .home-music-cover,
   .home-story-panel--fish,
+  .home-story-panel--guitar,
+  .home-guitar-badge,
   .home-fish-feature__arrow,
   .home-writing-row,
   .home-writing-row__arrow {

@@ -1,0 +1,2437 @@
+/* Aster Guitar Songbook (/guitar)
+ * Crisp pure-white / cool slate minimalist sheet-music stand aligned with Aster's native palette.
+ * Centered wide single-column layout puts the 6-string guitar TAB & aligned lyrics front and center,
+ * with a lightweight horizontal mini chord strip tucked neatly above the score.
+ * Supports both summer-day (pure white #ffffff + cool gray #f8fafc/#f1f5f9) and summer-night (cool slate #0a0e14).
+ */
+
+/* Crisp edge-to-edge canvas when /guitar is active */
+:root[data-theme='summer-day'] body:has(.guitar-page),
+:root[data-theme='summer-day'] .journal-shell:has(.guitar-page) {
+  background: #ffffff;
+}
+
+:root[data-theme='summer-night'] body:has(.guitar-page),
+:root[data-theme='summer-night'] .journal-shell:has(.guitar-page) {
+  background: #0a0e14;
+}
+
+:root[data-theme] .journal-shell:has(.guitar-page) {
+  --journal-bg: #0a0e14;
+  --journal-surface: #111722;
+  --journal-raised: #1a2230;
+  --journal-ink: #e8edf3;
+  --journal-muted: #94a3b8;
+  --journal-accent: #7ca2ff;
+  --journal-signal: #7ca2ff;
+  --journal-line: rgb(226 232 240 / .13);
+  --journal-wash: rgb(124 162 255 / .08);
+}
+
+:root[data-theme='summer-day'] .journal-shell:has(.guitar-page) {
+  --journal-bg: #ffffff;
+  --journal-surface: #f8fafc;
+  --journal-raised: #f1f5f9;
+  --journal-ink: #0f172a;
+  --journal-muted: #5b6675;
+  --journal-accent: #1d4ed8;
+  --journal-signal: #1d4ed8;
+  --journal-line: rgb(15 23 42 / .10);
+  --journal-wash: rgb(29 78 216 / .055);
+}
+
+:root[data-theme] .journal-shell .page-main.guitar-page {
+  width: min(100% - 64px, 1140px);
+  max-width: 1140px;
+  padding-top: 16px;
+  padding-bottom: 84px;
+  /* Prevent .page-main enter transform from trapping position: fixed dock/modals. */
+  animation: none;
+  transform: none;
+}
+
+.guitar-page {
+  --guitar-paper: #0a0e14;
+  --guitar-surface: #111722;
+  --guitar-raised: #1a2230;
+  --guitar-paper-lift: rgb(226 232 240 / .05);
+  --guitar-bar-active: rgb(124 162 255 / .11);
+  --guitar-bar-next: rgb(226 232 240 / .028);
+  --guitar-ink: #e8edf3;
+  --guitar-muted: #94a3b8;
+  --guitar-rule: rgb(226 232 240 / .12);
+  --guitar-barline: rgb(226 232 240 / .30);
+  --guitar-fret-line: rgb(226 232 240 / .19);
+  --guitar-string-line: rgb(226 232 240 / .54);
+  --guitar-accent: #7ca2ff;
+  --guitar-accent-ink: #0a0e14;
+  --guitar-accent-soft: rgb(124 162 255 / .15);
+  --guitar-accent-glow: rgb(124 162 255 / .34);
+  --guitar-weak-lit: #e8edf3;
+  --guitar-weak-glow: rgb(226 232 240 / .24);
+  --guitar-dot-fill: #e8edf3;
+  --guitar-dot-ink: #0a0e14;
+  --guitar-popover-bg: #111722;
+  --guitar-popover-shadow: 0 20px 48px rgb(0 0 0 / .50);
+  --guitar-dock-bg: color-mix(in srgb, #0a0e14 94%, transparent);
+}
+
+:root[data-theme='summer-day'] .guitar-page {
+  --guitar-paper: #ffffff;
+  --guitar-surface: #f8fafc;
+  --guitar-raised: #f1f5f9;
+  --guitar-paper-lift: rgb(15 23 42 / .038);
+  --guitar-bar-active: rgb(29 78 216 / .06);
+  --guitar-bar-next: rgb(15 23 42 / .018);
+  --guitar-ink: #0f172a;
+  --guitar-muted: #5b6675;
+  --guitar-rule: rgb(15 23 42 / .10);
+  --guitar-barline: rgb(15 23 42 / .28);
+  --guitar-fret-line: rgb(15 23 42 / .17);
+  --guitar-string-line: rgb(15 23 42 / .44);
+  --guitar-accent: #1d4ed8;
+  --guitar-accent-ink: #ffffff;
+  --guitar-accent-soft: rgb(29 78 216 / .09);
+  --guitar-accent-glow: rgb(29 78 216 / .22);
+  --guitar-weak-lit: #0f172a;
+  --guitar-weak-glow: rgb(15 23 42 / .15);
+  --guitar-dot-fill: #0f172a;
+  --guitar-dot-ink: #ffffff;
+  --guitar-popover-bg: #ffffff;
+  --guitar-popover-shadow: 0 14px 36px rgb(15 23 42 / .10);
+  --guitar-dock-bg: color-mix(in srgb, #ffffff 94%, transparent);
+}
+
+.guitar-page :is(button, input, select, textarea, a):focus-visible,
+.guitar-modal :is(button, input, select, textarea, a):focus-visible {
+  outline: 2px solid var(--guitar-accent);
+  outline-offset: 2px;
+}
+
+.guitar-songbook {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ---------- 1. Ultra-Light Single-Line Songbook Header ---------- */
+.guitar-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  min-height: 54px;
+  padding: 6px 0 14px;
+  border-bottom: 1px solid var(--guitar-rule);
+}
+
+.guitar-sheet-head__left {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  min-width: 0;
+}
+
+.guitar-song-picker {
+  position: relative;
+}
+
+.guitar-song-picker__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px 4px 6px;
+  margin-left: -6px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--guitar-ink);
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+}
+
+.guitar-song-picker__trigger:hover,
+.guitar-song-picker__trigger.is-open {
+  background: var(--guitar-paper-lift);
+}
+
+.guitar-sheet-title {
+  margin: 0;
+  font: 650 clamp(22px, 2.4vw, 27px) / 1.2 var(--journal-editorial);
+  letter-spacing: -0.025em;
+  color: var(--guitar-ink);
+}
+
+.guitar-song-picker__chevron {
+  color: var(--guitar-muted);
+  transition: transform 0.18s ease, color 0.16s ease;
+}
+
+.guitar-song-picker__trigger:hover .guitar-song-picker__chevron,
+.guitar-song-picker__trigger.is-open .guitar-song-picker__chevron {
+  color: var(--guitar-ink);
+}
+
+.guitar-song-picker__trigger.is-open .guitar-song-picker__chevron {
+  transform: rotate(180deg);
+}
+
+.guitar-song-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: -6px;
+  z-index: 80;
+  min-width: 268px;
+  max-width: min(320px, calc(100vw - 32px));
+  padding: 6px;
+  border: 1px solid var(--guitar-rule);
+  border-radius: 14px;
+  background: var(--guitar-popover-bg);
+  box-shadow: var(--guitar-popover-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.guitar-song-menu__item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--guitar-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+}
+
+.guitar-song-menu__item:hover {
+  background: var(--guitar-paper-lift);
+}
+
+.guitar-song-menu__item.is-active {
+  background: var(--guitar-accent-soft);
+}
+
+.guitar-song-menu__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--guitar-ink);
+}
+
+.guitar-song-menu__item.is-active .guitar-song-menu__title {
+  color: var(--guitar-accent);
+}
+
+.guitar-song-menu__item small {
+  font: 11px/1.3 var(--journal-mono);
+  color: var(--guitar-muted);
+}
+
+.guitar-sheet-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font: 500 12.5px/1.4 var(--journal-mono);
+  color: var(--guitar-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.guitar-sheet-head__actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.guitar-quiet-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--guitar-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.guitar-quiet-action:hover {
+  background: var(--guitar-paper-lift);
+  color: var(--guitar-ink);
+}
+
+.guitar-quiet-action.is-active {
+  color: var(--guitar-accent);
+  background: var(--guitar-accent-soft);
+}
+
+.guitar-quiet-action--xs {
+  min-height: 26px;
+  padding: 0 6px;
+  font-size: 11.5px;
+}
+
+/* ---------- 2. Heroic Minimalist Same-Screen Metronome Strip ---------- */
+@keyframes guitar-beat-pulse {
+  0% {
+    transform: scale(1.24);
+    box-shadow: 0 0 0 0 var(--pulse-color);
+  }
+  100% {
+    transform: scale(1.06);
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+
+.guitar-metro-bar {
+  position: sticky;
+  top: 0;
+  z-index: 45;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 12px 0;
+  margin-bottom: 18px;
+  background: var(--guitar-dock-bg);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--guitar-rule);
+}
+
+.guitar-metro-bar__play {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.guitar-play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--guitar-ink);
+  color: var(--guitar-paper);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.guitar-play-btn:hover {
+  opacity: 0.9;
+}
+
+.guitar-play-btn:active {
+  transform: scale(0.96);
+}
+
+.guitar-play-btn.is-playing {
+  background: var(--guitar-accent);
+  color: var(--guitar-accent-ink);
+}
+
+.guitar-play-btn__icon {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+}
+
+.guitar-play-icon-nudge {
+  transform: translateX(1px);
+}
+
+.guitar-key-hint {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: color-mix(in srgb, currentColor 16%, transparent);
+  font: 10px/1.15 var(--journal-mono);
+  opacity: 0.72;
+}
+
+.guitar-metro-peek {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.guitar-metro-peek__now {
+  font: 700 17px/1 var(--journal-editorial);
+  letter-spacing: -0.02em;
+  color: var(--guitar-accent);
+}
+
+.guitar-metro-peek svg {
+  color: var(--guitar-muted);
+  opacity: 0.7;
+}
+
+.guitar-metro-peek__next {
+  font: 500 14px/1 var(--journal-editorial);
+  color: var(--guitar-muted);
+}
+
+/* Center: Large luminous beat indicator orbs */
+.guitar-beat-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.guitar-beat-tag {
+  font: 600 11px/1 var(--journal-mono);
+  color: var(--guitar-accent);
+  letter-spacing: 0.04em;
+}
+
+.guitar-beat-lights {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.guitar-beat-dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid var(--guitar-barline);
+  background: transparent;
+  color: var(--guitar-muted);
+  font: 600 11px/1 var(--journal-mono);
+  font-variant-numeric: tabular-nums;
+  transition: transform 0.08s ease, background-color 0.08s ease, border-color 0.08s ease, color 0.08s ease, box-shadow 0.14s ease;
+}
+
+.guitar-beat-dot.is-strong {
+  width: 36px;
+  height: 36px;
+  font-size: 12.5px;
+  border-color: color-mix(in srgb, var(--guitar-accent) 48%, var(--guitar-barline));
+  color: var(--guitar-accent);
+}
+
+.guitar-beat-dot.is-strong.is-standby {
+  background: var(--guitar-accent-soft);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--guitar-accent) 8%, transparent);
+}
+
+.guitar-beat-dot.is-secondary {
+  width: 31px;
+  height: 31px;
+}
+
+.guitar-beat-dot.is-active {
+  --pulse-color: var(--guitar-weak-glow);
+  background: var(--guitar-weak-lit);
+  border-color: var(--guitar-weak-lit);
+  color: var(--guitar-paper);
+  transform: scale(1.1);
+  box-shadow: 0 0 0 5px var(--guitar-weak-glow);
+  animation: guitar-beat-pulse 0.34s ease-out;
+}
+
+.guitar-beat-dot.is-strong.is-active {
+  --pulse-color: var(--guitar-accent-glow);
+  background: var(--guitar-accent);
+  border-color: var(--guitar-accent);
+  color: var(--guitar-accent-ink);
+  transform: scale(1.14);
+  box-shadow: 0 0 0 7px var(--guitar-accent-glow);
+  animation: guitar-beat-pulse 0.38s ease-out;
+}
+
+.guitar-beat-stage.is-count-in .guitar-beat-dot.is-active {
+  background: var(--guitar-accent);
+  border-color: var(--guitar-accent);
+  color: var(--guitar-accent-ink);
+}
+
+/* Right: BPM Stepper + Custom Sleek Hairline Slider + Tap + Quiet Icons */
+.guitar-metro-bar__controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.guitar-tempo-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.guitar-bpm-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.guitar-bpm-stepper button {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--guitar-muted);
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.guitar-bpm-stepper button:hover {
+  background: var(--guitar-paper-lift);
+  color: var(--guitar-ink);
+}
+
+.guitar-bpm-readout {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 3px;
+  min-width: 58px;
+  font-variant-numeric: tabular-nums;
+}
+
+.guitar-bpm-readout strong {
+  font: 700 16px/1 var(--journal-mono);
+  color: var(--guitar-ink);
+}
+
+.guitar-bpm-readout small {
+  font: 500 9.5px/1 var(--journal-mono);
+  color: var(--guitar-muted);
+}
+
+/* Custom Hairline Slider with Guitar-Pick Knob (zero native blue chrome) */
+.guitar-bpm-slider {
+  --slider-pct: 21%;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 96px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.guitar-bpm-slider::-webkit-slider-runnable-track {
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--guitar-accent) 0%,
+    var(--guitar-accent) var(--slider-pct),
+    var(--guitar-barline) var(--slider-pct),
+    var(--guitar-barline) 100%
+  );
+}
+
+.guitar-bpm-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--guitar-paper);
+  background: var(--guitar-ink);
+  box-shadow: 0 1px 4px rgb(0 0 0 / .24);
+  transition: transform 0.14s ease, background-color 0.14s ease;
+}
+
+.guitar-bpm-slider:hover::-webkit-slider-thumb,
+.guitar-bpm-slider:active::-webkit-slider-thumb {
+  background: var(--guitar-accent);
+  transform: scale(1.16);
+}
+
+.guitar-bpm-slider::-moz-range-track {
+  height: 2px;
+  border-radius: 999px;
+  background: var(--guitar-barline);
+}
+
+.guitar-bpm-slider::-moz-range-progress {
+  height: 2px;
+  border-radius: 999px;
+  background: var(--guitar-accent);
+}
+
+.guitar-bpm-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--guitar-paper);
+  background: var(--guitar-ink);
+  box-shadow: 0 1px 4px rgb(0 0 0 / .24);
+}
+
+.guitar-quiet-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 9px;
+  border: 1px solid var(--guitar-rule);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--guitar-muted);
+  font: 600 11px/1 var(--journal-mono);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.guitar-quiet-btn:hover {
+  border-color: var(--guitar-barline);
+  background: var(--guitar-paper-lift);
+  color: var(--guitar-ink);
+}
+
+.guitar-metro-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding-left: 8px;
+  border-left: 1px solid var(--guitar-rule);
+}
+
+.guitar-icon-btn {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--guitar-muted);
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.guitar-icon-btn:hover,
+.guitar-icon-btn.is-active {
+  background: var(--guitar-paper-lift);
+  color: var(--guitar-ink);
+}
+
+.guitar-icon-btn.is-muted {
+  color: var(--guitar-accent);
+}
+
+/* Compact secondary options popover */
+.guitar-opts-anchor {
+  position: relative;
+}
+
+.guitar-metro-popover {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 90;
+  width: 214px;
+  padding: 12px;
+  border: 1px solid var(--guitar-rule);
+  border-radius: 14px;
+  background: var(--guitar-popover-bg);
+  box-shadow: var(--guitar-popover-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.guitar-metro-popover[hidden] {
+  display: none;
+}
+
+.guitar-popover-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.guitar-popover-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  color: var(--guitar-muted);
+}
+
+.guitar-popover-row select {
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--guitar-rule);
+  border-radius: 7px;
+  background: var(--guitar-paper);
+  color: var(--guitar-ink);
+  font: 500 12px var(--journal-mono);
+  cursor: pointer;
+}
+
+.guitar-toggle-pill {
+  height: 26px;
+  padding: 0 11px;
+  border: 1px solid var(--guitar-rule);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--guitar-muted);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.guitar-toggle-pill.is-active {
+  border-color: var(--guitar-accent);
+  background: var(--guitar-accent-soft);
+  color: var(--guitar-accent);
+}
+
+/* ---------- 3. Compact Horizontal Mini Chord Strip (Above Score) ---------- */
+.guitar-chord-strip {
+  margin-bottom: 30px;
+  border: 1px solid var(--guitar-rule);
+  border-radius: 14px;
+  background: var(--guitar-surface);
+  overflow: hidden;
+}
+
+.guitar-chord-strip__row {
+  display: flex;
+  align-items: center;
+  gap: 16px 22px;
+  padding: 10px 16px;
+}
+
+.guitar-chord-strip__pair {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.guitar-strip-slot {
+  display: flex;
+  align-items: center;
+}
+
+.guitar-strip-slot.is-current {
+  --guitar-dot-fill: var(--guitar-accent);
+  --guitar-dot-ink: var(--guitar-accent-ink);
+}
+
+.guitar-strip-slot.is-next {
+  opacity: 0.88;
+}
+
+.guitar-strip-slot.is-next .guitar-diagram__badge,
+.guitar-chord-tile.is-next .guitar-diagram__badge {
+  color: var(--guitar-muted);
+}
+
+.guitar-strip-arrow {
+  display: grid;
+  place-items: center;
+  color: var(--guitar-muted);
+  opacity: 0.65;
+  flex-shrink: 0;
+}
+
+/* Inline horizontal mini diagram inside the top strip */
+.guitar-strip-diagram.guitar-diagram {
+  display: grid;
+  grid-template-columns: 74px auto;
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    'svg head'
+    'svg tip';
+  align-items: center;
+  justify-content: start;
+  column-gap: 10px;
+  row-gap: 3px;
+  width: auto;
+}
+
+.guitar-strip-diagram.guitar-diagram:not(:has(.guitar-diagram__tip)) {
+  grid-template-rows: 1fr;
+  grid-template-areas: 'svg head';
+}
+
+.guitar-strip-diagram .guitar-diagram__svg {
+  grid-area: svg;
+  width: 74px;
+  max-width: 74px;
+}
+
+.guitar-strip-diagram .guitar-diagram__head {
+  grid-area: head;
+  justify-content: flex-start;
+  align-self: end;
+}
+
+.guitar-strip-diagram:not(:has(.guitar-diagram__tip)) .guitar-diagram__head {
+  align-self: center;
+}
+
+.guitar-strip-diagram .guitar-diagram__name {
+  font-size: 18px;
+}
+
+.guitar-strip-diagram .guitar-diagram__tip {
+  grid-area: tip;
+  margin: 0;
+  text-align: left;
+  align-self: start;
+  max-width: 158px;
+  font-size: 11px;
+  line-height: 1.42;
+  color: var(--guitar-muted);
+}
+
+.guitar-strip-slot.is-next .guitar-strip-diagram.guitar-diagram {
+  grid-template-columns: 64px auto;
+  column-gap: 8px;
+}
+
+.guitar-strip-slot.is-next .guitar-strip-diagram .guitar-diagram__svg {
+  width: 64px;
+  max-width: 64px;
+}
+
+.guitar-strip-slot.is-next .guitar-strip-diagram .guitar-diagram__name {
+  font-size: 16px;
+}
+
+.guitar-chord-strip__meta {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 20px;
+  border-left: 1px solid var(--guitar-rule);
+}
+
+.guitar-strip-pos {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 11.5px/1.3 var(--journal-mono);
+  color: var(--guitar-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Compact inline right-hand picking & strumming cues */
+.guitar-rhythm-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+}
+
+.guitar-rhythm-sep {
+  width: 1px;
+  height: 12px;
+  background: var(--guitar-rule);
+}
+
+.guitar-rhythm-line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.guitar-rhythm-tag {
+  flex-shrink: 0;
+  font: 500 11px/1 var(--journal-mono);
+  color: var(--guitar-muted);
+}
+
+.guitar-rhythm-line code {
+  font: 600 12px/1.3 var(--journal-mono);
+  letter-spacing: 0.05em;
+  color: var(--guitar-ink);
+}
+
+.guitar-strum-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+}
+
+.guitar-strum-step {
+  display: grid;
+  place-items: center;
+  min-width: 19px;
+  height: 21px;
+  border-radius: 5px;
+  font: 700 12.5px/1 var(--journal-editorial);
+  color: var(--guitar-muted);
+  transition: background-color 0.1s ease, color 0.1s ease, transform 0.1s ease;
+}
+
+.guitar-strum-step.is-accent {
+  color: var(--guitar-ink);
+}
+
+.guitar-strum-step.is-rest {
+  opacity: 0.48;
+}
+
+.guitar-strum-step.is-active {
+  background: var(--guitar-accent-soft);
+  color: var(--guitar-accent);
+  transform: translateY(-1px);
+}
+
+.guitar-chord-strip__toggle {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--guitar-rule);
+  border-radius: 999px;
+  background: var(--guitar-paper);
+  color: var(--guitar-ink);
+  font-size: 12px;
+  font-weight: 550;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.guitar-chord-strip__toggle:hover {
+  border-color: var(--guitar-barline);
+  background: var(--guitar-raised);
+}
+
+.guitar-chord-strip__toggle.is-open {
+  border-color: var(--guitar-accent);
+  background: var(--guitar-accent-soft);
+  color: var(--guitar-accent);
+}
+
+.guitar-chord-strip__chevron {
+  transition: transform 0.18s ease;
+}
+
+.guitar-chord-strip__toggle.is-open .guitar-chord-strip__chevron {
+  transform: rotate(180deg);
+}
+
+/* Expandable horizontal drawer holding every unique chord in the song */
+.guitar-chord-drawer {
+  padding: 14px 16px 12px;
+  border-top: 1px solid var(--guitar-rule);
+  background: var(--guitar-paper);
+}
+
+.guitar-chord-drawer[hidden] {
+  display: none;
+}
+
+.guitar-chord-drawer__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(108px, 1fr));
+  gap: 8px 10px;
+}
+
+.guitar-chord-drawer__hint {
+  margin: 10px 0 0;
+  font: 11px/1.4 var(--journal-mono);
+  color: var(--guitar-muted);
+}
+
+.guitar-sheet-note {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 44px;
+  padding-top: 18px;
+  border-top: 1px solid var(--guitar-rule);
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--guitar-muted);
+}
+
+.guitar-sheet-note span {
+  flex-shrink: 0;
+  font: 500 11px/1.4 var(--journal-mono);
+  color: var(--guitar-muted);
+}
+
+.guitar-sheet-note p {
+  margin: 0;
+}
+
+/* ---------- 4. Crisp Native SVG Chord Diagrams ---------- */
+.guitar-diagram {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+}
+
+.guitar-diagram__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+}
+
+.guitar-diagram__name {
+  font: 700 16px/1.2 var(--journal-editorial);
+  letter-spacing: -0.025em;
+  color: var(--guitar-ink);
+}
+
+.guitar-diagram--lg .guitar-diagram__name {
+  font-size: 23px;
+}
+
+.guitar-diagram--md .guitar-diagram__name {
+  font-size: 17px;
+}
+
+.guitar-diagram__badge {
+  font: 500 10px/1 var(--journal-mono);
+  color: var(--guitar-accent);
+  white-space: nowrap;
+}
+
+.guitar-diagram__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 118px;
+}
+
+.guitar-diagram--lg .guitar-diagram__svg {
+  max-width: 158px;
+}
+
+.guitar-diagram--md .guitar-diagram__svg {
+  max-width: 108px;
+}
+
+.guitar-diagram--sm .guitar-diagram__svg {
+  max-width: 92px;
+}
+
+.guitar-diagram--xs .guitar-diagram__svg {
+  max-width: 74px;
+}
+
+.guitar-diagram__tip {
+  margin: 4px 0 0;
+  text-align: center;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--guitar-muted);
+}
+
+.guitar-chord-missing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 108px;
+  padding: 10px;
+  text-align: center;
+}
+
+.guitar-chord-missing strong {
+  font-size: 18px;
+  color: var(--guitar-ink);
+}
+
+.guitar-chord-missing span,
+.guitar-chord-missing small {
+  font-size: 11px;
+  color: var(--guitar-muted);
+}
+
+/* ---------- 5. Authentic 6-String SVG Guitar TAB Staves + Aligned Lyrics ---------- */
+@keyframes guitar-playhead-sweep {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.guitar-score {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+  width: 100%;
+  min-width: 0;
+}
+
+.guitar-section {
+  position: relative;
+  padding: 0;
+  background: transparent;
+}
+
+.guitar-section.is-looping .guitar-section__title h2 {
+  color: var(--guitar-accent);
+}
+
+.guitar-section__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 14px;
+}
+
+.guitar-section__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+}
+
+.guitar-section__title h2 {
+  margin: 0;
+  font: 620 15.5px/1.3 var(--journal-editorial);
+  letter-spacing: 0.01em;
+  color: var(--guitar-ink);
+  transition: color 0.16s ease;
+}
+
+.guitar-section__feel {
+  font: 400 11.5px/1.4 var(--journal-mono);
+  color: var(--guitar-muted);
+}
+
+.guitar-loop-btn {
+  min-height: 26px;
+  padding: 0 8px;
+  font-size: 11.5px;
+}
+
+/* 4 bars per row desktop, 2 bars per row tablet/mobile; left gutter holds `TAB` clef */
+.guitar-tab-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  row-gap: 30px;
+  column-gap: 0;
+  padding-left: 22px;
+}
+
+.guitar-tab-bar {
+  --tab-mask: var(--guitar-paper);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: transparent;
+  transition: background-color 0.14s ease;
+}
+
+.guitar-tab-bar:hover {
+  --tab-mask: color-mix(in srgb, var(--guitar-ink) 4.2%, var(--guitar-paper));
+  background: var(--guitar-paper-lift);
+}
+
+.guitar-tab-bar.is-next {
+  --tab-mask: color-mix(in srgb, var(--guitar-ink) 1.8%, var(--guitar-paper));
+  background: var(--guitar-bar-next);
+}
+
+.guitar-tab-bar.is-active {
+  --tab-mask: color-mix(in srgb, var(--guitar-accent) 11%, var(--guitar-paper));
+  background: var(--guitar-bar-active);
+}
+
+:root[data-theme='summer-day'] .guitar-tab-bar.is-active {
+  --tab-mask: color-mix(in srgb, var(--guitar-accent) 6%, var(--guitar-paper));
+}
+
+.guitar-tab-hit {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 6px 0 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Above staff: bar number + beat-aligned chord names + subtle cue */
+.guitar-tab-chords-row {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  min-height: 28px;
+  padding: 0 6px 3px 4px;
+}
+
+.guitar-tab-num {
+  position: absolute;
+  top: -1px;
+  left: 5px;
+  font: 500 9px/1 var(--journal-mono);
+  color: var(--guitar-muted);
+  opacity: 0.56;
+  font-variant-numeric: tabular-nums;
+}
+
+.guitar-tab-chords {
+  position: relative;
+  flex: 1 1 auto;
+  height: 24px;
+  margin-top: 6px;
+}
+
+.guitar-tab-chord {
+  position: absolute;
+  bottom: 0;
+  padding-left: 6px;
+  font: 700 17px/1.15 var(--journal-editorial);
+  letter-spacing: -0.02em;
+  color: var(--guitar-ink);
+  white-space: nowrap;
+  transition: color 0.12s ease;
+}
+
+.guitar-tab-bar.is-active .guitar-tab-chord.is-slot-active {
+  color: var(--guitar-accent);
+}
+
+.guitar-tab-cue {
+  flex-shrink: 0;
+  margin-left: 6px;
+  font: 400 10px/1.2 var(--journal-mono);
+  color: var(--guitar-muted);
+  opacity: 0.82;
+  white-space: nowrap;
+}
+
+/* Middle: 6-string SVG TAB body + row-start TAB clef + barlines spanning strings 1–6 */
+.guitar-tab-staff-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.guitar-tab-clef {
+  position: absolute;
+  left: -20px;
+  top: 13px;
+  height: 62px;
+  width: 16px;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  font: 700 10px/1 var(--journal-mono);
+  letter-spacing: 0.02em;
+  color: var(--guitar-muted);
+  pointer-events: none;
+  user-select: none;
+}
+
+.guitar-tab-clef i {
+  font-style: normal;
+}
+
+.guitar-tab-bar:nth-child(4n + 1) .guitar-tab-clef {
+  display: flex;
+}
+
+.guitar-tab-canvas {
+  position: relative;
+  width: 100%;
+  height: 108px;
+}
+
+/* Crisp vertical barline spanning exact strings 1–6 (y=14 to y=74) */
+.guitar-tab-canvas::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 13.5px;
+  height: 61px;
+  border-left: 1.5px solid var(--guitar-barline);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.guitar-tab-bar:nth-child(4n) .guitar-tab-canvas::after,
+.guitar-tab-bar:last-child .guitar-tab-canvas::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 13.5px;
+  height: 61px;
+  border-right: 1.5px solid var(--guitar-barline);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.guitar-tab-bar.is-section-end .guitar-tab-canvas::after {
+  border-right-width: 2.5px;
+}
+
+.guitar-tab-svg {
+  display: block;
+  width: 100%;
+  height: 108px;
+  overflow: visible;
+}
+
+/* 6 guitar strings — gently thicker toward bass string 6 */
+.guitar-tab-string {
+  stroke: var(--guitar-barline);
+  stroke-width: 0.95;
+  opacity: 0.88;
+}
+
+.guitar-tab-string--4 {
+  stroke-width: 1.05;
+}
+
+.guitar-tab-string--5 {
+  stroke-width: 1.15;
+}
+
+.guitar-tab-string--6 {
+  stroke-width: 1.25;
+}
+
+.guitar-tab-beat-guide {
+  stroke: var(--guitar-rule);
+  stroke-width: 0.85;
+  stroke-dasharray: 2 3;
+  opacity: 0.55;
+}
+
+.guitar-tab-double-bar {
+  stroke: var(--guitar-barline);
+  stroke-width: 1.1;
+}
+
+/* Real fret numbers & × pluck marks with seamless paper halo mask */
+.guitar-tab-glyph {
+  fill: var(--guitar-ink);
+  stroke: var(--tab-mask);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+  font-family: var(--journal-mono);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: fill 0.1s ease;
+}
+
+.guitar-tab-glyph.is-fret {
+  font-size: 11.5px;
+}
+
+.guitar-tab-glyph.is-cross {
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+.guitar-tab-glyph.is-now {
+  fill: var(--guitar-accent);
+  font-weight: 700;
+}
+
+/* Cross-string strum arrows (↓ / ↑) */
+.guitar-tab-strum-halo {
+  stroke: var(--tab-mask);
+  stroke-width: 5px;
+  stroke-linecap: round;
+}
+
+.guitar-tab-strum-shaft {
+  stroke: var(--guitar-ink);
+  stroke-width: 1.35px;
+  stroke-linecap: round;
+  transition: stroke 0.1s ease;
+}
+
+.guitar-tab-strum.is-accent .guitar-tab-strum-shaft {
+  stroke-width: 2.05px;
+}
+
+.guitar-tab-strum-head {
+  fill: var(--guitar-ink);
+  transition: fill 0.1s ease;
+}
+
+.guitar-tab-accent-mark {
+  fill: var(--guitar-ink);
+  font: 700 10px/1 var(--journal-mono);
+  transition: fill 0.1s ease;
+}
+
+.guitar-tab-strum.is-now .guitar-tab-strum-shaft {
+  stroke: var(--guitar-accent);
+}
+
+.guitar-tab-strum.is-now .guitar-tab-strum-head,
+.guitar-tab-strum.is-now .guitar-tab-accent-mark {
+  fill: var(--guitar-accent);
+}
+
+/* Duration stems & horizontal 8th-note beams beneath string 6 */
+.guitar-tab-stem {
+  stroke: var(--guitar-muted);
+  stroke-width: 1.15px;
+  stroke-linecap: round;
+  opacity: 0.85;
+  transition: stroke 0.1s ease, opacity 0.1s ease;
+}
+
+.guitar-tab-half-dot {
+  fill: var(--tab-mask);
+  stroke: var(--guitar-muted);
+  stroke-width: 1.2px;
+}
+
+.guitar-tab-flag {
+  fill: none;
+  stroke: var(--guitar-muted);
+  stroke-width: 1.25px;
+  stroke-linecap: round;
+}
+
+.guitar-tab-beam {
+  stroke: var(--guitar-muted);
+  stroke-width: 2.5px;
+  stroke-linecap: square;
+  opacity: 0.9;
+  transition: stroke 0.1s ease, opacity 0.1s ease;
+}
+
+.guitar-tab-stem-group.is-now .guitar-tab-stem,
+.guitar-tab-stem-group.is-now .guitar-tab-half-dot,
+.guitar-tab-stem-group.is-now .guitar-tab-flag,
+.guitar-tab-beam.is-now {
+  stroke: var(--guitar-accent);
+  opacity: 1;
+}
+
+/* Live beat-synced translucent glow band & gliding playhead cursor */
+.guitar-tab-beat-band {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  background: color-mix(in srgb, var(--guitar-accent) 11%, transparent);
+  border-radius: 3px;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.guitar-tab-playhead {
+  position: absolute;
+  inset: 0;
+  border-left: 1.5px solid color-mix(in srgb, var(--guitar-accent) 82%, transparent);
+  animation-name: guitar-playhead-sweep;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  will-change: transform;
+}
+
+/* Bottom: aligned lyric layer (beat-synced public domain OR inline click-to-edit) */
+.guitar-tab-lyric-zone {
+  min-height: 30px;
+  padding: 2px 4px 5px;
+}
+
+.guitar-tab-lyric-aligned {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  cursor: text;
+  text-align: left;
+  transition: background-color 0.14s ease;
+}
+
+.guitar-tab-lyric-aligned:hover {
+  background: color-mix(in srgb, var(--guitar-ink) 4%, transparent);
+}
+
+.guitar-tab-syllable {
+  position: absolute;
+  top: 2px;
+  transform: translateX(-50%);
+  font: 500 14px/1.35 var(--journal-editorial);
+  color: var(--guitar-ink);
+  white-space: nowrap;
+  pointer-events: none;
+  transition: color 0.1s ease;
+}
+
+.guitar-tab-syllable.has-punct {
+  transform: translateX(-0.52em);
+}
+
+.guitar-tab-syllable.is-now {
+  color: var(--guitar-accent);
+  font-weight: 700;
+}
+
+.guitar-tab-lyric-btn {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 24px;
+  padding: 2px 6px;
+  border: 0;
+  border-bottom: 1px dashed transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--guitar-ink);
+  font: 500 13px/1.35 var(--journal-editorial);
+  text-align: left;
+  cursor: text;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.guitar-tab-lyric-btn.is-filled:hover {
+  background: color-mix(in srgb, var(--guitar-ink) 4%, transparent);
+  border-bottom-color: var(--guitar-barline);
+}
+
+.guitar-tab-lyric-btn.is-filled span {
+  overflow-wrap: anywhere;
+}
+
+.guitar-tab-lyric-btn.is-empty {
+  border-bottom-color: color-mix(in srgb, var(--guitar-rule) 72%, transparent);
+  color: var(--guitar-muted);
+  font-size: 11.5px;
+  font-weight: 400;
+}
+
+.guitar-tab-lyric-btn.is-empty span {
+  opacity: 0;
+  transition: opacity 0.14s ease;
+}
+
+.guitar-tab-lyric-btn.is-empty.is-hint span,
+.guitar-tab-bar:hover .guitar-tab-lyric-btn.is-empty span,
+.guitar-tab-lyric-btn.is-empty:focus-visible span {
+  opacity: 0.62;
+}
+
+.guitar-tab-lyric-btn.is-empty:hover {
+  border-bottom-color: var(--guitar-accent);
+  color: var(--guitar-accent);
+}
+
+.guitar-tab-inline-input {
+  width: 100%;
+  min-width: 0;
+  height: 25px;
+  padding: 0 6px;
+  border: 0;
+  border-bottom: 1.5px solid var(--guitar-accent);
+  border-radius: 3px 3px 0 0;
+  background: color-mix(in srgb, var(--guitar-accent) 7%, var(--guitar-paper));
+  color: var(--guitar-ink);
+  font: 500 13px/1.2 var(--journal-editorial);
+}
+
+.guitar-tab-lyric-spacer {
+  display: block;
+  height: 8px;
+}
+
+/* ---------- 6. Chord Drawer Tile Styles ---------- */
+.guitar-chord-tile {
+  display: flex;
+  padding: 10px 6px 8px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 10px 10px 0 0;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.guitar-chord-tile:hover {
+  background: var(--guitar-paper-lift);
+}
+
+.guitar-chord-tile.is-current {
+  background: var(--guitar-accent-soft);
+  border-bottom-color: var(--guitar-accent);
+  --guitar-dot-fill: var(--guitar-accent);
+  --guitar-dot-ink: var(--guitar-accent-ink);
+}
+
+.guitar-chord-tile.is-next {
+  border-bottom-color: var(--guitar-barline);
+}
+
+/* ---------- 7. Local Lyric & Custom Sheet Modal ---------- */
+.guitar-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 160;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgb(15 23 42 / .48);
+  backdrop-filter: blur(6px);
+  font-family: var(--journal-editorial);
+}
+
+.guitar-modal {
+  --guitar-paper: #111722;
+  --guitar-paper-lift: rgb(226 232 240 / .06);
+  --guitar-ink: #e8edf3;
+  --guitar-muted: #94a3b8;
+  --guitar-accent: #7ca2ff;
+  --guitar-accent-soft: rgb(124 162 255 / .15);
+  --guitar-rule: rgb(226 232 240 / .14);
+  --journal-bg: #0a0e14;
+  --journal-danger: #f87171;
+  --journal-danger-soft: rgb(248 113 113 / .14);
+  --journal-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --journal-editorial: 'Manrope', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  width: min(680px, 100%);
+  max-height: min(86dvh, 780px);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--guitar-rule);
+  border-radius: 18px;
+  background: var(--guitar-paper);
+  color: var(--guitar-ink);
+  box-shadow: 0 24px 64px rgb(0 0 0 / .48);
+  overflow: hidden;
+}
+
+:root[data-theme='summer-day'] .guitar-modal {
+  --guitar-paper: #ffffff;
+  --guitar-paper-lift: rgb(15 23 42 / .045);
+  --guitar-ink: #0f172a;
+  --guitar-muted: #5b6675;
+  --guitar-accent: #1d4ed8;
+  --guitar-accent-soft: rgb(29 78 216 / .09);
+  --guitar-rule: rgb(15 23 42 / .12);
+  --journal-bg: #f8fafc;
+  --journal-danger: #dc2626;
+  --journal-danger-soft: rgb(220 38 38 / .08);
+  box-shadow: 0 24px 64px rgb(15 23 42 / .14);
+}
+
+.guitar-modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--guitar-rule);
+}
+
+.guitar-modal__tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.guitar-modal__tabs button {
+  min-height: 32px;
+  padding: 0 13px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--guitar-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.guitar-modal__tabs button.is-active {
+  background: var(--guitar-ink);
+  color: var(--guitar-paper);
+}
+
+.guitar-icon-toggle {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--guitar-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.guitar-icon-toggle:hover {
+  background: var(--guitar-paper-lift);
+  color: var(--guitar-ink);
+}
+
+.guitar-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--guitar-rule);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--guitar-ink);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.guitar-chip-btn:hover {
+  background: var(--guitar-paper-lift);
+}
+
+.guitar-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--guitar-ink);
+  color: var(--guitar-paper);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.guitar-primary-btn:hover {
+  opacity: 0.9;
+}
+
+.guitar-primary-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.guitar-paste-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--guitar-ink);
+  cursor: pointer;
+}
+
+.guitar-paste-toggle input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--guitar-accent);
+}
+
+.guitar-paste-area {
+  width: 100%;
+  min-height: 164px;
+  padding: 12px 13px;
+  border: 1px solid var(--guitar-rule);
+  border-radius: 12px;
+  background: var(--journal-bg);
+  color: var(--guitar-ink);
+  font: 13.5px/1.7 var(--journal-editorial);
+  resize: vertical;
+}
+
+.guitar-paste-preview {
+  border-top: 1px solid var(--guitar-rule);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.guitar-paste-preview__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.guitar-paste-preview__head span {
+  font-family: var(--journal-mono);
+  color: var(--guitar-muted);
+}
+
+.guitar-paste-preview__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.guitar-paste-preview__list li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--guitar-muted);
+}
+
+.guitar-paste-preview__list li.is-mapped {
+  color: var(--guitar-ink);
+}
+
+.guitar-paste-preview__bar {
+  flex: 0 0 auto;
+  min-width: 112px;
+  font: 11px/1.4 var(--journal-mono);
+  color: var(--guitar-muted);
+}
+
+.guitar-paste-preview__text {
+  overflow-wrap: anywhere;
+}
+
+.guitar-paste-preview__more {
+  font-size: 11.5px;
+  padding-top: 2px;
+}
+
+.guitar-modal__body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  overflow-y: auto;
+}
+
+.guitar-modal__hint {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--guitar-muted);
+}
+
+.guitar-modal__hint code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--guitar-paper-lift);
+  font: 11.5px var(--journal-mono);
+  color: var(--guitar-ink);
+}
+
+.guitar-lyric-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.guitar-lyric-section {
+  margin: 0;
+  padding: 12px 0 0;
+  border: 0;
+  border-top: 1px solid var(--guitar-rule);
+}
+
+.guitar-lyric-section legend {
+  padding-right: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--guitar-ink);
+}
+
+.guitar-lyric-bars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.guitar-lyric-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.guitar-lyric-row__chord {
+  font: 600 11px/1.2 var(--journal-mono);
+  color: var(--guitar-muted);
+}
+
+.guitar-lyric-row input,
+.guitar-field input,
+.guitar-field select,
+.guitar-sec-editor__card input {
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  padding: 0 11px;
+  border: 1px solid var(--guitar-rule);
+  border-radius: 9px;
+  background: var(--journal-bg);
+  color: var(--guitar-ink);
+  font-size: 13px;
+}
+
+.guitar-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.guitar-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.guitar-field--wide {
+  grid-column: 1 / -1;
+}
+
+.guitar-field span {
+  font-size: 11.5px;
+  color: var(--guitar-muted);
+}
+
+.guitar-sec-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.guitar-sec-editor__card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--guitar-rule);
+  border-radius: 12px;
+  background: var(--guitar-paper-lift);
+}
+
+.guitar-sec-editor__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.guitar-sec-editor__chords {
+  font-family: var(--journal-mono);
+}
+
+.guitar-modal__warn {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--guitar-accent-soft);
+  color: var(--guitar-accent);
+  font-size: 12px;
+}
+
+.guitar-modal__error {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--journal-danger-soft);
+  color: var(--journal-danger);
+  font-size: 12px;
+}
+
+.guitar-modal__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--guitar-rule);
+}
+
+.guitar-modal__actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* ---------- Responsive: Tablet ---------- */
+@media (max-width: 1040px) {
+  .guitar-chord-strip__row {
+    flex-wrap: wrap;
+    gap: 12px 18px;
+  }
+
+  .guitar-chord-strip__meta {
+    order: 3;
+    flex-basis: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 0;
+    padding-top: 10px;
+    border-left: 0;
+    border-top: 1px solid var(--guitar-rule);
+  }
+
+  .guitar-chord-strip__toggle {
+    margin-left: auto;
+  }
+
+  .guitar-metro-bar {
+    gap: 10px 14px;
+  }
+
+  .guitar-beat-lights {
+    gap: 10px;
+  }
+
+  .guitar-bpm-slider {
+    width: 72px;
+  }
+}
+
+@media (max-width: 880px) {
+  .guitar-bpm-slider {
+    display: none;
+  }
+
+  .guitar-tab-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 26px;
+  }
+
+  .guitar-tab-bar:nth-child(4n + 1) .guitar-tab-clef {
+    display: none;
+  }
+
+  .guitar-tab-bar:nth-child(2n + 1) .guitar-tab-clef {
+    display: flex;
+  }
+
+  .guitar-tab-bar:nth-child(4n) .guitar-tab-canvas::after {
+    content: none;
+  }
+
+  .guitar-tab-bar:nth-child(2n) .guitar-tab-canvas::after,
+  .guitar-tab-bar:last-child .guitar-tab-canvas::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 13.5px;
+    height: 61px;
+    border-right: 1.5px solid var(--guitar-barline);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .guitar-tab-bar.is-section-end .guitar-tab-canvas::after {
+    border-right-width: 2.5px;
+  }
+}
+
+/* ---------- Responsive: Mobile (Fixed Bottom Metronome Dock!) ---------- */
+@media (max-width: 767px) {
+  :root[data-theme] .journal-shell .page-main.guitar-page {
+    width: calc(100% - 32px);
+    padding-top: 14px;
+    padding-bottom: 146px;
+  }
+
+  /* Hide floating vinyl dock on mobile /guitar so chord staves and loop links stay 100% clear */
+  body:has(.guitar-page) .music-dock {
+    display: none;
+  }
+
+  .guitar-sheet-head {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding: 4px 0 12px;
+  }
+
+  .guitar-sheet-head__left {
+    gap: 4px 12px;
+  }
+
+  .guitar-sheet-title {
+    font-size: 20px;
+  }
+
+  .guitar-sheet-meta {
+    font-size: 11.5px;
+  }
+
+  .guitar-meta-extra {
+    display: none;
+  }
+
+  .guitar-sheet-head__actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 2px;
+    margin-left: auto;
+  }
+
+  .guitar-quiet-action {
+    min-height: 28px;
+    padding: 0 7px;
+    font-size: 12px;
+  }
+
+  .guitar-key-hint {
+    display: none;
+  }
+
+  /* Fixed bottom minimal metronome bar */
+  .guitar-metro-bar {
+    position: fixed;
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 95;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 10px;
+    margin: 0;
+    padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--guitar-rule);
+    border-bottom: 0;
+    background: var(--guitar-popover-bg);
+    box-shadow: 0 -10px 28px rgb(0 0 0 / .08);
+  }
+
+  :root[data-theme='summer-night'] .guitar-metro-bar {
+    box-shadow: 0 -12px 32px rgb(0 0 0 / .42);
+  }
+
+  .guitar-metro-bar__play {
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .guitar-play-btn {
+    height: 36px;
+    padding: 0 13px 0 10px;
+    font-size: 13px;
+  }
+
+  .guitar-metro-peek {
+    display: inline-flex;
+    gap: 4px;
+  }
+
+  .guitar-metro-peek__now {
+    font-size: 15px;
+  }
+
+  .guitar-metro-peek__next {
+    font-size: 13px;
+  }
+
+  .guitar-beat-stage {
+    margin-left: auto;
+  }
+
+  .guitar-beat-lights {
+    gap: 8px;
+  }
+
+  .guitar-beat-dot {
+    width: 24px;
+    height: 24px;
+    font-size: 10px;
+  }
+
+  .guitar-beat-dot.is-strong {
+    width: 30px;
+    height: 30px;
+    font-size: 11.5px;
+  }
+
+  .guitar-beat-dot.is-secondary {
+    width: 26px;
+    height: 26px;
+  }
+
+  .guitar-metro-bar__controls {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--guitar-rule);
+  }
+
+  .guitar-tempo-group {
+    gap: 8px;
+  }
+
+  .guitar-bpm-readout {
+    min-width: 54px;
+  }
+
+  .guitar-bpm-readout strong {
+    font-size: 14.5px;
+  }
+
+  .guitar-metro-icons {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  /* Anchor popover to the entire fixed dock so it floats cleanly above beat lights */
+  .guitar-opts-anchor {
+    position: static;
+  }
+
+  .guitar-metro-popover {
+    top: auto;
+    bottom: calc(100% + 10px);
+    right: 14px;
+  }
+
+  .guitar-chord-strip {
+    margin-top: 14px;
+    margin-bottom: 24px;
+  }
+
+  .guitar-chord-strip__row {
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    padding: 10px 12px;
+  }
+
+  .guitar-chord-strip__pair {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .guitar-strip-diagram.guitar-diagram {
+    grid-template-columns: 60px auto;
+    grid-template-rows: 1fr;
+    grid-template-areas: 'svg head';
+    column-gap: 7px;
+  }
+
+  .guitar-strip-diagram .guitar-diagram__svg {
+    width: 60px;
+    max-width: 60px;
+  }
+
+  .guitar-strip-diagram .guitar-diagram__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    align-self: center;
+  }
+
+  .guitar-strip-diagram .guitar-diagram__name {
+    font-size: 16px;
+  }
+
+  .guitar-strip-diagram .guitar-diagram__tip {
+    display: none;
+  }
+
+  .guitar-strip-slot.is-next .guitar-strip-diagram.guitar-diagram {
+    grid-template-columns: 56px auto;
+    column-gap: 6px;
+  }
+
+  .guitar-strip-slot.is-next .guitar-strip-diagram .guitar-diagram__svg {
+    width: 56px;
+    max-width: 56px;
+  }
+
+  .guitar-chord-strip__meta {
+    order: 2;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding-left: 0;
+    padding-top: 9px;
+    border-left: 0;
+    border-top: 1px solid var(--guitar-rule);
+  }
+
+  .guitar-strip-pos {
+    justify-content: space-between;
+  }
+
+  .guitar-rhythm-inline {
+    gap: 4px 10px;
+  }
+
+  .guitar-rhythm-sep {
+    display: none;
+  }
+
+  .guitar-chord-strip__toggle {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    margin-left: 0;
+  }
+
+  .guitar-chord-drawer {
+    padding: 12px;
+  }
+
+  .guitar-chord-drawer__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px 4px;
+  }
+
+  .guitar-score {
+    gap: 30px;
+  }
+
+  .guitar-tab-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 22px;
+    padding-left: 18px;
+  }
+
+  .guitar-tab-clef {
+    left: -17px;
+    width: 14px;
+    font-size: 9px;
+  }
+
+  .guitar-tab-chord {
+    font-size: 14.5px;
+  }
+
+  .guitar-tab-syllable {
+    font-size: 12px;
+  }
+
+  .guitar-tab-lyric-btn {
+    font-size: 12px;
+    padding: 2px 4px;
+  }
+
+  .guitar-tab-cue {
+    display: none;
+  }
+
+  .guitar-tab-bar:nth-child(4n + 1) .guitar-tab-clef {
+    display: none;
+  }
+
+  .guitar-tab-bar:nth-child(2n + 1) .guitar-tab-clef {
+    display: flex;
+  }
+
+  .guitar-tab-bar:nth-child(4n) .guitar-tab-canvas::after {
+    content: none;
+  }
+
+  .guitar-tab-bar:nth-child(2n) .guitar-tab-canvas::after,
+  .guitar-tab-bar:last-child .guitar-tab-canvas::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 13.5px;
+    height: 61px;
+    border-right: 1.5px solid var(--guitar-barline);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .guitar-tab-bar.is-section-end .guitar-tab-canvas::after {
+    border-right-width: 2.5px;
+  }
+
+  .guitar-sheet-note {
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 32px;
+    padding-top: 14px;
+  }
+
+  .guitar-modal__head {
+    padding: 12px 12px;
+    gap: 6px;
+  }
+
+  .guitar-modal__tabs {
+    gap: 4px;
+    flex-wrap: nowrap;
+    min-width: 0;
+  }
+
+  .guitar-modal__tabs button {
+    min-height: 30px;
+    padding: 0 9px;
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+
+  .guitar-lyric-bars,
+  .guitar-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guitar-page *,
+  .guitar-modal * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

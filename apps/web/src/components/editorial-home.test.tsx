@@ -139,6 +139,9 @@ test('homepage renders marketing landing-page hero, interactive showcase stage, 
   expect(html).toContain('home-mini-picks__avatar');
   expect(html).toContain('home-writing-row');
   expect(html).toContain('/projects/qq-fish');
+  expect(html).toContain('href="/guitar"');
+  expect(html).toContain('弹一会儿吉他');
+  expect(html).toContain('民谣六线谱 · 指法图与打点器');
   expect(html.indexOf('id="projects"')).toBeLessThan(html.indexOf('id="latest"'));
   for (const cover of [
     'images/projects/voice-benchmark-cover.jpg',

@@ -68,6 +68,7 @@ export function PublicPersistentNav({
     { href: '/guestbook', label: '留言板', mobileOnly: true },
     { href: '/voice-benchmark', label: '语音基准' },
     { href: '/voice-lab', label: '架构沙箱' },
+    { href: '/guitar', label: '吉他练习' },
     { href: '/search', label: '站内搜索' },
     { href: '/notes', label: '笔记' },
     { href: '/series', label: '专题' },

@@ -56,6 +56,15 @@ const QUICK_DESTINATIONS: QuickDestination[] = [
     icon: 'lab',
   },
   {
+    id: 'quick-guitar',
+    title: '吉他练习台',
+    subtitle: 'SVG 和弦指法图 · 同屏节拍器与民谣小节谱',
+    href: '/guitar',
+    badge: '练习工具',
+    keywords: 'guitar chord metronome 吉他 和弦 节拍器 南方姑娘 卡农 练习',
+    icon: 'lab',
+  },
+  {
     id: 'quick-harness',
     title: 'Agentic Self-Heal Harness',
     subtitle: '零依赖 Agent 工程自愈框架 · Git Worktree 隔离与 4 层熔断',

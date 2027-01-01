@@ -10,6 +10,7 @@ const navigationByKey: Record<string, NavigationItem> = {
   projects: { href: '/projects', label: '项目' },
   'voice-benchmark': { href: '/voice-benchmark', label: '语音基准' },
   'voice-lab': { href: '/voice-lab', label: '架构沙箱' },
+  guitar: { href: '/guitar', label: '吉他练习' },
   series: { href: '/series', label: '专题' },
   categories: { href: '/categories', label: '分类' },
   tags: { href: '/tags', label: '标签' },

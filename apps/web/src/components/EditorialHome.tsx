@@ -254,24 +254,42 @@ export function EditorialHome({
               )}
             </article>
 
-            <Link className="home-story-panel home-story-panel--fish" href="/projects/qq-fish">
-              <span className="home-fish-badge" aria-hidden="true">
-                <EditorialImage
-                  src="/images/projects/qq-fish/whale-portrait.png"
-                  alt=""
-                  width="44"
-                  height="44"
-                  loading="eager"
-                  decoding="async"
-                />
-              </span>
-              <span className="home-fish-feature__copy">
-                <span className="home-fish-feature__tag">日常彩蛋</span>
-                <strong>在 QQ 里养了只大肥鱼</strong>
-                <small>因为可爱接进了 QQ，顺手装上记忆、表情包和软乎乎的声音。</small>
-              </span>
-              <ArrowUpRight size={15} className="home-fish-feature__arrow" aria-hidden="true" />
-            </Link>
+            <div className="home-story-play-pair">
+              <Link className="home-story-panel home-story-panel--fish" href="/projects/qq-fish">
+                <span className="home-fish-badge" aria-hidden="true">
+                  <EditorialImage
+                    src="/images/projects/qq-fish/whale-portrait.png"
+                    alt=""
+                    width="44"
+                    height="44"
+                    loading="eager"
+                    decoding="async"
+                  />
+                </span>
+                <span className="home-fish-feature__copy">
+                  <span className="home-fish-feature__tag">日常彩蛋</span>
+                  <strong>在 QQ 里养了只大肥鱼</strong>
+                  <small>装上记忆、表情包和软乎乎的声音。</small>
+                </span>
+                <ArrowUpRight size={15} className="home-fish-feature__arrow" aria-hidden="true" />
+              </Link>
+
+              <Link className="home-story-panel home-story-panel--guitar" href="/guitar">
+                <span className="home-guitar-badge" aria-hidden="true">
+                  <svg viewBox="0 0 40 40" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M20 5c8.4 0 13 4.8 12.2 12.4-.7 6.8-6.4 13.7-12.2 17.6-5.8-3.9-11.5-10.8-12.2-17.6C7 9.8 11.6 5 20 5Z" />
+                    <circle cx="20" cy="17.5" r="4.2" className="home-guitar-badge__hole" />
+                    <path d="M17.2 8.2v21.4M20 7.2v23.6M22.8 8.2v21.4" opacity="0.58" />
+                  </svg>
+                </span>
+                <span className="home-fish-feature__copy">
+                  <span className="home-fish-feature__tag">小玩意</span>
+                  <strong>弹一会儿吉他</strong>
+                  <small>民谣六线谱 · 指法图与打点器</small>
+                </span>
+                <ArrowUpRight size={15} className="home-fish-feature__arrow" aria-hidden="true" />
+              </Link>
+            </div>
 
             <article className="home-story-panel" aria-labelledby="daily-picks-title">
               <div className="home-story-panel__head">
