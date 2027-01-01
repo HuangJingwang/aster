@@ -501,19 +501,23 @@ export function GuitarPracticeApp() {
               <span className="guitar-rhythm-sep" aria-hidden="true" />
               <div className="guitar-rhythm-line">
                 <span className="guitar-rhythm-tag">扫弦</span>
-                <div className="guitar-strum-steps" aria-label={`扫弦节奏 ${activeSong.strummingPattern}`}>
-                  {activeSong.strumSteps.map((step, idx) => {
-                    const synced = isPlaying && !isCountIn && step.beat === currentBeat;
-                    return (
-                      <span
-                        key={`${step.label}-${idx}`}
-                        className={`guitar-strum-step${step.accent ? ' is-accent' : ''}${step.direction === 'rest' ? ' is-rest' : ''}${synced ? ' is-active' : ''}`}
-                      >
-                        {step.label}
-                      </span>
-                    );
-                  })}
-                </div>
+                {activeSong.strumSteps.length > 0 ? (
+                  <div className="guitar-strum-steps" aria-label={`扫弦节奏 ${activeSong.strummingPattern}`}>
+                    {activeSong.strumSteps.map((step, idx) => {
+                      const synced = isPlaying && !isCountIn && step.beat === currentBeat;
+                      return (
+                        <span
+                          key={`${step.label}-${idx}`}
+                          className={`guitar-strum-step${step.accent ? ' is-accent' : ''}${step.direction === 'rest' ? ' is-rest' : ''}${synced ? ' is-active' : ''}`}
+                        >
+                          {step.label}
+                        </span>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <code>{activeSong.strummingPattern}</code>
+                )}
               </div>
             </div>
           </div>

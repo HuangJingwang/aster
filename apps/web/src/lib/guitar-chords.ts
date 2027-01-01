@@ -42,7 +42,7 @@ const CHORD_LIST: readonly ChordDefinition[] = [
     fullName: 'F 大七和弦',
     frets: [-1, -1, 3, 2, 1, 0],
     fingers: [0, 0, 3, 2, 1, 0],
-    tip: '开放色彩柔和，适合抒情主歌代替大横按 F。',
+    tip: '开放色彩柔和，适合抒情主歌代替大横按 F；《南方姑娘》原谱可用拇指扣 6 弦 1 品（133210）弹低音。',
   },
   {
     name: 'Dm',
@@ -172,6 +172,13 @@ const CHORD_LIST: readonly ChordDefinition[] = [
     frets: [-1, -1, 0, 2, 3, 3],
     fingers: [0, 0, 0, 1, 3, 4],
     tip: 'D 和弦上加小指按 1 弦 3 品。',
+  },
+  {
+    name: 'Gsus4',
+    fullName: 'G 挂四和弦',
+    frets: [3, 2, 0, 0, 1, 3],
+    fingers: [3, 2, 0, 0, 1, 4],
+    tip: '革命吉他《南方姑娘》常用指型：G 和弦上补食指按 2 弦 1 品，用于主歌尾拍过渡。',
   },
   {
     name: 'A7',

@@ -1449,6 +1449,63 @@
   transition: stroke 0.1s ease, opacity 0.1s ease;
 }
 
+.guitar-tab-beam--secondary {
+  stroke-width: 2px;
+}
+
+.guitar-tab-tech {
+  fill: var(--guitar-muted);
+  font: 700 9px/1 var(--journal-mono);
+}
+
+.guitar-tab-rest-mark {
+  stroke: var(--guitar-ink);
+  stroke-width: 2px;
+  stroke-linecap: square;
+  opacity: 0.72;
+}
+
+.guitar-tab-rest-text {
+  fill: var(--guitar-muted);
+  font: 600 10.5px/1 var(--journal-mono);
+  opacity: 0.78;
+}
+
+.guitar-tab-roll-halo {
+  fill: none;
+  stroke: var(--tab-mask);
+  stroke-width: 4.5px;
+  stroke-linecap: round;
+}
+
+.guitar-tab-roll-shaft {
+  fill: none;
+  stroke: var(--guitar-ink);
+  stroke-width: 1.35px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.guitar-tab-roll-head {
+  fill: var(--guitar-ink);
+}
+
+.guitar-tab-roll.is-now .guitar-tab-roll-shaft {
+  stroke: var(--guitar-accent);
+}
+
+.guitar-tab-roll.is-now .guitar-tab-roll-head {
+  fill: var(--guitar-accent);
+}
+
+.guitar-tab-bar.is-dense .guitar-tab-glyph.is-fret {
+  font-size: 10px;
+}
+
+.guitar-tab-bar.is-dense .guitar-tab-glyph.is-cross {
+  font-size: 11px;
+}
+
 .guitar-tab-stem-group.is-now .guitar-tab-stem,
 .guitar-tab-stem-group.is-now .guitar-tab-half-dot,
 .guitar-tab-stem-group.is-now .guitar-tab-flag,
@@ -2367,6 +2424,16 @@
 
   .guitar-tab-cue {
     display: none;
+  }
+
+  .guitar-tab-bar.is-dense .guitar-tab-glyph.is-fret {
+    font-size: 8.5px;
+    stroke-width: 2.5px;
+  }
+
+  .guitar-tab-bar.is-dense .guitar-tab-glyph.is-cross {
+    font-size: 9px;
+    stroke-width: 2.5px;
   }
 
   .guitar-tab-bar:nth-child(4n + 1) .guitar-tab-clef {

@@ -26,7 +26,7 @@ export interface ChordDefinition {
   tip?: string;
 }
 
-export type TabDuration = 'eighth' | 'quarter' | 'half';
+export type TabDuration = 'sixteenth' | 'eighth' | 'quarter' | 'half';
 
 export interface TabNote {
   /** 1 = high e (top line), 6 = low E (bottom line). */
@@ -36,11 +36,13 @@ export interface TabNote {
 }
 
 export interface TabEvent {
-  /** 0-based eighth-note column index inside the bar (0..7 for 4/4, 0..5 for 3/4 & 6/8). */
+  /** 0-based column index inside the bar (0..7 for 4/4 eighth grid, 0..15 for 4/4 sixteenth grid). */
   slot: number;
   duration: TabDuration;
   notes?: readonly TabNote[];
-  strum?: 'down' | 'up';
+  strum?: 'down' | 'up' | 'roll';
+  rest?: boolean;
+  technique?: 'H' | 'P';
   accent?: boolean;
 }
 
@@ -51,10 +53,14 @@ export interface BarLyricSyllable {
 }
 
 export interface GuitarBar {
-  /** One chord for full bar, or two+ chords split evenly across the bar. */
+  /** One chord for full bar, or two+ chords aligned evenly or by `chordBeats`. */
   chords: string[];
+  /** Optional 1-based start beat for each chord in `chords` (e.g. [1, 2, 3] for Fmaj7 G C). */
+  chordBeats?: readonly number[];
   /** Optional built-in structural cue (non-copyrighted, e.g. '分解收束', '换低音根音'). */
   cue?: string;
+  /** Optional TAB column resolution for 4/4 bars (default 8 = eighth-note grid; 16 = sixteenth-note grid). */
+  tabResolution?: 8 | 16;
   /** Explicit 6-string TAB notation events; synthesized from chords when omitted. */
   tab?: readonly TabEvent[];
   /** Public-domain beat-aligned lyric syllables shown beneath the TAB staff. */
@@ -68,6 +74,8 @@ export interface GuitarSection {
   feel?: string;
   /** Default TAB engraving mode for bars without explicit `tab`. */
   mode?: 'arpeggio' | 'strum' | 'melody';
+  /** Default TAB column resolution for 4/4 bars in this section. */
+  tabResolution?: 8 | 16;
   /** Whether empty bars expose clean inline editable lyric slots right under the TAB. */
   hasLyrics?: boolean;
   bars: GuitarBar[];

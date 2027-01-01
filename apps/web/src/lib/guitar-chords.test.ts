@@ -20,6 +20,7 @@ const REQUIRED_FOLK_CHORDS = [
   'A',
   'Asus2',
   'Cadd9',
+  'Gsus4',
 ] as const;
 
 describe('guitar-chords library', () => {
@@ -58,6 +59,7 @@ describe('guitar-chords library', () => {
     expect(getChordDefinition('F')?.barres?.[0]).toMatchObject({ fret: 1, fromString: 6, toString: 1, finger: 1 });
     expect(getChordDefinition('Dm7')?.barres?.[0]).toMatchObject({ fret: 1, fromString: 2, toString: 1, finger: 1 });
     expect(getChordDefinition('Bm')?.baseFret).toBe(2);
+    expect(getChordDefinition('Gsus4')?.frets).toEqual([3, 2, 0, 0, 1, 3]);
     expect(getChordDefinition('UnknownX99')).toBeUndefined();
   });
 });

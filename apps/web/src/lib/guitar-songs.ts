@@ -5,6 +5,31 @@ function arpFrets(chordName: string, pattern: string): readonly TabEvent[] {
   return buildArpeggioEvents(chordName, pattern, 8, { useFrets: true });
 }
 
+type StringNum = 1 | 2 | 3 | 4 | 5 | 6;
+type BeatStep = StringNum | readonly StringNum[] | { string: StringNum; fret: number | 'x'; technique?: 'H' | 'P' };
+
+function beat16(beat: number, steps: readonly [BeatStep, BeatStep, BeatStep, BeatStep]): readonly TabEvent[] {
+  const base = (beat - 1) * 4;
+  return steps.map((step, offset) => {
+    if (typeof step === 'number') {
+      return { slot: base + offset, duration: 'sixteenth', notes: [{ string: step, fret: 'x' }] };
+    }
+    if ('string' in step) {
+      return {
+        slot: base + offset,
+        duration: 'sixteenth',
+        notes: [{ string: step.string, fret: step.fret }],
+        ...(step.technique ? { technique: step.technique } : {}),
+      };
+    }
+    return { slot: base + offset, duration: 'sixteenth', notes: step.map((s) => ({ string: s, fret: 'x' as const })) };
+  });
+}
+
+function bar16(...beats: readonly (readonly TabEvent[])[]): readonly TabEvent[] {
+  return beats.flat();
+}
+
 /**
  * 《送别》 — 公版经典吉他弹唱完整示范曲
  * 词：李叔同（1880–1942） / 曲：John Pond Ordway（1824–1880）
@@ -306,123 +331,305 @@ const SONGBIE_SONG: GuitarSong = {
   ],
 };
 
+/**
+ * 《南方姑娘》 — 对照 B 站 UP 主「革命吉他」附谱教学视频（BV1TV4y147T7 · 15.6 万播放）逐小节重编
+ * 调性：原调 F 大调，选调 C 调指法，变调夹夹 5 品（Capo 5），4/4 拍，约 64 BPM
+ * 织体：全程 16 分音符分解指弹（无扫弦），含 2 弦击/钩弦加花与 G 和弦上行琶音滚奏收束
+ * 版权合规：不包含第三方受版权保护歌词，保留谱下本地编辑与整段粘贴自动对齐功能
+ */
 const NANFANG_SONG: GuitarSong = {
   id: 'nanfang-guniang-style',
-  title: '《南方姑娘》· B站 C 调教学编配',
-  subtitle: '赵雷原调 F · C 调指法变调夹 5 品（酷音小伟 / 大树音乐屋主流编配）',
-  artistHint: '变调夹 5 品 · 原调 F / 选调 C 指法',
+  title: '《南方姑娘》· B站革命吉他版',
+  subtitle: '对照 B 站革命吉他 BV1TV4y147T7（15.6万播放）· 原调 F / 选调 C 指法 Capo 5',
+  artistHint: '变调夹 5 品 · 原调 F / 选调 C 指法 · 革命吉他编配',
   keyLabel: '选调 C（Capo 5 = 原调 F）',
   capo: 5,
-  bpm: 66,
+  bpm: 64,
   timeSignature: '4/4',
-  pickingPattern: 'T 3 2 3 1 3 2 3',
-  strummingPattern: '↓  ↓↑  ↑↓↑',
-  strumSteps: [
-    { label: '↓', direction: 'down', beat: 1, accent: true },
-    { label: '↓', direction: 'down', beat: 2 },
-    { label: '↑', direction: 'up', beat: 2 },
-    { label: '↑', direction: 'up', beat: 3 },
-    { label: '↓', direction: 'down', beat: 4 },
-    { label: '↑', direction: 'up', beat: 4 },
-  ],
+  pickingPattern: '5 4 3 4 · 5 4 3 2 · 6 4 3 2',
+  strummingPattern: '无扫弦（全程 16 分分解）',
+  strumSteps: [],
   practiceNote:
-    '原调 F（C 调指法夹 5 品，男声可按嗓音在 4–6 品微调）；前奏突出 C→G/B→Am7→G 低音下行，主歌平稳 T-3-2-3-1-3-2-3 分解，副歌轻扫推进。',
+    '对照 B 站 UP 主「革命吉他」《【吉他教学】附谱赵雷〈南方姑娘〉吉他弹唱教学》（BV1TV4y147T7，15.6 万播放）：原调 F（C 调指法夹 5 品），全曲仅用 C / Em / Am / G / Fmaj7 / Dm7 / Gsus4 七个和弦，无扫弦，全程 16 分音符分解。Fmaj7 可拇指扣 6 弦 1 品（或大横按），Gsus4 为 320013；注意主歌 B 末小节与副歌 G 的 2 弦 3 品旋律加花，以及尾奏的 2 弦击弦（H）与副歌末钩弦（P）。',
   sections: [
     {
-      id: 'intro',
-      label: '前奏（低音下行）',
-      feel: '分解 · C → G/B → Am7 → G 低音连贯下行',
+      id: 'intro-a',
+      label: '前奏 A（引子）',
+      feel: '16 分轻柔内声部分解 · 5 4 3 4 / 6 4 3 4（Em 仍走 5 弦低音）',
       mode: 'melody',
+      tabResolution: 16,
       hasLyrics: false,
       bars: [
-        { chords: ['C'], cue: '5 弦 3 品根音', tab: arpFrets('C', '5 3 2 3 1 3 2 3') },
-        { chords: ['G/B'], cue: '5 弦 2 品下行', tab: arpFrets('G/B', '5 3 2 3 1 3 2 3') },
-        { chords: ['Am7'], cue: '5 弦空弦', tab: arpFrets('Am7', '5 3 2 3 1 3 2 3') },
-        { chords: ['G'], cue: '6 弦 3 品落稳', tab: arpFrets('G', '6 3 2 3 1 3 2 3') },
-        { chords: ['F'], cue: '大横按 / 小 F', tab: arpFrets('F', '6 3 2 3 1 3 2 3') },
-        { chords: ['C'], cue: '衔接顺滑', tab: arpFrets('C', '5 3 2 3 1 3 2 3') },
-        { chords: ['Dm7'], cue: '4 弦空弦', tab: arpFrets('Dm7', '4 3 2 3 1 3 2 3') },
-        { chords: ['G'], cue: '进主歌', tab: arpFrets('G', '6 3 2 3 1 3 2 3') },
+        {
+          chords: ['C'],
+          cue: '5 4 3 4 ×4',
+          tab: bar16(beat16(1, [5, 4, 3, 4]), beat16(2, [5, 4, 3, 4]), beat16(3, [5, 4, 3, 4]), beat16(4, [5, 4, 3, 4])),
+        },
+        {
+          chords: ['Em'],
+          cue: '5 弦低音过渡',
+          tab: bar16(beat16(1, [5, 4, 3, 4]), beat16(2, [5, 4, 3, 4]), beat16(3, [5, 4, 3, 4]), beat16(4, [5, 4, 3, 4])),
+        },
+        {
+          chords: ['Am'],
+          cue: '5 4 3 4 ×4',
+          tab: bar16(beat16(1, [5, 4, 3, 4]), beat16(2, [5, 4, 3, 4]), beat16(3, [5, 4, 3, 4]), beat16(4, [5, 4, 3, 4])),
+        },
+        {
+          chords: ['G'],
+          cue: '6 4 3 4 ×4',
+          tab: bar16(beat16(1, [6, 4, 3, 4]), beat16(2, [6, 4, 3, 4]), beat16(3, [6, 4, 3, 4]), beat16(4, [6, 4, 3, 4])),
+        },
+      ],
+    },
+    {
+      id: 'intro-b',
+      label: '前奏 B（哼唱引子）',
+      feel: '展开到 2 弦 · 5 4 3 2 · 5 4 3 4 交替两遍，末小节上行琶音滚奏 ↑',
+      mode: 'melody',
+      tabResolution: 16,
+      hasLyrics: false,
+      bars: [
+        {
+          chords: ['C'],
+          tab: bar16(beat16(1, [5, 4, 3, 2]), beat16(2, [5, 4, 3, 4]), beat16(3, [5, 4, 3, 2]), beat16(4, [5, 4, 3, 4])),
+        },
+        {
+          chords: ['Em'],
+          tab: bar16(beat16(1, [5, 4, 3, 2]), beat16(2, [5, 4, 3, 4]), beat16(3, [5, 4, 3, 2]), beat16(4, [5, 4, 3, 4])),
+        },
+        {
+          chords: ['Am'],
+          tab: bar16(beat16(1, [5, 4, 3, 2]), beat16(2, [5, 4, 3, 4]), beat16(3, [5, 4, 3, 2]), beat16(4, [5, 4, 3, 4])),
+        },
+        {
+          chords: ['G'],
+          tab: bar16(beat16(1, [6, 4, 3, 2]), beat16(2, [6, 4, 3, 4]), beat16(3, [6, 4, 3, 2]), beat16(4, [6, 4, 3, 4])),
+        },
+        {
+          chords: ['C'],
+          cue: '反复一遍',
+          tab: bar16(beat16(1, [5, 4, 3, 2]), beat16(2, [5, 4, 3, 4]), beat16(3, [5, 4, 3, 2]), beat16(4, [5, 4, 3, 4])),
+        },
+        {
+          chords: ['Em'],
+          tab: bar16(beat16(1, [5, 4, 3, 2]), beat16(2, [5, 4, 3, 4]), beat16(3, [5, 4, 3, 2]), beat16(4, [5, 4, 3, 4])),
+        },
+        {
+          chords: ['Am'],
+          tab: bar16(beat16(1, [5, 4, 3, 2]), beat16(2, [5, 4, 3, 4]), beat16(3, [5, 4, 3, 2]), beat16(4, [5, 4, 3, 4])),
+        },
+        {
+          chords: ['G'],
+          cue: '琶音滚奏 ↑ 进主歌',
+          tab: [
+            ...beat16(1, [6, 4, 3, 2]),
+            ...beat16(2, [6, 4, 3, 4]),
+            { slot: 8, duration: 'quarter', strum: 'roll', accent: true },
+            { slot: 12, duration: 'quarter', rest: true },
+          ],
+        },
       ],
     },
     {
       id: 'verse-a',
       label: '主歌 A',
-      feel: '轻柔叙事分解 · T 3 2 3 1 3 2 3',
-      mode: 'arpeggio',
+      feel: '每小节 2 个和弦 · T 4 3 2 ×2，Em 与 Gsus4 末拍走 1 2 3 4 下行',
+      mode: 'melody',
+      tabResolution: 16,
       hasLyrics: true,
       bars: [
-        { chords: ['C'] },
-        { chords: ['G'] },
-        { chords: ['Am'] },
-        { chords: ['Em'] },
-        { chords: ['F'] },
-        { chords: ['C'] },
-        { chords: ['Dm'] },
-        { chords: ['G'] },
+        {
+          chords: ['C', 'G'],
+          chordBeats: [1, 3],
+          tab: bar16(beat16(1, [5, 4, 3, 2]), beat16(2, [5, 4, 3, 2]), beat16(3, [6, 4, 3, 2]), beat16(4, [6, 4, 3, 2])),
+        },
+        {
+          chords: ['Am', 'Em'],
+          chordBeats: [1, 3],
+          cue: '末拍 1 2 3 4',
+          tab: bar16(beat16(1, [5, 4, 3, 2]), beat16(2, [5, 4, 3, 2]), beat16(3, [6, 4, 3, 2]), beat16(4, [1, 2, 3, 4])),
+        },
+        {
+          chords: ['Fmaj7', 'C'],
+          chordBeats: [1, 3],
+          cue: 'Fmaj7 6弦1品',
+          tab: bar16(beat16(1, [6, 4, 3, 2]), beat16(2, [6, 4, 3, 2]), beat16(3, [5, 4, 3, 2]), beat16(4, [5, 4, 3, 2])),
+        },
+        {
+          chords: ['Dm7', 'Gsus4'],
+          chordBeats: [1, 3],
+          cue: 'Gsus4 · 320013',
+          tab: bar16(beat16(1, [4, 3, 2, 1]), beat16(2, [4, 3, 2, 1]), beat16(3, [6, 4, 3, 2]), beat16(4, [1, 2, 3, 4])),
+        },
       ],
     },
     {
       id: 'verse-b',
       label: '主歌 B',
-      feel: '分解渐推 · 为副歌蓄势',
-      mode: 'arpeggio',
+      feel: '末小节转 Dm7(1拍) G(1拍) C(2拍)，2 弦 3 品加花接副歌',
+      mode: 'melody',
+      tabResolution: 16,
       hasLyrics: true,
       bars: [
-        { chords: ['C'] },
-        { chords: ['G'] },
-        { chords: ['Am'] },
-        { chords: ['Em'] },
-        { chords: ['F'] },
-        { chords: ['C'] },
-        { chords: ['Dm7'] },
-        { chords: ['G'], cue: '进副歌' },
+        {
+          chords: ['C', 'G'],
+          chordBeats: [1, 3],
+          tab: bar16(beat16(1, [5, 4, 3, 2]), beat16(2, [5, 4, 3, 2]), beat16(3, [6, 4, 3, 2]), beat16(4, [6, 4, 3, 2])),
+        },
+        {
+          chords: ['Am', 'Em'],
+          chordBeats: [1, 3],
+          tab: bar16(beat16(1, [5, 4, 3, 2]), beat16(2, [5, 4, 3, 2]), beat16(3, [6, 4, 3, 2]), beat16(4, [1, 2, 3, 4])),
+        },
+        {
+          chords: ['Fmaj7', 'C'],
+          chordBeats: [1, 3],
+          tab: bar16(beat16(1, [6, 4, 3, 2]), beat16(2, [6, 4, 3, 2]), beat16(3, [5, 4, 3, 2]), beat16(4, [5, 4, 3, 2])),
+        },
+        {
+          chords: ['Dm7', 'G', 'C'],
+          chordBeats: [1, 2, 3],
+          cue: '2弦3品进副歌',
+          tab: bar16(
+            beat16(1, [4, 3, 2, 1]),
+            beat16(2, [6, 4, 3, 2]),
+            beat16(3, [5, 4, 3, { string: 2, fret: 3 }]),
+            beat16(4, [5, 4, 3, 2]),
+          ),
+        },
       ],
     },
     {
       id: 'chorus',
       label: '副歌',
-      feel: '轻扫 · ↓  ↓↑  ↑↓↑（F → G → C → Am 循环）',
-      mode: 'strum',
+      feel: '全程分解指弹（无扫弦）· Fmaj7(1拍) G(1拍) C(2拍) 推动',
+      mode: 'melody',
+      tabResolution: 16,
       hasLyrics: true,
       bars: [
-        { chords: ['F'], cue: '打开音量' },
-        { chords: ['G'] },
-        { chords: ['C'] },
-        { chords: ['Am'] },
-        { chords: ['F'] },
-        { chords: ['G'] },
-        { chords: ['C'] },
-        { chords: ['C7'], cue: '回落循环' },
-      ],
-    },
-    {
-      id: 'interlude',
-      label: '间奏',
-      feel: '回到低音下行分解',
-      mode: 'melody',
-      hasLyrics: false,
-      bars: [
-        { chords: ['C'], tab: arpFrets('C', '5 3 2 3 1 3 2 3') },
-        { chords: ['G/B'], tab: arpFrets('G/B', '5 3 2 3 1 3 2 3') },
-        { chords: ['Am7'], tab: arpFrets('Am7', '5 3 2 3 1 3 2 3') },
-        { chords: ['G'], tab: arpFrets('G', '6 3 2 3 1 3 2 3') },
+        {
+          chords: ['Fmaj7', 'G', 'C'],
+          chordBeats: [1, 2, 3],
+          tab: bar16(beat16(1, [6, 4, 3, 2]), beat16(2, [6, 4, 3, 2]), beat16(3, [5, 4, 3, 2]), beat16(4, [5, 4, 3, 2])),
+        },
+        {
+          chords: ['Fmaj7', 'G', 'C'],
+          chordBeats: [1, 2, 3],
+          tab: bar16(beat16(1, [6, 4, 3, 2]), beat16(2, [6, 4, 3, 2]), beat16(3, [5, 4, 3, 2]), beat16(4, [5, 4, 3, 2])),
+        },
+        {
+          chords: ['Fmaj7', 'G', 'C'],
+          chordBeats: [1, 2, 3],
+          tab: bar16(beat16(1, [6, 4, 3, 2]), beat16(2, [6, 4, 3, 2]), beat16(3, [5, 4, 3, 2]), beat16(4, [5, 4, 3, 2])),
+        },
+        {
+          chords: ['Fmaj7'],
+          cue: '停顿留白',
+          tab: [
+            ...beat16(1, [6, 4, 3, 2]),
+            ...beat16(2, [6, 4, 3, 2]),
+            { slot: 8, duration: 'quarter', notes: [{ string: 6, fret: 'x' }] },
+            { slot: 12, duration: 'quarter', rest: true },
+          ],
+        },
+        {
+          chords: ['G'],
+          cue: '2弦3品旋律音',
+          tab: bar16(
+            beat16(1, [6, 4, 3, 2]),
+            beat16(2, [6, 4, 3, { string: 2, fret: 3 }]),
+            beat16(3, [6, 4, 3, 2]),
+            beat16(4, [6, 4, 3, 2]),
+          ),
+        },
+        {
+          chords: ['C', 'G'],
+          chordBeats: [1, 3],
+          tab: bar16(beat16(1, [5, 4, 3, 2]), beat16(2, [5, 4, 3, 2]), beat16(3, [6, 4, 3, 2]), beat16(4, [6, 4, 3, 2])),
+        },
+        {
+          chords: ['Fmaj7', 'G', 'C'],
+          chordBeats: [1, 2, 3],
+          tab: bar16(beat16(1, [6, 4, 3, 2]), beat16(2, [6, 4, 3, 2]), beat16(3, [5, 4, 3, 2]), beat16(4, [5, 4, 3, 2])),
+        },
+        {
+          chords: ['C', 'G'],
+          chordBeats: [1, 3],
+          tab: bar16(beat16(1, [5, 4, 3, 2]), beat16(2, [5, 4, 3, 2]), beat16(3, [6, 4, 3, 2]), beat16(4, [6, 4, 3, 2])),
+        },
+        {
+          chords: ['Fmaj7'],
+          tab: bar16(beat16(1, [6, 4, 3, 2]), beat16(2, [6, 4, 3, 2]), beat16(3, [6, 4, 3, 2]), beat16(4, [6, 4, 3, 2])),
+        },
+        {
+          chords: ['G'],
+          cue: '2弦 P 1→0 钩弦',
+          tab: [
+            ...beat16(1, [6, 4, 3, 2]),
+            ...beat16(2, [6, 4, 3, 2]),
+            { slot: 8, duration: 'quarter', notes: [{ string: 1, fret: 'x' }] },
+            { slot: 12, duration: 'eighth', rest: true },
+            { slot: 14, duration: 'sixteenth', notes: [{ string: 2, fret: 1 }], technique: 'P' },
+            { slot: 15, duration: 'sixteenth', notes: [{ string: 2, fret: 0 }] },
+          ],
+        },
       ],
     },
     {
       id: 'outro',
-      label: '尾奏',
-      feel: '渐慢爬音收束',
+      label: '尾奏（含击弦加花）',
+      feel: '双音起拍 + 2 弦 H 1-3-1 / H 0-1-0 + G 琶音滚奏 ↑ 收束',
       mode: 'melody',
+      tabResolution: 16,
       hasLyrics: false,
       bars: [
-        { chords: ['F'], tab: arpFrets('F', '6 3 2 3 1 3 2 3') },
-        { chords: ['G'], tab: arpFrets('G', '6 3 2 3 1 3 2 3') },
-        { chords: ['C'], tab: arpFrets('C', '5 3 2 3 1 3 2 3') },
         {
-          chords: ['Cmaj7'],
-          cue: '轻扫延音',
-          tab: [{ slot: 0, duration: 'half', strum: 'down', accent: true }],
+          chords: ['C'],
+          cue: '2弦 H 1-3-1',
+          tab: [
+            ...beat16(1, [[5, 2], 4, 3, 2]),
+            ...beat16(2, [5, 4, 3, 4]),
+            ...beat16(3, [5, 4, 3, 2]),
+            { slot: 12, duration: 'eighth', notes: [{ string: 2, fret: 'x' }] },
+            { slot: 13, duration: 'sixteenth', notes: [{ string: 2, fret: 1 }] },
+            { slot: 14, duration: 'sixteenth', notes: [{ string: 2, fret: 3 }], technique: 'H' },
+            { slot: 15, duration: 'sixteenth', notes: [{ string: 2, fret: 1 }] },
+          ],
+        },
+        {
+          chords: ['Em'],
+          cue: '2弦 H 0-1-0',
+          tab: [
+            ...beat16(1, [[6, 2], 4, 3, 2]),
+            ...beat16(2, [6, 4, 3, 4]),
+            ...beat16(3, [6, 4, 3, 2]),
+            { slot: 12, duration: 'eighth', notes: [{ string: 2, fret: 'x' }] },
+            { slot: 13, duration: 'sixteenth', notes: [{ string: 2, fret: 0 }] },
+            { slot: 14, duration: 'sixteenth', notes: [{ string: 2, fret: 1 }], technique: 'H' },
+            { slot: 15, duration: 'sixteenth', notes: [{ string: 2, fret: 0 }] },
+          ],
+        },
+        {
+          chords: ['Fmaj7'],
+          cue: '1弦0 · 3弦2',
+          tab: [
+            ...beat16(1, [[6, 2], 4, 3, 1]),
+            ...beat16(2, [6, 4, 3, 4]),
+            ...beat16(3, [6, 4, 3, 1]),
+            { slot: 12, duration: 'eighth', notes: [{ string: 1, fret: 0 }] },
+            { slot: 14, duration: 'eighth', notes: [{ string: 3, fret: 2 }] },
+          ],
+        },
+        {
+          chords: ['G'],
+          cue: '琶音滚奏 ↑ 收束',
+          tab: [
+            ...beat16(1, [[6, 2], 4, 3, 1]),
+            ...beat16(2, [6, 4, 3, 4]),
+            { slot: 8, duration: 'quarter', strum: 'roll', accent: true },
+            { slot: 12, duration: 'quarter', rest: true },
+          ],
         },
       ],
     },

@@ -32,6 +32,13 @@ describe('guitar-playback helpers', () => {
     expect(getChordAtBeat({ chords: ['Dm7', 'G7'] }, 4, 4)).toBe('G7');
     expect(getChordAtBeat({ chords: ['F', 'G'] }, 3, 3)).toBe('G');
     expect(getChordAtBeat({ chords: ['Am', 'Em'] }, 4, 6)).toBe('Em');
+
+    // Uneven chordBeats alignment (e.g. Fmaj7 beat 1, G beat 2, C beats 3-4)
+    const unevenBar = { chords: ['Fmaj7', 'G', 'C'], chordBeats: [1, 2, 3] as const };
+    expect(getChordAtBeat(unevenBar, 1, 4)).toBe('Fmaj7');
+    expect(getChordAtBeat(unevenBar, 2, 4)).toBe('G');
+    expect(getChordAtBeat(unevenBar, 3, 4)).toBe('C');
+    expect(getChordAtBeat(unevenBar, 4, 4)).toBe('C');
   });
 
   test('handles next-chord lookahead inside split bars, across bars, and with section loop wrap', () => {
@@ -78,6 +85,40 @@ describe('guitar-playback helpers', () => {
 
     expect(getNextBarIndex(1, 4, { start: 0, end: 1 })).toBe(0);
     expect(getNextBarIndex(3, 4, null)).toBe(0);
+
+    // Uneven chordBeats lookahead (Fmaj7 beat 1 -> G beat 2 -> C beat 3)
+    const unevenSong = {
+      ...BUILTIN_GUITAR_SONGS[0]!,
+      sections: [
+        {
+          id: 'u1',
+          label: 'U1',
+          bars: [
+            { chords: ['Fmaj7', 'G', 'C'], chordBeats: [1, 2, 3] },
+            { chords: ['Fmaj7'] },
+          ],
+        },
+      ],
+    };
+    const unevenFlat = flattenSongBars(unevenSong);
+    expect(getNextChordInfo(unevenFlat, 0, 1, 4, null)).toEqual({
+      chord: 'G',
+      targetBarIndex: 0,
+      beatsUntilChange: 1,
+      isWithinSameBar: true,
+    });
+    expect(getNextChordInfo(unevenFlat, 0, 2, 4, null)).toEqual({
+      chord: 'C',
+      targetBarIndex: 0,
+      beatsUntilChange: 1,
+      isWithinSameBar: true,
+    });
+    expect(getNextChordInfo(unevenFlat, 0, 3, 4, null)).toEqual({
+      chord: 'Fmaj7',
+      targetBarIndex: 1,
+      beatsUntilChange: 2,
+      isWithinSameBar: false,
+    });
   });
 
   test('parses and formats chord lines with pipe-separated bars', () => {

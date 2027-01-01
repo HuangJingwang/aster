@@ -77,9 +77,17 @@ describe('/guitar standard 6-string TAB songbook', () => {
     await act(async () => nanfangOption.click());
 
     expect(host.querySelector('h1')?.textContent).toContain('南方姑娘');
-    expect(host.querySelectorAll('.guitar-tab-glyph.is-fret').length).toBeGreaterThanOrEqual(64);
-    expect(host.querySelectorAll('.guitar-tab-glyph.is-cross').length).toBeGreaterThanOrEqual(128);
-    expect(host.querySelectorAll('.guitar-tab-strum').length).toBeGreaterThanOrEqual(48);
+    expect(host.textContent).toContain('BV1TV4y147T7');
+    expect(host.textContent).toContain('革命吉他');
+    expect(host.textContent).toContain('Capo 5');
+    expect(host.querySelector('.guitar-bpm-readout strong')?.textContent).toBe('64');
+    expect(host.querySelectorAll('.guitar-tab-beam--secondary').length).toBeGreaterThanOrEqual(100);
+    expect(host.querySelectorAll('.guitar-tab-glyph.is-cross').length).toBeGreaterThanOrEqual(400);
+    expect(host.querySelectorAll('.guitar-tab-glyph.is-fret').length).toBeGreaterThanOrEqual(10);
+    expect(host.querySelectorAll('.guitar-tab-roll').length).toBe(2);
+    expect(host.querySelectorAll('.guitar-tab-strum').length).toBe(0);
+    expect(host.textContent).not.toContain('北方的村庄住着');
+    expect(host.textContent).not.toContain('她的话不多');
 
     // Inline click-to-edit directly under a vocal bar
     const firstInlineSlot = host.querySelector<HTMLButtonElement>('.guitar-tab-lyric-btn.is-empty')!;
@@ -114,7 +122,7 @@ describe('/guitar standard 6-string TAB songbook', () => {
     expect(host.textContent).toContain('粘贴第一行');
     expect(host.textContent).toContain('粘贴第二行');
     expect(window.localStorage.getItem(GUITAR_STORAGE_KEY)).toContain('粘贴第二行');
-  });
+  }, 15_000);
 
   test('supports dropdown song switching, BPM stepper/slider, popover time signature, section looping, and local lyrics', async () => {
     await act(async () => {

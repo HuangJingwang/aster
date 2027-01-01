@@ -33,15 +33,45 @@ export function flattenSongBars(song: GuitarSong): FlatBarEntry[] {
   return result;
 }
 
+export function resolveChordBeatStarts(
+  bar: Pick<GuitarBar, 'chords' | 'chordBeats'>,
+  beatsPerBar: number,
+): number[] {
+  const count = bar.chords.length;
+  if (count <= 0) return [];
+  if (bar.chordBeats && bar.chordBeats.length === count) {
+    return bar.chordBeats.map((beat) => Math.max(1, Math.min(beatsPerBar, beat)));
+  }
+  return bar.chords.map((_, idx) => Math.floor((idx * beatsPerBar) / count) + 1);
+}
+
 export function getChordSlotIndex(chordCount: number, beat: number, beatsPerBar: number): number {
   if (chordCount <= 1) return 0;
   const safeBeat = Math.max(1, Math.min(beatsPerBar, beat));
   return Math.min(chordCount - 1, Math.floor(((safeBeat - 1) * chordCount) / beatsPerBar));
 }
 
+export function getChordSlotIndexForBar(
+  bar: Pick<GuitarBar, 'chords' | 'chordBeats'> | undefined,
+  beat: number,
+  beatsPerBar: number,
+): number {
+  if (!bar || bar.chords.length <= 1) return 0;
+  if (bar.chordBeats && bar.chordBeats.length === bar.chords.length) {
+    const safeBeat = Math.max(1, Math.min(beatsPerBar, beat));
+    const starts = resolveChordBeatStarts(bar, beatsPerBar);
+    let slot = 0;
+    for (let i = 0; i < starts.length; i += 1) {
+      if (safeBeat >= starts[i]!) slot = i;
+    }
+    return slot;
+  }
+  return getChordSlotIndex(bar.chords.length, beat, beatsPerBar);
+}
+
 export function getChordAtBeat(bar: GuitarBar | undefined, beat: number, beatsPerBar: number): string {
   if (!bar || bar.chords.length === 0) return '';
-  const idx = getChordSlotIndex(bar.chords.length, beat, beatsPerBar);
+  const idx = getChordSlotIndexForBar(bar, beat, beatsPerBar);
   return bar.chords[idx] ?? bar.chords[0] ?? '';
 }
 
@@ -72,10 +102,11 @@ export function getNextChordInfo(
   const currentBar = bars[safeBarIndex]?.bar;
   if (!currentBar || currentBar.chords.length === 0) return null;
 
-  const currentSlot = getChordSlotIndex(currentBar.chords.length, beat, beatsPerBar);
+  const currentSlot = getChordSlotIndexForBar(currentBar, beat, beatsPerBar);
   if (currentSlot < currentBar.chords.length - 1) {
     const nextSlot = currentSlot + 1;
-    const nextSlotStartBeat = Math.floor((nextSlot * beatsPerBar) / currentBar.chords.length) + 1;
+    const starts = resolveChordBeatStarts(currentBar, beatsPerBar);
+    const nextSlotStartBeat = starts[nextSlot] ?? Math.floor((nextSlot * beatsPerBar) / currentBar.chords.length) + 1;
     return {
       chord: currentBar.chords[nextSlot]!,
       targetBarIndex: safeBarIndex,

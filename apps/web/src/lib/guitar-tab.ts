@@ -23,14 +23,14 @@ export interface PastedLyricResult {
   skippedInstrumentalBars: number;
 }
 
-export function slotsPerBarFor(timeSignature: TimeSignature): number {
+export function slotsPerBarFor(timeSignature: TimeSignature, tabResolution: 8 | 16 = 8): number {
   switch (timeSignature) {
     case '3/4':
       return 6;
     case '6/8':
       return 6;
     default:
-      return 8;
+      return tabResolution === 16 ? 16 : 8;
   }
 }
 
@@ -212,16 +212,19 @@ export function resolveBarTabEvents(
 }
 
 /**
- * Group consecutive eighth-note events within the same beat for horizontal beam bars.
- * 4/4 & 3/4 beam pairs of 2 eighth notes per beat; 6/8 beams groups of 3.
+ * Group consecutive eighth/sixteenth-note events within the same beat for horizontal beam bars.
+ * On 8-slot grids: 4/4 & 3/4 beam pairs of 2 per beat; 6/8 beams groups of 3.
+ * On 16-slot 4/4 grids: beam groups of 4 per beat (and secondary beam connects consecutive 16ths).
  */
 export function computeBeamGroups(
   events: readonly TabEvent[],
   timeSignature: TimeSignature,
+  tabResolution: 8 | 16 = 8,
 ): BeamGroup[] {
-  const groupSize = timeSignature === '6/8' ? 3 : 2;
+  const isSixteenthGrid = timeSignature === '4/4' && tabResolution === 16;
+  const groupSize = isSixteenthGrid ? 4 : timeSignature === '6/8' ? 3 : 2;
   const sorted = [...events]
-    .filter((event) => event.duration === 'eighth')
+    .filter((event) => !event.rest && (event.duration === 'eighth' || event.duration === 'sixteenth'))
     .sort((a, b) => a.slot - b.slot);
 
   const byBeatGroup = new Map<number, number[]>();
@@ -235,7 +238,58 @@ export function computeBeamGroups(
   const groups: BeamGroup[] = [];
   for (const slots of byBeatGroup.values()) {
     if (slots.length < 2) continue;
+    // On 16-slot grids, beam all beamed notes inside the same beat even when mixing 8th + 16ths (e.g. slot 0 eighth + slots 2,3 sixteenths).
+    if (isSixteenthGrid) {
+      groups.push({
+        startSlot: slots[0]!,
+        endSlot: slots[slots.length - 1]!,
+        slots,
+      });
+      continue;
+    }
     // Only beam adjacent eighth-note runs inside the beat group
+    let runStart = 0;
+    for (let i = 1; i <= slots.length; i += 1) {
+      if (i === slots.length || slots[i]! !== slots[i - 1]! + 1) {
+        const slice = slots.slice(runStart, i);
+        if (slice.length >= 2) {
+          groups.push({
+            startSlot: slice[0]!,
+            endSlot: slice[slice.length - 1]!,
+            slots: slice,
+          });
+        }
+        runStart = i;
+      }
+    }
+  }
+  return groups;
+}
+
+/**
+ * Group consecutive sixteenth-note events within the same beat for inner double-beam bars.
+ */
+export function computeSecondaryBeamGroups(
+  events: readonly TabEvent[],
+  timeSignature: TimeSignature,
+  tabResolution: 8 | 16 = 8,
+): BeamGroup[] {
+  if (timeSignature !== '4/4' || tabResolution !== 16) return [];
+  const sorted = [...events]
+    .filter((event) => !event.rest && event.duration === 'sixteenth')
+    .sort((a, b) => a.slot - b.slot);
+
+  const byBeatGroup = new Map<number, number[]>();
+  for (const ev of sorted) {
+    const key = Math.floor(ev.slot / 4);
+    const list = byBeatGroup.get(key) ?? [];
+    list.push(ev.slot);
+    byBeatGroup.set(key, list);
+  }
+
+  const groups: BeamGroup[] = [];
+  for (const slots of byBeatGroup.values()) {
+    if (slots.length < 2) continue;
     let runStart = 0;
     for (let i = 1; i <= slots.length; i += 1) {
       if (i === slots.length || slots[i]! !== slots[i - 1]! + 1) {

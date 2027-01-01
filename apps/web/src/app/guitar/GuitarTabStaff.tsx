@@ -1,21 +1,31 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { getChordSlotIndex, makeBarLyricKey } from '@/lib/guitar-playback';
+import { memo, useEffect, useMemo, useRef, useState } from 'react';
+import { getChordSlotIndexForBar, makeBarLyricKey, resolveChordBeatStarts } from '@/lib/guitar-playback';
 import {
   computeBeamGroups,
+  computeSecondaryBeamGroups,
   isSectionVocal,
   resolveBarTabEvents,
   slotsPerBarFor,
 } from '@/lib/guitar-tab';
-import type { GuitarBar, GuitarSection, GuitarSong, NextChordInfo, TabEvent } from '@/lib/guitar-types';
+import type {
+  GuitarSection,
+  GuitarSong,
+  NextChordInfo,
+  TabEvent,
+  TimeSignature,
+} from '@/lib/guitar-types';
 
 const STRING_YS = [14, 26, 38, 50, 62, 74] as const;
 const TAB_SVG_HEIGHT = 108;
 const STEM_TOP_Y = 79;
 const STEM_BOTTOM_Y = 98;
 const BEAM_Y = 96;
+const SECONDARY_BEAM_Y = 91;
 const HALF_STEM_TOP_Y = 83;
+const ROLL_PATH =
+  'M 0 71 C -3 68 3 65 0 62 C -3 59 3 56 0 53 C -3 50 3 47 0 44 C -3 41 3 38 0 35 C -3 32 3 29 0 26 C -3 23 3 20 0 18';
 
 function stringY(stringNum: 1 | 2 | 3 | 4 | 5 | 6): number {
   return STRING_YS[stringNum - 1] ?? STRING_YS[2];
@@ -29,32 +39,33 @@ function isTrailingPunctuationChar(ch: string): boolean {
   return ch === '，' || ch === '。' || ch === '、' || ch === '！' || ch === '？' || ch === '；';
 }
 
-function BarTabSvg({
-  bar,
+const BarTabSvg = memo(function BarTabSvg({
+  barChordHint,
   events,
-  song,
-  isActiveBar,
-  isPlaying,
-  isCountIn,
-  currentBeat,
+  timeSignature,
+  tabResolution,
+  activeBeat,
   beatsPerBar,
   isSectionEnd,
 }: {
-  bar: GuitarBar;
+  barChordHint: string;
   events: readonly TabEvent[];
-  song: GuitarSong;
-  isActiveBar: boolean;
-  isPlaying: boolean;
-  isCountIn: boolean;
-  currentBeat: number;
+  timeSignature: TimeSignature;
+  tabResolution: 8 | 16;
+  activeBeat: number;
   beatsPerBar: number;
   isSectionEnd: boolean;
 }) {
-  const totalSlots = slotsPerBarFor(song.timeSignature);
-  const slotsPerBeat = song.timeSignature === '6/8' ? 1 : 2;
+  const totalSlots = slotsPerBarFor(timeSignature, tabResolution);
+  const slotsPerBeat =
+    timeSignature === '4/4' && tabResolution === 16 ? 4 : timeSignature === '6/8' ? 1 : 2;
   const beamGroups = useMemo(
-    () => computeBeamGroups(events, song.timeSignature),
-    [events, song.timeSignature],
+    () => computeBeamGroups(events, timeSignature, tabResolution),
+    [events, timeSignature, tabResolution],
+  );
+  const secondaryBeamGroups = useMemo(
+    () => computeSecondaryBeamGroups(events, timeSignature, tabResolution),
+    [events, timeSignature, tabResolution],
   );
   const beamedSlots = useMemo(() => {
     const set = new Set<number>();
@@ -64,9 +75,9 @@ function BarTabSvg({
     return set;
   }, [beamGroups]);
 
-  const beatActiveStartSlot = (currentBeat - 1) * slotsPerBeat;
+  const beatActiveStartSlot = (activeBeat - 1) * slotsPerBeat;
   const beatActiveEndSlot = beatActiveStartSlot + slotsPerBeat;
-  const isLitNow = isActiveBar && isPlaying && !isCountIn;
+  const isLitNow = activeBeat > 0;
 
   const isEventOnCurrentBeat = (slot: number): boolean =>
     isLitNow && slot >= beatActiveStartSlot && slot < beatActiveEndSlot;
@@ -120,6 +131,7 @@ function BarTabSvg({
 
       {/* Rhythm stems (beneath string 6) */}
       {events.map((event) => {
+        if (event.rest) return null;
         const pct = slotCenterPct(event.slot, totalSlots);
         const now = isEventOnCurrentBeat(event.slot);
         const isHalf = event.duration === 'half';
@@ -153,7 +165,7 @@ function BarTabSvg({
         );
       })}
 
-      {/* Horizontal 8th-note beams grouped by beat */}
+      {/* Horizontal 8th/16th-note beams grouped by beat */}
       {beamGroups.map((group) => {
         const startPct = slotCenterPct(group.startSlot, totalSlots);
         const endPct = slotCenterPct(group.endSlot, totalSlots);
@@ -170,10 +182,68 @@ function BarTabSvg({
         );
       })}
 
-      {/* Playing marks: strum arrows or fret numbers / × pluck marks */}
+      {/* Inner secondary beams for consecutive 16th notes */}
+      {secondaryBeamGroups.map((group) => {
+        const startPct = slotCenterPct(group.startSlot, totalSlots);
+        const endPct = slotCenterPct(group.endSlot, totalSlots);
+        const now = isEventOnCurrentBeat(group.startSlot);
+        return (
+          <line
+            key={`beam2-${group.startSlot}-${group.endSlot}`}
+            x1={`${startPct}%`}
+            y1={SECONDARY_BEAM_Y}
+            x2={`${endPct}%`}
+            y2={SECONDARY_BEAM_Y}
+            className={`guitar-tab-beam guitar-tab-beam--secondary${now ? ' is-now' : ''}`}
+          />
+        );
+      })}
+
+      {/* Playing marks: rests, arpeggio rolls, strum arrows, fret numbers / × pluck marks */}
       {events.map((event) => {
         const pct = slotCenterPct(event.slot, totalSlots);
         const now = isEventOnCurrentBeat(event.slot);
+
+        if (event.rest) {
+          return (
+            <g key={`rest-${event.slot}`} className={`guitar-tab-rest${now ? ' is-now' : ''}`}>
+              {event.duration === 'quarter' || event.duration === 'half' ? (
+                <line
+                  x1={`calc(${pct}% - 4px)`}
+                  y1={STRING_YS[2] + 6}
+                  x2={`calc(${pct}% + 4px)`}
+                  y2={STRING_YS[2] + 6}
+                  className="guitar-tab-rest-mark"
+                />
+              ) : (
+                <text
+                  x={`${pct}%`}
+                  y={STRING_YS[2] + 6}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  className="guitar-tab-rest-text"
+                >
+                  7
+                </text>
+              )}
+            </g>
+          );
+        }
+
+        if (event.strum === 'roll') {
+          return (
+            <g
+              key={`roll-${event.slot}`}
+              className={`guitar-tab-roll${event.accent ? ' is-accent' : ''}${now ? ' is-now' : ''}`}
+            >
+              <svg x={`${pct}%`} y="0" width="1" height="1" overflow="visible">
+                <path d={ROLL_PATH} className="guitar-tab-roll-halo" />
+                <path d={ROLL_PATH} className="guitar-tab-roll-shaft" />
+                <polygon points="-4,19.5 4,19.5 0,12" className="guitar-tab-roll-head" />
+              </svg>
+            </g>
+          );
+        }
 
         if (event.strum) {
           const isDown = event.strum === 'down';
@@ -231,13 +301,23 @@ function BarTabSvg({
             key={`notes-${event.slot}`}
             className={`guitar-tab-notes${now ? ' is-now' : ''}`}
           >
+            {event.technique ? (
+              <text
+                x={`${pct}%`}
+                y="7"
+                textAnchor="middle"
+                className="guitar-tab-tech"
+              >
+                {event.technique}
+              </text>
+            ) : null}
             {event.notes.map((note, noteIdx) => {
               const y = stringY(note.string);
               const isCross = note.fret === 'x';
               const label = isCross ? '×' : String(note.fret);
               return (
                 <text
-                  key={`${bar.chords[0] ?? ''}-${event.slot}-${note.string}-${noteIdx}`}
+                  key={`${barChordHint}-${event.slot}-${note.string}-${noteIdx}`}
                   x={`${pct}%`}
                   y={y}
                   textAnchor="middle"
@@ -253,7 +333,7 @@ function BarTabSvg({
       })}
     </svg>
   );
-}
+});
 
 export function GuitarTabStaff({
   song,
@@ -332,8 +412,10 @@ export function GuitarTabStaff({
           nextInfo.targetBarIndex === globalIndex &&
           !isActiveBar;
         const activeSlot = isActiveBar
-          ? getChordSlotIndex(bar.chords.length, currentBeat, beatsPerBar)
+          ? getChordSlotIndexForBar(bar, currentBeat, beatsPerBar)
           : -1;
+        const chordStarts = resolveChordBeatStarts(bar, beatsPerBar);
+        const barResolution = bar.tabResolution ?? section.tabResolution ?? 8;
         const isSectionEnd = barInSection === section.bars.length - 1;
         const lyricKey = makeBarLyricKey(section.id, barInSection);
         const userLyric = lyricMap[lyricKey] ?? '';
@@ -349,6 +431,7 @@ export function GuitarTabStaff({
             key={`${section.id}-${barInSection}`}
             className={[
               'guitar-tab-bar',
+              barResolution === 16 ? 'is-dense' : '',
               isActiveBar ? 'is-active' : '',
               isNextBar ? 'is-next' : '',
               isSectionEnd ? 'is-section-end' : '',
@@ -372,7 +455,8 @@ export function GuitarTabStaff({
 
                 <div className="guitar-tab-chords">
                   {bar.chords.map((chord, idx) => {
-                    const leftPct = (idx / bar.chords.length) * 100;
+                    const beatStart = chordStarts[idx] ?? 1;
+                    const leftPct = ((beatStart - 1) / beatsPerBar) * 100;
                     const slotActive = isActiveBar && activeSlot === idx;
                     return (
                       <strong
@@ -420,13 +504,11 @@ export function GuitarTabStaff({
                   ) : null}
 
                   <BarTabSvg
-                    bar={bar}
+                    barChordHint={bar.chords[0] ?? ''}
                     events={events}
-                    song={song}
-                    isActiveBar={isActiveBar}
-                    isPlaying={isPlaying}
-                    isCountIn={isCountIn}
-                    currentBeat={currentBeat}
+                    timeSignature={song.timeSignature}
+                    tabResolution={barResolution}
+                    activeBeat={isActiveBar && isPlaying && !isCountIn ? currentBeat : 0}
                     beatsPerBar={beatsPerBar}
                     isSectionEnd={isSectionEnd}
                   />
