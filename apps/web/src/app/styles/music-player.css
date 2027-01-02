@@ -279,8 +279,8 @@
   padding: 6px 8px 6px 7px;
   border-radius: 999px;
   border: 1px solid var(--journal-line);
-  background: color-mix(in srgb, var(--journal-surface) 92%, transparent);
-  backdrop-filter: blur(14px);
+  background: color-mix(in srgb, var(--journal-surface) 96%, transparent);
+  backdrop-filter: blur(8px);
   box-shadow: 0 10px 28px rgb(15 23 42 / .12);
   overflow: hidden;
   max-width: 268px;

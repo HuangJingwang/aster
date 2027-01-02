@@ -51,20 +51,36 @@
   }
 }
 
+:root[data-theme='summer-day'] {
+  color-scheme: light;
+  --canvas-bg: #f6f7f9;
+}
+
+:root[data-theme='summer-night'] {
+  color-scheme: dark;
+  --canvas-bg: #0a0e14;
+}
+
 * {
   box-sizing: border-box;
 }
 
+html {
+  background-color: var(--canvas-bg, var(--bg));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
   margin: 0;
-  background: var(--bg);
+  background-color: var(--canvas-bg, var(--bg));
   color: var(--ink);
   font-family: Arial, Helvetica, sans-serif;
   letter-spacing: 0;
-}
-
-html {
-  scroll-behavior: smooth;
 }
 
 a {

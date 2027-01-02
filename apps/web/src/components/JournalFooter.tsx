@@ -42,12 +42,12 @@ export function JournalFooter() {
       <div className="journal-footer__brand">
         <p className="journal-footer__title">Aster</p>
         <p className="journal-footer__tagline">写代码，听歌，打游戏，也留一点记录。</p>
-        <Link className="journal-footer__cta" href="/about">认识一下 <ArrowUpRight size={15} aria-hidden="true" /></Link>
+        <Link className="journal-footer__cta" href="/about" prefetch={false}>认识一下 <ArrowUpRight size={15} aria-hidden="true" /></Link>
       </div>
       <nav className="journal-footer__columns" aria-label="浏览内容">
         {footerGroups.map(group => <div key={group.heading} className="journal-footer__group">
           <p>{group.heading}</p>
-          <ul>{group.links.map(link => <li key={link.href}><Link href={link.href}>{link.label}</Link></li>)}</ul>
+          <ul>{group.links.map(link => <li key={link.href}><Link href={link.href} prefetch={false}>{link.label}</Link></li>)}</ul>
         </div>)}
       </nav>
     </div>
@@ -58,10 +58,10 @@ export function JournalFooter() {
         <SiteRuntimeCounter />
       </span>
       <nav aria-label="页脚导航">
-        <Link className="journal-footer__home-only" href="/archives">归档</Link>
-        <Link className="journal-footer__home-only" href="/series">专题</Link>
-        <Link className="journal-footer__home-only" href="/categories">分类</Link>
-        <Link className="journal-footer__home-only" href="/tags">标签</Link>
+        <Link className="journal-footer__home-only" href="/archives" prefetch={false}>归档</Link>
+        <Link className="journal-footer__home-only" href="/series" prefetch={false}>专题</Link>
+        <Link className="journal-footer__home-only" href="/categories" prefetch={false}>分类</Link>
+        <Link className="journal-footer__home-only" href="/tags" prefetch={false}>标签</Link>
         <a href="https://github.com/HuangJingwang" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="/rss.xml">RSS ↗</a>
       </nav>

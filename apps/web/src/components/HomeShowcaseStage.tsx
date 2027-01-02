@@ -53,7 +53,7 @@ export function HomeShowcaseStage({ works }: { works: HomeShowcaseWork[] }) {
                     alt={work.emblemAlt}
                     width="34"
                     height="34"
-                    loading="eager"
+                    loading="lazy"
                     decoding="async"
                   />
                 </span>
@@ -64,6 +64,7 @@ export function HomeShowcaseStage({ works }: { works: HomeShowcaseWork[] }) {
               </button>
               <Link
                 href={work.href}
+                prefetch={false}
                 className="home-showcase__tab-open"
                 aria-label={`打开 ${work.title}`}
                 title={`打开 ${work.title}`}
@@ -98,11 +99,11 @@ export function HomeShowcaseStage({ works }: { works: HomeShowcaseWork[] }) {
             ))}
           </ul>
           <div className="home-showcase__actions">
-            <Link className="home-btn home-btn--primary" href={activeWork.href}>
+            <Link className="home-btn home-btn--primary" href={activeWork.href} prefetch={false}>
               {activeWork.ctaLabel}
               <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
-            <Link className="home-btn home-btn--ghost" href="/projects">
+            <Link className="home-btn home-btn--ghost" href="/projects" prefetch={false}>
               全部项目
             </Link>
           </div>
@@ -110,6 +111,7 @@ export function HomeShowcaseStage({ works }: { works: HomeShowcaseWork[] }) {
 
         <Link
           href={activeWork.href}
+          prefetch={false}
           className="home-showcase__window"
           aria-label={`进入体验：${activeWork.title}`}
         >

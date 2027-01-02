@@ -38,7 +38,7 @@ function DockLink({ href, label, icon: Icon, active, mouseX, reduced }: { href: 
   const spring = useSpring(proximity, { stiffness: 280, damping: 23 });
   const scale = useTransform(spring, [0, 1], [1, 1.3]);
   const y = useTransform(spring, [0, 1], [0, -8]);
-  return <Link href={href} ref={ref} aria-label={label} aria-current={active ? 'page' : undefined}>
+  return <Link href={href} prefetch={false} ref={ref} aria-label={label} aria-current={active ? 'page' : undefined}>
     <motion.span className="editorial-dock__icon" style={reduced ? undefined : { scale, y }}><Icon size={21} strokeWidth={1.7} aria-hidden="true" /></motion.span>
     <span>{label}</span>
   </Link>;

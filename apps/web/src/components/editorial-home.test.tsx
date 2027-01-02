@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, test, vi } from 'vitest';
@@ -139,17 +139,36 @@ test('homepage renders marketing landing-page hero, interactive showcase stage, 
   expect(html).toContain('home-mini-picks__avatar');
   expect(html).toContain('home-writing-row');
   expect(html).toContain('/projects/qq-fish');
-  expect(html).toContain('href="/guitar"');
-  expect(html).toContain('弹一会儿吉他');
-  expect(html).toContain('民谣六线谱 · 指法图与打点器');
+  expect(html).toContain('/images/projects/qq-fish/whale-portrait-thumb.webp');
+  expect(html).not.toContain('home-story-panel--guitar');
+  const document = new DOMParser().parseFromString(html, 'text/html');
+  const showcaseTabs = [...document.querySelectorAll('.home-showcase__tab-card')];
+  expect(showcaseTabs).toHaveLength(5);
+  expect(showcaseTabs[0]?.querySelector('.home-showcase__tab-open')?.getAttribute('href')).toBe('/guitar');
+  expect(showcaseTabs[0]?.textContent).toContain('吉他练习台');
+  expect(showcaseTabs[1]?.querySelector('.home-showcase__tab-open')?.getAttribute('href')).toBe('/voice-benchmark');
+  expect(document.querySelector('.home-showcase__stage .home-showcase__kicker')?.textContent).toContain('01');
+  expect(document.querySelector('.home-showcase__stage h3')?.textContent).toBe('弹一会儿吉他');
+  expect(document.querySelector('.home-showcase__stage img')?.getAttribute('src')).toBe('/images/projects/guitar-practice-cover.webp');
+  expect(document.querySelectorAll('a[href="/guitar"]').length).toBeGreaterThanOrEqual(2);
+  expect(document.querySelector('.home-story-stack a[href="/guitar"]')).toBeNull();
   expect(html.indexOf('id="projects"')).toBeLessThan(html.indexOf('id="latest"'));
   for (const cover of [
+    'images/projects/guitar-practice-cover.webp',
+    'images/projects/guitar-practice-emblem.webp',
     'images/projects/voice-benchmark-cover.jpg',
+    'images/projects/voice-benchmark-emblem.webp',
     'images/projects/voice-lab-cover.jpg',
+    'images/projects/voice-lab-emblem.webp',
     'images/projects/personal-llm-wiki-cover.jpg',
+    'images/projects/personal-llm-wiki-emblem.webp',
     'images/projects/agentic-self-heal-harness-cover.jpg',
+    'images/projects/agentic-self-heal-harness-emblem.webp',
+    'images/projects/qq-fish/whale-portrait-thumb.webp',
     'images/recommended-shares/zhao-lei-shuqianjie-shaonian.jpg',
   ]) {
-    expect(existsSync(join(process.cwd(), 'public', cover))).toBe(true);
+    const assetPath = join(process.cwd(), 'public', cover);
+    expect(existsSync(assetPath)).toBe(true);
+    expect(statSync(assetPath).size).toBeLessThanOrEqual(150 * 1024);
   }
 });

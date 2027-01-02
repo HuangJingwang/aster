@@ -102,12 +102,12 @@ export function EditorialHome({
                   看看我做的作品
                   <ArrowDown size={15} aria-hidden="true" />
                 </a>
-                <Link className="home-hero-read-link" href="/posts">
+                <Link className="home-hero-read-link" href="/posts" prefetch={false}>
                   开始阅读
                   <ArrowRight size={15} aria-hidden="true" />
                 </Link>
                 <span className="home-hero-cta__sep" aria-hidden="true" />
-                <Link className="editorial-text-link" href="/about">关于我</Link>
+                <Link className="editorial-text-link" href="/about" prefetch={false}>关于我</Link>
                 {socialLinks.length > 0 && (
                   <nav className="editorial-social" aria-label="社交主页">
                     {socialLinks.map((link) => (
@@ -153,7 +153,7 @@ export function EditorialHome({
                 </span>
               </a>
 
-              <Link className="home-float-chip home-float-chip--wiki" href="/wiki">
+              <Link className="home-float-chip home-float-chip--wiki" href="/wiki" prefetch={false}>
                 <span className="home-float-chip__dot" aria-hidden="true" />
                 <span>
                   <small>离线知识库</small>
@@ -166,25 +166,25 @@ export function EditorialHome({
 
         <ul className="home-proof-strip" aria-label="站内亮点导览">
           <li>
-            <Link href="/voice-benchmark">
+            <Link href="/voice-benchmark" prefetch={false}>
               <strong>67 款模型</strong>
               <span>Voice AI 双周实测</span>
             </Link>
           </li>
           <li>
-            <Link href="/voice-lab">
+            <Link href="/voice-lab" prefetch={false}>
               <strong>6 节点沙箱</strong>
               <span>Mina 实时语音推演</span>
             </Link>
           </li>
           <li>
-            <Link href="/wiki">
+            <Link href="/wiki" prefetch={false}>
               <strong>{wikiCardCount > 0 ? `${wikiCardCount} 张卡片` : '离线图谱'}</strong>
               <span>个人知识编译工作台</span>
             </Link>
           </li>
           <li>
-            <Link href="/leetcode">
+            <Link href="/leetcode" prefetch={false}>
               <strong>{studyDays > 0 ? `${studyDays} 天打卡` : '持续复盘'}</strong>
               <span>Hot100 刷题日记</span>
             </Link>
@@ -198,7 +198,7 @@ export function EditorialHome({
           <p className="home-chapter__eyebrow">ASTER · SIDE PROJECTS</p>
           <h2 id="projects-title">几个能直接点开玩的东西</h2>
           <p>选一个先看看界面，点进去就能直接试。</p>
-          <Link className="home-chapter__all-link" href="/projects">
+          <Link className="home-chapter__all-link" href="/projects" prefetch={false}>
             浏览全部项目 <ArrowUpRight size={14} aria-hidden="true" />
           </Link>
         </div>
@@ -217,7 +217,7 @@ export function EditorialHome({
             <p className="home-chapter__eyebrow">BEYOND CODE · 代码之外</p>
             <h2 id="life-section-title">最近在听，还有平时折腾的小玩意</h2>
           </div>
-          <Link id="recommendations" className="home-chapter__link" href="/moments">
+          <Link id="recommendations" className="home-chapter__link" href="/moments" prefetch={false}>
             推荐分享 <ArrowUpRight size={15} aria-hidden="true" />
           </Link>
         </div>
@@ -254,42 +254,24 @@ export function EditorialHome({
               )}
             </article>
 
-            <div className="home-story-play-pair">
-              <Link className="home-story-panel home-story-panel--fish" href="/projects/qq-fish">
-                <span className="home-fish-badge" aria-hidden="true">
-                  <EditorialImage
-                    src="/images/projects/qq-fish/whale-portrait.png"
-                    alt=""
-                    width="44"
-                    height="44"
-                    loading="eager"
-                    decoding="async"
-                  />
-                </span>
-                <span className="home-fish-feature__copy">
-                  <span className="home-fish-feature__tag">日常彩蛋</span>
-                  <strong>在 QQ 里养了只大肥鱼</strong>
-                  <small>装上记忆、表情包和软乎乎的声音。</small>
-                </span>
-                <ArrowUpRight size={15} className="home-fish-feature__arrow" aria-hidden="true" />
-              </Link>
-
-              <Link className="home-story-panel home-story-panel--guitar" href="/guitar">
-                <span className="home-guitar-badge" aria-hidden="true">
-                  <svg viewBox="0 0 40 40" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M20 5c8.4 0 13 4.8 12.2 12.4-.7 6.8-6.4 13.7-12.2 17.6-5.8-3.9-11.5-10.8-12.2-17.6C7 9.8 11.6 5 20 5Z" />
-                    <circle cx="20" cy="17.5" r="4.2" className="home-guitar-badge__hole" />
-                    <path d="M17.2 8.2v21.4M20 7.2v23.6M22.8 8.2v21.4" opacity="0.58" />
-                  </svg>
-                </span>
-                <span className="home-fish-feature__copy">
-                  <span className="home-fish-feature__tag">小玩意</span>
-                  <strong>弹一会儿吉他</strong>
-                  <small>民谣六线谱 · 指法图与打点器</small>
-                </span>
-                <ArrowUpRight size={15} className="home-fish-feature__arrow" aria-hidden="true" />
-              </Link>
-            </div>
+            <Link className="home-story-panel home-story-panel--fish" href="/projects/qq-fish" prefetch={false}>
+              <span className="home-fish-badge" aria-hidden="true">
+                <EditorialImage
+                  src="/images/projects/qq-fish/whale-portrait-thumb.webp"
+                  alt=""
+                  width="44"
+                  height="44"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <span className="home-fish-feature__copy">
+                <span className="home-fish-feature__tag">日常彩蛋</span>
+                <strong>在 QQ 里养了只大肥鱼</strong>
+                <small>因为可爱接进了 QQ，顺手装上记忆、表情包和软乎乎的声音。</small>
+              </span>
+              <ArrowUpRight size={15} className="home-fish-feature__arrow" aria-hidden="true" />
+            </Link>
 
             <article className="home-story-panel" aria-labelledby="daily-picks-title">
               <div className="home-story-panel__head">
@@ -297,7 +279,7 @@ export function EditorialHome({
                   <Sparkles size={14} aria-hidden="true" />
                   顺手收藏的好工具
                 </h3>
-                <Link href="/moments">
+                <Link href="/moments" prefetch={false}>
                   全部 {totalShareCount} 项 <ArrowUpRight size={12} aria-hidden="true" />
                 </Link>
               </div>
@@ -313,7 +295,7 @@ export function EditorialHome({
                               alt=""
                               width="20"
                               height="20"
-                              loading="eager"
+                              loading="lazy"
                               decoding="async"
                             />
                           </span>
@@ -339,8 +321,8 @@ export function EditorialHome({
             <h2 id="latest-title">最近写下的</h2>
           </div>
           <div className="home-section-head__links">
-            {articles.length > 0 ? <Link href="/posts?authorship=human">只看手写</Link> : null}
-            <Link href="/posts">全部文章 <ArrowUpRight size={15} aria-hidden="true" /></Link>
+            {articles.length > 0 ? <Link href="/posts?authorship=human" prefetch={false}>只看手写</Link> : null}
+            <Link href="/posts" prefetch={false}>全部文章 <ArrowUpRight size={15} aria-hidden="true" /></Link>
           </div>
         </div>
 
@@ -361,7 +343,7 @@ export function EditorialHome({
           <p>留个脚印，或者点颗心当暗号。</p>
         </div>
         <div className="home-closing-band__actions">
-          <Link className="home-btn home-btn--primary" href="/guestbook">
+          <Link className="home-btn home-btn--primary" href="/guestbook" prefetch={false}>
             去留言板坐坐
             <ArrowRight size={15} aria-hidden="true" />
           </Link>
@@ -380,6 +362,7 @@ function CompactArticleRow({ item, index }: { item: SiteContentItem; index: numb
       <Link
         className="home-writing-row"
         href={getContentHref(item)}
+        prefetch={false}
         aria-label={item.title}
       >
         <span className="home-writing-row__meta">

@@ -83,12 +83,12 @@ export function PublicPersistentNav({
     <div className="journal-chrome">
       <a className="journal-skip" href="#main-content">跳到页面内容</a>
       <header className="editorial-header">
-        <Link aria-label={`${title} · Aster.H · 返回首页`} className="editorial-brand" href="/"><Asterisk size={24} aria-hidden="true" /><span>{title}</span></Link>
-        <nav className="editorial-primary-nav" aria-label="主导航">{primary.map(item => <Link key={item.href} href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</Link>)}</nav>
+        <Link aria-label={`${title} · Aster.H · 返回首页`} className="editorial-brand" href="/" prefetch={false}><Asterisk size={24} aria-hidden="true" /><span>{title}</span></Link>
+        <nav className="editorial-primary-nav" aria-label="主导航">{primary.map(item => <Link key={item.href} href={item.href} prefetch={false} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</Link>)}</nav>
         <div className="editorial-header__tools">
           <details className="editorial-directory" ref={directory} onKeyDown={event => { if (event.key === 'Escape' && directory.current) { directory.current.open = false; directory.current.querySelector('summary')?.focus(); } }}>
             <summary>更多 <span className="editorial-directory__icon" aria-hidden="true">＋</span></summary>
-            <nav aria-label="更多栏目">{secondary.map(item => <Link key={`${item.href}-${item.mobileOnly ? 'm' : 'd'}`} className={item.mobileOnly ? 'editorial-directory__mobile-only' : undefined} href={item.href} aria-current={isActive(item.href) ? 'page' : undefined} onClick={() => { if (directory.current) directory.current.open = false; }}>{item.label}</Link>)}</nav>
+            <nav aria-label="更多栏目">{secondary.map(item => <Link key={`${item.href}-${item.mobileOnly ? 'm' : 'd'}`} className={item.mobileOnly ? 'editorial-directory__mobile-only' : undefined} href={item.href} prefetch={false} aria-current={isActive(item.href) ? 'page' : undefined} onClick={() => { if (directory.current) directory.current.open = false; }}>{item.label}</Link>)}</nav>
           </details>
           <button
             type="button"

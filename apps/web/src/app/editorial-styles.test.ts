@@ -78,3 +78,11 @@ test('navigation layering, reading progress, and homepage column balance regress
   expect(css).toContain('--journal-ok:');
   expect(css).toContain('--journal-danger:');
 });
+
+test('root canvas backgrounds match both public themes to prevent white or black scroll flashes', () => {
+  const baseCss = readFileSync(new URL('./styles/base.css', import.meta.url), 'utf8');
+  expect(baseCss).toMatch(/:root\[data-theme='summer-day'\]\s*\{[^}]*--canvas-bg:\s*#f6f7f9;/);
+  expect(baseCss).toMatch(/:root\[data-theme='summer-night'\]\s*\{[^}]*--canvas-bg:\s*#0a0e14;/);
+  expect(baseCss).toMatch(/html\s*\{[^}]*background-color:\s*var\(--canvas-bg,\s*var\(--bg\)\);/);
+  expect(baseCss).toMatch(/body\s*\{[^}]*background-color:\s*var\(--canvas-bg,\s*var\(--bg\)\);/);
+});

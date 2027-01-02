@@ -76,7 +76,7 @@ export function HomeVinylPlayer({
           <Disc3 size={14} className={isPlaying ? 'vinyl-icon-spin' : undefined} aria-hidden="true" />
           {isPlaying ? '正在播放' : '最近常听'}
         </span>
-        <Link href="/moments?kind=favorite">
+        <Link href="/moments?kind=favorite" prefetch={false}>
           日常爱好 <ArrowUpRight size={13} aria-hidden="true" />
         </Link>
       </div>
@@ -95,7 +95,7 @@ export function HomeVinylPlayer({
               alt={coverAlt}
               width="200"
               height="200"
-              loading="eager"
+              loading="lazy"
               decoding="async"
               fallback={<Disc3 size={24} aria-hidden="true" />}
             />

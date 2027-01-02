@@ -44,7 +44,7 @@
   --journal-line: rgba(31, 64, 45, .18);
   --journal-wash: rgba(58, 111, 75, .045);
 }
-.journal-shell { background: var(--journal-bg); overflow-x: clip; padding-top: 100px; }
+.journal-shell { background: var(--journal-bg); padding-top: 100px; }
 .journal-shell::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 75% 460px at 85% 0, var(--journal-wash), transparent); }
 .journal-shell a, .journal-shell button { -webkit-tap-highlight-color: transparent; }
 .journal-shell :is(h1,h2,h3) { overflow-wrap: anywhere; }

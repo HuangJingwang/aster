@@ -75,7 +75,7 @@ export function GlobalMusicDock() {
                   alt={activeTrack ? `${activeTrack.title} 封面` : '专辑封面'}
                   width="88"
                   height="88"
-                  loading="eager"
+                  loading="lazy"
                   decoding="async"
                   fallback={<Disc3 size={18} aria-hidden="true" />}
                 />
@@ -195,7 +195,7 @@ export function GlobalMusicDock() {
               <FolderUp size={13} aria-hidden="true" />
               <span>选本地 MP3/M4A 试听</span>
             </button>
-            <Link href="/moments?kind=favorite" className="music-dock__share-link">
+            <Link href="/moments?kind=favorite" prefetch={false} className="music-dock__share-link">
               推荐分享 <ArrowUpRight size={12} aria-hidden="true" />
             </Link>
           </div>
@@ -216,7 +216,7 @@ export function GlobalMusicDock() {
               alt=""
               width="64"
               height="64"
-              loading="eager"
+              loading="lazy"
               decoding="async"
               fallback={<Disc3 size={14} aria-hidden="true" />}
             />
